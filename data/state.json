@@ -9,9 +9,16 @@
   "hawkish": "2026-11-17T00:28:26.152Z",
   "realyield": "2026-11-23T07:24:53.989Z",
   "vix": "2026-11-23T19:28:02.512Z",
-  "tug": "2026-11-25T18:49:52.887Z"
+  "tug": "2026-11-28T20:09:08.488Z"
  },
  "log": [
+  {
+   "at": "2026-11-28T20:09:08.489Z",
+   "key": "tug",
+   "title": "Tug-of-war: fear vs Fed",
+   "body": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
+   "level": "high"
+  },
   {
    "at": "2026-11-27T13:03:51.696Z",
    "key": "liquidity",
@@ -118,5 +125,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-11-28T07:53:38.249Z"
+ "updatedAt": "2026-11-28T20:09:08.494Z"
 }
