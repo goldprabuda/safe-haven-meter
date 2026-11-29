@@ -4,7 +4,16 @@ on:
   schedule:
     - cron: '7,37 * * * 1-5'   # every 30 min, Mon-Fri (UTC). Off the hour: top-of-hour runs get delayed.
     - cron: '17 */6 * * 0,6'   # every 6 h at weekends
-  workflow_dispatch: {}        # "Run workflow" button for a manual refresh
+  workflow_dispatch:           # "Run workflow" button (GitHub web or mobile app), or Telegram /run
+    inputs:
+      summary:
+        description: 'Send the current reading to Telegram / ntfy'
+        type: boolean
+        default: false
+      test:
+        description: 'Send a TEST message (checks that alerts reach your phone)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write              # to commit docs/data and data/ back to the repo
@@ -28,7 +37,11 @@ jobs:
       - run: npm ci --no-audit --no-fund
 
       - name: Score factors, write dashboard data, send alerts
-        run: node src/run.mjs
+        run: |
+          ARGS=""
+          if [ "${{ inputs.summary }}" = "true" ]; then ARGS="$ARGS --summary"; fi
+          if [ "${{ inputs.test }}" = "true" ]; then ARGS="$ARGS --test"; fi
+          node src/run.mjs $ARGS
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}             # optional but recommended (free)
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}         # optional, same name as your gold pipeline

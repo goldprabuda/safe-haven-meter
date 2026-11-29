@@ -70,6 +70,27 @@ if (!state.zone) {
   }
 }
 
+// ---- 3b. On-demand summary (manual run with "summary", Telegram /run, or a test) ----
+if (args.has('--summary') || args.has('--test')) {
+  const lv = k => (Array.isArray(display[k]) && display[k].length ? display[k][display[k].length - 1].v : null);
+  const fmt = (v, d = 0) => (v === null || v === undefined || !Number.isFinite(v) ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }));
+  const g = live.gauges, pol = EA_POLICY[read.bias] ?? EA_POLICY.neutral;
+  const body = [
+    `${zone.label} | ${REGIME_TEXT[live.regime].label} | read: ${read.bias}`,
+    read.text,
+    `Fear ${fmt(g.fear.score)} | Rate & dollar headwind ${fmt(g.headwind.score)} | Inflation ${fmt(g.inflation.score)} | Flows ${fmt(g.flows.score)}`,
+    `Gold $${fmt(spotNow.XAU?.price, 2)} (trend ${goldTrend?.state ?? '-'}) | Silver $${fmt(spotNow.XAG?.price, 2)} | Gold/silver ${fmt(tilt?.ratio, 1)}`,
+    `Brent $${fmt(lv('brent'), 2)} | 2y ${fmt(lv('y2'), 2)}% | 10y real ${fmt(lv('real10'), 2)}%`,
+    `Bots: longs ${pol.allowLong ? 'ok' : 'blocked'}, shorts ${pol.allowShort ? 'ok' : 'blocked'}, adds ${pol.pyramid ? 'ok' : 'blocked'}, lots x${pol.lotFactor}`,
+  ].join('\n');
+  const title = args.has('--test') ? 'TEST - gold meter is working' : 'Gold meter now';
+  const res = NO_ALERTS ? [] : await deliver([{ key: 'summary', title, body, level: 'info' }],
+    { meter: live.meter, zone, dashboardUrl: process.env.DASHBOARD_URL });
+  if (!res.length && !NO_ALERTS) log('summary NOT sent: no TELEGRAM_TOKEN + TELEGRAM_CHAT_ID or NTFY_TOPIC secrets found');
+  else log(`summary: ${title}`, res);
+  if (NO_ALERTS) console.log(`${title}\n${body}`);
+}
+
 // ---- 4. Outputs ----
 const lv = k => (Array.isArray(display[k]) ? last(display[k]) : null);
 const usdinr = lv('usdinr');
