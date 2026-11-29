@@ -1,5 +1,11 @@
 # DollarDesk (MT5) + safe-haven meter
 
+> **DollarDesk v2.00 (Nov 2026) has this filter built in.** For that EA, do only step 2 below (allow the URL).
+> Do **not** copy or `#include` `SafeHavenFilter.mqh` into it: both define the same `InpSHM_` inputs and `SHM_`
+> functions, so the compile fails. The include is for other MT5 gold EAs. The settings, the policy table and the
+> fallback described here are the same in both. One difference: DollarDesk v2 skips a trade when the meter's lot
+> scaling would fall below the broker's minimum lot, while `SHM_AdjustLots` here rounds up to the minimum.
+
 `SafeHavenFilter.mqh` lets any MT5 gold EA ask the meter three questions before it trades:
 may I open a long or a short, may I add a pyramid layer, and how big should the lot be.
 It never opens, modifies or closes a trade on its own.

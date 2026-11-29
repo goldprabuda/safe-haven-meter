@@ -85,6 +85,18 @@ string SHM_JsonValue(const string json, const string key)
   }
 
 //--- download and parse. Returns true on success.
+// 1/0 or true/false; a missing field counts as allowed.
+int SHM_Flag(const string json, const string key)
+  {
+   string v = SHM_JsonValue(json, key);
+   StringToLower(v);
+   if(v == "" || v == "true")
+      return 1;
+   if(v == "false")
+      return 0;
+   return (int)StringToInteger(v);
+  }
+
 bool SHM_Fetch()
   {
    if(MQLInfoInteger(MQL_TESTER) || MQLInfoInteger(MQL_OPTIMIZATION))
@@ -124,10 +136,11 @@ bool SHM_Fetch()
    g_shm.bias       = bias;
    g_shm.regime     = SHM_JsonValue(json, "regime");
    g_shm.flags      = SHM_JsonValue(json, "flags");
-   g_shm.allowLong  = (int)StringToInteger(SHM_JsonValue(json, "allowLong"));
-   g_shm.allowShort = (int)StringToInteger(SHM_JsonValue(json, "allowShort"));
-   g_shm.pyramid    = (int)StringToInteger(SHM_JsonValue(json, "pyramid"));
-   g_shm.lotFactor  = StringToDouble(SHM_JsonValue(json, "lotFactor"));
+   g_shm.allowLong  = SHM_Flag(json, "allowLong");
+   g_shm.allowShort = SHM_Flag(json, "allowShort");
+   g_shm.pyramid    = SHM_Flag(json, "pyramid");
+   string lf        = SHM_JsonValue(json, "lotFactor");
+   g_shm.lotFactor  = (lf == "") ? 1.0 : StringToDouble(lf);
    g_shm.loaded     = true;
    g_shmError       = "";
    return true;
@@ -166,7 +179,7 @@ bool SHM_Fallback() { return !InpSHM_FailClosed; }
 
 bool SHM_AllowLong()
   {
-   if(!InpSHM_Enable)
+   if(!InpSHM_Enable || MQLInfoInteger(MQL_TESTER))
       return true;
    if(!SHM_Usable())
       return SHM_Fallback();
@@ -175,7 +188,7 @@ bool SHM_AllowLong()
 
 bool SHM_AllowShort()
   {
-   if(!InpSHM_Enable)
+   if(!InpSHM_Enable || MQLInfoInteger(MQL_TESTER))
       return true;
    if(!SHM_Usable())
       return SHM_Fallback();
@@ -184,7 +197,7 @@ bool SHM_AllowShort()
 
 bool SHM_AllowPyramid()
   {
-   if(!InpSHM_Enable || !InpSHM_GatePyramid)
+   if(!InpSHM_Enable || !InpSHM_GatePyramid || MQLInfoInteger(MQL_TESTER))
       return true;
    if(!SHM_Usable())
       return SHM_Fallback();
