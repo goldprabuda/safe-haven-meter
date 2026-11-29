@@ -1,7 +1,7 @@
 {
  "v": 1,
- "generatedAt": "2026-11-28T20:09:08.494Z",
- "generatedUnix": 1795896548,
+ "generatedAt": "2026-11-29T07:31:43.142Z",
+ "generatedUnix": 1795937503,
  "meter": 46.6,
  "zone": "calm",
  "bias": "caution",
@@ -12,7 +12,7 @@
  "inflation": 15.4,
  "flows": 20.1,
  "goldTrend": "down",
- "silverRatio": 84.31,
+ "silverRatio": 83.94,
  "allowLong": 1,
  "allowShort": 1,
  "lotFactor": 0.5,
