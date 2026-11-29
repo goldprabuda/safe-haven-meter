@@ -78,6 +78,10 @@ The repo is public, so Actions minutes are unlimited.
 4. **Actions → Safe-haven meter → Run workflow** once. The first run records state and sends no alerts;
    alerts start from the second run.
 
+**Manual runs:** Actions → Safe-haven meter → **Run workflow** (on the web or in the GitHub mobile app). Tick
+*summary* to get the current reading on Telegram/ntfy, or *test* to check that alerts reach your phone.
+From Telegram, `/run` does the same once the [Telegram commands](integrations/telegram/) are set up.
+
 Outputs are committed only when a reading changes, or every 2 hours as a heartbeat (`METER_HEARTBEAT_MIN`),
 so the repo doesn't grow by a commit every 30 minutes.
 
@@ -129,6 +133,7 @@ even before Pages is switched on:
 |---|---|---|
 | **DollarDesk EA (MT5)** | [`integrations/mt5/`](integrations/mt5/) | Drop-in `SafeHavenFilter.mqh`: blocks longs/shorts/pyramid adds and scales lots per the meter |
 | **gold-trading-intelligence** | [`integrations/pipeline/`](integrations/pipeline/) | Patch that gives Claude the regime and adds a meter line to alerts |
+| **Telegram commands** (`/meter`, `/run`, `/signal`) | [`integrations/telegram/`](integrations/telegram/) | Free Cloudflare Worker that answers your bot chat and can start a run |
 | **Any Python bot** (e.g. gold-scalp-bot) | [`integrations/python/safe_haven.py`](integrations/python/safe_haven.py) | `get_meter()` + `meter_context()` for LLM prompts |
 
 What each trade read allows is set in `config/factors.mjs → EA_POLICY` (caution = half size, no pyramiding).
