@@ -142,7 +142,8 @@ export const EA_POLICY = {
 
 // Alert thresholds. Cooldown stops the same alert repeating every run.
 export const ALERTS = {
-  cooldownHours: 72,           // same alert at most once every 3 days
+  flapHours: 12,               // alerts fire when a condition starts and when it clears; the same
+                               // message can't repeat within 12 h if a value hovers at a threshold
   zoneHysteresis: 3,           // points the meter must clear past a zone edge before the zone flips
   warZ: 2.0,                   // war threats or acts, z-score of the 7-day average
   oilJumpPct: 8,               // Brent move over 5 sessions

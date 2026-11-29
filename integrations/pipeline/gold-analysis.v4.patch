@@ -22,7 +22,7 @@ index fc1f72d..a9cf8aa 100644
 +  const m = await safeFetch(SAFE_HAVEN_URL, 'Safe-haven meter');
 +  if (!m?.generatedUnix) return null;
 +  m.ageHours = (Date.now() / 1000 - m.generatedUnix) / 3600;
-+  if (m.ageHours > 8) { warn(`Safe-haven meter is ${m.ageHours.toFixed(1)}h old — ignoring`); return null; }
++  if (m.ageHours > 26) { warn(`Safe-haven meter is ${m.ageHours.toFixed(1)}h old — ignoring`); return null; }
 +  return m;
 +}
 +

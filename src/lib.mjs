@@ -44,8 +44,8 @@ export function transform(series, t = { kind: 'level' }) {
       const out = [];
       for (const p of s) {
         const prior = new Date(p.d); prior.setUTCFullYear(prior.getUTCFullYear() - 1);
-        const j = asOfIndex(s, iso(prior));
-        if (j >= 0 && daysBetween(s[j].d, iso(prior)) <= 20 && s[j].v) out.push({ d: p.d, v: (p.v / s[j].v - 1) * 100 });
+        const base = valueNear(s, iso(prior));
+        if (base) out.push({ d: p.d, v: (p.v / base - 1) * 100 });
       }
       return out;
     }
@@ -64,6 +64,19 @@ export function combine(a, b, fn) {
     if (lastB !== undefined) out.push({ d: p.d, v: fn(p.v, lastB) });
   }
   return out;
+}
+
+// Value of `s` on date `d`: the observation within 20 days, or, when that month is missing
+// (e.g. Oct-2025 CPI, never published because of the shutdown), a straight-line estimate
+// from the observations either side, provided both are within 62 days. Otherwise null.
+export function valueNear(s, d) {
+  const j = asOfIndex(s, d);
+  if (j >= 0 && daysBetween(s[j].d, d) <= 20) return s[j].v || null;
+  const k = j + 1;                                   // first observation after d
+  if (j < 0 || k >= s.length) return null;
+  const before = daysBetween(s[j].d, d), after = daysBetween(d, s[k].d);
+  if (before > 62 || after > 62 || before + after <= 0) return null;
+  return s[j].v + (s[k].v - s[j].v) * (before / (before + after));
 }
 
 export const mean = xs => xs.reduce((a, b) => a + b, 0) / xs.length;

@@ -23,7 +23,7 @@ when something changes or at least every 2 hours). The policy per trade read liv
 | caution (tug-of-war, war vs Fed, divergence, credit stress) | yes | yes | **no** | **50%** |
 | neutral | yes | yes | yes | 100% |
 
-If the file can't be fetched or is older than 8 hours, the filter steps aside and the EA trades
+If the file can't be fetched or is older than 26 hours, the filter steps aside and the EA trades
 normally (set `InpSHM_FailClosed = true` to block new trades instead).
 
 ## Setup (10 minutes)

@@ -5,7 +5,7 @@
 
 ## What changes
 
-1. **Fetches `signal.json`** in parallel with FRED, calendar and news. It needs no key, and is ignored if more than 8 hours old.
+1. **Fetches `signal.json`** in parallel with FRED, calendar and news. It needs no key, and is ignored if more than 26 hours old (the meter updates about 5 times a day).
 2. **Gives Claude the regime.** A new *SAFE-HAVEN METER* section goes into the prompt, and two of the
    hard-coded rules become regime-aware:
    - "Geopolitical shock => Gold up" now adds: if the Fed is tightening, the bid fades fast

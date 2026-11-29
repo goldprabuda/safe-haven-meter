@@ -101,7 +101,9 @@ Run locally: `npm ci && node src/run.mjs --no-alerts`, then serve `docs/` (`npx 
 | Fed regime change | Tightening ↔ on hold ↔ easing |
 | Tug-of-war / Divergence / Credit stress | From the trade read |
 
-Each alert repeats at most once every 72 hours. Thresholds and weights live in `config/factors.mjs`.
+Each condition alerts once when it starts and once when it clears (war spikes, credit stress, tug-of-war,
+divergence, VIX), not again while it lasts; the same message can't repeat within 12 hours. Thresholds and
+weights live in `config/factors.mjs`.
 
 ## Data sources and licences
 

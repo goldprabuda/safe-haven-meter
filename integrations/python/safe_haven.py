@@ -13,7 +13,7 @@ import time
 import urllib.request
 
 SIGNAL_URL = "https://raw.githubusercontent.com/goldprabuda/safe-haven-meter/main/docs/data/signal.json"
-MAX_AGE_HOURS = 8
+MAX_AGE_HOURS = 26   # inputs are daily; GitHub runs the meter about 5 times a day
 _cache: dict = {"at": 0.0, "data": None}
 
 

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { transform, rankAt, combine } from '../src/lib.mjs';
 import { zoneOf, tradeRead, scoreAt, fedRegime } from '../src/engine.mjs';
 import { FACTORS } from '../config/factors.mjs';
+import { applyTransitions } from '../src/alerts.mjs';
 
 const S = pairs => pairs.map(([d, v]) => ({ d, v }));
 
@@ -13,6 +14,18 @@ test('year-on-year matches by date across a missing month', () => {
   const y = transform(s, { kind: 'yoy' });
   assert.deepEqual(y.map(p => p.d), ['2025-09-01', '2025-11-01', '2026-09-01']);
   assert.ok(Math.abs(y[1].v - (105 / 102 - 1) * 100) < 1e-9, 'Nov-25 compares with Nov-24');
+});
+
+test('year-on-year estimates a missing base month from its neighbours', () => {
+  // Oct-2026 needs Oct-2025, which is missing: estimate it between Sep-2025 and Nov-2025.
+  const s = S([['2025-09-01', 100], ['2025-11-01', 102], ['2026-09-01', 103], ['2026-10-01', 104]]);
+  const y = transform(s, { kind: 'yoy' });
+  const oct = y.find(p => p.d === '2026-10-01');
+  assert.ok(oct, 'Oct-2026 year-on-year is computed');
+  const base = 100 + 2 * (30 / 61);                  // 30 of the 61 days from 1 Sep to 1 Nov
+  assert.ok(Math.abs(oct.v - (104 / base - 1) * 100) < 1e-9);
+  const gap = transform(S([['2025-06-01', 100], ['2025-12-01', 101], ['2026-09-01', 103]]), { kind: 'yoy' });
+  assert.equal(gap.length, 0, 'no estimate across a gap of more than two months');
 });
 
 test('percentile rank: latest max = ~100%, latest min = ~0%', () => {
@@ -102,4 +115,32 @@ test('war fear during tightening reads caution, not bullish', () => {
   const r = tradeRead(70, g, { state: 'up' }, 65, {}, 'tightening');
   assert.equal(r.bias, 'caution');
   assert.ok(r.flags.includes('war_vs_fed') && r.flags.includes('fed_tightening'));
+});
+
+test('alerts fire when a condition starts and when it clears, not while it lasts', () => {
+  const H = keys => keys.map(k => ({ key: k, title: k, body: k }));
+  const t0 = Date.UTC(2026, 10, 30, 0, 0);
+  // First run with the new logic: conditions already true are not re-announced.
+  let r = applyTransitions(H(['tug', 'liquidity']), { sent: {} }, t0);
+  assert.deepEqual(r.due.map(a => a.key), []);
+  let state = { sent: r.sent, active: r.active };
+  // Still true an hour later: silent.
+  r = applyTransitions(H(['tug', 'liquidity']), state, t0 + 36e5);
+  assert.deepEqual(r.due.map(a => a.key), []);
+  state = { sent: r.sent, active: r.active };
+  // Credit stress clears, a war spike starts, a zone changes.
+  r = applyTransitions(H(['tug', 'war_acts', 'zone:haven']), state, t0 + 2 * 36e5);
+  assert.deepEqual(r.due.map(a => a.key).sort(), ['clear:liquidity', 'war_acts', 'zone:haven']);
+  state = { sent: r.sent, active: r.active };
+  // Credit stress comes back 3 hours later: it is a new start, so it alerts.
+  r = applyTransitions(H(['tug', 'war_acts', 'liquidity']), state, t0 + 5 * 36e5);
+  assert.deepEqual(r.due.map(a => a.key), ['liquidity']);
+  state = { sent: r.sent, active: r.active };
+  // ...and flips off again within 12 h of its last clear: no second "eased" message.
+  r = applyTransitions(H(['tug', 'war_acts']), state, t0 + 6 * 36e5);
+  assert.deepEqual(r.due.map(a => a.key), []);
+  // A condition without a clear message just drops out of the active list.
+  r = applyTransitions(H([]), { sent: {}, active: ['oil'] }, t0);
+  assert.deepEqual(r.due, []);
+  assert.deepEqual(r.active, []);
 });

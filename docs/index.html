@@ -495,7 +495,7 @@ function render({ latest: L, history: H }) {
   const t = new Date(L.generatedAt);
   const ageH = (Date.now() - t) / 36e5;
   $('updated').replaceChildren('Updated ' + t.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' IST',
-    ageH > 6 ? el('span', { class: 'chip warn', style: 'margin-left:8px', text: `${Math.round(ageH)} h old` }) : '');
+    ageH > 26 ? el('span', { class: 'chip warn', style: 'margin-left:8px', text: `${Math.round(ageH)} h old` }) : '');
   dial(L.meter);
   $('meterVal').textContent = L.meter == null ? '–' : Math.round(L.meter);
   const z = $('zone'); z.textContent = L.zone.label; z.className = 'zone ' + zoneClass(L.zone.key);

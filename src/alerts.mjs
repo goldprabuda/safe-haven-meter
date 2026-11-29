@@ -71,15 +71,41 @@ export function evaluate({ live, data, display, read, prevState }) {
   return { zone, hits };
 }
 
-export function applyCooldown(hits, prevState, now = Date.now()) {
+// Conditions (war spike, credit stress, tug-of-war ...) alert once when they START and once
+// when they CLEAR, not again while they last. Zone and Fed-regime changes are already one-off
+// events. ALERTS.flapHours stops the same message repeating if a value hovers at a threshold.
+const isEvent = key => key.startsWith('zone:') || key.startsWith('regime:');
+export const CLEAR_TEXT = {
+  war_threats: ['War threats back to normal', 'The geopolitical risk index (war threats) is back below 2 standard deviations above normal.'],
+  war_acts:    ['War acts back to normal', 'The geopolitical risk index (war acts) is back below 2 standard deviations above normal.'],
+  liquidity:   ['Credit stress has eased', 'Junk-bond spreads are back below the stress level, so the fear bid counts normally again.'],
+  tug:         ['Tug-of-war is over', 'War fear and the rate and dollar headwind are no longer both high.'],
+  divergence:  ['Divergence is over', 'Fear and the gold price are no longer pulling in opposite directions.'],
+  vix:         ['VIX back below 30', 'Equity panic has eased.'],
+};
+
+export function applyTransitions(hits, prevState, now = Date.now()) {
   const sent = { ...(prevState.sent ?? {}) };
-  const due = hits.filter(h => {
-    const t = sent[h.key];
-    if (t && now - new Date(t).getTime() < ALERTS.cooldownHours * 36e5) return false;
-    sent[h.key] = new Date(now).toISOString();
-    return true;
-  });
-  return { due, sent };
+  const nowIso = new Date(now).toISOString();
+  const recent = key => sent[key] && now - new Date(sent[key]).getTime() < ALERTS.flapHours * 36e5;
+  const conditions = hits.filter(h => !isEvent(h.key));
+  // First run with this logic: treat what is true now as already announced (it was, under the old rules).
+  const prevActive = new Set(prevState.active ?? conditions.map(h => h.key));
+  const active = conditions.map(h => h.key);
+  const due = [];
+  for (const h of hits) {
+    const isNew = isEvent(h.key) || !prevActive.has(h.key);
+    if (isNew && !recent(h.key)) { due.push(h); sent[h.key] = nowIso; }
+  }
+  for (const key of prevActive) {
+    if (active.includes(key) || !CLEAR_TEXT[key]) continue;
+    const ck = `clear:${key}`;
+    if (recent(ck)) continue;
+    const [title, body] = CLEAR_TEXT[key];
+    due.push({ key: ck, title, body, level: 'info' });
+    sent[ck] = nowIso;
+  }
+  return { due, sent, active };
 }
 
 // ntfy rejects non-ASCII in HTTP headers (Title/Tags), so titles are stripped to ASCII.

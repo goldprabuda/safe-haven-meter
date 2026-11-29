@@ -26,7 +26,7 @@ input group "=== Safe-haven meter filter ==="
 input bool   InpSHM_Enable       = true;    // Use the safe-haven meter
 input string InpSHM_Url          = "https://raw.githubusercontent.com/goldprabuda/safe-haven-meter/main/docs/data/signal.json"; // Signal URL
 input int    InpSHM_RefreshMin   = 15;      // Re-download every N minutes
-input int    InpSHM_MaxAgeHours  = 8;       // Ignore the meter if older than this
+input int    InpSHM_MaxAgeHours  = 26;      // Ignore the meter if older than this (it updates ~5x a day)
 input bool   InpSHM_FailClosed   = false;   // Block new trades if the meter is unavailable
 input bool   InpSHM_UseLotFactor = true;    // Scale lots by the meter (0.5 in caution)
 input bool   InpSHM_GatePyramid  = true;    // Block pyramid adds when the meter says so

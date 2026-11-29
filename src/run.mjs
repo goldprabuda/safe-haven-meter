@@ -3,7 +3,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { GAUGES, FACTORS, DISPLAY, ALERTS, GATES, EA_POLICY } from '../config/factors.mjs';
 import { loadFactors, loadDisplay, scoreAt, zoneOf, trend, tradeRead, silverTilt, backfill, REGIME_TEXT } from './engine.mjs';
-import { evaluate, applyCooldown, deliver } from './alerts.mjs';
+import { evaluate, applyTransitions, deliver } from './alerts.mjs';
 import { spot, yahoo, gprEvents } from './sources.mjs';
 import { clean, iso, round } from './lib.mjs';
 
@@ -57,11 +57,13 @@ const { zone, hits } = evaluate({ live, data, display, read, prevState: state })
 let sentLog = state.log ?? [];
 let alertsFired = false;
 let sent = state.sent ?? {};
+let active = state.active;
 if (!state.zone) {
   log('first run: recording state, no alerts sent');
 } else {
-  const cd = applyCooldown(hits, state);
+  const cd = applyTransitions(hits, state);
   sent = cd.sent;
+  active = cd.active;
   if (cd.due.length) {
     alertsFired = true;
     const res = NO_ALERTS ? [] : await deliver(cd.due, { meter: live.meter, zone, dashboardUrl: process.env.DASHBOARD_URL });
@@ -160,6 +162,7 @@ const fingerprint = JSON.stringify([
   Math.round(latest.meter * 2) / 2, zone.key, live.regime, read.bias, read.flags,
   ...Object.values(latest.gauges).map(g => Math.round(g.score ?? -1)),
   history.at(-1)?.d, latest.factors.map(f => f.asOf),
+  (active ?? []).slice().sort(),         // a condition starting or clearing must always be saved
 ]);
 const heartbeatMin = Number(process.env.METER_HEARTBEAT_MIN ?? 0);
 const minsSince = state.updatedAt ? (Date.now() - new Date(state.updatedAt)) / 6e4 : Infinity;
@@ -172,6 +175,6 @@ await writeFile('docs/data/latest.json', JSON.stringify(latest, null, 1));
 await writeFile('docs/data/signal.json', JSON.stringify(signal, null, 1));
 await writeFile('docs/data/history.json', JSON.stringify(history));
 await writeFile('data/prices.json', JSON.stringify(prices));
-await writeFile('data/state.json', JSON.stringify({ zone: zone.key, zoneLabel: zone.label, fedRegime: live.regime, fingerprint, sent, log: sentLog, updatedAt: latest.generatedAt }, null, 1));
+await writeFile('data/state.json', JSON.stringify({ zone: zone.key, zoneLabel: zone.label, fedRegime: live.regime, fingerprint, sent, active: active ?? hits.filter(h => !h.key.includes(':')).map(h => h.key), log: sentLog, updatedAt: latest.generatedAt }, null, 1));
 
 log(`meter ${latest.meter} (${zone.label}) | regime ${live.regime} | fear ${latest.gauges.fear.score} infl ${latest.gauges.inflation.score} headwind ${latest.gauges.headwind.score} flows ${latest.gauges.flows.score} | ${read.bias}`);
