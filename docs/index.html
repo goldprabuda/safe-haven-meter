@@ -120,6 +120,18 @@ a { color: inherit; text-underline-offset: 2px }
 /* factor ledger */
 .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; align-items: start }
 .ledger { overflow-x: auto }
+@media (max-width: 560px) {
+  .ledger thead { display: none }
+  .ledger table, .ledger tbody { display: block }
+  .ledger tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line) }
+  .ledger tr.grp { display: block; border-bottom: none; padding: 14px 0 0 }
+  .ledger td { border: none; padding: 0; min-width: 0 }
+  .ledger tr:not(.grp) td:first-child { grid-column: 1 / -1 }
+  .ledger td.n { text-align: left }
+  .ledger .spark { width: 100%; max-width: 160px }
+}
+details.older summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 6px }
+details.older ul { margin-top: 8px }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px }
 th { text-align: left; font: 600 11px/1.2 var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); padding: 0 8px 8px; border-bottom: 1px solid var(--line) }
 td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle }
@@ -398,8 +410,8 @@ function lineChart(host, rows, series, { h = 220, yMin = 0, yMax = 100, refs = [
       el('svg:rect', { x: m.l, y: ys(25), width: pw, height: ys(0) - ys(25), fill: tint('weigh', .08) }));
   }
   svg.append(grid);
-  const months = el('svg:g', { class: 'axis' }); let lastM = '';
-  rows.forEach((r, i) => { const mo = r.d.slice(0, 7); if (mo !== lastM && r.d.slice(8) <= '07') { lastM = mo; if (xs(i) > m.l + 10 && xs(i) < W - 30) months.append(el('svg:text', { x: xs(i), y: H - 4, 'text-anchor': 'middle', text: new Date(r.d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) + (mo.endsWith('-01') ? " '" + mo.slice(2, 4) : '') })); } });
+  const months = el('svg:g', { class: 'axis' }); let lastM = '', lastX = -1e9;
+  rows.forEach((r, i) => { const mo = r.d.slice(0, 7); if (mo !== lastM && r.d.slice(8) <= '07') { lastM = mo; if (xs(i) > m.l + 10 && xs(i) < W - 30 && xs(i) - lastX >= 44 && (lastX = xs(i))) months.append(el('svg:text', { x: xs(i), y: H - 4, 'text-anchor': 'middle', text: new Date(r.d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) + (mo.endsWith('-01') ? " '" + mo.slice(2, 4) : '') })); } });
   svg.append(months);
   if (band) {
     const y = m.t + ph + 4, step = rows.length > 1 ? pw / (rows.length - 1) : pw;
@@ -512,7 +524,13 @@ function sideNotes(L) {
     el('p', { style: 'margin:6px 0', text: S?.text ?? '' }),
     el('div', { class: 'sub mono', text: [st && `Silver trend ${st.state}, ${sgn(st.ret20, 1, '%')} in 20 days`, cs && `Funds net long ${cs.value}% of open interest (${fmtDate(cs.asOf)})`].filter(Boolean).join(' · ') }));
   const A = $('alerts'); A.replaceChildren();
-  for (const a of L.alerts || []) A.append(el('li', {}, [el('time', { text: new Date(a.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' IST' }), el('b', { text: a.title }), el('br'), a.body]));
+  const alertItem = a => el('li', {}, [el('time', { text: new Date(a.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' IST' }), el('b', { text: a.title }), el('br'), a.body]);
+  const all = L.alerts || [];
+  all.slice(0, 6).forEach(a => A.append(alertItem(a)));
+  if (all.length > 6) {
+    const older = el('details', { class: 'older' }, [el('summary', { text: `Older alerts (${all.length - 6})` }), el('ul', {}, all.slice(6).map(alertItem))]);
+    A.append(el('li', {}, [older]));
+  }
   if (!(L.alerts || []).length) A.append(el('li', { class: 'sub', text: 'No alerts sent yet. Alerts go to Telegram or ntfy once the workflow has its secrets.' }));
   if ((L.pending || []).length) A.append(el('li', {}, [el('time', { text: 'Conditions true right now' }), L.pending.join(', ')]));
   if ((L.events || []).length) {
