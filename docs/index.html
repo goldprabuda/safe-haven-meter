@@ -75,6 +75,8 @@ a { color: inherit; text-underline-offset: 2px }
 .chip.weigh { border-color: transparent; background: color-mix(in oklab, var(--weigh) 16%, transparent); color: var(--weigh-ink) }
 .chip.lift { border-color: transparent; background: color-mix(in oklab, var(--lift) 16%, transparent); color: var(--lift-ink) }
 #regimeLine { line-height: 1.5; max-width: 70ch }
+#coming li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px }
+#coming li time { flex-basis: 100% }
 
 /* gauges */
 .gauges { display: grid; gap: 10px }
@@ -144,7 +146,7 @@ footer p { margin: 4px 0; max-width: 110ch }
   .hero, .cols { grid-template-columns: 1fr }
   .chain { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px }
   .link:nth-child(4)::before { content: none }
-  .market { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .market { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
 @media (max-width: 720px) { .market { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
 @media (max-width: 560px) {
@@ -228,6 +230,10 @@ footer p { margin: 4px 0; max-width: 110ch }
         <h2 id="h-silver">Silver tilt</h2>
         <div id="silver" style="margin-top:8px"></div>
       </section>
+      <section class="panel" aria-labelledby="h-coming">
+        <h2 id="h-coming">Coming up</h2>
+        <ul id="coming"></ul>
+      </section>
       <section class="panel" aria-labelledby="h-alerts">
         <h2 id="h-alerts">Alerts</h2>
         <ul id="alerts"></ul>
@@ -254,7 +260,7 @@ footer p { margin: 4px 0; max-width: 110ch }
   </section>
 
   <footer>
-    <p>Sources: FRED (St. Louis Fed), Caldara &amp; Iacoviello Geopolitical Risk Index (CC BY), CFTC Commitments of Traders, SPDR Gold Shares holdings, gold-api.com spot, COMEX futures closes. This product uses FRED data but is not endorsed or certified by the Federal Reserve Bank of St. Louis. Licensed inputs (ICE credit spread, GLD holdings) are shown as ranks only.</p>
+    <p>Sources: FRED (St. Louis Fed), Caldara &amp; Iacoviello Geopolitical Risk Index (CC BY), CFTC Commitments of Traders, SPDR Gold Shares holdings, gold-api.com spot, COMEX futures closes, ECB statistics (DXY rebuilt from euro reference rates with ICE's formula), release calendars of the Federal Reserve, BLS and BEA. This product uses FRED data but is not endorsed or certified by the Federal Reserve Bank of St. Louis. Licensed inputs (ICE credit spread, GLD holdings) are shown as ranks only.</p>
     <p>Gold in ₹ is international parity per 10 g before import duty and GST, so it reads below MCX. Educational tool, not investment advice.</p>
   </footer>
 </div>
@@ -267,6 +273,9 @@ const usd = (v, d = 2) => v == null ? '–' : '$' + v.toLocaleString('en-US', { 
 const inr = v => v == null ? '–' : '₹' + Math.round(v).toLocaleString('en-IN');
 const pct = (v, d = 2) => v == null ? '–' : v.toFixed(d) + '%';
 const sgn = (v, d = 2, u = '') => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d) + u;
+const daysOld = d => d ? Math.max(0, Math.round((Date.now() - new Date(d + 'T00:00:00Z')) / 864e5)) : null;
+const ageText = d => { const n = daysOld(d); return n == null ? '' : `${fmtDate(d)} · ${n === 0 ? 'today' : n + ' d old'}`; };
+const monthText = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
 const fmtDate = d => d ? new Date(d + (d.length === 10 ? 'T00:00:00Z' : '')).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : '';
 const el = (tag, attrs = {}, kids = []) => {
   const e = tag.startsWith('svg:') ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag);
@@ -340,7 +349,7 @@ function chain(L) {
     ['Oil', usd(M.brent?.value), `Dated Brent · ${sgn(F.oil_shock?.value, 1, '%')} in 10 days · OVX ${F.ovx?.value?.toFixed(0) ?? '–'}`, heat('oil_shock', 'ovx'), 'lift'],
     ['Inflation', pct(F.cpi?.value, 1), `CPI y/y · core ${pct(F.core_cpi?.value, 1)} · 10y breakeven ${pct(M.be10?.value)}` + (L.gauges.inflation.effect < 0 ? ' · now counts against gold' : ''), heat('breakeven', 'cpi', 'core_cpi'), L.gauges.inflation.effect < 0 ? 'weigh' : 'lift'],
     ['Fed path', pct(M.fedUpper?.value), `${L.regime?.label ?? fedWord}: 2y at ${pct(M.y2?.value)}, ${sgn(fp, 2, ' pp')} vs ceiling`, heat('fed_path', 'y2_chg'), 'weigh'],
-    ['Real yield & USD', pct(M.real10?.value), `10y TIPS, ${sgn(F.real_yield?.value * 100, 0, ' bp')} in 20 days · dollar ${sgn(F.dollar?.value, 1, '%')}`, heat('real_yield', 'dollar'), 'weigh'],
+    ['Real yield & USD', pct(M.real10?.value), `10y TIPS, ${sgn(F.real_yield?.value * 100, 0, ' bp')} in 20 days · DXY ${M.dxy?.value?.toFixed(1) ?? '–'} (${sgn(F.dollar?.value, 1, '%')})`, heat('real_yield', 'dollar'), 'weigh'],
     ['Gold', usd(M.gold?.price, 0), gt ? `Trend ${gt.state} · ${sgn(gt.ret20, 1, '%')} in 20 days · 50-day ${usd(gt.sma50, 0)}` : 'Trend needs price history', null, 'mid'],
   ];
   $('chain').replaceChildren(...links.map(([k, v, d, h, c]) => el('div', { class: `link ${c}` }, [
@@ -350,19 +359,26 @@ function chain(L) {
 
 function market(L) {
   const M = L.market;
+  const FX = Object.fromEntries((L.factors || []).map(f => [f.id, f]));
   const items = [
     ['Gold spot', usd(M.gold?.price), M.gold?.at && new Date(M.gold.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) + ' IST'],
     ['Silver spot', usd(M.silver?.price), ''],
     ['Gold/silver ratio', L.silver?.ratio?.toFixed(1) ?? '–', L.silver?.chg20 != null ? sgn(L.silver.chg20, 1) + ' in 20 days' : ''],
     ['Gold ₹ / 10 g', inr(M.goldInr10g), 'parity, before duty'],
-    ['Brent (dated)', usd(M.brent?.value), fmtDate(M.brent?.asOf)],
-    ['WTI', usd(M.wti?.value), fmtDate(M.wti?.asOf)],
-    ['Fed funds ceiling', pct(M.fedUpper?.value), fmtDate(M.fedUpper?.asOf)],
-    ['2y Treasury', pct(M.y2?.value), fmtDate(M.y2?.asOf)],
-    ['10y Treasury', pct(M.y10?.value), fmtDate(M.y10?.asOf)],
-    ['10y real yield', pct(M.real10?.value), fmtDate(M.real10?.asOf)],
-    ['10y breakeven', pct(M.be10?.value), fmtDate(M.be10?.asOf)],
-    ['USD/INR', M.usdinr?.value?.toFixed(2) ?? '–', fmtDate(M.usdinr?.asOf)],
+    ['DXY', M.dxy?.value?.toFixed(2) ?? '–', ageText(M.dxy?.asOf)],
+    ['USD/INR', M.usdinr?.value?.toFixed(2) ?? '–', ageText(M.usdinr?.asOf)],
+    ['Brent (dated)', usd(M.brent?.value), ageText(M.brent?.asOf)],
+    ['Fed funds ceiling', pct(M.fedUpper?.value), ageText(M.fedUpper?.asOf)],
+    ['2y Treasury', pct(M.y2?.value), ageText(M.y2?.asOf)],
+    ['10y Treasury', pct(M.y10?.value), ageText(M.y10?.asOf)],
+    ['10y real yield', pct(M.real10?.value), ageText(M.real10?.asOf)],
+    ['10y breakeven', pct(M.be10?.value), ageText(M.be10?.asOf)],
+    ['CPI y/y', pct(FX.cpi?.value, 1), monthText(FX.cpi?.asOf)],
+    ['Core CPI y/y', pct(FX.core_cpi?.value, 1), monthText(FX.core_cpi?.asOf)],
+    ['Core PCE y/y', pct(M.corePceYoY?.value, 1), monthText(M.corePceYoY?.asOf)],
+    ['Unemployment', pct(M.unrate?.value, 1), monthText(M.unrate?.asOf)],
+    ['Sahm rule', M.sahm?.value?.toFixed(2) ?? '–', (M.sahm?.value ?? 0) >= 0.5 ? 'RECESSION SIGNAL' : 'recession signal at 0.50'],
+    ['WTI', usd(M.wti?.value), ageText(M.wti?.asOf)],
   ];
   $('market').replaceChildren(...items.map(([k, v, t]) => el('div', { class: 'stat' }, [el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), el('div', { class: 't', text: t || ' ' })])));
 }
@@ -464,7 +480,7 @@ function ledger(L) {
       if (f.error) chips.push(el('span', { class: 'chip crit', text: 'no data' }));
       else if (f.stale) chips.push(el('span', { class: 'chip warn', text: 'stale' }));
       tb.append(el('tr', {}, [
-        el('td', {}, [el('span', { class: 'lab' }, [f.label, ' ', ...chips, el('br'), el('small', { text: f.asOf ? `as of ${fmtDate(f.asOf)}` + (f.z != null ? ` · z ${sgn(f.z, 1)}` : '') : (f.error || '') })])]),
+        el('td', {}, [el('span', { class: 'lab' }, [f.label, ' ', ...chips, el('br'), el('small', { text: f.asOf ? `as of ${ageText(f.asOf)}` + (f.z != null ? ` · z ${sgn(f.z, 1)}` : '') : (f.error || '') })])]),
         el('td', { class: 'n' }, [val]),
         el('td', {}, [f.restricted ? el('span', { class: 'faint', text: '–' }) : spark(f.spark, color === 'mid' ? 'lift' : color)]),
         el('td', {}, [el('div', { class: 'score' }, [
@@ -473,6 +489,20 @@ function ledger(L) {
       ]));
     }
   }
+}
+
+function comingUp(L) {
+  const C = L.calendar || { upcoming: [] };
+  const list = (C.upcoming || []).filter(e => new Date(e.at) > Date.now() - 3 * 36e5).slice(0, 6);
+  const box = $('coming');
+  box.replaceChildren(...list.map(e => {
+    const t = new Date(e.at), h = (t - Date.now()) / 36e5;
+    const when = t.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) + ' IST';
+    const away = h < 0 ? 'just released' : h < 24 ? `in ${Math.round(h)} h` : `in ${Math.round(h / 24)} d`;
+    return el('li', {}, [el('time', { text: when }), el('b', { text: e.name }), ' ', el('span', { class: 'chip' + (h >= 0 && h < 24 ? ' warn' : ''), text: away })]);
+  }));
+  if (!list.length) box.append(el('li', { class: 'sub', text: 'No scheduled US releases in the next 45 days.' }));
+  if (C.refreshSoon) box.append(el('li', { class: 'sub', text: 'The fixed BLS dates (CPI, jobs) end soon: refresh config/events.mjs.' }));
 }
 
 function sideNotes(L) {
@@ -508,7 +538,7 @@ function render({ latest: L, history: H }) {
   $('regimeLine').replaceChildren(R ? el('span', {}, [el('span', { class: 'chip ' + (R.key === 'tightening' ? 'weigh' : R.key === 'easing' ? 'lift' : ''), text: R.label }), ' ', R.text]) : '');
   $('flags').replaceChildren(...L.read.flags.filter(f => F[f] !== null).map(f => el('span', { class: 'chip ' + (F[f]?.[1] || ''), text: F[f]?.[0] || f })),
     L.gate?.score != null ? el('span', { class: 'chip', text: `Credit stress rank ${Math.round(L.gate.score)} (gate at ${L.gate.threshold})` }) : null);
-  gaugeRows(L.gauges, L.gate, L.regime); chain(L); market(L); ledger(L); sideNotes(L);
+  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L);
   history(H);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => history(H), 150); });
 }

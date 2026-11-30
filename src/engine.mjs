@@ -1,6 +1,6 @@
 // Scoring engine: factor z-scores -> gauges -> meter -> regime, trend and silver tilt.
 import { GAUGES, FACTORS, ZONES, GATES } from '../config/factors.mjs';
-import { fred, gpr, cotManagedMoney, gldHoldings, withCache } from './sources.mjs';
+import { fred, gpr, cotManagedMoney, gldHoldings, ecbDxy, withCache } from './sources.mjs';
 import { transform, combine, asOfIndex, zAt, rankAt, daysBetween, addDays, sma, round, iso } from './lib.mjs';
 
 // ---------- loading ----------
@@ -12,6 +12,7 @@ function loadSource(src) {
     if (src.type === 'fred') p = fred(src.id);
     else if (src.type === 'gpr') p = withCache(`gpr-${src.column}`, () => gpr(src.column));
     else if (src.type === 'gld') p = withCache('gld', gldHoldings);
+    else if (src.type === 'ecbdxy') p = withCache('ecb-dxy', ecbDxy);
     else if (src.type === 'cot') p = withCache(`cot-${src.code}`, () => cotManagedMoney(src.code));
     else if (src.type === 'spread') p = Promise.all([fred(src.a), fred(src.b)]).then(([a, b]) => combine(a, b, (x, y) => x - y));
     else p = Promise.reject(new Error(`unknown source ${src.type}`));
@@ -24,7 +25,12 @@ export async function loadFactors(factors = FACTORS) {
   const out = {};
   await Promise.all(factors.map(async f => {
     try {
-      const raw = await loadSource(f.source);
+      // A source can name a fallback (e.g. DXY from ECB rates, else the Fed's broad dollar).
+      const raw = await loadSource(f.source).catch(err => {
+        if (!f.source.fallback) throw err;
+        console.log(`[meter] ${f.id}: ${err.message}; using fallback ${f.source.fallback.id ?? f.source.fallback.type}`);
+        return loadSource(f.source.fallback);
+      });
       out[f.id] = { raw, tx: transform(raw, f.transform) };
     } catch (err) {
       out[f.id] = { raw: [], tx: [], error: err.message };

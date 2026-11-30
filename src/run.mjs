@@ -5,7 +5,8 @@ import { GAUGES, FACTORS, DISPLAY, ALERTS, GATES, EA_POLICY } from '../config/fa
 import { loadFactors, loadDisplay, scoreAt, zoneOf, trend, tradeRead, silverTilt, backfill, REGIME_TEXT } from './engine.mjs';
 import { evaluate, applyTransitions, deliver } from './alerts.mjs';
 import { spot, yahoo, gprEvents } from './sources.mjs';
-import { clean, iso, round } from './lib.mjs';
+import { upcomingEvents } from './calendar.mjs';
+import { clean, iso, round, transform } from './lib.mjs';
 
 const args = new Set(process.argv.slice(2));
 const NO_ALERTS = args.has('--no-alerts');
@@ -38,6 +39,9 @@ delete prices.XAU; delete prices.XAG;
 // ---- 2. Factors and display series ----
 const data = await loadFactors();
 const display = await loadDisplay(DISPLAY);
+let calendar = { upcoming: [], refreshSoon: false };
+try { calendar = await upcomingEvents(45); } catch (e) { log(`calendar unavailable: ${e.message}`); }
+const nextEvent = calendar.upcoming.find(e => e.hoursAway > 0) ?? null;
 for (const f of FACTORS) if (data[f.id].error) log(`factor ${f.id} unavailable: ${data[f.id].error}`);
 
 // History first: it walks the Fed regime forward day by day (with hysteresis), so its
@@ -53,7 +57,7 @@ const read = tradeRead(live.meter, live.gauges, goldTrend, ALERTS.tugOfWar, live
 const tilt = silverTilt(prices.XAU_F, prices.XAG_F, live.meter);
 
 // ---- 3. Alerts ----
-const { zone, hits } = evaluate({ live, data, display, read, prevState: state });
+const { zone, hits, unknown } = evaluate({ live, data, display, read, prevState: state, calendar });
 let sentLog = state.log ?? [];
 let alertsFired = false;
 let sent = state.sent ?? {};
@@ -61,7 +65,8 @@ let active = state.active;
 if (!state.zone) {
   log('first run: recording state, no alerts sent');
 } else {
-  const cd = applyTransitions(hits, state);
+  const cd = applyTransitions(hits, state, Date.now(), unknown);
+  if (unknown.length) log(`could not check this run (kept as they were): ${unknown.join(', ')}`);
   sent = cd.sent;
   active = cd.active;
   if (cd.due.length) {
@@ -82,9 +87,10 @@ if (args.has('--summary') || args.has('--test')) {
     read.text,
     `Fear ${fmt(g.fear.score)} | Rate & dollar headwind ${fmt(g.headwind.score)} | Inflation ${fmt(g.inflation.score)} | Flows ${fmt(g.flows.score)}`,
     `Gold $${fmt(spotNow.XAU?.price, 2)} (trend ${goldTrend?.state ?? '-'}) | Silver $${fmt(spotNow.XAG?.price, 2)} | Gold/silver ${fmt(tilt?.ratio, 1)}`,
-    `Brent $${fmt(lv('brent'), 2)} | 2y ${fmt(lv('y2'), 2)}% | 10y real ${fmt(lv('real10'), 2)}%`,
+    `Brent $${fmt(lv('brent'), 2)} | DXY ${fmt(lv('dxy'), 1)} | 2y ${fmt(lv('y2'), 2)}% | 10y real ${fmt(lv('real10'), 2)}%`,
+    nextEvent ? `Next: ${nextEvent.name}, ${new Date(nextEvent.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false })} IST` : null,
     `Bots: longs ${pol.allowLong ? 'ok' : 'blocked'}, shorts ${pol.allowShort ? 'ok' : 'blocked'}, adds ${pol.pyramid ? 'ok' : 'blocked'}, lots x${pol.lotFactor}`,
-  ].join('\n');
+  ].filter(Boolean).join('\n');
   const title = args.has('--test') ? 'TEST - gold meter is working' : 'Gold meter now';
   const res = NO_ALERTS ? [] : await deliver([{ key: 'summary', title, body, level: 'info' }],
     { meter: live.meter, zone, dashboardUrl: process.env.DASHBOARD_URL });
@@ -132,11 +138,13 @@ const latest = {
     gold: gold && { price: gold.price, at: gold.at, trend: goldTrend },
     silver: silver && { price: silver.price, at: silver.at, trend: silverTrend },
     goldInr10g: gold && usdinr ? round(gold.price * usdinr.v / 31.1035 * 10, 0) : null,
+    corePceYoY: Array.isArray(display.corePce) ? (p => p && { value: round(p.v, 2), asOf: p.d })(transform(display.corePce, { kind: 'yoy' }).at(-1)) : null,
     ...Object.fromEntries(Object.keys(DISPLAY).filter(k => k !== 'cotSilver').map(k => [k, lv(k) && { value: lv(k).v, asOf: lv(k).d, label: DISPLAY[k].label }])),
     cotSilver: lv('cotSilver') && { value: round(lv('cotSilver').v, 1), asOf: lv('cotSilver').d },
   },
   goldSpark: (prices.XAU_F ?? []).slice(-120).map(p => p.v),
   events,
+  calendar: { upcoming: calendar.upcoming.slice(0, 8), refreshSoon: calendar.refreshSoon },
   alerts: sentLog.slice(0, 15),
   pending: hits.map(h => h.key),
 };
@@ -153,6 +161,9 @@ const signal = {
   inflation: latest.gauges.inflation.score, flows: latest.gauges.flows.score,
   goldTrend: goldTrend?.state ?? 'unknown', silverRatio: round(tilt?.ratio, 2),
   ...policy,
+  nextEvent: nextEvent ? nextEvent.name : '',
+  nextEventAt: nextEvent ? nextEvent.at : '',
+  nextEventHours: nextEvent ? nextEvent.hoursAway : null,
   note: read.text,
 };
 

@@ -6,7 +6,7 @@ import { transform } from './lib.mjs';
 
 const last = s => (s?.length ? s[s.length - 1].v : null);
 
-export function evaluate({ live, data, display, read, prevState }) {
+export function evaluate({ live, data, display, read, prevState, calendar = { upcoming: [] } }) {
   const A = ALERTS;
   const hits = [];
   const add = (key, title, body, level = 'info') => hits.push({ key, title, body, level });
@@ -64,11 +64,46 @@ export function evaluate({ live, data, display, read, prevState }) {
     if (c !== null && c >= A.dollarJumpPct) add('usd', `Dollar +${c.toFixed(1)}% in 10 sessions`, 'A strong dollar makes gold dearer for non-US buyers.');
   }
 
+  // 5b) Recession signal (Sahm rule): rising unemployment usually brings Fed cuts, historically good for gold
+  const sahm = display.sahm;
+  if (Array.isArray(sahm) && sahm.length) {
+    const v = sahm[sahm.length - 1].v;
+    if (v >= A.sahmRecession) add('recession', `Recession signal: Sahm rule ${v.toFixed(2)}`,
+      'US unemployment is rising fast enough to signal a recession. The Fed usually starts cutting soon after, which has historically lifted gold.', 'high');
+  }
+
+  // 5c) Big US releases in the next 24 h (FOMC, CPI, jobs, PCE, GDP)
+  for (const e of calendar.upcoming ?? []) {
+    if (!(e.hoursAway > 0 && e.hoursAway <= A.eventLeadHours)) continue;
+    const t = new Date(e.at);
+    const ist = t.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+    const lead = e.hoursAway < 12 ? `In ${Math.round(e.hoursAway)} h` : 'Tomorrow';
+    let hint = 'Gold often moves sharply around this release.';
+    if (live.regime === 'tightening' && e.kind !== 'gdp') hint += ' The Fed is tightening, so a hot number or a hawkish tone is the bigger risk for gold.';
+    else if (live.regime === 'easing') hint += ' Cuts are priced, so a weak number would add to the bid.';
+    add(`event:${e.id}`, `${lead}: ${e.name}`, `${ist} IST (${t.toISOString().slice(11, 16)} UTC). ${hint}`);
+  }
+
+  // Conditions that couldn't be checked this run (an input failed to load). They must not
+  // count as "cleared": keep whatever state they had.
+  const unknown = [];
+  const miss = (cond, ...keys) => { if (cond) unknown.push(...keys); };
+  miss(live.factors?.gpr_threat?.z == null, 'war_threats');
+  miss(live.factors?.gpr_acts?.z == null, 'war_acts');
+  miss(live.factors?.vix?.value == null, 'vix');
+  miss(live.gate?.score == null, 'liquidity');
+  miss(live.gauges?.fear?.score == null || live.gauges?.headwind?.score == null, 'tug');
+  miss(!Array.isArray(display.sahm) || !display.sahm.length, 'recession');
+  miss(!Array.isArray(display.brent), 'oil');
+  miss(!Array.isArray(display.y2), 'hawkish');
+  miss(!Array.isArray(display.real10), 'realyield');
+  miss(!data.dollar?.raw?.length, 'usd');
+
   // 6) Structural flags from the trade read
   if (read.flags.includes('tug_of_war')) add('tug', 'Tug-of-war: fear vs Fed', read.text, 'high');
   if (read.flags.includes('divergence')) add('divergence', 'Divergence: fear high, gold weak', read.text);
 
-  return { zone, hits };
+  return { zone, hits, unknown };
 }
 
 // Conditions (war spike, credit stress, tug-of-war ...) alert once when they START and once
@@ -82,23 +117,24 @@ export const CLEAR_TEXT = {
   tug:         ['Tug-of-war is over', 'War fear and the rate and dollar headwind are no longer both high.'],
   divergence:  ['Divergence is over', 'Fear and the gold price are no longer pulling in opposite directions.'],
   vix:         ['VIX back below 30', 'Equity panic has eased.'],
+  recession:   ['Recession signal has cleared', 'The Sahm rule is back below 0.5.'],
 };
 
-export function applyTransitions(hits, prevState, now = Date.now()) {
+export function applyTransitions(hits, prevState, now = Date.now(), unknown = []) {
   const sent = { ...(prevState.sent ?? {}) };
   const nowIso = new Date(now).toISOString();
   const recent = key => sent[key] && now - new Date(sent[key]).getTime() < ALERTS.flapHours * 36e5;
   const conditions = hits.filter(h => !isEvent(h.key));
   // First run with this logic: treat what is true now as already announced (it was, under the old rules).
   const prevActive = new Set(prevState.active ?? conditions.map(h => h.key));
-  const active = conditions.map(h => h.key);
+  const active = [...new Set([...conditions.map(h => h.key), ...[...prevActive].filter(k => unknown.includes(k))])];
   const due = [];
   for (const h of hits) {
     const isNew = isEvent(h.key) || !prevActive.has(h.key);
     if (isNew && !recent(h.key)) { due.push(h); sent[h.key] = nowIso; }
   }
   for (const key of prevActive) {
-    if (active.includes(key) || !CLEAR_TEXT[key]) continue;
+    if (active.includes(key) || unknown.includes(key) || !CLEAR_TEXT[key]) continue;
     const ck = `clear:${key}`;
     if (recent(ck)) continue;
     const [title, body] = CLEAR_TEXT[key];

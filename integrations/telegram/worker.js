@@ -88,9 +88,17 @@ async function meterText() {
     j.read?.text ?? '',
     `Fear ${num(g.fear?.score)} | Headwind ${num(g.headwind?.score)} | Inflation ${num(g.inflation?.score)} | Flows ${num(g.flows?.score)}`,
     `Gold $${num(gold?.price, 2)} (trend ${gold?.trend?.state ?? '-'}) | Silver $${num(silver?.price, 2)} | G/S ${num(j.silver?.ratio, 1)}`,
+    nextEvent(j.calendar),
     `Updated ${when(j.generatedAt)}`,
     DASHBOARD,
   ].filter(Boolean).join('\n');
+}
+
+function nextEvent(cal) {
+  const e = (cal?.upcoming ?? []).find(x => new Date(x.at).getTime() > Date.now());
+  if (!e) return '';
+  const h = (new Date(e.at).getTime() - Date.now()) / 36e5;
+  return `Next: ${e.name}, ${when(e.at).replace(/ \(.*\)$/, '')} (in ${h < 24 ? Math.round(h) + ' h' : Math.round(h / 24) + ' d'})`;
 }
 
 async function signalText() {

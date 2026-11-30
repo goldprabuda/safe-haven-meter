@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { transform, rankAt, combine } from '../src/lib.mjs';
 import { zoneOf, tradeRead, scoreAt, fedRegime } from '../src/engine.mjs';
 import { FACTORS } from '../config/factors.mjs';
-import { applyTransitions } from '../src/alerts.mjs';
+import { applyTransitions, evaluate } from '../src/alerts.mjs';
+import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
 const S = pairs => pairs.map(([d, v]) => ({ d, v }));
 
@@ -143,4 +144,43 @@ test('alerts fire when a condition starts and when it clears, not while it lasts
   r = applyTransitions(H([]), { sent: {}, active: ['oil'] }, t0);
   assert.deepEqual(r.due, []);
   assert.deepEqual(r.active, []);
+});
+
+test('US Eastern release times convert to UTC across daylight saving', () => {
+  assert.equal(etToUtc('2026-12-10', '08:30'), '2026-12-10T13:30:00.000Z');   // EST
+  assert.equal(etToUtc('2027-06-09', '14:00'), '2027-06-09T18:00:00.000Z');   // EDT
+  assert.equal(etToUtc('2027-03-14', '08:30'), '2027-03-14T12:30:00.000Z');   // DST starts 14 Mar 2027
+  assert.equal(etToUtc('2027-11-07', '08:30'), '2027-11-07T13:30:00.000Z');   // DST ends 7 Nov 2027
+});
+
+test('FOMC parser takes the last day of each meeting and skips notation votes', () => {
+  const html = '<h4><a id="1">2026 FOMC Meetings</a></h4>' +
+    '<div class="fomc-meeting__month col-xs-5"><strong>Jan/Feb</strong></div><div class="fomc-meeting__date col-xs-4">31-1</div>' +
+    '<div class="fomc-meeting__month col-xs-5"><strong>August</strong></div><div class="fomc-meeting__date col-xs-4">22 (notation vote)</div>' +
+    '<div class="fomc-meeting__month col-xs-5"><strong>December</strong></div><div class="fomc-meeting__date col-xs-4">8-9*</div>';
+  assert.deepEqual(parseFomc(html), [{ date: '2026-02-01', sep: false }, { date: '2026-12-09', sep: true }]);
+});
+
+test('recession and upcoming-release alerts', () => {
+  const at = new Date(Date.now() + 10 * 36e5).toISOString();
+  const { hits } = evaluate({
+    live: { meter: 50, regime: 'tightening', factors: {} }, data: {}, read: { text: '', flags: [] }, prevState: {},
+    display: { sahm: [{ d: '2026-10-01', v: 0.57 }] },
+    calendar: { upcoming: [
+      { id: 'cpi-x', kind: 'cpi', name: 'US CPI', at, hoursAway: 10 },
+      { id: 'fomc-y', kind: 'fomc', name: 'FOMC decision', at, hoursAway: 40 } ] },
+  });
+  const keys = hits.map(h => h.key);
+  assert.ok(keys.includes('recession'));
+  assert.ok(keys.includes('event:cpi-x'), 'CPI in 10 h alerts');
+  assert.ok(!keys.includes('event:fomc-y'), 'FOMC in 40 h does not alert yet');
+  const cpi = hits.find(h => h.key === 'event:cpi-x');
+  assert.match(cpi.title, /^In 10 h: US CPI/);
+  assert.match(cpi.body, /IST .*hawkish/);
+});
+
+test('a condition whose input failed to load is kept, not reported as cleared', () => {
+  const r = applyTransitions([], { sent: {}, active: ['liquidity', 'tug'] }, Date.now(), ['liquidity']);
+  assert.deepEqual(r.due.map(a => a.key), ['clear:tug']);
+  assert.deepEqual(r.active, ['liquidity']);
 });

@@ -27,6 +27,12 @@ Runs free: **GitHub Actions** fetches and scores every 30 minutes, **GitHub Page
 | **Rate & dollar headwind** (30%, inverted) | 2y yield minus Fed ceiling (hikes or cuts priced), 2y 20-day change, 10y real yield (TIPS) 20-day change, broad dollar 20-day change | Weighs |
 | **Inflation impulse** (15%) | 10y breakeven 20-day change, CPI y/y, core CPI y/y | Lifts |
 | **Flows & positioning** (15%) | CFTC managed-money net long (% of OI), GLD ETF holdings 20-day change | Lifts |
+
+The dollar input is **daily DXY**, rebuilt from the ECB's euro reference rates with ICE's formula (it matches the
+real index within about 0.5). If the ECB can't be reached, it falls back to the Fed's weekly broad dollar index.
+
+Shown but not scored, because their effect already reaches gold through yields and the dollar: nominal 10y,
+WTI, core PCE, unemployment and the **Sahm rule** recession indicator (it raises an alert at 0.50).
 | **Liquidity gate** | Junk-bond credit spread. Above its 90th percentile the fear bid counts half (dash-for-cash risk, as in March 2020) | Gate |
 | **Fed-cycle gate** | 2y yield vs Fed ceiling, and 2y 60-day change. See below | Gate |
 
@@ -99,6 +105,8 @@ Run locally: `npm ci && node src/run.mjs --no-alerts`, then serve `docs/` (`npx 
 | Real yields | 10y TIPS +20 bp in 10 sessions |
 | Dollar | Broad dollar +2% in 10 sessions |
 | Fed regime change | Tightening ↔ on hold ↔ easing |
+| Big release within 24 h | FOMC decision, CPI, jobs report, PCE, GDP (times in IST) |
+| Recession signal | Sahm rule ≥ 0.50, and again when it clears |
 | Tug-of-war / Divergence / Credit stress | From the trade read |
 
 Each condition alerts once when it starts and once when it clears (war spikes, credit stress, tug-of-war,
@@ -144,6 +152,8 @@ What each trade read allows is set in `config/factors.mjs → EA_POLICY` (cautio
 
 ```
 config/factors.mjs   weights, windows, gates, bot policy, alert rules (edit here)
+config/events.mjs    fixed BLS dates for CPI and the jobs report (refresh once a year)
+src/calendar.mjs     FOMC dates (Fed page) and PCE/GDP dates (BEA calendar), read live
 src/sources.mjs      free data fetchers (FRED queue + circuit breaker, GPR, COT, GLD, spot, futures)
 src/engine.mjs       ranking, gauges, liquidity + Fed-cycle gates, trend, trade read, silver tilt, back-fill
 src/alerts.mjs       alert rules, cooldowns, Telegram + ntfy delivery

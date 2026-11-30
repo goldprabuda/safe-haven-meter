@@ -132,6 +132,37 @@ export async function gldHoldings() {
   }).filter(Boolean)).slice(-1500);
 }
 
+// ---------- US dollar index (DXY), rebuilt from ECB reference rates ----------
+// ICE's DXY formula applied to the ECB's daily euro reference rates (official, free, daily,
+// published ~16:00 CET). Matches the real DXY within ~0.5 (snapshot at 14:15 CET, not the US close).
+// Source: ECB statistics (data-api.ecb.europa.eu), free to reuse with attribution.
+export async function ecbDxy(years = 6) {
+  const start = addDays(iso(Date.now()), -365 * years);
+  const csv = await http(`https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=${start}&format=csvdata`,
+    { timeoutMs: 60000, retries: 2 });
+  const lines = csv.trim().split('\n');
+  const head = lines[0].split(',');
+  const iCur = head.indexOf('CURRENCY'), iT = head.indexOf('TIME_PERIOD'), iV = head.indexOf('OBS_VALUE');
+  if (iCur < 0 || iT < 0 || iV < 0) throw new Error('ECB CSV layout changed');
+  const byDay = new Map();
+  for (const line of lines.slice(1)) {
+    const c = line.split(',');
+    const v = Number(c[iV]);
+    if (!c[iT] || !Number.isFinite(v) || v <= 0) continue;
+    if (!byDay.has(c[iT])) byDay.set(c[iT], {});
+    byDay.get(c[iT])[c[iCur]] = v;
+  }
+  const out = [];
+  for (const [d, r] of byDay) {
+    if (!(r.USD && r.JPY && r.GBP && r.CAD && r.SEK && r.CHF)) continue;
+    const u = r.USD;   // USD per EUR
+    out.push({ d, v: 50.14348112 * u ** -0.576 * (r.JPY / u) ** 0.136 * (u / r.GBP) ** -0.119
+      * (r.CAD / u) ** 0.091 * (r.SEK / u) ** 0.042 * (r.CHF / u) ** 0.036 });
+  }
+  if (out.length < 250) throw new Error(`ECB returned only ${out.length} days`);
+  return clean(out);
+}
+
 // ---------- Live spot prices (keyless) ----------
 export async function spot(symbol) {
   const j = await http(`https://api.gold-api.com/price/${symbol}`, { as: 'json' });

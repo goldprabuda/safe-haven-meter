@@ -81,9 +81,10 @@ export const FACTORS = [
   { id: 'real_yield', gauge: 'headwind', label: '10y real yield (TIPS), 20-day change', chain: 'real',
     source: { type: 'fred', id: 'DFII10' }, transform: { kind: 'chg', n: 20 },
     ...DAILY, weight: 0.30, dir: +1, unit: 'pp' },
-  { id: 'dollar', gauge: 'headwind', label: 'Broad US dollar, 20-day change', chain: 'usd',
-    source: { type: 'fred', id: 'DTWEXBGS' }, transform: { kind: 'pct', n: 20 },
-    ...DAILY, lagDays: 7, maxAgeDays: 14, weight: 0.25, dir: +1, unit: '%' },
+  { id: 'dollar', gauge: 'headwind', label: 'US dollar index (DXY), 20-day change', chain: 'usd',
+    // Daily DXY rebuilt from ECB reference rates; falls back to the Fed's weekly broad dollar index.
+    source: { type: 'ecbdxy', fallback: { type: 'fred', id: 'DTWEXBGS' } }, transform: { kind: 'pct', n: 20 },
+    ...DAILY, lagDays: 1, maxAgeDays: 7, weight: 0.25, dir: +1, unit: '%' },
 
   // ---- Positioning ----------------------------------------------------------
   { id: 'cot_gold', gauge: 'flows', label: 'Managed money net long, gold (% of OI)',
@@ -105,6 +106,10 @@ export const DISPLAY = {
   be10:    { label: '10y breakeven', source: { type: 'fred', id: 'T10YIE' }, unit: '%' },
   usdinr:  { label: 'USD/INR', source: { type: 'fred', id: 'DEXINUS' }, unit: '₹' },
   cotSilver: { label: 'Managed money net long, silver', source: { type: 'cot', code: '084691' }, unit: '%' },
+  dxy:     { label: 'DXY', source: { type: 'ecbdxy' }, unit: '' },
+  sahm:    { label: 'Sahm rule (recession signal)', source: { type: 'fred', id: 'SAHMREALTIME' }, unit: 'pp' },
+  unrate:  { label: 'US unemployment', source: { type: 'fred', id: 'UNRATE' }, unit: '%' },
+  corePce: { label: 'Core PCE index', source: { type: 'fred', id: 'PCEPILFE' }, unit: '' },
 };
 
 // Gates change HOW the gauges count, not what they measure.
@@ -150,7 +155,9 @@ export const ALERTS = {
   vixLevel: 30,
   hawkish2yBp: 25,             // 2y yield rise over 10 sessions, basis points
   realYieldBp: 20,             // 10y real yield rise over 10 sessions
-  dollarJumpPct: 2,            // broad dollar over 10 sessions
+  dollarJumpPct: 2,            // DXY over 10 sessions
+  sahmRecession: 0.5,          // Sahm rule at or above this = recession signal (Fed cuts usually follow)
+  eventLeadHours: 24,          // alert this many hours before FOMC / CPI / jobs / PCE
   tugOfWar: 65,                // fear AND headwind both above this
 };
 
