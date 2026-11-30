@@ -492,7 +492,7 @@ function ledger(L) {
       if (f.error) chips.push(el('span', { class: 'chip crit', text: 'no data' }));
       else if (f.stale) chips.push(el('span', { class: 'chip warn', text: 'stale' }));
       tb.append(el('tr', {}, [
-        el('td', {}, [el('span', { class: 'lab' }, [f.label, ' ', ...chips, el('br'), el('small', { text: f.asOf ? `as of ${ageText(f.asOf)}` + (f.z != null ? ` · z ${sgn(f.z, 1)}` : '') : (f.error || '') })])]),
+        el('td', {}, [el('span', { class: 'lab' }, [f.label, ' ', ...chips, el('br'), el('small', { text: f.asOf ? (['cpi', 'core_cpi'].includes(f.id) ? `${monthText(f.asOf)} (latest release)` : `as of ${ageText(f.asOf)}`) + (f.z != null ? ` · z ${sgn(f.z, 1)}` : '') : (f.error || '') })])]),
         el('td', { class: 'n' }, [val]),
         el('td', {}, [f.restricted ? el('span', { class: 'faint', text: '–' }) : spark(f.spark, color === 'mid' ? 'lift' : color)]),
         el('td', {}, [el('div', { class: 'score' }, [

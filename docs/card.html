@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0E14">
+<title>Gold Meter Phone Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Phone edition: one dark column, big numbers, a hue per force.
+   Warm = lifts gold, cool = weighs on gold. Nothing below 14px. */
+:root {
+  color-scheme: dark;
+  --bg: #0A0E14; --card: #121923; --card2: #18212E; --line: #253042;
+  --fg: #F2F5F9; --muted: #A9B4C4; --faint: #7D899B;
+  --gold: #FFC53D; --fear: #FF8A3D; --headwind: #5B8CFF; --infl: #FF5FA8; --flows: #22D3B6;
+  --good: #3DDC84; --bad: #FF5C6C; --warn: #FFB020; --calm: #4FC3F7; --violet: #A78BFA;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box }
+html { background: var(--bg) }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 500 16px/1.45 var(--display);
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 28px; -webkit-font-smoothing: antialiased }
+.col { max-width: 480px; margin: 0 auto; display: grid; gap: 14px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px }
+h1 { margin: 0; font: 900 28px/1.05 var(--display); font-stretch: 78%; letter-spacing: .01em }
+h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-stretch: 112% }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; font-stretch: 85% }
+.mono { font-family: var(--mono) }
+.muted { color: var(--muted) }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 800 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase;
+  padding: 8px 12px; border-radius: 999px }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 4px }
+.top .sub { font: 600 14px/1.3 var(--mono); color: var(--muted); text-align: right }
+.brandline { font: 700 14px/1 var(--mono); color: var(--gold); letter-spacing: .14em; margin-bottom: 6px }
+
+/* hero */
+.hero { text-align: center; padding-top: 10px }
+#dial { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto }
+.big { font: 900 96px/0.9 var(--display); font-stretch: 70%; margin-top: -18px; font-variant-numeric: tabular-nums }
+.big small { font-size: 26px; color: var(--faint); font-weight: 700 }
+.pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px }
+.readbox { margin-top: 16px; text-align: left; background: var(--card2); border-radius: 14px; padding: 14px; border-left: 0 }
+.readbox p { margin: 8px 0 0; font: 500 18px/1.45 var(--display) }
+.flags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
+.flag { font: 700 14px/1 var(--mono); padding: 7px 10px; border-radius: 8px }
+
+/* gauges */
+.g { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line) }
+.g:first-of-type { border-top: 0; padding-top: 0 }
+.g .name { font: 800 19px/1.2 var(--display) }
+.g .eff { font: 600 14px/1.3 var(--mono); color: var(--muted); margin-top: 3px }
+.g .score { font: 900 40px/1 var(--display); font-stretch: 75%; font-variant-numeric: tabular-nums; text-align: right }
+.bar { grid-column: 1 / -1; position: relative; height: 14px; border-radius: 7px; background: #0D131B; border: 1px solid var(--line) }
+.bar i { position: absolute; top: 2px; bottom: 2px; border-radius: 5px }
+.bar b { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; background: var(--faint) }
+
+/* chain */
+.chain { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.link { background: var(--card2); border-radius: 14px; padding: 12px; border-top: 4px solid var(--c) }
+.link .k { font: 800 14px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c) }
+.link .v { font: 900 30px/1.1 var(--display); font-stretch: 78%; margin-top: 4px; font-variant-numeric: tabular-nums }
+.link .d { font: 500 14px/1.35 var(--display); color: var(--muted); margin-top: 4px }
+.arrow { grid-column: 1 / -1; text-align: center; font: 700 14px/1 var(--mono); color: var(--faint); margin: -2px 0 }
+
+/* numbers */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.stat { background: var(--card2); border-radius: 14px; padding: 12px }
+.stat .k { font: 700 14px/1.2 var(--display); color: var(--muted) }
+.stat .v { font: 900 28px/1.15 var(--display); font-stretch: 80%; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--c, var(--fg)) }
+.stat .t { font: 600 14px/1.2 var(--mono); color: var(--faint); margin-top: 2px }
+
+/* events */
+.ev { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line) }
+.ev:first-of-type { border-top: 0; padding-top: 0 }
+.date { text-align: center; background: var(--card2); border-radius: 12px; padding: 8px 4px; border-top: 4px solid var(--c) }
+.date .d { font: 900 28px/1 var(--display); font-stretch: 80% }
+.date .m { font: 800 14px/1.2 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+.ev .n { font: 800 18px/1.2 var(--display) }
+.ev .w { font: 600 14px/1.3 var(--mono); color: var(--muted) }
+.away { font: 800 15px/1 var(--mono); padding: 7px 9px; border-radius: 8px; background: var(--card2); color: var(--fg); white-space: nowrap }
+.away.soon { background: color-mix(in oklab, var(--warn) 25%, transparent); color: var(--warn) }
+
+/* factors */
+.grp { font: 800 15px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c); margin: 16px 0 6px; display: flex; align-items: center; gap: 8px }
+.grp:first-child { margin-top: 0 }
+.grp::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c) }
+.f { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line) }
+.f .l { font: 700 16px/1.3 var(--display) }
+.f .r { font: 600 14px/1.3 var(--mono); color: var(--muted) }
+.f .s { font: 900 26px/1 var(--display); font-stretch: 78%; text-align: right; font-variant-numeric: tabular-nums }
+.f .bar { height: 10px }
+.stale { color: var(--warn); font-weight: 700 }
+
+/* bots */
+.bots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.bot { background: var(--card2); border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px }
+.bot .k { font: 700 15px/1.2 var(--display); color: var(--muted) }
+.bot .v { font: 900 20px/1 var(--display); letter-spacing: .04em }
+
+footer { color: var(--faint); font: 500 14px/1.5 var(--display); padding: 4px 6px }
+footer a { color: var(--muted) }
+.err { color: var(--bad); font-size: 16px }
+</style>
+</head>
+<body>
+<div class="col">
+  <header class="top">
+    <div>
+      <div class="brandline">XAU · XAG</div>
+      <h1>Gold safe-haven<br>meter</h1>
+    </div>
+    <div class="sub" id="updated">Loading…</div>
+  </header>
+
+  <section class="card hero" aria-label="Meter">
+    <svg id="dial" viewBox="0 0 320 186" role="img" aria-label="Meter dial"></svg>
+    <div class="big"><span id="meter">–</span><small> /100</small></div>
+    <div class="pills" id="pills"></div>
+    <div class="readbox" id="readbox"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-g"><h2 id="h-g">What's moving the needle</h2><div id="gauges"></div></section>
+  <section class="card" aria-labelledby="h-c"><h2 id="h-c">War → gold chain</h2><div class="chain" id="chain"></div></section>
+  <section class="card" aria-labelledby="h-n"><h2 id="h-n">Key numbers</h2><div class="grid2" id="numbers"></div></section>
+  <section class="card" aria-labelledby="h-e"><h2 id="h-e">Coming up (IST)</h2><div id="events"></div></section>
+  <section class="card" aria-labelledby="h-b"><h2 id="h-b">What bots should do</h2><div class="bots" id="bots"></div></section>
+  <section class="card" aria-labelledby="h-f"><h2 id="h-f">Every input, scored 0–100</h2><div id="factors"></div></section>
+
+  <footer>
+    Score 50 = normal for that input, 90 = hotter than 90% of its recent history.
+    Data: FRED, ECB, CFTC, GPR index, SPDR, gold-api.com, Fed/BLS/BEA calendars.
+    Full dashboard: <a href="./">goldprabuda.github.io/safe-haven-meter</a>. Not investment advice.
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, kids = []) => {
+  const e = tag.startsWith('svg:') ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) (k === 'text' ? (e.textContent = v) : k === 'style' ? e.setAttribute('style', v) : e.setAttribute(k, v));
+  for (const c of [].concat(kids)) if (c != null && c !== '') e.append(c);
+  return e;
+};
+const fx = (v, d = 0) => v == null || !Number.isFinite(+v) ? '–' : (+v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const usd = (v, d = 2) => v == null ? '–' : '$' + fx(v, d);
+const pct = (v, d = 2) => v == null ? '–' : fx(v, d) + '%';
+const sgn = (v, d = 1, u = '') => v == null || !Number.isFinite(+v) ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + fx(Math.abs(v), d) + u;
+const IST = (iso, o) => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', ...o });
+const C = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ZONES = [[0, 25, '--headwind'], [25, 45, '--calm'], [45, 60, '--faint'], [60, 75, '--fear'], [75, 100, '--gold']];
+const ZCOL = { risk_on: '--headwind', calm: '--calm', watch: '--faint', elevated: '--fear', haven: '--gold' };
+const BIAS = { bullish: ['▲ Gold tailwind', '--good'], bearish: ['▼ Gold headwind', '--headwind'], caution: ['◆ Caution', '--warn'], neutral: ['● No clear edge', '--muted'] };
+const GCOL = { fear: '--fear', headwind: '--headwind', inflation: '--infl', flows: '--flows', gate: '--violet' };
+const tint = (v, a) => `color-mix(in oklab, var(${v}) ${a}%, transparent)`;
+
+function bar(score, col) {
+  const s = score ?? 50, lo = Math.min(50, s), hi = Math.max(50, s);
+  return el('div', { class: 'bar' }, [el('i', { style: `left:${lo}%;width:${hi - lo}%;background:var(${col})` }), el('b')]);
+}
+
+function dial(m) {
+  const svg = $('dial'); svg.replaceChildren();
+  const cx = 160, cy = 166, r = 128, w = 26;
+  const pt = (v, rr) => { const a = Math.PI + v / 100 * Math.PI; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
+  for (const [a, b, c] of ZONES) {
+    const [x1, y1] = pt(a + .7, r), [x2, y2] = pt(b - .7, r);
+    svg.append(el('svg:path', { d: `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`, fill: 'none', stroke: `var(${c})`, 'stroke-width': w, 'stroke-linecap': 'butt', opacity: c === '--faint' ? .55 : .95 }));
+  }
+  for (const v of [0, 25, 45, 60, 75, 100]) {
+    const [tx, ty] = pt(v, r - w / 2 - 16);
+    svg.append(el('svg:text', { x: tx, y: ty + 5, 'text-anchor': 'middle', fill: C('--muted'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 14, 'font-weight': 600, text: v }));
+  }
+  const ang = (m ?? 50) * 1.8 - 90;
+  const g = el('svg:g', { transform: `rotate(${ang} ${cx} ${cy})` });
+  g.append(el('svg:path', { d: `M${cx - 6} ${cy} L${cx} ${cy - r + 4} L${cx + 6} ${cy} Z`, fill: C('--fg') }));
+  svg.append(g, el('svg:circle', { cx, cy, r: 11, fill: C('--card'), stroke: C('--fg'), 'stroke-width': 4 }));
+}
+
+function render(L, S) {
+  $('updated').innerHTML = '';
+  $('updated').append(IST(L.generatedAt, { day: 'numeric', month: 'short' }), el('br'), IST(L.generatedAt, { hour: '2-digit', minute: '2-digit', hour12: false }) + ' IST');
+  dial(L.meter);
+  $('meter').textContent = Math.round(L.meter);
+  $('meter').style.color = `var(${ZCOL[L.zone.key] || '--fg'})`;
+  const [bText, bCol] = BIAS[L.read.bias] || BIAS.neutral;
+  const zc = ZCOL[L.zone.key] || '--fg';
+  const rc = L.regime?.key === 'tightening' ? '--headwind' : L.regime?.key === 'easing' ? '--good' : '--muted';
+  $('pills').replaceChildren(
+    el('span', { class: 'pill', style: `background:${tint(zc, 22)};color:var(${zc})`, text: L.zone.label }),
+    el('span', { class: 'pill', style: `background:${tint(rc, 22)};color:var(${rc})`, text: L.regime?.label || 'Fed' }));
+  const FL = { tug_of_war: ['Tug-of-war', '--warn'], divergence: ['Divergence', '--warn'], liquidity_stress: ['Credit stress', '--bad'], war_vs_fed: ['War vs Fed', '--warn'] };
+  $('readbox').replaceChildren(
+    el('span', { class: 'pill', style: `background:${tint(bCol, 22)};color:var(${bCol})`, text: bText }),
+    el('p', { text: L.read.text }),
+    el('div', { class: 'flags' }, L.read.flags.filter(f => FL[f]).map(f => el('span', { class: 'flag', style: `background:${tint(FL[f][1], 20)};color:var(${FL[f][1]})`, text: FL[f][0] }))));
+
+  // gauges
+  $('gauges').replaceChildren(...['fear', 'headwind', 'inflation', 'flows'].map(k => {
+    const g = L.gauges[k], col = GCOL[k];
+    const eff = (g.effect > 0 ? '▲ lifts gold' : '▼ weighs on gold') + ` · ${Math.round(g.weight * 100)}% of meter`;
+    const note = g.beforeGate != null ? ` · counted ${g.mult === 0.25 ? '¼' : '½'} (Fed${L.gate?.stressed ? ' + credit stress' : ''})`
+      : (g.baseEffect != null && g.effect !== g.baseEffect ? ' · flipped by Fed' : '');
+    return el('div', { class: 'g' }, [
+      el('div', {}, [el('div', { class: 'name', style: `color:var(${col})`, text: g.label }), el('div', { class: 'eff', text: eff + note })]),
+      el('div', { class: 'score', style: `color:var(${col})`, text: g.score == null ? '–' : Math.round(g.score) }),
+      bar(g.score, col)]);
+  }));
+
+  // chain
+  const F = Object.fromEntries(L.factors.map(f => [f.id, f])), M = L.market;
+  const links = [
+    ['War risk', fx(F.gpr_acts?.value), `acts · threats ${fx(F.gpr_threat?.value)}`, '--fear'],
+    ['Oil (Brent)', usd(M.brent?.value, 0), `${sgn(F.oil_shock?.value, 1, '%')} in 10 days`, '--fear'],
+    ['Inflation', pct(F.cpi?.value, 1), `CPI · core ${pct(F.core_cpi?.value, 1)}`, L.gauges.inflation.effect < 0 ? '--infl' : '--fear'],
+    ['Fed', pct(M.fedUpper?.value), `${L.regime?.label || ''} · 2y ${pct(M.y2?.value)}`, '--headwind'],
+    ['Real yield', pct(M.real10?.value), `${sgn(F.real_yield?.value * 100, 0, ' bp')} in 20 days`, '--headwind'],
+    ['Dollar (DXY)', fx(M.dxy?.value, 1), `${sgn(F.dollar?.value, 1, '%')} in 20 days`, '--headwind'],
+  ];
+  $('chain').replaceChildren(...links.map(([k, v, d, c]) => el('div', { class: 'link', style: `--c:var(${c})` }, [el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), el('div', { class: 'd', text: d })])),
+    el('div', { class: 'arrow', text: '↓ all six feed gold ↓' }),
+    el('div', { class: 'link', style: '--c:var(--gold);grid-column:1/-1' }, [el('div', { class: 'k', text: 'Gold' }), el('div', { class: 'v', style: 'font-size:40px;color:var(--gold)', text: usd(M.gold?.price, 2) }),
+      el('div', { class: 'd', text: `Trend ${M.gold?.trend?.state ?? '–'} · ${sgn(M.gold?.trend?.ret20, 1, '%')} in 20 days · 50-day ${usd(M.gold?.trend?.sma50, 0)}` })]));
+
+  // numbers
+  const mon = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+  const nums = [
+    ['Gold ₹ / 10 g', '₹' + (M.goldInr10g ? Math.round(M.goldInr10g).toLocaleString('en-IN') : '–'), 'before duty & GST', '--gold'],
+    ['Silver', usd(M.silver?.price), `gold/silver ${fx(L.silver?.ratio, 1)}`, '--fg'],
+    ['10y Treasury', pct(M.y10?.value), `real ${pct(M.real10?.value)}`, '--headwind'],
+    ['10y breakeven', pct(M.be10?.value), 'inflation priced', '--infl'],
+    ['Core PCE', pct(M.corePceYoY?.value, 1), mon(M.corePceYoY?.asOf), '--infl'],
+    ['Unemployment', pct(M.unrate?.value, 1), `Sahm ${fx(M.sahm?.value, 2)} (alert 0.50)`, (M.sahm?.value ?? 0) >= .5 ? '--bad' : '--good'],
+    ['USD / INR', fx(M.usdinr?.value, 2), '', '--fg'],
+    ['VIX', fx(F.vix?.value, 1), 'equity fear', (F.vix?.value ?? 0) >= 30 ? '--bad' : '--fg'],
+  ];
+  $('numbers').replaceChildren(...nums.map(([k, v, t, c]) => el('div', { class: 'stat', style: `--c:var(${c})` }, [el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), t ? el('div', { class: 't', text: t }) : null])));
+
+  // events
+  const ECOL = { fomc: '--headwind', cpi: '--infl', pce: '--infl', jobs: '--flows', gdp: '--violet' };
+  const evs = (L.calendar?.upcoming || []).filter(e => new Date(e.at) > Date.now() - 3 * 36e5).slice(0, 5);
+  $('events').replaceChildren(...(evs.length ? evs.map(e => {
+    const h = (new Date(e.at) - Date.now()) / 36e5;
+    return el('div', { class: 'ev' }, [
+      el('div', { class: 'date', style: `--c:var(${ECOL[e.kind] || '--muted'})` }, [el('div', { class: 'd', text: IST(e.at, { day: 'numeric' }) }), el('div', { class: 'm', text: IST(e.at, { month: 'short' }) })]),
+      el('div', {}, [el('div', { class: 'n', text: e.name }), el('div', { class: 'w', text: IST(e.at, { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) })]),
+      el('span', { class: 'away' + (h >= 0 && h < 24 ? ' soon' : ''), text: h < 0 ? 'out' : h < 24 ? `${Math.round(h)} h` : `${Math.round(h / 24)} d` })]);
+  }) : [el('div', { class: 'muted', text: 'No big US releases in the next 45 days.' })]));
+
+  // bots
+  const yes = (v, a = 'YES', b = 'NO') => +v === 1 ? [a, '--good'] : [b, '--bad'];
+  const botRows = [['New longs', ...yes(S.allowLong)], ['New shorts', ...yes(S.allowShort)], ['Pyramid adds', ...yes(S.pyramid)],
+    ['Lot size', `×${S.lotFactor}`, +S.lotFactor < 1 ? '--warn' : '--good']];
+  $('bots').replaceChildren(...botRows.map(([k, v, c]) => el('div', { class: 'bot' }, [el('span', { class: 'k', text: k }), el('span', { class: 'v', style: `color:var(${c})`, text: v })])));
+
+  // factors
+  const groups = [['fear', 'Fear bid'], ['gate', 'Gates'], ['inflation', 'Inflation'], ['headwind', 'Rates & dollar'], ['flows', 'Flows']];
+  const box = $('factors'); box.replaceChildren();
+  for (const [gk, gname] of groups) {
+    const fs = L.factors.filter(f => f.gauge === gk); if (!fs.length) continue;
+    const col = gk === 'inflation' && L.gauges.inflation.effect < 0 ? '--infl' : GCOL[gk];
+    box.append(el('div', { class: 'grp', style: `--c:var(${col})`, text: gname }));
+    for (const f of fs) {
+      const u = f.unit === '%' ? '%' : f.unit === 'pp' ? ' pp' : '';
+      const val = f.restricted ? 'rank only' : f.value == null ? '–' : (Math.abs(f.value) >= 100 ? fx(f.value, 0) : fx(f.value, 2)) + u;
+      const monthly = ['cpi', 'core_cpi'].includes(f.id);
+      const age = f.asOf ? Math.max(0, Math.round((Date.now() - new Date(f.asOf + 'T00:00:00Z')) / 864e5)) : null;
+      box.append(el('div', { class: 'f' }, [
+        el('div', {}, [el('div', { class: 'l', text: f.label }),
+          el('div', { class: 'r' }, [val, monthly && f.asOf ? ` · ${mon(f.asOf)} (latest)` : age != null ? ` · ${age} d old` : '', f.stale ? el('span', { class: 'stale', text: ' · stale' }) : null])]),
+        el('div', { class: 's', style: `color:var(${col})`, text: f.score == null ? '–' : Math.round(f.score) }),
+        bar(f.score, col)]));
+    }
+  }
+}
+
+Promise.all(['data/latest.json', 'data/signal.json'].map(u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })))
+  .then(([L, S]) => render(L, S))
+  .catch(e => { $('updated').replaceChildren(el('span', { class: 'err', text: 'Could not load data: ' + e.message })); });
+</script>
+</body>
+</html>

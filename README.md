@@ -13,7 +13,7 @@ Both paths run at once. The meter nets them, so you can see when fear wins and w
 In March 2026 the Iran strikes sent fear to ~99 within ten days, but by month-end the headwind was at ~94 and
 gold had fallen 13.6%, its worst month since 2013.
 
-**Dashboard:** <https://goldprabuda.github.io/safe-haven-meter/> ·
+**Dashboard:** <https://goldprabuda.github.io/safe-haven-meter/> · **Phone edition (dark, large type):** <https://goldprabuda.github.io/safe-haven-meter/card.html> ·
 **Bot signal:** [`docs/data/signal.json`](docs/data/signal.json)
 
 Runs free: **GitHub Actions** fetches and scores every 30 minutes, **GitHub Pages** hosts the dashboard,
