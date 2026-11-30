@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T14:27:24.642Z",
- "meter": 45.3,
+ "generatedAt": "2026-11-30T21:18:05.680Z",
+ "meter": 41.7,
  "coverage": 1,
  "zone": {
   "key": "calm",
@@ -13,9 +13,9 @@
    "weight": 0.4,
    "effect": 1,
    "baseEffect": 1,
-   "score": 55.3,
+   "score": 51,
    "coverage": 1,
-   "beforeGate": 71,
+   "beforeGate": 54.1,
    "mult": 0.25
   },
   "inflation": {
@@ -33,7 +33,7 @@
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
-   "score": 70.2,
+   "score": 80.7,
    "coverage": 1
   },
   "flows": {
@@ -42,7 +42,7 @@
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
-   "score": 21.1,
+   "score": 29.1,
    "coverage": 1
   }
  },
@@ -50,8 +50,8 @@
   "key": "tightening",
   "label": "Fed tightening",
   "text": "Hikes are priced. War fear counts half, and hot inflation now counts against gold because it means more hikes.",
-  "fedPath": 0.61,
-  "y2Trend60": 0.27,
+  "fedPath": 0.69,
+  "y2Trend60": 0.35,
   "rules": {
    "tighten": {
     "enterPath": 0.25,
@@ -70,7 +70,7 @@
  },
  "gate": {
   "label": "Credit stress (junk-bond spread rank)",
-  "score": 96.8,
+  "score": 95.3,
   "stressed": true,
   "threshold": 90
  },
@@ -81,21 +81,14 @@
    "gauge": "fear",
    "chain": "war",
    "unit": "index",
-   "asOf": "2026-11-23",
-   "z": 0.26,
-   "score": 68.4,
+   "asOf": "2026-11-30",
+   "z": -0.75,
+   "score": 20.8,
    "stale": false,
    "error": null,
    "weight": 0.2,
-   "value": 196.192,
+   "value": 135.28,
    "spark": [
-    239.017,
-    237.051,
-    226.46,
-    219.58,
-    199.455,
-    200.041,
-    183.297,
     177.867,
     169.627,
     163.058,
@@ -178,20 +171,20 @@
     201.898,
     215.719,
     218.584,
-    221.646,
-    210.296,
-    198.148,
-    187.402,
-    169.701,
-    171.903,
-    169.822,
-    172.184,
-    174.886,
-    157.844,
-    162.663,
-    165.649,
-    144.371,
-    146.867,
+    212.902,
+    199.613,
+    188.709,
+    177.231,
+    156.513,
+    151.771,
+    147.696,
+    156.568,
+    161.208,
+    142.923,
+    148.472,
+    154.477,
+    140.143,
+    144.633,
     134.673,
     140.629,
     155.684,
@@ -202,13 +195,20 @@
     152.662,
     144.533,
     147.253,
-    154.304,
-    176.519,
-    182.045,
-    191.796,
-    202.486,
-    206.464,
-    196.192
+    154.244,
+    176.388,
+    181.914,
+    191.824,
+    202.685,
+    206.736,
+    195.862,
+    181.608,
+    159.258,
+    140.754,
+    143.8,
+    139.494,
+    137.039,
+    135.28
    ]
   },
   {
@@ -217,21 +217,14 @@
    "gauge": "fear",
    "chain": "war",
    "unit": "index",
-   "asOf": "2026-11-23",
-   "z": -0.27,
-   "score": 50.3,
+   "asOf": "2026-11-30",
+   "z": -0.7,
+   "score": 16.5,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 139.2,
+   "value": 104.407,
    "spark": [
-    224.755,
-    215.532,
-    206.478,
-    202.009,
-    179.942,
-    169.982,
-    166.222,
     166.059,
     172.678,
     167.802,
@@ -314,20 +307,20 @@
     147.726,
     140.712,
     154.748,
-    174.556,
-    178.011,
-    169.681,
-    161.282,
-    142.675,
-    142.013,
-    132.162,
-    125.175,
-    118.965,
-    110.841,
-    107.04,
-    128.401,
-    134.933,
-    135.675,
+    165.57,
+    166.701,
+    156.921,
+    149.145,
+    131.4,
+    126.625,
+    118.429,
+    123.084,
+    119.199,
+    112.525,
+    108.1,
+    128.6,
+    139.245,
+    138.332,
     116.767,
     109.273,
     113.274,
@@ -338,13 +331,20 @@
     150.29,
     160.106,
     172.922,
-    162.793,
-    159.41,
-    157.639,
-    149.702,
-    136.926,
-    141.676,
-    139.2
+    162.762,
+    159.326,
+    157.555,
+    149.682,
+    136.995,
+    144.29,
+    138.042,
+    139.494,
+    130.314,
+    130.791,
+    130.432,
+    127.612,
+    114.113,
+    104.407
    ]
   },
   {
@@ -489,15 +489,14 @@
    "gauge": "fear",
    "chain": "oil",
    "unit": "",
-   "asOf": "2026-11-25",
-   "z": 0.07,
-   "score": 61,
+   "asOf": "2026-11-27",
+   "z": -0.06,
+   "score": 57,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 48.04,
+   "value": 45.86,
    "spark": [
-    58.36,
     57.63,
     60.28,
     56.3,
@@ -616,7 +615,8 @@
     54.12,
     49.19,
     49.39,
-    48.04
+    48.04,
+    45.86
    ]
   },
   {
@@ -625,15 +625,14 @@
    "gauge": "fear",
    "chain": null,
    "unit": "",
-   "asOf": "2026-11-26",
-   "z": 1.75,
-   "score": 94.3,
+   "asOf": "2026-11-27",
+   "z": 1.1,
+   "score": 87.8,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 26.8,
+   "value": 23.81,
    "spark": [
-    17.68,
     16.2,
     16.41,
     18.44,
@@ -752,7 +751,8 @@
     26.62,
     26.36,
     28.29,
-    26.8
+    26.8,
+    23.81
    ]
   },
   {
@@ -761,15 +761,14 @@
    "gauge": "fear",
    "chain": null,
    "unit": "",
-   "asOf": "2026-11-25",
-   "z": 2.04,
-   "score": 95.5,
+   "asOf": "2026-11-27",
+   "z": 1.38,
+   "score": 90.8,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 35.84,
+   "value": 31.78,
    "spark": [
-    27.17,
     28.04,
     32.18,
     28.33,
@@ -888,7 +887,8 @@
     34.8,
     31.25,
     33.64,
-    35.84
+    35.84,
+    31.78
    ]
   },
   {
@@ -897,9 +897,9 @@
    "gauge": "gate",
    "chain": null,
    "unit": "%",
-   "asOf": "2026-11-26",
-   "z": 2.39,
-   "score": 96.8,
+   "asOf": "2026-11-27",
+   "z": 2.11,
+   "score": 95.3,
    "stale": false,
    "error": null,
    "weight": 1,
@@ -913,15 +913,14 @@
    "gauge": "gate",
    "chain": null,
    "unit": "pp",
-   "asOf": "2026-11-25",
-   "z": 0.53,
-   "score": 65.2,
+   "asOf": "2026-11-27",
+   "z": 0.77,
+   "score": 74.4,
    "stale": false,
    "error": null,
    "weight": 1,
-   "value": 0.27,
+   "value": 0.35,
    "spark": [
-    0.41,
     0.41,
     0.42,
     0.45,
@@ -1040,7 +1039,8 @@
     0.46,
     0.44,
     0.43,
-    0.27
+    0.27,
+    0.35
    ]
   },
   {
@@ -1333,15 +1333,14 @@
    "gauge": "headwind",
    "chain": "fed",
    "unit": "pp",
-   "asOf": "2026-11-25",
-   "z": 1.53,
-   "score": 89.8,
+   "asOf": "2026-11-27",
+   "z": 1.68,
+   "score": 92.7,
    "stale": false,
    "error": null,
    "weight": 0.25,
-   "value": 0.61,
+   "value": 0.69,
    "spark": [
-    0.3,
     0.42,
     0.4,
     0.38,
@@ -1460,7 +1459,8 @@
     0.63,
     0.63,
     0.63,
-    0.61
+    0.61,
+    0.69
    ]
   },
   {
@@ -1469,15 +1469,14 @@
    "gauge": "headwind",
    "chain": null,
    "unit": "pp",
-   "asOf": "2026-11-25",
-   "z": -0.59,
-   "score": 29.4,
+   "asOf": "2026-11-27",
+   "z": 0.01,
+   "score": 55.8,
    "stale": false,
    "error": null,
    "weight": 0.2,
-   "value": -0.09,
+   "value": 0.02,
    "spark": [
-    0.18,
     0.25,
     0.25,
     0.18,
@@ -1596,7 +1595,8 @@
     -0.02,
     -0.06,
     -0.05,
-    -0.09
+    -0.09,
+    0.02
    ]
   },
   {
@@ -1605,15 +1605,14 @@
    "gauge": "headwind",
    "chain": "real",
    "unit": "pp",
-   "asOf": "2026-11-25",
-   "z": 0.38,
-   "score": 64.5,
+   "asOf": "2026-11-27",
+   "z": 0.57,
+   "score": 74.1,
    "stale": false,
    "error": null,
    "weight": 0.3,
-   "value": 0.09,
+   "value": 0.12,
    "spark": [
-    0.17,
     0.23,
     0.28,
     0.25,
@@ -1732,7 +1731,8 @@
     0.13,
     0.13,
     0.13,
-    0.09
+    0.09,
+    0.12
    ]
   },
   {
@@ -1741,15 +1741,14 @@
    "gauge": "headwind",
    "chain": "usd",
    "unit": "%",
-   "asOf": "2026-11-27",
-   "z": 1.25,
-   "score": 90.2,
+   "asOf": "2026-11-30",
+   "z": 1.68,
+   "score": 96.7,
    "stale": false,
    "error": null,
    "weight": 0.25,
-   "value": 1.987,
+   "value": 2.712,
    "spark": [
-    0.487,
     0.447,
     0.34,
     1.423,
@@ -1868,7 +1867,8 @@
     1.661,
     1.65,
     1.423,
-    1.987
+    1.987,
+    2.712
    ]
   },
   {
@@ -1877,15 +1877,14 @@
    "gauge": "flows",
    "chain": null,
    "unit": "%",
-   "asOf": "2026-11-17",
-   "z": -0.61,
-   "score": 24.7,
-   "stale": true,
+   "asOf": "2026-11-24",
+   "z": -0.3,
+   "score": 38.8,
+   "stale": false,
    "error": null,
    "weight": 0.5,
-   "value": 25.241,
+   "value": 27.147,
    "spark": [
-    31.372,
     35.17,
     36.276,
     38.388,
@@ -2004,7 +2003,8 @@
     26.603,
     25.957,
     27.757,
-    25.241
+    25.241,
+    27.147
    ]
   },
   {
@@ -2029,43 +2029,42 @@
   "text": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
   "flags": [
    "fed_tightening",
-   "liquidity_stress",
-   "tug_of_war"
+   "liquidity_stress"
   ]
  },
  "silver": {
-  "ratio": 84.26354734332575,
-  "chg20": 5.998563074438948,
+  "ratio": 84.53650613477107,
+  "chg20": 6.271521865884267,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3636.469971,
-   "at": "2026-11-30T14:27:00Z",
+   "price": 3652.669922,
+   "at": "2026-11-30T21:17:30Z",
    "trend": {
-    "price": 3638.5,
+    "price": 3652.39990234375,
     "asOf": "2026-11-30",
-    "sma50": 4017.6599853515627,
-    "sma200": 4401.866496582032,
-    "ret20": -8.340893024759332,
+    "sma50": 4017.9379833984376,
+    "sma200": 4401.93599609375,
+    "ret20": -7.9907342681642675,
     "state": "down",
     "points": 526
    }
   },
   "silver": {
-   "price": 42.994999,
-   "at": "2026-11-30T14:26:59Z",
+   "price": 43.224998,
+   "at": "2026-11-30T21:17:30Z",
    "trend": {
-    "price": 43.18000030517578,
+    "price": 43.20500183105469,
     "asOf": "2026-11-30",
-    "sma50": 53.64548004150391,
-    "sma200": 66.3892748260498,
-    "ret20": -14.865932046645202,
+    "sma50": 53.64598007202149,
+    "sma200": 66.38939983367919,
+    "ret20": -14.816638818575045,
     "state": "down",
     "points": 526
    }
   },
-  "goldInr10g": 108345,
+  "goldInr10g": 109110,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2086,18 +2085,18 @@
    "label": "Fed funds ceiling"
   },
   "y2": {
-   "value": 4.61,
-   "asOf": "2026-11-25",
+   "value": 4.69,
+   "asOf": "2026-11-27",
    "label": "2y yield"
   },
   "y10": {
-   "value": 4.85,
-   "asOf": "2026-11-25",
+   "value": 4.94,
+   "asOf": "2026-11-27",
    "label": "10y yield"
   },
   "real10": {
-   "value": 2.73,
-   "asOf": "2026-11-25",
+   "value": 2.79,
+   "asOf": "2026-11-27",
    "label": "10y real yield"
   },
   "be10": {
@@ -2106,13 +2105,13 @@
    "label": "10y breakeven"
   },
   "usdinr": {
-   "value": 92.67,
-   "asOf": "2026-11-20",
+   "value": 92.91,
+   "asOf": "2026-11-23",
    "label": "USD/INR"
   },
   "dxy": {
-   "value": 103.87066107745379,
-   "asOf": "2026-11-27",
+   "value": 104.37076421412345,
+   "asOf": "2026-11-30",
    "label": "DXY"
   },
   "sahm": {
@@ -2131,8 +2130,8 @@
    "label": "Core PCE index"
   },
   "cotSilver": {
-   "value": 1,
-   "asOf": "2026-11-17"
+   "value": -0.8,
+   "asOf": "2026-11-24"
   }
  },
  "goldSpark": [
@@ -2255,7 +2254,7 @@
   3535.800048828125,
   3593.39990234375,
   3639.60009765625,
-  3638.5
+  3652.39990234375
  ],
  "events": [],
  "calendar": {
@@ -2267,7 +2266,7 @@
     "time": "08:30",
     "id": "jobs-2026-12-04",
     "at": "2026-12-04T13:30:00.000Z",
-    "hoursAway": 95
+    "hoursAway": 88.2
    },
    {
     "kind": "fomc",
@@ -2276,7 +2275,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 220.5
+    "hoursAway": 213.7
    },
    {
     "kind": "cpi",
@@ -2285,7 +2284,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 239
+    "hoursAway": 232.2
    },
    {
     "kind": "gdp",
@@ -2295,7 +2294,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 551
+    "hoursAway": 544.2
    },
    {
     "kind": "pce",
@@ -2305,7 +2304,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 551
+    "hoursAway": 544.2
    },
    {
     "kind": "jobs",
@@ -2314,7 +2313,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 935
+    "hoursAway": 928.2
    },
    {
     "kind": "cpi",
@@ -2323,12 +2322,19 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 1055
+    "hoursAway": 1048.2
    }
   ],
   "refreshSoon": false
  },
  "alerts": [
+  {
+   "at": "2026-11-30T21:18:05.671Z",
+   "key": "clear:tug",
+   "title": "Tug-of-war is over",
+   "body": "War fear and the rate and dollar headwind are no longer both high.",
+   "level": "info"
+  },
   {
    "at": "2026-11-28T20:09:08.489Z",
    "key": "tug",
@@ -2426,17 +2432,9 @@
    "title": "Credit stress: dash-for-cash risk",
    "body": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
    "level": "high"
-  },
-  {
-   "at": "2026-11-05T17:37:39.724Z",
-   "key": "liquidity",
-   "title": "Credit stress: dash-for-cash risk",
-   "body": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
-   "level": "high"
   }
  ],
  "pending": [
-  "liquidity",
-  "tug"
+  "liquidity"
  ]
 }
