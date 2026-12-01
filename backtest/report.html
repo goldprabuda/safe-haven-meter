@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gold Meter Backtest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<!-- Built by backtest/analyze.py from backtest/report.html. Edit the template, not docs/backtest.html. -->
+<style>
+:root {
+  --bg: #0A0E14; --card: #121923; --card2: #18212E; --line: #253042;
+  --fg: #F2F5F9; --muted: #A9B4C4; --faint: #7D899B;
+  --gold: #FFC53D; --good: #3DDC84; --bad: #FF5C6C; --warn: #FFB020; --gray: #5C6778;
+  --s-hold: #e76624; --s-trend: #338ced; --s-meter: #00a888;
+  --tight: #A78BFA; --ease: #22D3B6;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box }
+html { background: var(--bg) }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 500 16px/1.45 var(--display);
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 28px; -webkit-font-smoothing: antialiased }
+.col { max-width: 520px; margin: 0 auto; display: grid; gap: 14px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; min-width: 0 }
+h1 { margin: 0; font: 900 30px/1.05 var(--display); font-stretch: 78% }
+h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-stretch: 112% }
+h3 { margin: 18px 0 8px; font: 800 18px/1.25 var(--display) }
+p { margin: 8px 0 0 }
+.brandline { font: 700 14px/1 var(--mono); color: var(--gold); letter-spacing: .14em; margin-bottom: 8px }
+.sub { font: 600 14px/1.4 var(--mono); color: var(--muted); margin-top: 8px }
+.muted { color: var(--muted) }
+.mono { font-family: var(--mono) }
+.num { font-variant-numeric: tabular-nums }
+a { color: var(--gold) }
+
+/* verdict */
+.verdict { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none }
+.verdict li { background: var(--card2); border-radius: 14px; padding: 12px 14px; font: 500 17px/1.45 var(--display) }
+.verdict b { font-weight: 800 }
+.tag { display: inline-block; font: 700 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; margin-bottom: 6px; color: #0A0E14 }
+
+/* big numbers */
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.kpi { background: var(--card2); border-radius: 12px; padding: 10px; min-width: 0 }
+.kpi .k { font: 600 13px/1.25 var(--mono); color: var(--muted) }
+.kpi .v { font: 900 30px/1.05 var(--display); font-stretch: 75%; font-variant-numeric: tabular-nums; margin-top: 6px }
+.kpi .s { font: 600 13px/1.3 var(--mono); color: var(--muted); margin-top: 2px }
+.kpi .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0 }
+
+/* charts */
+.chart { position: relative; margin-top: 6px }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 600 14px/1.2 var(--mono); color: var(--muted); margin: 4px 0 6px }
+.legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: 3px }
+.legend i.box { height: 12px; width: 12px; border-radius: 3px; vertical-align: -1px }
+.tip { position: absolute; pointer-events: none; background: #0D131Bf2; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+  font: 600 13px/1.45 var(--mono); color: var(--fg); white-space: nowrap; opacity: 0; transition: opacity .1s; z-index: 2 }
+.tip .r { display: flex; justify-content: space-between; gap: 14px } .tip .r span:first-child { color: var(--muted) }
+
+/* tables */
+.tw { overflow-x: auto; margin: 0 -4px; -webkit-overflow-scrolling: touch }
+table { width: 100%; border-collapse: collapse; font: 600 13px/1.35 var(--mono); font-variant-numeric: tabular-nums }
+th { text-align: right; color: var(--faint); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--line); white-space: nowrap }
+td { text-align: right; padding: 8px 4px; border-bottom: 1px solid #1c2533; white-space: nowrap }
+th:first-child, td:first-child { text-align: left; white-space: normal; font-family: var(--display); font-weight: 700; font-size: 15px }
+.s2 { display: block; font: 600 12px/1.35 var(--mono); color: var(--muted); margin-top: 3px }
+tr.sub td { padding-top: 0; border-bottom: 1px solid #1c2533; text-align: left; white-space: normal; font: 600 13px/1.4 var(--mono); color: var(--muted) }
+tr.main td { border-bottom: 0 }
+tr.hl td { background: #00a8881a }
+td.pos { color: var(--fg) } td.neg { color: var(--muted) }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: 0 }
+.word { font: 800 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 4px 6px; border-radius: 5px; color: #0A0E14 }
+.note { font: 500 15px/1.5 var(--display); color: var(--muted); margin-top: 10px }
+details { margin-top: 10px } summary { cursor: pointer; font: 700 15px/1.3 var(--mono); color: var(--gold) }
+.steps { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px }
+.foot { font: 600 13px/1.5 var(--mono); color: var(--faint); text-align: center; padding: 6px 8px 0 }
+</style>
+</head>
+<body>
+<div class="col">
+  <header class="card">
+    <div class="brandline">GOLD SAFE-HAVEN METER</div>
+    <h1>Backtest: does the meter help?</h1>
+    <div class="sub" id="period"></div>
+  </header>
+
+  <section class="card" aria-labelledby="h-verdict">
+    <h2 id="h-verdict">In short</h2>
+    <ul class="verdict" id="verdict"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-year">
+    <h2 id="h-year">The complete year</h2>
+    <div class="kpis" id="yearKpis"></div>
+    <h3>$100 followed through the year</h3>
+    <div class="legend" id="yearLegend"></div>
+    <div class="chart" id="yearChart"></div>
+    <p class="note">The strips show what the meter told the bots each day, and the Fed regime it read from bond prices. Touch the chart for any day.</p>
+    <h3>Month by month</h3>
+    <div class="tw"><table id="months"></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-long">
+    <h2 id="h-long">19 years, 2008 to now</h2>
+    <div class="legend" id="allLegend"></div>
+    <div class="chart" id="allChart"></div>
+    <p class="note">Log scale: equal heights are equal percentage moves. Includes the 2008 crash, the 2011 peak, the 2013 collapse, 2020 and the 2022 hikes.</p>
+    <div class="tw" style="margin-top:12px"><table id="strats"></table></div>
+    <p class="note" id="placeboNote"></p>
+    <details><summary>Year by year</summary><div class="tw" style="margin-top:8px"><table id="byYear"></table></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="h-read">
+    <h2 id="h-read">What each reading meant</h2>
+    <p class="muted" style="margin-top:0">Gold's average move over the next 20 trading days (about a month) after each reading, and how often it was higher (Up). Year = the same for Dec 2025 to Nov 2026.</p>
+    <h3>Trade read (what the bots get)</h3>
+    <div class="tw"><table id="biasT"></table></div>
+    <h3>Fed regime</h3>
+    <div class="tw"><table id="regimeT"></table></div>
+    <h3>Meter zone</h3>
+    <div class="tw"><table id="zoneT"></table></div>
+    <p class="note" id="icNote"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-alerts">
+    <h2 id="h-alerts">What each alert meant</h2>
+    <p class="muted" style="margin-top:0">Every time an alert started (2008 to now): gold over the next 20 trading days.</p>
+    <div class="tw"><table id="alertT"></table></div>
+    <p class="note" id="alertNote"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-gates">
+    <h2 id="h-gates">Do the two gates earn their place?</h2>
+    <p class="muted" style="margin-top:0">The same 19 years with parts of the model switched off. Link = how well the meter lined up with gold's next 20 days (−1 to +1); the rest is the trend + meter result.</p>
+    <div class="tw"><table id="gateT"></table></div>
+    <p class="note" id="gateNote"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-how">
+    <h2 id="h-how">How it was tested</h2>
+    <ol class="steps" id="how"></ol>
+    <h3>Limits to keep in mind</h3>
+    <ol class="steps" id="limits"></ol>
+  </section>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const R = __RESULTS__;
+const $ = id => document.getElementById(id);
+const C = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const f1 = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const f2 = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+const pct = v => v == null ? '–' : `${f1(v)}%`;
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dlab = (d, y = true) => { const [Y, M, D] = d.split('-'); return `${+D} ${MON[+M - 1]}${y ? ' ' + Y : ''}`; };
+const mlab = d => { const [Y, M] = d.split('-'); return `${MON[+M - 1]} ${Y.slice(2)}`; };
+const row = (cells, cls = '') => `<tr class="${cls}">${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
+const head = cells => `<tr>${cells.map(c => `<th>${c}</th>`).join('')}</tr>`;
+const BIAS = { bullish: ['Bullish', '--good'], neutral: ['Neutral', '--gray'], caution: ['Caution', '--warn'], bearish: ['Bearish', '--bad'] };
+const REG = { tightening: ['Fed tightening', '--tight'], neutral: ['Fed on hold', '--gray'], easing: ['Fed easing', '--ease'], t: 'tightening', n: 'neutral', e: 'easing' };
+const S = { 'Buy and hold': ['Buy and hold gold', '--s-hold'], 'Trend only': ['Trend only', '--s-trend'], 'Trend + meter': ['Trend + meter', '--s-meter'] };
+const pick = (rows, g) => rows.find(r => r.group === g) ?? {};
+
+// ---------- header + verdict ----------
+$('period').textContent = `Full test ${dlab(R.evalStart)} to ${dlab(R.evalEnd)} (${R.tradingDays.toLocaleString()} trading days). The year: ${dlab(R.yearStart)} to ${dlab(R.yearEnd)}.`;
+{
+  const Y = R.strategies.year, A = R.strategies.all, P = R.placebo.all;
+  const ease = pick(R.regime.all.rows, 'easing'), tight = pick(R.regime.all.rows, 'tightening');
+  const easeY = pick(R.regime.year.rows, 'easing'), tightY = pick(R.regime.year.rows, 'tightening');
+  const bull = pick(R.bias.all.rows, 'bullish'), bear = pick(R.bias.all.rows, 'bearish');
+  const al = k => R.alerts.all.rows.find(r => r.key === k);
+  const items = [
+    ['--s-meter', 'Use it as a filter', `In the year gold fell ${pct(Y['Buy and hold'].total)}. A plain trend system made ${pct(Y['Trend only'].total)}; the same system with the meter's bot rules made <b>${pct(Y['Trend + meter'].total)}</b> and its worst dip shrank from ${pct(Y['Trend only'].maxdd)} to <b>${pct(Y['Trend + meter'].maxdd)}</b>. Over 19 years it cut the worst fall from ${pct(A['Trend only'].maxdd)} to ${pct(A['Trend + meter'].maxdd)}.`],
+    ['--warn', 'Not a crystal ball', `The meter number alone does not reliably call gold's next month. Its link to the next 20 days is weak (${R.ic.all.Meter.ic.toFixed(2)} on a −1 to +1 scale) and could be luck. Its value is in <b>sizing and avoiding bad trades</b>, not in direction.`],
+    ['--ease', 'The Fed regime matters most', `When the Fed was easing, gold rose on average <b>${pct(ease.mean)}</b> over the next 20 days (higher ${ease.up}% of the time) against ${pct(tight.mean)} while tightening. In the year the gap was bigger: ${pct(easeY.mean)} easing vs <b>${pct(tightY.mean)}</b> tightening (higher only ${tightY.up}% of the time).`],
+    ['--good', 'Bullish is the best signal; bearish means "don\'t buy"', `A bullish read was followed by ${pct(bull.mean)} (higher ${bull.up}% of the time), against ${pct(R.bias.all.baseline)} on an average day. After a bearish read gold was still higher ${bear.up}% of the time, so treat bearish as "no new longs", not "go short".`],
+    ['--bad', 'Alerts worth acting on', `A sharp 2y yield jump was followed by gold higher only ${al('hawkish').up20}% of the time. VIX above 30 was followed by gold higher ${al('vix').up20}% of the time (the sell-off is often a buying chance). An oil spike was <b>not</b> bullish (${al('oil').up20}% higher), and war spikes on their own gave no edge.`],
+  ];
+  $('verdict').innerHTML = items.map(([c, t, x]) => `<li><span class="tag" style="background:${C(c)}">${t}</span><br>${x}</li>`).join('');
+}
+
+// ---------- chart helpers ----------
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.append(e); return e; };
+const txt = (parent, x, y, s, o = {}) => { const t = el('text', { x, y, fill: o.fill ?? C('--faint'), 'font-family': o.font ?? 'IBM Plex Mono, monospace', 'font-size': o.size ?? 13, 'font-weight': o.weight ?? 600, 'text-anchor': o.anchor ?? 'start' }, parent); t.textContent = s; return t; };
+
+function legend(id, items) {
+  $(id).innerHTML = items.map(([name, color, box]) => `<span><i class="${box ? 'box' : ''}" style="background:${color}"></i>${name}</span>`).join('');
+}
+
+// Line chart (one y-axis) + optional category strips under it, with a crosshair tooltip.
+function lineChart(host, { dates, series, log = false, h = 230, strips = [], tip, yfmt, xticks }) {
+  const W = 500, L = 44, Rr = 62, T = 10, PH = h, SH = 18, SG = 8;
+  const H = T + PH + strips.length * (SH + SG) + 30;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': series.map(s => s.name).join(', ') });
+  const n = dates.length, x = i => L + (W - L - Rr) * i / (n - 1);
+  const all = series.flatMap(s => s.values).filter(v => v != null);
+  let lo = Math.min(...all), hi = Math.max(...all);
+  const tf = log ? Math.log10 : v => v;
+  if (!log) { const pad = (hi - lo) * 0.08; lo -= pad; hi += pad; }
+  const y = v => T + PH - PH * (tf(v) - tf(lo)) / (tf(hi) - tf(lo));
+  // grid
+  const ticks = log ? [0.5, 1, 2, 3, 4, 5, 6, 8].filter(v => v >= lo * 0.98 && v <= hi * 1.02)
+    : (() => { const st = (hi - lo) / 4, m = 10 ** Math.floor(Math.log10(st)), s = [1, 2, 2.5, 5, 10].map(k => k * m).find(k => k >= st); const o = []; for (let v = Math.ceil(lo / s) * s; v <= hi; v += s) o.push(+v.toFixed(6)); return o; })();
+  for (const v of ticks) {
+    el('line', { x1: L, x2: W - Rr, y1: y(v), y2: y(v), stroke: C('--line'), 'stroke-width': 1 }, svg);
+    txt(svg, L - 6, y(v) + 4, yfmt(v), { anchor: 'end' });
+  }
+  // x labels
+  for (const i of xticks(dates)) txt(svg, x(i), T + PH + strips.length * (SH + SG) + 22, xticks.label(dates[i]), { anchor: i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle' });
+  // lines
+  for (const s of series) {
+    let d = ''; s.values.forEach((v, i) => { if (v != null) d += `${d ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; });
+    el('path', { d, fill: 'none', stroke: s.color, 'stroke-width': s.width ?? 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+  }
+  // direct labels at the right end, pushed apart so they never overlap
+  const ends = series.map(s => ({ s, v: s.values[n - 1], y: y(s.values[n - 1]) })).sort((a, b) => a.y - b.y);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 16) ends[k].y = ends[k - 1].y + 16;
+  for (const e of ends) {
+    el('circle', { cx: x(n - 1), cy: y(e.v), r: 4, fill: e.s.color, stroke: C('--card'), 'stroke-width': 2 }, svg);
+    txt(svg, x(n - 1) + 8, e.y + 5, e.s.endLabel(e.v), { fill: C('--fg'), size: 14, weight: 700 });
+  }
+  // strips
+  strips.forEach((st, k) => {
+    const sy = T + PH + SG + k * (SH + SG);
+    txt(svg, L - 6, sy + 13, st.label, { anchor: 'end', size: 12 });
+    let start = 0;
+    for (let i = 1; i <= n; i++) {
+      if (i === n || st.values[i] !== st.values[start]) {
+        const x0 = start === 0 ? L : (x(start - 1) + x(start)) / 2, x1 = i === n ? W - Rr : (x(i - 1) + x(i)) / 2;
+        el('rect', { x: x0, y: sy, width: Math.max(0.8, x1 - x0), height: SH, fill: st.color(st.values[start]) }, svg);
+        start = i;
+      }
+    }
+  });
+  // hover
+  const cross = el('line', { y1: T, y2: T + PH + strips.length * (SH + SG), stroke: C('--muted'), 'stroke-width': 1, opacity: 0 }, svg);
+  const dots = series.map(s => el('circle', { r: 4.5, fill: s.color, stroke: C('--card'), 'stroke-width': 2, opacity: 0 }, svg));
+  const hit = el('rect', { x: L, y: 0, width: W - L - Rr, height: H, fill: 'transparent' }, svg);
+  const box = document.createElement('div'); box.className = 'tip';
+  host.append(svg, box);
+  const show = ev => {
+    const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / (W - L - Rr) * (n - 1))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 0.6);
+    series.forEach((s, k) => { if (s.values[i] == null) return; dots[k].setAttribute('cx', x(i)); dots[k].setAttribute('cy', y(s.values[i])); dots[k].setAttribute('opacity', 1); });
+    box.innerHTML = tip(i); box.style.opacity = 1;
+    const bw = box.offsetWidth, sx = x(i) * r.width / W;
+    box.style.left = `${Math.max(0, Math.min(r.width - bw, sx - bw / 2))}px`; box.style.top = `-8px`; box.style.transform = 'translateY(-100%)';
+  };
+  const hide = () => { cross.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('opacity', 0)); box.style.opacity = 0; };
+  hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', hide);
+}
+const tipRow = (k, v, color) => `<div class="r"><span>${color ? `<span class="dot" style="background:${color}"></span>` : ''}${k}</span><span>${v}</span></div>`;
+
+// ---------- the year ----------
+{
+  const Y = R.strategies.year, cy = R.chartYear;
+  const k = [['Buy and hold', 'Gold itself'], ['Trend only', 'Trend only'], ['Trend + meter', 'Trend + meter']];
+  $('yearKpis').innerHTML = k.map(([key, lab]) => `<div class="kpi"><div class="k"><span class="sw" style="background:${C(S[key][1])}"></span>${lab}</div>
+    <div class="v">${pct(Y[key].total)}</div><div class="s">worst dip ${pct(Y[key].maxdd)}</div></div>`).join('');
+  legend('yearLegend', [...k.map(([key]) => [S[key][0], C(S[key][1])]),
+    ...Object.keys(BIAS).map(b => [BIAS[b][0], C(BIAS[b][1]), 1]), ['Fed tightening', C('--tight'), 1], ['Fed easing', C('--ease'), 1], ['On hold', C('--gray'), 1]]);
+  const series = k.map(([key]) => ({ name: S[key][0], color: C(S[key][1]), values: cy[key], endLabel: v => `$${Math.round(v)}` }));
+  const xt = d => { const o = [0]; d.forEach((x, i) => { if (i && x.slice(5, 7) !== d[i - 1].slice(5, 7) && ['03', '06', '09'].includes(x.slice(5, 7))) o.push(i); }); o.push(d.length - 1); return o; };
+  xt.label = mlab;
+  lineChart($('yearChart'), {
+    dates: cy.d, series, h: 230, yfmt: v => `$${v}`, xticks: xt,
+    strips: [
+      { label: 'Bots', values: cy.bias, color: b => C(BIAS[b][1]) },
+      { label: 'Fed', values: cy.regime, color: r => C(REG[REG[r]][1]) },
+    ],
+    tip: i => `<b>${dlab(cy.d[i])}</b>` + k.map(([key]) => tipRow(S[key][0], `$${cy[key][i].toFixed(0)}`, C(S[key][1]))).join('')
+      + tipRow('Meter', cy.meter[i].toFixed(0)) + tipRow('Bot read', BIAS[cy.bias[i]][0]) + tipRow('Fed', REG[REG[cy.regime[i]]][0]),
+  });
+  const al = { war_threats: 'war', war_acts: 'war', oil: 'oil', vix: 'VIX', hawkish: '2y', realyield: 'real yld', usd: 'dollar', liquidity: 'credit', tug: 'tug', recession: 'Sahm', divergence: 'diverg.' };
+  const FED = { tightening: 'tightening', neutral: 'on hold', easing: 'easing' };
+  $('months').innerHTML = head(['Month', 'Gold', 'Meter', 'Bot read']) + R.monthly.map(m =>
+    row([`<span style="white-space:nowrap">${mlab(m.m)}</span>`, pct(m.gold), m.meter, `<span style="white-space:nowrap"><span class="dot" style="background:${C(BIAS[m.bias][1])}"></span>${BIAS[m.bias][0]}</span>`], 'main')
+    + `<tr class="sub"><td colspan="4">Fed ${FED[m.regime]} · alerts: ${[...new Set(m.alerts.map(a => al[a] ?? a))].join(', ') || 'none'}</td></tr>`).join('');
+}
+
+// ---------- 19 years ----------
+{
+  const ca = R.chartAll, keys = ['Buy and hold', 'Trend only', 'Trend + meter'];
+  legend('allLegend', keys.map(key => [S[key][0], C(S[key][1])]));
+  const xt = d => { const o = [0], n = d.length; d.forEach((x, i) => { if (i > n * 0.1 && i < n * 0.9 && x.slice(0, 4) !== d[i - 1].slice(0, 4) && +x.slice(0, 4) % 4 === 0) o.push(i); }); o.push(n - 1); return o; };
+  xt.label = d => d.slice(0, 4);
+  lineChart($('allChart'), {
+    dates: ca.d, log: true, h: 230, yfmt: v => `$${Math.round(v * 100)}`, xticks: xt,
+    series: keys.map(key => ({ name: S[key][0], color: C(S[key][1]), values: ca[key], endLabel: v => `$${Math.round(v * 100)}` })),
+    tip: i => `<b>${dlab(ca.d[i])}</b>` + keys.map(key => tipRow(S[key][0], `$${Math.round(ca[key][i] * 100)}`, C(S[key][1]))).join(''),
+  });
+  const A = R.strategies.all, Y = R.strategies.year;
+  const names = { 'Buy and hold': 'Buy and hold gold', 'Trend only': 'Trend only, long + short', 'Trend + meter': 'Trend + meter (bot rules)',
+    'Trend long-only': 'Trend, longs only', 'Long-only + meter': 'Longs only + meter', 'Meter only (long)': 'Meter only, longs' };
+  $('strats').innerHTML = head(['Strategy', 'Per yr', 'Worst', 'Sharpe', 'Year']) + Object.keys(names).map(k =>
+    row([`${names[k]}<span class="s2">in market ${A[k].exposure}% of days</span>`, pct(A[k].cagr), pct(A[k].maxdd), A[k].sharpe.toFixed(2), pct(Y[k].total)], k === 'Trend + meter' ? 'hl' : '')).join('');
+  const P = R.placebo.all, PY = R.placebo.year;
+  $('placeboNote').innerHTML = `<b>Luck check.</b> The same trend system was run ${R.placebos} times with the meter's daily reads shuffled into random order (same mix of bullish, bearish and caution days, wrong timing). The real meter beat <b>${P.beatShare}%</b> of those on Sharpe and ${P.ddBeatShare}% on worst dip over 19 years. In the single year it beat ${PY.beatShare}%, which one year is too short to prove. Sharpe = return per unit of risk; above 0.5 is decent for one asset.`;
+  const yrs = Object.keys(R.byYear);
+  $('byYear').innerHTML = head(['Year', 'Gold', 'Trend', '+ meter', 'Dip']) + yrs.map(y => {
+    const b = R.byYear[y]; return row([y, pct(b['Buy and hold'].ret), pct(b['Trend only'].ret), pct(b['Trend + meter'].ret), pct(b['Trend + meter'].dd)]);
+  }).join('');
+}
+
+// ---------- readings ----------
+function groupTable(id, g, gy, labels, colorOf) {
+  $(id).innerHTML = head(['Reading', 'Days', '20 days', 'Up', 'Year']) + labels.map(([key, lab]) => {
+    const a = pick(g.rows, key), b = pick(gy.rows, key);
+    return row([`<span style="white-space:nowrap"><span class="dot" style="background:${colorOf(key)}"></span>${lab}</span>`, a.days ? `${a.share}%` : '–', a.days ? pct(a.mean) : '–', a.days ? `${a.up}%` : '–', b.days ? pct(b.mean) : '–']);
+  }).join('') + row(['Any day', '100%', pct(g.baseline), `${g.baselineUp}%`, pct(gy.baseline)], 'hl');
+}
+groupTable('biasT', R.bias.all, R.bias.year, Object.keys(BIAS).map(b => [b, BIAS[b][0]]), b => C(BIAS[b][1]));
+groupTable('regimeT', R.regime.all, R.regime.year, [['easing', 'Easing'], ['neutral', 'On hold'], ['tightening', 'Tightening']], r => C(REG[r][1]));
+const ZC = { 'Risk-on': '#4FC3F7', 'Calm': '#5B8CFF', 'Watchful': '#FFB020', 'Elevated': '#FF8A3D', 'Safe-haven ON': '#FF5C6C' };
+groupTable('zoneT', R.zones.all, R.zones.year, Object.keys(ZC).map(z => [z, z.replace('Safe-haven ON', 'Haven ON')]), z => ZC[z]);
+{
+  const I = R.ic.all;
+  $('icNote').innerHTML = `Higher zones did lean up (Calm ${pct(pick(R.zones.all.rows, 'Calm').mean)}, Watchful ${pct(pick(R.zones.all.rows, 'Watchful').mean)}, Elevated ${pct(pick(R.zones.all.rows, 'Elevated').mean)}), but the very top zone was rare and came <b>after</b> the big move. Of the four forces, the rate and dollar headwind carried most of the signal (a high headwind came before weaker gold, link ${f2(I['Rate and dollar headwind'].ic)}); the fear bid on its own did not predict gold (link ${f2(I['Fear (before gates)'].ic)}).`;
+}
+
+// ---------- alerts ----------
+{
+  // A verdict needs both: higher/lower more often than usual AND a clearly different average move.
+  const A = R.alerts.all, verdict = r => {
+    if (r.starts < 5) return ['too few cases', '--gray'];
+    if (r.up20 >= 60 && r.edge20 >= 0.5) return ['gold up after', '--good'];
+    if (r.up20 <= 45 && r.edge20 <= -0.5) return ['gold weak after', '--bad'];
+    return ['no edge', '--gray'];
+  };
+  const rows = A.rows.filter(r => r.starts > 0).sort((a, b) => (b.up20 ?? 0) - (a.up20 ?? 0));
+  $('alertT').innerHTML = head(['Alert', 'Times', 'Next 20d', 'Higher']) + rows.map(r => {
+    const [w, c] = verdict(r); return row([`${r.label}<span class="s2"><span class="word" style="background:${C(c)}">${w}</span></span>`, r.starts, pct(r.fwd20), `${r.up20}%`]);
+  }).join('') + row(['Any day', '', pct(A.base20), `${R.bias.all.baselineUp}%`], 'hl');
+  const cs = R.alerts.year.rows.find(r => r.key === 'liquidity');
+  $('alertNote').innerHTML = `The divergence alert (meter 60+ while gold trends down) never fired in 19 years, because the meter's flow inputs fall with gold. In the year, the credit-stress alert of ${dlab(cs.last)} was followed by gold ${pct(cs.fwd20)} over 20 days, which is exactly the dash-for-cash case the liquidity gate was built for.`;
+}
+
+// ---------- gates ----------
+{
+  const G = R.ablation, lab = { full: 'Both gates<span class="s2">as live</span>', noFed: 'No Fed gate', noLiq: 'No credit gate', none: 'No gates' };
+  $('gateT').innerHTML = head(['Model', 'Link', 'Sharpe', 'Worst dip']) + Object.keys(lab).map(k =>
+    row([lab[k], f2(G[k].all.ic), G[k].all.sharpe.toFixed(2), pct(G[k].all.maxdd)], k === 'full' ? 'hl' : '')).join('');
+  const cc = R.creditCheck;
+  $('gateNote').innerHTML = `Both gates helped over 19 years: the Fed gate mostly by making the meter track gold better, the credit gate mostly by cutting the worst falls (2008, March 2026). Be aware both were designed after those events were known. The credit gate here uses Moody's Baa spread as a stand-in, because FRED keeps the junk-bond spread for 3 years only; where both exist the meter readings match closely (correlation ${cc.meterCorr.toFixed(2)}, same bot read ${cc.sameBias}% of days).`;
+}
+
+// ---------- method ----------
+$('how').innerHTML = [
+  'Rebuilt the meter for every trading day since 2007 with the live code: same inputs, windows, gates and trade read.',
+  'Each day used only data that was published by then: daily markets a day late, war index 5 days late, CPI about 45 days late.',
+  'Gold price: the 4pm New York close implied by the SPDR Gold Shares fund (price divided by gold per share).',
+  'A reading dated a given day trades at that day\'s close and earns the move to the next close, so nothing sees the future.',
+  'Trend = price above its 50-day average and the 50-day above the 200-day (down = the reverse). Trend + meter applies the bot rules: bullish allows longs only, bearish shorts only, caution halves size.',
+  `Costs: ${(R.cost * 1e4).toFixed(0)} basis points (0.03%) every time the position changes.`,
+].map(s => `<li>${s}</li>`).join('');
+$('limits').innerHTML = [
+  'The daily trend system stands in for DollarDesk. The real EA trades 4-hour breakouts and adds to winners, so its numbers will differ; the test shows whether the filter helps a trend follower, not what the EA will make.',
+  'One year is a small sample: about a dozen big swings. The 19-year results carry more weight.',
+  'Both gates were designed after seeing 2008, 2020 and March 2026, so their help here is partly hindsight. Future gains will likely be smaller.',
+  'Inflation and jobs data are today\'s revised figures, not what was first printed. The effect is small but not zero.',
+  'Shorting costs and overnight financing are not included.',
+].map(s => `<li>${s}</li>`).join('');
+$('foot').innerHTML = `Built ${R.generated} · code in backtest/ · re-run: node backtest/fetch.mjs, node backtest/build.mjs, python3 backtest/analyze.py<br><a href="./card.html">Phone dashboard</a> · <a href="./">Full dashboard</a> · Not investment advice.`;
+</script>
+</body>
+</html>

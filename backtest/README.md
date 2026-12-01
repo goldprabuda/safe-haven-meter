@@ -1,0 +1,21 @@
+# Backtest
+
+Rebuilds the meter for every trading day since 2007 with the live engine, then tests what its readings,
+trade reads and alerts said about gold afterwards. Results: `docs/backtest.html` (Pages: `/backtest.html`).
+
+```
+npm ci
+node backtest/fetch.mjs        # long history into backtest/.cache/ (git-ignored), about 2 minutes
+node backtest/build.mjs        # daily meter, 5 variants (live, no Fed gate, no credit gate, no gates, real junk spread)
+python3 backtest/analyze.py    # stats -> backtest/results.json and docs/backtest.html (needs pandas, numpy)
+```
+
+- No look-ahead: each day uses only data published by then (the factors' `lagDays`), gold's trend uses closes up
+  to the day before, and a reading trades at that day's close.
+- Gold price: SPDR Gold Shares close divided by gold per share (4pm New York). The SPDR file, the ICE spread
+  and the daily rows built from them stay in `.cache/`; only aggregates are committed.
+- The credit gate uses Moody's Baa spread (`BAA10Y`) as a stand-in before late 2023, because FRED keeps the
+  ICE junk-bond spread for 3 years only. The `hy` variant checks the two against each other.
+- If the ECB API refuses Node (HTTP 503 on some networks), download the CSV with curl to `backtest/.cache/ecb.csv`;
+  `fetch.mjs` uses it. `--refresh` re-downloads everything.
+- Edit `backtest/report.html` (the template), not `docs/backtest.html`.

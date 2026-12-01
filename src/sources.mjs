@@ -65,7 +65,9 @@ async function fredFetchOnce(id, { start = addDays(iso(Date.now()), -365 * 6) } 
     const j = await http(url, { as: 'json', retries: 3, backoffMs: 3000 });
     return clean(j.observations.map(o => ({ d: o.date, v: o.value === '.' || o.value === '' ? NaN : Number(o.value) })));
   }
-  const csv = await http(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${start}`, { retries: 3, backoffMs: 3000 });
+  // The keyless CSV route can answer Node's default user agent with HTTP 503, so name the client.
+  const csv = await http(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${start}`,
+    { retries: 3, backoffMs: 3000, headers: { 'User-Agent': 'safe-haven-meter (github.com/goldprabuda/safe-haven-meter)' } });
   return clean(csv.trim().split('\n').slice(1).map(line => {
     const [d, v] = line.split(',');
     // FRED marks holidays with '.' or leaves the value blank; Number('') is 0, so both must become NaN
@@ -140,6 +142,9 @@ export async function ecbDxy(years = 6) {
   const start = addDays(iso(Date.now()), -365 * years);
   const csv = await http(`https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=${start}&format=csvdata`,
     { timeoutMs: 60000, retries: 2 });
+  return parseEcbDxy(csv);
+}
+export function parseEcbDxy(csv) {
   const lines = csv.trim().split('\n');
   const head = lines[0].split(',');
   const iCur = head.indexOf('CURRENCY'), iT = head.indexOf('TIME_PERIOD'), iV = head.indexOf('OBS_VALUE');

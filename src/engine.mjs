@@ -9,7 +9,7 @@ function loadSource(src) {
   const key = JSON.stringify(src);
   if (!cache.has(key)) {
     let p;
-    if (src.type === 'fred') p = fred(src.id);
+    if (src.type === 'fred') p = fred(src.id, src.years ? { start: addDays(iso(Date.now()), -365 * src.years) } : undefined);
     else if (src.type === 'gpr') p = withCache(`gpr-${src.column}`, () => gpr(src.column));
     else if (src.type === 'gld') p = withCache('gld', gldHoldings);
     else if (src.type === 'ecbdxy') p = withCache('ecb-dxy', ecbDxy);

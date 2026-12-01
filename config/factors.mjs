@@ -7,7 +7,8 @@
 // input, so the meter can't just echo the price back.
 //
 //   dir        +1 if a higher reading means MORE of what the gauge measures
-//   window     trailing observations used for the ranking
+//   window     trailing observations used for the ranking (a FRED source may set `years` of history to
+//              download when the window needs more than the default 6, e.g. 120 monthly CPI prints)
 //   lagDays    days after the observation date that the value is actually published
 //              (used only when back-filling history, so the past isn't scored with
 //              data nobody had yet)
@@ -65,10 +66,10 @@ export const FACTORS = [
     source: { type: 'fred', id: 'T10YIE' }, transform: { kind: 'chg', n: 20 },
     ...DAILY, weight: 0.40, dir: +1, unit: 'pp' },
   { id: 'cpi', gauge: 'inflation', label: 'CPI inflation, year on year',
-    source: { type: 'fred', id: 'CPIAUCSL' }, transform: { kind: 'yoy', n: 12 },
+    source: { type: 'fred', id: 'CPIAUCSL', years: 12 }, transform: { kind: 'yoy', n: 12 },
     window: 120, lagDays: 45, maxAgeDays: 80, weight: 0.30, dir: +1, unit: '%' },
   { id: 'core_cpi', gauge: 'inflation', label: 'Core CPI, year on year',
-    source: { type: 'fred', id: 'CPILFESL' }, transform: { kind: 'yoy', n: 12 },
+    source: { type: 'fred', id: 'CPILFESL', years: 12 }, transform: { kind: 'yoy', n: 12 },
     window: 120, lagDays: 45, maxAgeDays: 80, weight: 0.30, dir: +1, unit: '%' },
 
   // ---- Rate & dollar headwind ----------------------------------------------
