@@ -88,19 +88,21 @@ function run(variant) {
     const tr = trend(gold.slice(0, gi));                      // closes up to D-1
     const regimeForRead = fedOff ? 'neutral' : r.regime;
     const read = tradeRead(r.meter, r.gauges, tr, ALERTS.tugOfWar, r.gate, regimeForRead);
+    const readFD = tradeRead(r.meter, r.gauges, tr, ALERTS.tugOfWar, r.gate, regimeForRead, { divergenceOn: 'fear' });  // correction 3
     const alerts = priceAlerts(d);
     if ((r.factors.gpr_threat?.z ?? -9) >= ALERTS.warZ) alerts.push('war_threats');
     if ((r.factors.gpr_acts?.z ?? -9) >= ALERTS.warZ) alerts.push('war_acts');
     if ((r.factors.vix?.value ?? 0) >= ALERTS.vixLevel && !r.factors.vix.stale) alerts.push('vix');
     if (read.flags.includes('liquidity_stress')) alerts.push('liquidity');
     if (read.flags.includes('tug_of_war')) alerts.push('tug');
-    if (read.flags.includes('divergence')) alerts.push('divergence');
+    if (readFD.flags.includes('divergence')) alerts.push('divergence');   // the live alert uses the fear-based definition
     rows.push({
       d, gold: gold[gi].v, meter: round(r.meter, 2), cov: round(r.coverage, 2),
       fear: round(r.gauges.fear.score, 1), fearRaw: round(r.gauges.fear.raw ?? r.gauges.fear.score, 1),
       inflation: round(r.gauges.inflation.score, 1), headwind: round(r.gauges.headwind.score, 1), flows: round(r.gauges.flows.score, 1),
       regime: r.regime, credit: round(r.gate.score, 1), stressed: r.gate.stressed ? 1 : 0,
       trend: tr?.state ?? 'unknown', bias: read.bias, flags: read.flags.join(' '), alerts: alerts.join(' '),
+      biasFD: readFD.bias, divFD: readFD.flags.includes('divergence') ? 1 : 0,
     });
   }
   return rows;

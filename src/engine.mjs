@@ -160,14 +160,17 @@ export function trend(series) {
   return { price: px, asOf: series[i].d, sma50: s50, sma200: s200, ret20: r20, state, points: series.length };
 }
 
-export function tradeRead(meter, gauges, goldTrend, tugLevel = 65, gate = {}, regime = 'neutral') {
+// opts.divergenceOn: 'meter' (live) flags divergence when the meter is 60+ while gold trends down,
+// which the 2008-2026 backtest showed never happens; 'fear' uses the fear gauge (before gates) instead.
+export function tradeRead(meter, gauges, goldTrend, tugLevel = 65, gate = {}, regime = 'neutral', opts = {}) {
   const t = goldTrend?.state ?? 'unknown';
   const fear = gauges.fear.raw ?? gauges.fear.score ?? 50, head = gauges.headwind.score ?? 50;
   const flags = [];
   if (regime === 'tightening') flags.push('fed_tightening');
   if (gate.stressed) flags.push('liquidity_stress');
   if (fear >= tugLevel && head >= tugLevel) flags.push('tug_of_war');
-  if (meter >= 60 && t === 'down') flags.push('divergence');
+  const diverging = t === 'down' && (opts.divergenceOn === 'fear' ? fear >= tugLevel : meter >= 60);
+  if (diverging) flags.push('divergence');
 
   let bias, text;
   if (flags.includes('liquidity_stress')) {
@@ -183,7 +186,7 @@ export function tradeRead(meter, gauges, goldTrend, tugLevel = 65, gate = {}, re
   } else if (meter >= 60 && t === 'up') {
     bias = 'bullish';
     text = 'Tailwind aligned: safe-haven demand is high and gold is trending up. Dips toward the 50-day average are the higher-quality entries.';
-  } else if (meter >= 60 && t === 'down') {
+  } else if (diverging) {
     bias = 'caution';
     text = 'Divergence: fear is high but gold is not responding, usually because rates or the dollar dominate. Wait for price to reclaim its 50-day average.';
   } else if (meter <= 40 && t === 'down') {
@@ -197,6 +200,15 @@ export function tradeRead(meter, gauges, goldTrend, tugLevel = 65, gate = {}, re
     text = 'No strong macro edge. Let price structure lead.';
   }
   return { bias, text, flags };
+}
+
+// What the bots may do for a given read. The live policy (EA_POLICY) has one lot factor; the
+// shadow rules can size longs by Fed regime, so they publish separate long and short sizes.
+export function botPolicy(bias, regime, { table, longSizeByRegime } = {}) {
+  const p = table[bias] ?? table.neutral;
+  const rl = longSizeByRegime?.[regime] ?? 1;
+  return { allowLong: p.allowLong, allowShort: p.allowShort, pyramid: p.pyramid,
+    lotLong: p.allowLong ? round(p.lotFactor * rl, 2) : 0, lotShort: p.allowShort ? round(p.lotFactor, 2) : 0 };
 }
 
 export function silverTilt(gold, silver, meter) {

@@ -140,6 +140,13 @@ details { margin-top: 10px } summary { cursor: pointer; font: 700 15px/1.3 var(-
     <p class="note" id="gateNote"></p>
   </section>
 
+  <section class="card" aria-labelledby="h-split">
+    <h2 id="h-split">Corrections, tested fairly</h2>
+    <p class="muted" style="margin-top:0" id="splitIntro"></p>
+    <div class="tw"><table id="splitT"></table></div>
+    <p class="note" id="splitNote"></p>
+  </section>
+
   <section class="card" aria-labelledby="h-how">
     <h2 id="h-how">How it was tested</h2>
     <ol class="steps" id="how"></ol>
@@ -153,6 +160,7 @@ details { margin-top: 10px } summary { cursor: pointer; font: 700 15px/1.3 var(-
 const R = __RESULTS__;
 const $ = id => document.getElementById(id);
 const C = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const C_ = C;
 const f1 = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
 const f2 = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
 const pct = v => v == null ? '–' : `${f1(v)}%`;
@@ -339,7 +347,7 @@ groupTable('zoneT', R.zones.all, R.zones.year, Object.keys(ZC).map(z => [z, z.re
     const [w, c] = verdict(r); return row([`${r.label}<span class="s2"><span class="word" style="background:${C(c)}">${w}</span></span>`, r.starts, pct(r.fwd20), `${r.up20}%`]);
   }).join('') + row(['Any day', '', pct(A.base20), `${R.bias.all.baselineUp}%`], 'hl');
   const cs = R.alerts.year.rows.find(r => r.key === 'liquidity');
-  $('alertNote').innerHTML = `The divergence alert (meter 60+ while gold trends down) never fired in 19 years, because the meter's flow inputs fall with gold. In the year, the credit-stress alert of ${dlab(cs.last)} was followed by gold ${pct(cs.fwd20)} over 20 days, which is exactly the dash-for-cash case the liquidity gate was built for.`;
+  $('alertNote').innerHTML = `Divergence now means fear 65+ while gold trends down. The first version (meter 60+ while gold trends down) never fired in 19 years, because the meter's flow inputs fall with gold. In the year, the credit-stress alert of ${dlab(cs.last)} was followed by gold ${pct(cs.fwd20)} over 20 days, which is exactly the dash-for-cash case the liquidity gate was built for.`;
 }
 
 // ---------- gates ----------
@@ -349,6 +357,17 @@ groupTable('zoneT', R.zones.all, R.zones.year, Object.keys(ZC).map(z => [z, z.re
     row([lab[k], f2(G[k].all.ic), G[k].all.sharpe.toFixed(2), pct(G[k].all.maxdd)], k === 'full' ? 'hl' : '')).join('');
   const cc = R.creditCheck;
   $('gateNote').innerHTML = `Both gates helped over 19 years: the Fed gate mostly by making the meter track gold better, the credit gate mostly by cutting the worst falls (2008, March 2026). Be aware both were designed after those events were known. The credit gate here uses Moody's Baa spread as a stand-in, because FRED keeps the junk-bond spread for 3 years only; where both exist the meter readings match closely (correlation ${cc.meterCorr.toFixed(2)}, same bot read ${cc.sameBias}% of days).`;
+}
+
+// ---------- split test ----------
+if (R.split) {
+  const X = R.split, C = X.candidates, rl = X.rule;
+  $('splitIntro').innerHTML = `Each suggested change was judged on ${X.design.start.slice(0, 4)}–${X.design.end.slice(0, 4)} only, with a pass mark fixed in advance (Sharpe up at least ${rl.designSharpe}, worst dip no more than ${-rl.designDd} point deeper). Whatever passed would then be checked once on ${X.test.start.slice(0, 4)}–${X.test.end.slice(0, 4)}. Sharpe change against the current rules:`;
+  $('splitT').innerHTML = head(['Change', '2008–19', '2020–26', '']) + Object.values(C).map(c => row([c.label, f2(c.designDeltaSharpe), f2(c.testDeltaSharpe),
+    `<span class="word" style="background:${C_(c.passedDesign ? '--good' : '--gray')}">${c.passedDesign ? 'passed' : 'failed'}</span>`])).join('')
+    + row(['Current rules (Sharpe)', X.current.design.sharpe.toFixed(2), X.current.test.sharpe.toFixed(2), ''], 'hl');
+  const T = X.trial, D = X.divergenceAlert;
+  $('splitNote').innerHTML = `<b>None passed, so the bots keep their rules.</b> Every change helped in 2020–2026 but hurt in 2008–2019; for example, shorting on a bearish read paid in the 2013–2015 gold bear market. Together, as "trial rules", they scored ${T.test.sharpe.toFixed(2)} against ${X.current.test.sharpe.toFixed(2)} since 2020 but ${T.design.sharpe.toFixed(2)} against ${X.current.design.sharpe.toFixed(2)} before. They now run as a shadow signal beside the live one (logged daily from 2 Dec 2026) to see which world we are in.<br><br><b>What did hold in both halves:</b> the new divergence alert (fear 65+ while gold trends down). Gold was higher 20 days later in ${D.design.up20}% of ${D.design.starts} cases in 2008–2019 and ${D.test.up20}% of ${D.test.starts} in 2020–2026. It is now live as an alert; it doesn't change what the bots do.`;
 }
 
 // ---------- method ----------

@@ -6,10 +6,13 @@ import { transform } from './lib.mjs';
 
 const last = s => (s?.length ? s[s.length - 1].v : null);
 
-export function evaluate({ live, data, display, read, prevState, calendar = { upcoming: [] } }) {
+// history: backtest/results.json (optional). Adds what gold did after the same alert since 2008.
+// shadowRead: the trial read; the divergence alert uses its fear-based definition, because the
+// meter-based one never fired in 19 years.
+export function evaluate({ live, data, display, read, shadowRead, prevState, calendar = { upcoming: [] }, history = null }) {
   const A = ALERTS;
   const hits = [];
-  const add = (key, title, body, level = 'info') => hits.push({ key, title, body, level });
+  const add = (key, title, body, level = 'info') => hits.push({ key, title, body: body + pastLine(history, key), level });
 
   // 1) Meter zone change (with hysteresis)
   const zone = zoneOf(live.meter, prevState.zone, A.zoneHysteresis);
@@ -22,7 +25,7 @@ export function evaluate({ live, data, display, read, prevState, calendar = { up
   // 1b) Fed regime change (tightening / easing / on hold)
   if (prevState.fedRegime && live.regime !== prevState.fedRegime) {
     const R = REGIME_TEXT[live.regime];
-    add(`regime:${live.regime}`, `Fed regime now: ${R.label}`, R.text, live.regime === 'tightening' ? 'high' : 'info');
+    add(`regime:${live.regime}`, `Fed regime now: ${R.label}`, R.text + regimeLine(history, live.regime), live.regime === 'tightening' ? 'high' : 'info');
   }
 
   // 2) War escalation
@@ -101,9 +104,23 @@ export function evaluate({ live, data, display, read, prevState, calendar = { up
 
   // 6) Structural flags from the trade read
   if (read.flags.includes('tug_of_war')) add('tug', 'Tug-of-war: fear vs Fed', read.text, 'high');
-  if (read.flags.includes('divergence')) add('divergence', 'Divergence: fear high, gold weak', read.text);
+  if ((shadowRead ?? read).flags.includes('divergence')) add('divergence', 'Divergence: fear high, gold falling',
+    'War and market fear are high but gold is trending down, usually because rates or the dollar dominate. This has often been a dip-buying window; wait for price to stop falling.');
 
   return { zone, hits, unknown };
+}
+
+// "Since 2008: gold was higher 20 trading days later in 67% of 25 cases (average +1.9%)."
+export function pastLine(history, key) {
+  const r = history?.alerts?.all?.rows?.find(x => x.key === key);
+  if (!r || !r.starts || r.up20 == null) return '';
+  const avg = `${r.fwd20 > 0 ? '+' : ''}${r.fwd20.toFixed(1)}%`;
+  return `\nSince 2008: gold was higher 20 trading days later in ${r.up20}% of ${r.starts} cases (average ${avg}; any day: ${history.bias.all.baselineUp}%).`;
+}
+function regimeLine(history, regime) {
+  const r = history?.regime?.all?.rows?.find(x => x.group === regime);
+  if (!r?.days) return '';
+  return `\nSince 2008 in this regime: gold averaged ${r.mean > 0 ? '+' : ''}${r.mean.toFixed(1)}% over the next 20 trading days, higher ${r.up}% of the time.`;
 }
 
 // Conditions (war spike, credit stress, tug-of-war ...) alert once when they START and once

@@ -1,8 +1,8 @@
 // Entry point. Runs on a GitHub Actions schedule (or locally: `node src/run.mjs --no-alerts`).
 // Fetches every factor, scores them, writes docs/data/*.json for the dashboard and sends alerts.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { GAUGES, FACTORS, DISPLAY, ALERTS, GATES, EA_POLICY } from '../config/factors.mjs';
-import { loadFactors, loadDisplay, scoreAt, zoneOf, trend, tradeRead, silverTilt, backfill, REGIME_TEXT } from './engine.mjs';
+import { GAUGES, FACTORS, DISPLAY, ALERTS, GATES, EA_POLICY, SHADOW } from '../config/factors.mjs';
+import { loadFactors, loadDisplay, scoreAt, zoneOf, trend, tradeRead, botPolicy, silverTilt, backfill, REGIME_TEXT } from './engine.mjs';
 import { evaluate, applyTransitions, deliver } from './alerts.mjs';
 import { spot, yahoo, gprEvents } from './sources.mjs';
 import { upcomingEvents } from './calendar.mjs';
@@ -54,10 +54,14 @@ if (live.meter === null) { console.error('No factor data at all; aborting withou
 const goldTrend = trend(prices.XAU_F);
 const silverTrend = trend(prices.XAG_F);
 const read = tradeRead(live.meter, live.gauges, goldTrend, ALERTS.tugOfWar, live.gate, live.regime);
+// Trial rules, published beside the live ones; bots don't use them (config SHADOW).
+const shadowRead = tradeRead(live.meter, live.gauges, goldTrend, ALERTS.tugOfWar, live.gate, live.regime, { divergenceOn: SHADOW.divergenceOn });
+const shadowPol = botPolicy(shadowRead.bias, live.regime, SHADOW);
+const backtest = await readJson('backtest/results.json', null);
 const tilt = silverTilt(prices.XAU_F, prices.XAG_F, live.meter);
 
 // ---- 3. Alerts ----
-const { zone, hits, unknown } = evaluate({ live, data, display, read, prevState: state, calendar });
+const { zone, hits, unknown } = evaluate({ live, data, display, read, shadowRead, prevState: state, calendar, history: backtest });
 let sentLog = state.log ?? [];
 let alertsFired = false;
 let sent = state.sent ?? {};
@@ -90,6 +94,7 @@ if (args.has('--summary') || args.has('--test')) {
     `Brent $${fmt(lv('brent'), 2)} | DXY ${fmt(lv('dxy'), 1)} | 2y ${fmt(lv('y2'), 2)}% | 10y real ${fmt(lv('real10'), 2)}%`,
     nextEvent ? `Next: ${nextEvent.name}, ${new Date(nextEvent.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false })} IST` : null,
     `Bots: longs ${pol.allowLong ? 'ok' : 'blocked'}, shorts ${pol.allowShort ? 'ok' : 'blocked'}, adds ${pol.pyramid ? 'ok' : 'blocked'}, lots x${pol.lotFactor}`,
+    `Trial rules (not traded): ${shadowRead.bias}, longs x${shadowPol.lotLong}, shorts x${shadowPol.lotShort}`,
   ].filter(Boolean).join('\n');
   const title = args.has('--test') ? 'TEST - gold meter is working' : 'Gold meter now';
   const res = NO_ALERTS ? [] : await deliver([{ key: 'summary', title, body, level: 'info' }],
@@ -145,6 +150,7 @@ const latest = {
   goldSpark: (prices.XAU_F ?? []).slice(-120).map(p => p.v),
   events,
   calendar: { upcoming: calendar.upcoming.slice(0, 8), refreshSoon: calendar.refreshSoon },
+  shadow: { label: SHADOW.label, since: SHADOW.since, bias: shadowRead.bias, text: shadowRead.text, flags: shadowRead.flags, ...shadowPol },
   alerts: sentLog.slice(0, 15),
   pending: hits.map(h => h.key),
 };
@@ -161,6 +167,9 @@ const signal = {
   inflation: latest.gauges.inflation.score, flows: latest.gauges.flows.score,
   goldTrend: goldTrend?.state ?? 'unknown', silverRatio: round(tilt?.ratio, 2),
   ...policy,
+  // trial rules (not used by the EA; distinct key names so its key search can't pick them up)
+  shadowBias: shadowRead.bias, shadowLong: shadowPol.allowLong, shadowShort: shadowPol.allowShort,
+  shadowLotLong: shadowPol.lotLong, shadowLotShort: shadowPol.lotShort, shadowPyramid: shadowPol.pyramid, shadowSince: SHADOW.since,
   nextEvent: nextEvent ? nextEvent.name : '',
   nextEventAt: nextEvent ? nextEvent.at : '',
   nextEventHours: nextEvent ? nextEvent.hoursAway : null,
@@ -170,7 +179,7 @@ const signal = {
 // Only rewrite outputs when a reading actually moved, or as a heartbeat, so the repo
 // doesn't grow by a commit every 30 minutes for nothing. Alerts sent always save state.
 const fingerprint = JSON.stringify([
-  Math.round(latest.meter * 2) / 2, zone.key, live.regime, read.bias, read.flags,
+  Math.round(latest.meter * 2) / 2, zone.key, live.regime, read.bias, read.flags, shadowRead.bias,
   ...Object.values(latest.gauges).map(g => Math.round(g.score ?? -1)),
   history.at(-1)?.d, latest.factors.map(f => f.asOf),
   (active ?? []).slice().sort(),         // a condition starting or clearing must always be saved
@@ -185,6 +194,18 @@ if (heartbeatMin && state.fingerprint === fingerprint && minsSince < heartbeatMi
 await writeFile('docs/data/latest.json', JSON.stringify(latest, null, 1));
 await writeFile('docs/data/signal.json', JSON.stringify(signal, null, 1));
 await writeFile('docs/data/history.json', JSON.stringify(history));
+// Shadow log: one row per day (last reading of the day wins), so live and trial rules can be
+// compared on new data. Append-only apart from today's row.
+{
+  const logRows = await readJson('docs/data/shadow-log.json', []);
+  const d = latest.generatedAt.slice(0, 10);
+  const row = { d, gold: round(spotNow.XAU?.price ?? goldTrend?.price, 2), goldTrend: goldTrend?.state ?? 'unknown', meter: latest.meter, regime: live.regime,
+    live: { bias: read.bias, long: policy.allowLong, short: policy.allowShort, lot: policy.lotFactor },
+    trial: { bias: shadowRead.bias, long: shadowPol.allowLong, short: shadowPol.allowShort, lotLong: shadowPol.lotLong, lotShort: shadowPol.lotShort } };
+  const i = logRows.findIndex(r => r.d === d);
+  if (i >= 0) logRows[i] = row; else logRows.push(row);
+  await writeFile('docs/data/shadow-log.json', JSON.stringify(logRows));
+}
 await writeFile('data/prices.json', JSON.stringify(prices));
 await writeFile('data/state.json', JSON.stringify({ zone: zone.key, zoneLabel: zone.label, fedRegime: live.regime, fingerprint, sent, active: active ?? hits.filter(h => !h.key.includes(':')).map(h => h.key), log: sentLog, updatedAt: latest.generatedAt }, null, 1));
 

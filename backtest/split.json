@@ -1,0 +1,190 @@
+{
+ "rule": {
+  "designSharpe": 0.02,
+  "designDd": -1.0,
+  "testSharpe": 0.0,
+  "testDd": -2.0
+ },
+ "design": {
+  "start": "2008-01-02",
+  "end": "2019-12-31"
+ },
+ "test": {
+  "start": "2020-01-02",
+  "end": "2026-11-30"
+ },
+ "candidates": {
+  "C1a": {
+   "label": "Bearish: no shorts",
+   "design": {
+    "sharpe": -0.026,
+    "maxdd": -39.4,
+    "cagr": -0.84,
+    "total": -9.6
+   },
+   "test": {
+    "sharpe": 0.651,
+    "maxdd": -27.7,
+    "cagr": 8.16,
+    "total": 71.7
+   },
+   "designDeltaSharpe": -0.127,
+   "designDeltaDd": -9.7,
+   "testDeltaSharpe": 0.029,
+   "testDeltaDd": 6.0,
+   "passedDesign": false
+  },
+  "C1b": {
+   "label": "Bearish: shorts at half size",
+   "design": {
+    "sharpe": 0.045,
+    "maxdd": -33.9,
+    "cagr": -0.12,
+    "total": -1.4
+   },
+   "test": {
+    "sharpe": 0.647,
+    "maxdd": -30.6,
+    "cagr": 8.22,
+    "total": 72.3
+   },
+   "designDeltaSharpe": -0.056,
+   "designDeltaDd": -4.2,
+   "testDeltaSharpe": 0.025,
+   "testDeltaDd": 3.1,
+   "passedDesign": false
+  },
+  "C2": {
+   "label": "Fed tightening: longs at half size",
+   "design": {
+    "sharpe": 0.034,
+    "maxdd": -27.5,
+    "cagr": -0.2,
+    "total": -2.3
+   },
+   "test": {
+    "sharpe": 0.651,
+    "maxdd": -32.0,
+    "cagr": 8.4,
+    "total": 74.3
+   },
+   "designDeltaSharpe": -0.067,
+   "designDeltaDd": 2.2,
+   "testDeltaSharpe": 0.029,
+   "testDeltaDd": 1.7,
+   "passedDesign": false
+  },
+  "C3": {
+   "label": "Divergence from the fear gauge",
+   "design": {
+    "sharpe": 0.108,
+    "maxdd": -29.3,
+    "cagr": 0.58,
+    "total": 7.2
+   },
+   "test": {
+    "sharpe": 0.622,
+    "maxdd": -33.7,
+    "cagr": 8.17,
+    "total": 71.8
+   },
+   "designDeltaSharpe": 0.007,
+   "designDeltaDd": 0.4,
+   "testDeltaSharpe": 0.0,
+   "testDeltaDd": 0.0,
+   "passedDesign": false
+  }
+ },
+ "current": {
+  "design": {
+   "sharpe": 0.101,
+   "maxdd": -29.7,
+   "cagr": 0.49,
+   "total": 6.0
+  },
+  "test": {
+   "sharpe": 0.622,
+   "maxdd": -33.7,
+   "cagr": 8.17,
+   "total": 71.8
+  }
+ },
+ "adopted": [],
+ "combined": {
+  "design": {
+   "sharpe": 0.101,
+   "maxdd": -29.7,
+   "cagr": 0.49,
+   "total": 6.0
+  },
+  "test": {
+   "sharpe": 0.622,
+   "maxdd": -33.7,
+   "cagr": 8.17,
+   "total": 71.8
+  },
+  "confirmed": false,
+  "spec": {},
+  "testDeltaSharpe": 0.0,
+  "testDeltaDd": 0.0
+ },
+ "divergenceAlert": {
+  "design": {
+   "starts": 14,
+   "fwd20": 1.82,
+   "up20": 64,
+   "base20": 0.49
+  },
+  "test": {
+   "starts": 8,
+   "fwd20": 2.67,
+   "up20": 71,
+   "base20": 1.17
+  },
+  "all": {
+   "starts": 22,
+   "fwd20": 2.1,
+   "up20": 67,
+   "base20": 0.73
+  }
+ },
+ "trial": {
+  "spec": {
+   "table": {
+    "bearish": {
+     "long": 0,
+     "short": 1,
+     "lot": 0.5
+    }
+   },
+   "longSize": {
+    "tightening": 0.5
+   },
+   "fearDivergence": true
+  },
+  "design": {
+   "sharpe": -0.031,
+   "maxdd": -31.0,
+   "cagr": -0.71,
+   "total": -8.2
+  },
+  "test": {
+   "sharpe": 0.679,
+   "maxdd": -28.8,
+   "cagr": 8.45,
+   "total": 74.8
+  },
+  "all": {
+   "sharpe": 0.285,
+   "maxdd": -33.4,
+   "cagr": 2.54,
+   "total": 60.5
+  },
+  "currentAll": {
+   "sharpe": 0.31,
+   "maxdd": -36.1,
+   "cagr": 3.23,
+   "total": 82.2
+  }
+ }
+}

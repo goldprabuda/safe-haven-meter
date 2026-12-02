@@ -108,6 +108,7 @@ async function signalText() {
     `Bot signal: ${String(s.bias ?? '-').toUpperCase()} (meter ${num(s.meter)}, Fed ${s.regime ?? '-'})`,
     `New longs: ${yn(s.allowLong)} | New shorts: ${yn(s.allowShort)} | Pyramid adds: ${yn(s.pyramid)} | Lot size x${s.lotFactor ?? '-'}`,
     s.flags ? `Flags: ${String(s.flags).replace(/_/g, ' ')}` : '',
+    s.shadowBias ? `Trial rules (not traded): ${String(s.shadowBias).toUpperCase()} | longs ${Number(s.shadowLong) === 1 ? 'x' + s.shadowLotLong : 'NO'} | shorts ${Number(s.shadowShort) === 1 ? 'x' + s.shadowLotShort : 'NO'}` : '',
     `Updated ${when(s.generatedAt)}`,
   ].filter(Boolean).join('\n');
 }

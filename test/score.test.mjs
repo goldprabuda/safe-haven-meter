@@ -2,9 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { transform, rankAt, combine } from '../src/lib.mjs';
-import { zoneOf, tradeRead, scoreAt, fedRegime } from '../src/engine.mjs';
-import { FACTORS } from '../config/factors.mjs';
-import { applyTransitions, evaluate } from '../src/alerts.mjs';
+import { zoneOf, tradeRead, scoreAt, fedRegime, botPolicy } from '../src/engine.mjs';
+import { FACTORS, EA_POLICY, SHADOW } from '../config/factors.mjs';
+import { applyTransitions, evaluate, pastLine } from '../src/alerts.mjs';
 import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
 const S = pairs => pairs.map(([d, v]) => ({ d, v }));
@@ -183,4 +183,25 @@ test('a condition whose input failed to load is kept, not reported as cleared', 
   const r = applyTransitions([], { sent: {}, active: ['liquidity', 'tug'] }, Date.now(), ['liquidity']);
   assert.deepEqual(r.due.map(a => a.key), ['clear:tug']);
   assert.deepEqual(r.active, ['liquidity']);
+});
+
+test('trial rules: fear-based divergence, half-size bearish shorts, half-size longs while tightening', () => {
+  const g = (fear, head = 40) => ({ fear: { score: fear, raw: fear }, headwind: { score: head } });
+  const down = { state: 'down' };
+  // live definition needs meter 60+ while gold falls; the trial one only needs fear 65+
+  assert.equal(tradeRead(45, g(70), down, 65, {}, 'neutral').flags.includes('divergence'), false);
+  const fd = tradeRead(45, g(70), down, 65, {}, 'neutral', { divergenceOn: 'fear' });
+  assert.ok(fd.flags.includes('divergence')); assert.equal(fd.bias, 'caution');
+  assert.deepEqual(botPolicy('bearish', 'neutral', SHADOW), { allowLong: 0, allowShort: 1, pyramid: 1, lotLong: 0, lotShort: 0.5 });
+  assert.equal(botPolicy('neutral', 'tightening', SHADOW).lotLong, 0.5);
+  assert.equal(botPolicy('neutral', 'easing', SHADOW).lotLong, 1);
+  // the live table itself is untouched
+  assert.deepEqual(EA_POLICY.bearish, { allowLong: 1 - 1, allowShort: 1, lotFactor: 1.0, pyramid: 1 });
+});
+
+test('alerts carry what gold did after the same alert since 2008', () => {
+  const history = { bias: { all: { baselineUp: 55 } }, alerts: { all: { rows: [{ key: 'vix', starts: 25, up20: 67, fwd20: 1.88 }] } } };
+  assert.match(pastLine(history, 'vix'), /higher 20 trading days later in 67% of 25 cases \(average \+1\.9%; any day: 55%\)/);
+  assert.equal(pastLine(history, 'oil'), '');
+  assert.equal(pastLine(null, 'vix'), '');
 });

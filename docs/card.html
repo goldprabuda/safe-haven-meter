@@ -100,6 +100,9 @@ h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em;
 
 /* bots */
 .bots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.trial { grid-column: 1 / -1; margin-top: 6px; padding: 12px; border: 1px dashed var(--line); border-radius: 14px; display: grid; gap: 10px }
+.trial .tt { font: 700 14px/1.3 var(--mono); color: var(--muted) }
+.trial .tn { font: 500 15px/1.45 var(--display); color: var(--muted) }
 .bot { background: var(--card2); border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px }
 .bot .k { font: 700 15px/1.2 var(--display); color: var(--muted) }
 .bot .v { font: 900 20px/1 var(--display); letter-spacing: .04em }
@@ -325,6 +328,16 @@ function render(L, S, H) {
   const botRows = [['New longs', ...yes(S.allowLong)], ['New shorts', ...yes(S.allowShort)], ['Pyramid adds', ...yes(S.pyramid)],
     ['Lot size', `×${S.lotFactor}`, +S.lotFactor < 1 ? '--warn' : '--good']];
   $('bots').replaceChildren(...botRows.map(([k, v, c]) => el('div', { class: 'bot' }, [el('span', { class: 'k', text: k }), el('span', { class: 'v', style: `color:var(${c})`, text: v })])));
+  // trial rules: shown beside the live ones, not used by the bots
+  if (S.shadowBias) {
+    const size = (ok, lot) => +ok === 1 ? [`×${lot}`, +lot < 1 ? '--warn' : '--good'] : ['NO', '--bad'];
+    const trialRows = [['Trial longs', ...size(S.shadowLong, S.shadowLotLong)], ['Trial shorts', ...size(S.shadowShort, S.shadowLotShort)]];
+    $('bots').append(el('div', { class: 'trial' }, [
+      el('div', { class: 'tt', text: `Trial rules since ${S.shadowSince}: not traded, logged daily` }),
+      el('div', { class: 'bots' }, trialRows.map(([k, v, c]) => el('div', { class: 'bot' }, [el('span', { class: 'k', text: k }), el('span', { class: 'v', style: `color:var(${c})`, text: v })]))),
+      el('div', { class: 'tn', text: 'Half-size longs while the Fed tightens, half-size shorts on a bearish read. They beat the live rules in 2020–2026 but not in 2008–2019, so they are on trial until March.' }),
+    ]));
+  }
 
   // factors
   const groups = [['fear', 'Fear bid'], ['gate', 'Gates'], ['inflation', 'Inflation'], ['headwind', 'Rates & dollar'], ['flows', 'Flows']];

@@ -287,6 +287,12 @@ for m, g in yr_m.groupby(yr_m.index.to_period('M')):
 json.dump(res, open(os.path.join(HERE, 'results.json'), 'w'), indent=1)
 print(json.dumps({k: res[k] for k in ('evalStart', 'evalEnd', 'yearStart', 'yearEnd', 'tradingDays', 'yearDays')}, indent=0))
 
+# split test of the corrections (backtest/split.py), shown on the report
+sp = os.path.join(HERE, 'split.json')
+if os.path.exists(sp):
+    res['split'] = json.load(open(sp))
+    json.dump(res, open(os.path.join(HERE, 'results.json'), 'w'), indent=1)
+
 # ---------- report page ----------
 tpl = open(os.path.join(HERE, 'report.html'), encoding='utf-8').read()
 page = tpl.replace('__RESULTS__', json.dumps(res, separators=(',', ':')))

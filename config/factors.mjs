@@ -146,6 +146,18 @@ export const EA_POLICY = {
   neutral: { allowLong: 1, allowShort: 1, lotFactor: 1.0, pyramid: 1 },
 };
 
+// Trial ("shadow") rules, published next to the live policy so they can be judged on new data.
+// The bots keep using EA_POLICY. In the split test (backtest/split.py) each change below helped
+// in 2020-2026 but hurt in 2008-2019, so none passed; the daily shadow log will show which of
+// the two worlds we are in now. Review in early March 2027 (about 3 months of new data).
+export const SHADOW = {
+  since: '2026-12-02',
+  label: 'Trial rules',
+  divergenceOn: 'fear',                       // fear 65+ while gold trends down -> caution
+  table: { ...EA_POLICY, bearish: { allowLong: 0, allowShort: 1, lotFactor: 0.5, pyramid: 1 } },  // shorts at half size
+  longSizeByRegime: { tightening: 0.5 },      // longs at half size while the Fed tightens
+};
+
 // Alert thresholds. Cooldown stops the same alert repeating every run.
 export const ALERTS = {
   flapHours: 12,               // alerts fire when a condition starts and when it clears; the same

@@ -7,6 +7,7 @@ trade reads and alerts said about gold afterwards. Results: `docs/backtest.html`
 npm ci
 node backtest/fetch.mjs        # long history into backtest/.cache/ (git-ignored), about 2 minutes
 node backtest/build.mjs        # daily meter, 5 variants (live, no Fed gate, no credit gate, no gates, real junk spread)
+python3 backtest/split.py      # split test of rule changes: judged on 2008-2019, checked on 2020-2026
 python3 backtest/analyze.py    # stats -> backtest/results.json and docs/backtest.html (needs pandas, numpy)
 ```
 
@@ -19,3 +20,7 @@ python3 backtest/analyze.py    # stats -> backtest/results.json and docs/backtes
 - If the ECB API refuses Node (HTTP 503 on some networks), download the CSV with curl to `backtest/.cache/ecb.csv`;
   `fetch.mjs` uses it. `--refresh` re-downloads everything.
 - Edit `backtest/report.html` (the template), not `docs/backtest.html`.
+- Trial ("shadow") rules live in `config/factors.mjs` (`SHADOW`). The live run publishes them next to the
+  bot policy (`shadow*` keys in `signal.json`, which the EA ignores) and logs both daily in
+  `docs/data/shadow-log.json`. Review in early March 2027.
+- Alerts quote their own history from `backtest/results.json`, so re-running the backtest updates them.
