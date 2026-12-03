@@ -243,3 +243,9 @@ test('news headlines: recent gold-move news first, opinion last, source suffix r
   assert.deepEqual(h.map(x => x.source), ['Kitco', 'Blog']);        // Reuters item is too old, copper isn't gold
   assert.equal(h[0].title, 'Gold surges above $3,750 as jobless claims fall');
 });
+
+test('why gold is moving: says so when the market data could not be fetched', () => {
+  const d = ['dxy', 'y10', 'vix', 'oil', 'spx'].map(key => ({ key, label: key, kind: 'pct', chg: null, note: 'n/a' }));
+  const x = explainMove({ gold: { d: '2026-12-03', prev: 3680, now: 3768, chg: 2.4 }, silver: { d: '2026-12-03', chg: 4.5 }, drivers: d });
+  assert.match(x.summary, /couldn't be fetched this run; moving with it: silver \+4\.5%/);
+});

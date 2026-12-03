@@ -62,7 +62,8 @@ const backtest = await readJson('backtest/results.json', null);
 // Why is gold moving? This session's gold move vs its usual drivers (+ headlines on bigger moves).
 let move = null;
 try {
-  const m = await sessionMoves(prices, log);
+  const prevMove = (await readJson('docs/data/latest.json', null))?.move ?? null;
+  const m = await sessionMoves(prices, log, prevMove);
   let headlines = [];
   if (m && Math.abs(m.gold.chg) >= 1) { try { headlines = await goldHeadlines(); } catch (e) { log(`headlines unavailable: ${e.message}`); } }
   move = explainMove(m, { regime: live.regime, calendar, factors: live.factors, goldTrend, headlines });

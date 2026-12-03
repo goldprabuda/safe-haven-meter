@@ -176,8 +176,8 @@ export async function spot(symbol) {
 
 // ---------- Yahoo Finance daily history (unofficial, may rate-limit) ----------
 // Used only to bootstrap price history once; the repo then keeps its own history.
-export async function yahoo(symbol, range = '2y') {
-  const j = await http(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`, { as: 'json', retries: 1 });
+export async function yahoo(symbol, range = '2y', host = 'query1') {
+  const j = await http(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`, { as: 'json', retries: 1 });
   const r = j.chart.result[0];
   return clean(r.timestamp.map((t, i) => ({ d: iso(t * 1000), v: r.indicators.quote[0].close[i] })));
 }

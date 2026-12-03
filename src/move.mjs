@@ -24,16 +24,23 @@ function change(series, kind) {
 }
 
 // Market moves for the latest session. gold/silver come from the stored COMEX closes.
-export async function sessionMoves(prices, log = () => {}) {
+// prevMove: the last saved explanation; when Yahoo throttles a run, a driver keeps the value
+// it had earlier in the same session (marked stale) instead of going blank.
+export async function sessionMoves(prices, log = () => {}, prevMove = null) {
   const gold = change(prices.XAU_F, 'pct');
   if (!gold) return null;
   const silver = change(prices.XAG_F, 'pct');
   const drivers = [];
   for (const dr of DRIVERS) {
-    try {
-      const c = change(await yahoo(dr.sym, '5d'), dr.kind);
-      drivers.push({ key: dr.key, label: dr.label, kind: dr.kind, ...(c && c.d === gold.d ? c : { chg: null, note: 'not open yet' }) });
-    } catch (e) { log(`move driver ${dr.sym} unavailable: ${e.message}`); drivers.push({ key: dr.key, label: dr.label, kind: dr.kind, chg: null, note: 'n/a' }); }
+    let series = null;
+    for (const host of ['query1', 'query2']) {
+      try { series = await yahoo(dr.sym, '5d', host); break; } catch (e) { log(`move driver ${dr.sym} (${host}) unavailable: ${e.message}`); }
+    }
+    const c = series ? change(series, dr.kind) : null;
+    if (c && c.d === gold.d) { drivers.push({ key: dr.key, label: dr.label, kind: dr.kind, ...c }); continue; }
+    const old = prevMove?.session === gold.d ? prevMove.drivers?.find(x => x.key === dr.key && x.chg != null) : null;
+    if (!series && old) drivers.push({ ...old, stale: true });
+    else drivers.push({ key: dr.key, label: dr.label, kind: dr.kind, chg: null, note: series ? 'not open yet' : 'n/a' });
   }
   return { gold, silver: silver && silver.d === gold.d ? silver : null, drivers };
 }
@@ -99,7 +106,9 @@ export function explainMove(m, { regime, calendar = {}, factors = {}, goldTrend 
   const lc = xs => xs.map(t => t.charAt(0).toLowerCase() + t.slice(1)).join(', ');
   const amt = `${Math.abs(g).toFixed(1)}%`;
   let summary;
+  const noData = !m.drivers.some(d => d.chg != null);
   if (Math.abs(g) < T.quietPct) summary = `Quiet session: gold ${fmtChg(g, 'pct')}.`;
+  else if (noData) summary = `Gold ${word} ${amt}. Dollar, yield and fear data couldn't be fetched this run${withIt.length ? `; moving with it: ${lc(withIt)}` : ''}. The next run will fill them in.`;
   else if (withIt.length) summary = `Gold ${word} ${amt}, moving with: ${lc(withIt)}.${against.length ? ` Against it: ${lc(against)}.` : ''}`;
   else summary = `Gold ${word} ${amt}, but the dollar, yields and fear gauges don't explain it${against.length ? ` (${lc(against)})` : ''}: likely news, positioning or short covering.`;
   // short form for /meter and the summary message

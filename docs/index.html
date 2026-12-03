@@ -562,8 +562,8 @@ function movePanel(L) {
     ...(MV.headlines ?? []).map(h => el('a', { class: 'movenews', href: h.url, target: '_blank', rel: 'noopener', text: `${h.title} (${h.source})` })));
   const rows = [...MV.drivers, ...(MV.silver ? [{ label: 'Silver', kind: 'pct', chg: MV.silver.chg, effect: null }] : [])];
   $('moveTbl').replaceChildren(...rows.map(d => el('div', { class: 'moverow' }, [el('span', { text: d.label }),
-    el('span', { class: 'mono moveval ' + cls(d.effect), text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) })])),
-    el('div', { class: 'sub', style: 'margin-top:6px', text: 'Brass = helps gold today, indigo = weighs on it, plain = too small to matter.' }));
+    el('span', { class: 'mono moveval ' + cls(d.effect), text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) + (d.stale ? '*' : '') })])),
+    el('div', { class: 'sub', style: 'margin-top:6px', text: 'Brass = helps gold today, indigo = weighs on it, plain = too small to matter.' + (MV.drivers.some(d => d.stale) ? ' * = from an earlier run this session.' : '') }));
 }
 
 // Live bot rules (what the EA uses) and, below them, the trial rules that are only logged.

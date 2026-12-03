@@ -337,8 +337,8 @@ function render(L, S, H) {
       el('p', { class: 'mvsum', text: MV.summary }),
       MV.notes.length ? el('ul', { class: 'mvnotes' }, MV.notes.map(n => el('li', { text: n }))) : null,
       el('div', { class: 'mvtbl' }, rows.map(d => el('div', { class: 'mvrow' }, [el('span', { text: d.label }),
-        el('span', { class: 'mvv', style: `color:var(${col(d.effect)})`, text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) })]))),
-      el('div', { class: 'mvkey', text: 'Green = helps gold today, red = weighs on it, grey = too small to matter.' }),
+        el('span', { class: 'mvv', style: `color:var(${col(d.effect)})`, text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) + (d.stale ? '*' : '') })]))),
+      el('div', { class: 'mvkey', text: 'Green = helps gold today, red = weighs on it, grey = too small to matter.' + (MV.drivers.some(d => d.stale) ? ' * = from an earlier run this session.' : '') }),
       ...(MV.headlines ?? []).map(h => el('a', { class: 'mvnews', href: h.url, target: '_blank', rel: 'noopener', text: `${h.title} (${h.source})` })));
   }
   $('numbers').replaceChildren(...nums.map(([k, v, t, c]) => el('div', { class: 'stat', style: `--c:var(${c})` }, [el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), t ? el('div', { class: 't', text: t }) : null])));
