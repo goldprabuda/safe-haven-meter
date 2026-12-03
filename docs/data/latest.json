@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T19:24:04.264Z",
+ "generatedAt": "2026-12-03T19:38:47.117Z",
  "meter": 36.8,
  "coverage": 1,
  "zone": {
@@ -2293,38 +2293,38 @@
   ]
  },
  "silver": {
-  "ratio": 81.11825348973701,
-  "chg20": 2.3653603874350893,
+  "ratio": 81.1610656100077,
+  "chg20": 2.408172507705771,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3758.469971,
-   "at": "2026-12-03T19:23:43Z",
+   "price": 3755.120117,
+   "at": "2026-12-03T19:38:13Z",
    "trend": {
-    "price": 3786.60009765625,
+    "price": 3781.699951171875,
     "asOf": "2026-12-03",
-    "sma50": 3980.2259912109375,
-    "sma200": 4382.907998046875,
-    "ret20": -7.9470013940379225,
+    "sma50": 3980.12798828125,
+    "sma200": 4382.883497314453,
+    "ret20": -8.066124925929863,
     "state": "down",
     "points": 529
    }
   },
   "silver": {
-   "price": 46.440498,
-   "at": "2026-12-03T19:23:42Z",
+   "price": 46.424,
+   "at": "2026-12-03T19:38:13Z",
    "trend": {
-    "price": 46.68000030517578,
+    "price": 46.595001220703125,
     "asOf": "2026-12-03",
-    "sma50": 52.43911994934082,
-    "sma200": 65.91393480300903,
-    "ret20": -10.63121249425235,
+    "sma50": 52.437419967651365,
+    "sma200": 65.91350980758666,
+    "ret20": -10.793943108407422,
     "state": "down",
     "points": 529
    }
   },
-  "goldInr10g": 112270,
+  "goldInr10g": 112170,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2514,7 +2514,7 @@
   3665.800048828125,
   3627.699951171875,
   3679.5,
-  3786.60009765625
+  3781.699951171875
  ],
  "events": [],
  "calendar": {
@@ -2526,7 +2526,7 @@
     "time": "08:30",
     "id": "jobs-2026-12-04",
     "at": "2026-12-04T13:30:00.000Z",
-    "hoursAway": 18.1
+    "hoursAway": 17.9
    },
    {
     "kind": "fomc",
@@ -2535,7 +2535,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 143.6
+    "hoursAway": 143.4
    },
    {
     "kind": "cpi",
@@ -2544,7 +2544,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 162.1
+    "hoursAway": 161.9
    },
    {
     "kind": "gdp",
@@ -2554,7 +2554,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 474.1
+    "hoursAway": 473.9
    },
    {
     "kind": "pce",
@@ -2564,7 +2564,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 474.1
+    "hoursAway": 473.9
    },
    {
     "kind": "jobs",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 858.1
+    "hoursAway": 857.9
    },
    {
     "kind": "cpi",
@@ -2582,7 +2582,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 978.1
+    "hoursAway": 977.9
    }
   ],
   "refreshSoon": false
@@ -2592,15 +2592,15 @@
   "gold": {
    "d": "2026-12-03",
    "prev": 3679.5,
-   "now": 3786.60009765625,
-   "chg": 2.91,
+   "now": 3781.699951171875,
+   "chg": 2.78,
    "kind": "pct"
   },
   "silver": {
    "d": "2026-12-03",
    "prev": 44.23699951171875,
-   "now": 46.68000030517578,
-   "chg": 5.52
+   "now": 46.595001220703125,
+   "chg": 5.33
   },
   "drivers": [
    {
@@ -2609,8 +2609,8 @@
     "kind": "pct",
     "d": "2026-12-03",
     "prev": 104.83999633789062,
-    "now": 104.98400115966797,
-    "chg": 0.14,
+    "now": 105.00299835205078,
+    "chg": 0.16,
     "effect": null
    },
    {
@@ -2619,8 +2619,8 @@
     "kind": "bp",
     "d": "2026-12-03",
     "prev": 5.076000213623047,
-    "now": 5.067999839782715,
-    "chg": -0.8,
+    "now": 5.072000026702881,
+    "chg": -0.4,
     "effect": null
    },
    {
@@ -2629,8 +2629,8 @@
     "kind": "pts",
     "d": "2026-12-03",
     "prev": 18.3799991607666,
-    "now": 18.790000915527344,
-    "chg": 0.4,
+    "now": 18.700000762939453,
+    "chg": 0.3,
     "effect": null
    },
    {
@@ -2639,8 +2639,8 @@
     "kind": "pct",
     "d": "2026-12-03",
     "prev": 95.33000183105469,
-    "now": 90.33000183105469,
-    "chg": -5.24,
+    "now": 90.30999755859375,
+    "chg": -5.27,
     "effect": "down"
    },
    {
@@ -2649,8 +2649,8 @@
     "kind": "pct",
     "d": "2026-12-03",
     "prev": 7401.259765625,
-    "now": 7400,
-    "chg": -0.02,
+    "now": 7395.39013671875,
+    "chg": -0.08,
     "effect": null
    }
   ],
@@ -2658,18 +2658,18 @@
   "tier": 1,
   "dir": "up",
   "withIt": [
-   "Silver +5.5%: broad metals buying (flows, short covering)"
+   "Silver +5.3%: broad metals buying (flows, short covering)"
   ],
   "against": [
-   "Oil drop (−5.2%)"
+   "Oil drop (−5.3%)"
   ],
   "notes": [
    "Positioning before the US jobs report (in 18 h)",
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
-  "summary": "Gold up 2.9%, moving with: silver +5.5%: broad metals buying (flows, short covering). Against it: oil drop (−5.2%).",
-  "short": "Gold +2.9% this session, with silver +5.5%",
+  "summary": "Gold up 2.8%, moving with: silver +5.3%: broad metals buying (flows, short covering). Against it: oil drop (−5.3%).",
+  "short": "Gold +2.8% this session, with silver +5.3%",
   "headlines": [
    {
     "title": "Gold News: Gold Rally Defies Strong Dollar as Bitcoin Tumbles on Security Fears",
@@ -2678,10 +2678,10 @@
     "at": "2026-12-03T18:46:29.000Z"
    },
    {
-    "title": "Gold prices surged as Bitcoin hit a two-year low.",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNalZtWU81ZlBIZkdZQVA2a2xTTnhZYzYyNEVRcDBvYVY3YXZTOGJ4Mm9jTThWQ2FXRG8tODlVMEs4d3RCUGhpMVpLZkVRU0J5LWdfckxQcGNOWUh0eUJobDZ3WFg1bGhaanRqdmgwUkJtemVhMzdYbGFpdTNFVGtkd2xR?oc=5",
-    "source": "Vietnam.vn",
-    "at": "2026-12-03T17:23:19.000Z"
+    "title": "The Drop In Gold Prices Provides A Good Window To Take Advantage Of AEM's Leverage",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcHh6SjE4bGprT3Z3OEtMYUczM3dZNERrSHpKR3RSSWRBOXVGMnN0U2R6N0kwckhMN252VnhRazB5TlY5bEt0Qk5HM0pFU2N6T3FGZnNEb25ubXd6WGREX2Y0X2FIUG1Sa1hYRmRROXdqVEF5bGNvaUs3dWF6MXZxTnNUbE4tZmpmaHI0Y250RTlqb1ZkRnh0bV8wdHkwajRCNVdMVjdzSUR1c3kwdGR4akdKMU1PTmxmWHhLeTZMdw?oc=5",
+    "source": "Seeking Alpha",
+    "at": "2026-12-03T16:23:31.000Z"
    }
   ]
  },
@@ -2871,7 +2871,136 @@
    "Gold ETF (GLD): outflows (rank 29/100 for the 20-day change). After this level since 2008: gold +2.5% over the next 3 months, higher 62% of the time (any time: +2.2%, 60%).",
    "Central banks reported net buying of 38 t in Oct 2026 (58 of about 71 countries so far); last 12 months +321 t (rank 55/100 against the last 10 years). Buyers: China +25.8, Poland +17.1, Georgia +3.0, Czechia +2.5, Turkey +1.8. Sellers: Russia −9.3, Kosovo −4.9."
   ],
-  "short": "Positioning: speculators neutral (39), ETF outflows, central banks +38 t in Oct (12m +321 t)"
+  "short": "Positioning: speculators neutral (39), ETF outflows, central banks +38 t in Oct (12m +321 t)",
+  "comex": {
+   "week": "2026-11-24",
+   "prevWeek": "2026-11-17",
+   "oi": 373563,
+   "oiChg": -8.4,
+   "goldChg": -7.8,
+   "reading": {
+    "key": "liquidation",
+    "label": "Longs selling out",
+    "text": "gold fell while open interest fell: holders closing positions",
+    "past": {
+     "key": "liquidation",
+     "label": "Longs selling out",
+     "n": 156,
+     "fwd20": 1.16,
+     "up20": 58,
+     "fwd60": 3.2,
+     "up60": 65
+    },
+    "pastText": "After weeks like this since 2008: gold +1.2% over the next month, higher 58% of the time (any week: +0.7%, 55%)."
+   },
+   "groups": [
+    {
+     "key": "mm",
+     "label": "Hedge funds (managed money)",
+     "note": "bets, mostly trend-following",
+     "net": 101411,
+     "change": -1531,
+     "long": 122882,
+     "short": 21471
+    },
+    {
+     "key": "other",
+     "label": "Other large traders",
+     "note": "investors, family offices, other funds",
+     "net": 55938,
+     "change": -7252,
+     "long": 79825,
+     "short": 23887
+    },
+    {
+     "key": "small",
+     "label": "Small traders",
+     "note": "retail",
+     "net": 23451,
+     "change": -4167,
+     "long": 43019,
+     "short": 19568
+    },
+    {
+     "key": "swap",
+     "label": "Banks / swap dealers",
+     "note": "other side of client and ETF trades",
+     "net": -173679,
+     "change": 15480,
+     "long": 20899,
+     "short": 194578
+    },
+    {
+     "key": "prod",
+     "label": "Miners and refiners",
+     "note": "hedging production",
+     "net": -7121,
+     "change": -2530,
+     "long": 12801,
+     "short": 19922
+    }
+   ],
+   "top4": {
+    "long": 19.3,
+    "short": 34.5
+   },
+   "traders": 247,
+   "oi13": [
+    {
+     "d": "2026-09-01",
+     "oi": 415196
+    },
+    {
+     "d": "2026-09-08",
+     "oi": 411227
+    },
+    {
+     "d": "2026-09-15",
+     "oi": 409899
+    },
+    {
+     "d": "2026-09-22",
+     "oi": 412800
+    },
+    {
+     "d": "2026-09-29",
+     "oi": 406456
+    },
+    {
+     "d": "2026-10-06",
+     "oi": 396109
+    },
+    {
+     "d": "2026-10-13",
+     "oi": 396345
+    },
+    {
+     "d": "2026-10-20",
+     "oi": 402279
+    },
+    {
+     "d": "2026-10-27",
+     "oi": 396810
+    },
+    {
+     "d": "2026-11-03",
+     "oi": 399169
+    },
+    {
+     "d": "2026-11-10",
+     "oi": 404725
+    },
+    {
+     "d": "2026-11-17",
+     "oi": 407834
+    },
+    {
+     "d": "2026-11-24",
+     "oi": 373563
+    }
+   ],
+   "summary": "COMEX week to 2026-11-24: longs selling out (open interest -8.4%, gold -7.8%)"
+  }
  },
  "shadow": {
   "label": "Trial rules",
@@ -2889,6 +3018,13 @@
   "lotShort": 0.5
  },
  "alerts": [
+  {
+   "at": "2026-12-03T19:38:47.109Z",
+   "key": "cot:2026-11-24",
+   "title": "COMEX week to 2026-11-24: longs selling out",
+   "body": "Longs selling out: gold fell while open interest fell: holders closing positions. Open interest -8.4% to 374k contracts; gold -7.8% (2026-11-17 to 2026-11-24).\nAfter weeks like this since 2008: gold +1.2% over the next month, higher 58% of the time (any week: +0.7%, 55%).\nHedge funds (managed money): net +101.4k (week −1.5k)\nOther large traders: net +55.9k (week −7.3k)\nSmall traders: net +23.5k (week −4.2k)\nBanks / swap dealers: net −173.7k (week +15.5k)\nMiners and refiners: net −7.1k (week −2.5k)\nLargest 4 traders hold 19.3% of longs and 34.5% of shorts.\nPositions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.",
+   "level": "info"
+  },
   {
    "at": "2026-12-03T19:24:04.260Z",
    "key": "cb:2026-10",
@@ -2986,19 +3122,13 @@
    "title": "Meter now Calm (42)",
    "body": "Safe-haven meter moved from Watchful to Calm. No strong macro edge. Let price structure lead.",
    "level": "info"
-  },
-  {
-   "at": "2026-11-17T00:28:26.153Z",
-   "key": "hawkish",
-   "title": "2y yield +27bp in 10 sessions",
-   "body": "Markets are pricing a more hawkish Fed. Headwind for gold even if war risk is high.",
-   "level": "info"
   }
  ],
  "pending": [
   "liquidity",
   "event:jobs-2026-12-04",
   "move:2026-12-03:up:1",
+  "cot:2026-11-24",
   "cb:2026-10"
  ]
 }

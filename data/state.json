@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[37,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,3,[\"Gold News: Gold Rally Defies Strong Dollar as Bitcoin Tumbles on Security Fears\",\"Gold prices surged as Bitcoin hit a two-year low.\"],\"neutral\",\"out\",\"2026-10\",58,[\"-\",\"-\",\"-\",\"down\",\"-\"],52,43,96,41,\"2026-12-03\",[\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-01\",\"2026-12-02\",\"2026-10-01\",\"2026-10-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-03\",\"2026-11-24\",\"2026-12-02\",\"2026-10-31\"],[\"event:jobs-2026-12-04\",\"liquidity\"]]",
+ "fingerprint": "[37,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,3,[\"Gold News: Gold Rally Defies Strong Dollar as Bitcoin Tumbles on Security Fears\",\"The Drop In Gold Prices Provides A Good Window To Take Advantage Of AEM's Leverage\"],\"neutral\",\"out\",\"2026-10\",58,\"2026-11-24\",[\"-\",\"-\",\"-\",\"down\",\"-\"],52,43,96,41,\"2026-12-03\",[\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-01\",\"2026-12-02\",\"2026-10-01\",\"2026-10-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-03\",\"2026-11-24\",\"2026-12-02\",\"2026-10-31\"],[\"event:jobs-2026-12-04\",\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -13,13 +13,21 @@
   "clear:tug": "2026-11-30T21:18:04.840Z",
   "event:jobs-2026-12-04": "2026-12-03T14:31:00.310Z",
   "move:2026-12-03:up:1": "2026-12-03T14:31:00.310Z",
-  "cb:2026-10": "2026-12-03T19:24:03.765Z"
+  "cb:2026-10": "2026-12-03T19:24:03.765Z",
+  "cot:2026-11-24": "2026-12-03T19:38:46.578Z"
  },
  "active": [
   "liquidity",
   "event:jobs-2026-12-04"
  ],
  "log": [
+  {
+   "at": "2026-12-03T19:38:47.109Z",
+   "key": "cot:2026-11-24",
+   "title": "COMEX week to 2026-11-24: longs selling out",
+   "body": "Longs selling out: gold fell while open interest fell: holders closing positions. Open interest -8.4% to 374k contracts; gold -7.8% (2026-11-17 to 2026-11-24).\nAfter weeks like this since 2008: gold +1.2% over the next month, higher 58% of the time (any week: +0.7%, 55%).\nHedge funds (managed money): net +101.4k (week −1.5k)\nOther large traders: net +55.9k (week −7.3k)\nSmall traders: net +23.5k (week −4.2k)\nBanks / swap dealers: net −173.7k (week +15.5k)\nMiners and refiners: net −7.1k (week −2.5k)\nLargest 4 traders hold 19.3% of longs and 34.5% of shorts.\nPositions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.",
+   "level": "info"
+  },
   {
    "at": "2026-12-03T19:24:04.260Z",
    "key": "cb:2026-10",
@@ -161,5 +169,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-03T19:24:04.264Z"
+ "updatedAt": "2026-12-03T19:38:47.117Z"
 }
