@@ -191,6 +191,7 @@ const signal = {
 // doesn't grow by a commit every 30 minutes for nothing. Alerts sent always save state.
 const fingerprint = JSON.stringify([
   Math.round(latest.meter * 2) / 2, zone.key, live.regime, read.bias, read.flags, shadowRead.bias, move?.tier ?? 0,
+  Math.round((move?.gold?.chg ?? 0) * 2) / 2, (move?.headlines ?? []).map(h => h.title),   // keep the "why" panel fresh
   ...Object.values(latest.gauges).map(g => Math.round(g.score ?? -1)),
   history.at(-1)?.d, latest.factors.map(f => f.asOf),
   (active ?? []).slice().sort(),         // a condition starting or clearing must always be saved
