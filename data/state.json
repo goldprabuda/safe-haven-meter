@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[35.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,2.5,[\"Gold Rebound Possible, But Patience Is Required\",\"Gold surges above $3,750, silver rallies as U.S. jobless claims fall - Kitco AM Report\"],[\"-\",\"-\",\"up\",\"down\",\"-\"],51,43,96,34,\"2026-12-03\",[\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-02\",\"2026-10-01\",\"2026-10-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-02\",\"2026-11-24\",\"2026-12-02\"],[\"event:jobs-2026-12-04\",\"liquidity\"]]",
+ "fingerprint": "[37,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,3,[\"Gold News: Gold Rally Defies Strong Dollar as Bitcoin Tumbles on Security Fears\",\"Gold prices surged as Bitcoin hit a two-year low.\"],\"neutral\",\"out\",\"2026-10\",58,[\"-\",\"-\",\"-\",\"down\",\"-\"],52,43,96,41,\"2026-12-03\",[\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-01\",\"2026-12-02\",\"2026-10-01\",\"2026-10-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-03\",\"2026-11-24\",\"2026-12-02\",\"2026-10-31\"],[\"event:jobs-2026-12-04\",\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -12,13 +12,21 @@
   "tug": "2026-11-28T20:09:08.488Z",
   "clear:tug": "2026-11-30T21:18:04.840Z",
   "event:jobs-2026-12-04": "2026-12-03T14:31:00.310Z",
-  "move:2026-12-03:up:1": "2026-12-03T14:31:00.310Z"
+  "move:2026-12-03:up:1": "2026-12-03T14:31:00.310Z",
+  "cb:2026-10": "2026-12-03T19:24:03.765Z"
  },
  "active": [
   "liquidity",
   "event:jobs-2026-12-04"
  ],
  "log": [
+  {
+   "at": "2026-12-03T19:24:04.260Z",
+   "key": "cb:2026-10",
+   "title": "Central banks: +38 t of gold in October",
+   "body": "Central banks reported net buying of 38 t in Oct 2026 (58 of about 71 countries so far); last 12 months +321 t (rank 55/100 against the last 10 years). Buyers: China +25.8, Poland +17.1, Georgia +3.0, Czechia +2.5, Turkey +1.8. Sellers: Russia −9.3, Kosovo −4.9.\nReported to the IMF only; the World Gold Council's estimates, which include unreported buying, are larger.",
+   "level": "info"
+  },
   {
    "at": "2026-12-03T14:31:02.858Z",
    "key": "event:jobs-2026-12-04",
@@ -153,5 +161,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-03T14:36:28.030Z"
+ "updatedAt": "2026-12-03T19:24:04.264Z"
 }
