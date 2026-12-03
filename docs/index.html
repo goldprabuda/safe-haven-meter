@@ -145,6 +145,14 @@ td .lab small { color: var(--faint); font: 400 11px var(--mono) }
 .mini .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--faint) }
 .spark { width: 110px; height: 28px; display: block }
 .side { display: grid; gap: 18px }
+.botgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px }
+.bot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px }
+.bot .v { font: 700 16px/1 var(--mono) }
+.bot .v.no { color: var(--crit) } .bot .v.half { color: var(--warn) }
+.trial { margin-top: 12px; padding: 12px; border: 1px dashed var(--faint); border-radius: 8px }
+.trial .tt { font: 600 12px/1.35 var(--mono); color: var(--muted); margin-bottom: 8px }
+.trial .botgrid { margin-top: 0 }
+.trial p { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted) }
 .side ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px }
 .side li { font-size: 13.5px; line-height: 1.4 }
 .side li time { display: block; font: 400 11px var(--mono); color: var(--faint) }
@@ -238,6 +246,12 @@ footer p { margin: 4px 0; max-width: 110ch }
       </table>
     </section>
     <aside class="side">
+      <section class="panel" aria-labelledby="h-bots">
+        <h2 id="h-bots">What bots should do</h2>
+        <div class="sub">DollarDesk reads these from signal.json on every new trade.</div>
+        <div class="botgrid" id="bots"></div>
+        <div class="trial" id="trial" hidden></div>
+      </section>
       <section class="panel" aria-labelledby="h-silver">
         <h2 id="h-silver">Silver tilt</h2>
         <div id="silver" style="margin-top:8px"></div>
@@ -303,7 +317,9 @@ const tint = (v, a) => `color-mix(in oklab, var(--${v}) ${Math.round(a * 100)}%,
 async function load() {
   try {
     const [l, h] = await Promise.all(['data/latest.json', 'data/history.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })));
-    return { latest: l, history: h };
+    // the bots' own file; optional, so the dashboard still loads without it
+    const sig = await fetch('data/signal.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    return { latest: l, history: h, signal: sig };
   } catch (e) {
     if (window.__SEED__) return window.__SEED__;
     throw e;
@@ -518,6 +534,24 @@ function comingUp(L) {
   if (C.refreshSoon) box.append(el('li', { class: 'sub', text: 'The fixed BLS dates (CPI, jobs) end soon: refresh config/events.mjs.' }));
 }
 
+// Live bot rules (what the EA uses) and, below them, the trial rules that are only logged.
+function bots(S) {
+  const box = $('bots'), tr = $('trial');
+  if (!S) { box.replaceChildren(el('div', { class: 'sub', text: 'Bot signal not available.' })); tr.hidden = true; return; }
+  const tile = (k, v, cls = '') => el('div', { class: 'bot' }, [el('span', { text: k }), el('span', { class: 'v ' + cls, text: v })]);
+  const yn = v => (+v === 1 ? ['YES', ''] : ['NO', 'no']);
+  const size = (ok, lot) => (+ok === 1 ? [`×${lot}`, +lot < 1 ? 'half' : ''] : ['NO', 'no']);
+  box.replaceChildren(tile('New longs', ...yn(S.allowLong)), tile('New shorts', ...yn(S.allowShort)),
+    tile('Pyramid adds', ...yn(S.pyramid)), tile('Lot size', `×${S.lotFactor}`, +S.lotFactor < 1 ? 'half' : ''));
+  if (!S.shadowBias) { tr.hidden = true; return; }
+  tr.hidden = false;
+  tr.replaceChildren(
+    el('div', { class: 'tt', text: `Trial rules since ${fmtDate(S.shadowSince)}: not traded, logged daily` }),
+    el('div', { class: 'botgrid' }, [tile('Trial longs', ...size(S.shadowLong, S.shadowLotLong)), tile('Trial shorts', ...size(S.shadowShort, S.shadowLotShort))]),
+    el('p', {}, ['Half-size longs while the Fed tightens, half-size shorts on a bearish read. They beat the live rules in 2020–2026 but not in 2008–2019, so they are on trial until March. ',
+      el('a', { href: './backtest.html', text: 'See the backtest' }), '.']));
+}
+
 function sideNotes(L) {
   const S = L.silver, cs = L.market.cotSilver, st = L.market.silver?.trend;
   $('silver').replaceChildren(
@@ -540,7 +574,7 @@ function sideNotes(L) {
   }
 }
 
-function render({ latest: L, history: H }) {
+function render({ latest: L, history: H, signal: S }) {
   const t = new Date(L.generatedAt);
   const ageH = (Date.now() - t) / 36e5;
   $('updated').replaceChildren('Updated ' + t.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' IST',
@@ -557,7 +591,7 @@ function render({ latest: L, history: H }) {
   $('regimeLine').replaceChildren(R ? el('span', {}, [el('span', { class: 'chip ' + (R.key === 'tightening' ? 'weigh' : R.key === 'easing' ? 'lift' : ''), text: R.label }), ' ', R.text]) : '');
   $('flags').replaceChildren(...L.read.flags.filter(f => F[f] !== null).map(f => el('span', { class: 'chip ' + (F[f]?.[1] || ''), text: F[f]?.[0] || f })),
     L.gate?.score != null ? el('span', { class: 'chip', text: `Credit stress rank ${Math.round(L.gate.score)} (gate at ${L.gate.threshold})` }) : null);
-  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L);
+  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S);
   history(H);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => history(H), 150); });
 }
