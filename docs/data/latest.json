@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-02T08:13:54.666Z",
- "meter": 38.4,
+ "generatedAt": "2026-12-03T10:37:07.725Z",
+ "meter": 35.4,
  "coverage": 1,
  "zone": {
   "key": "calm",
@@ -13,9 +13,9 @@
    "weight": 0.4,
    "effect": 1,
    "baseEffect": 1,
-   "score": 51,
+   "score": 51.2,
    "coverage": 1,
-   "beforeGate": 53.9,
+   "beforeGate": 55,
    "mult": 0.25
   },
   "inflation": {
@@ -24,7 +24,7 @@
    "weight": 0.15,
    "effect": -1,
    "baseEffect": 1,
-   "score": 40.1,
+   "score": 42.8,
    "coverage": 1
   },
   "headwind": {
@@ -33,7 +33,7 @@
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
-   "score": 86.2,
+   "score": 95.9,
    "coverage": 1
   },
   "flows": {
@@ -42,7 +42,7 @@
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
-   "score": 32.6,
+   "score": 33.7,
    "coverage": 1
   }
  },
@@ -50,8 +50,8 @@
   "key": "tightening",
   "label": "Fed tightening",
   "text": "Hikes are priced. War fear counts half, and hot inflation now counts against gold because it means more hikes.",
-  "fedPath": 0.74,
-  "y2Trend60": 0.35,
+  "fedPath": 0.84,
+  "y2Trend60": 0.45,
   "rules": {
    "tighten": {
     "enterPath": 0.25,
@@ -70,7 +70,7 @@
  },
  "gate": {
   "label": "Credit stress (junk-bond spread rank)",
-  "score": 94.1,
+  "score": 93.1,
   "stressed": true,
   "threshold": 90
  },
@@ -353,19 +353,14 @@
    "gauge": "fear",
    "chain": "oil",
    "unit": "%",
-   "asOf": "2026-11-24",
-   "z": 0.08,
-   "score": 60.8,
+   "asOf": "2026-12-01",
+   "z": 0.44,
+   "score": 76.7,
    "stale": false,
    "error": null,
    "weight": 0.2,
-   "value": 1.819,
+   "value": 5.746,
    "spark": [
-    -8.37,
-    -1.421,
-    -2.755,
-    -4.565,
-    -14.172,
     -18.266,
     -21.005,
     -19.832,
@@ -480,7 +475,12 @@
     -2.848,
     -5.182,
     0.187,
-    1.819
+    1.819,
+    4.309,
+    2.851,
+    4.981,
+    6.706,
+    5.746
    ]
   },
   {
@@ -489,15 +489,14 @@
    "gauge": "fear",
    "chain": "oil",
    "unit": "",
-   "asOf": "2026-11-30",
-   "z": -0.2,
-   "score": 53.7,
+   "asOf": "2026-12-01",
+   "z": -0.18,
+   "score": 54.7,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 43.45,
+   "value": 43.73,
    "spark": [
-    60.28,
     56.3,
     54.1,
     47.75,
@@ -616,7 +615,8 @@
     49.39,
     48.04,
     45.86,
-    43.45
+    43.45,
+    43.73
    ]
   },
   {
@@ -625,15 +625,14 @@
    "gauge": "fear",
    "chain": null,
    "unit": "",
-   "asOf": "2026-11-30",
-   "z": 0.7,
-   "score": 83.8,
+   "asOf": "2026-12-01",
+   "z": 0.11,
+   "score": 71.1,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 21.96,
+   "value": 19.26,
    "spark": [
-    16.41,
     18.44,
     16.4,
     16.78,
@@ -752,7 +751,8 @@
     28.29,
     26.8,
     23.81,
-    21.96
+    21.96,
+    19.26
    ]
   },
   {
@@ -761,15 +761,14 @@
    "gauge": "fear",
    "chain": null,
    "unit": "",
-   "asOf": "2026-11-30",
-   "z": 1.15,
-   "score": 88.2,
+   "asOf": "2026-12-01",
+   "z": 0.97,
+   "score": 86.2,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 30.34,
+   "value": 29.3,
    "spark": [
-    32.18,
     28.33,
     26.85,
     26.47,
@@ -888,7 +887,8 @@
     33.64,
     35.84,
     31.78,
-    30.34
+    30.34,
+    29.3
    ]
   },
   {
@@ -897,9 +897,9 @@
    "gauge": "gate",
    "chain": null,
    "unit": "%",
-   "asOf": "2026-11-30",
-   "z": 1.85,
-   "score": 94.1,
+   "asOf": "2026-12-01",
+   "z": 1.57,
+   "score": 93.1,
    "stale": false,
    "error": null,
    "weight": 1,
@@ -913,15 +913,14 @@
    "gauge": "gate",
    "chain": null,
    "unit": "pp",
-   "asOf": "2026-11-30",
-   "z": 0.77,
-   "score": 74.5,
+   "asOf": "2026-12-01",
+   "z": 1.06,
+   "score": 84.1,
    "stale": false,
    "error": null,
    "weight": 1,
-   "value": 0.35,
+   "value": 0.45,
    "spark": [
-    0.42,
     0.45,
     0.45,
     0.29,
@@ -1040,7 +1039,8 @@
     0.43,
     0.27,
     0.35,
-    0.35
+    0.35,
+    0.45
    ]
   },
   {
@@ -1049,16 +1049,14 @@
    "gauge": "inflation",
    "chain": "inflation",
    "unit": "pp",
-   "asOf": "2026-11-30",
-   "z": -2.4,
-   "score": 1.5,
+   "asOf": "2026-12-02",
+   "z": -1.53,
+   "score": 8.1,
    "stale": false,
    "error": null,
    "weight": 0.4,
-   "value": -0.2,
+   "value": -0.13,
    "spark": [
-    -0.1,
-    -0.14,
     -0.13,
     -0.18,
     -0.16,
@@ -1176,7 +1174,9 @@
     -0.22,
     -0.23,
     -0.23,
-    -0.2
+    -0.2,
+    -0.16,
+    -0.13
    ]
   },
   {
@@ -1457,15 +1457,14 @@
    "gauge": "headwind",
    "chain": "fed",
    "unit": "pp",
-   "asOf": "2026-11-30",
-   "z": 1.77,
-   "score": 93.5,
+   "asOf": "2026-12-01",
+   "z": 1.95,
+   "score": 97.6,
    "stale": false,
    "error": null,
    "weight": 0.25,
-   "value": 0.74,
+   "value": 0.84,
    "spark": [
-    0.4,
     0.38,
     0.38,
     0.3,
@@ -1584,7 +1583,8 @@
     0.63,
     0.61,
     0.69,
-    0.74
+    0.74,
+    0.84
    ]
   },
   {
@@ -1593,15 +1593,14 @@
    "gauge": "headwind",
    "chain": null,
    "unit": "pp",
-   "asOf": "2026-11-30",
-   "z": 0.61,
-   "score": 77.3,
+   "asOf": "2026-12-01",
+   "z": 1.42,
+   "score": 92.6,
    "stale": false,
    "error": null,
    "weight": 0.2,
-   "value": 0.13,
+   "value": 0.28,
    "spark": [
-    0.25,
     0.18,
     0.13,
     0.07,
@@ -1720,7 +1719,8 @@
     -0.05,
     -0.09,
     0.02,
-    0.13
+    0.13,
+    0.28
    ]
   },
   {
@@ -1729,15 +1729,14 @@
    "gauge": "headwind",
    "chain": "real",
    "unit": "pp",
-   "asOf": "2026-11-30",
-   "z": 0.76,
-   "score": 79.8,
+   "asOf": "2026-12-01",
+   "z": 1.57,
+   "score": 93.5,
    "stale": false,
    "error": null,
    "weight": 0.3,
-   "value": 0.15,
+   "value": 0.28,
    "spark": [
-    0.28,
     0.25,
     0.22,
     0.17,
@@ -1856,7 +1855,8 @@
     0.13,
     0.09,
     0.12,
-    0.15
+    0.15,
+    0.28
    ]
   },
   {
@@ -1865,15 +1865,14 @@
    "gauge": "headwind",
    "chain": "usd",
    "unit": "%",
-   "asOf": "2026-12-01",
-   "z": 1.48,
-   "score": 93.9,
+   "asOf": "2026-12-02",
+   "z": 2.13,
+   "score": 99.7,
    "stale": false,
    "error": null,
    "weight": 0.25,
-   "value": 2.378,
+   "value": 3.504,
    "spark": [
-    0.34,
     1.423,
     1.396,
     1.907,
@@ -1992,7 +1991,8 @@
     1.423,
     1.987,
     2.712,
-    2.378
+    2.378,
+    3.504
    ]
   },
   {
@@ -2137,9 +2137,9 @@
    "gauge": "flows",
    "chain": null,
    "unit": "%",
-   "asOf": "2026-12-01",
-   "z": -0.73,
-   "score": 26.5,
+   "asOf": "2026-12-02",
+   "z": -0.68,
+   "score": 28.7,
    "stale": false,
    "error": null,
    "weight": 0.5,
@@ -2157,75 +2157,75 @@
   ]
  },
  "silver": {
-  "ratio": 83.1309921085735,
-  "chg20": 4.984405702787626,
+  "ratio": 80.49048184422413,
+  "chg20": 1.7375887419222096,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3614.669922,
-   "at": "2026-12-02T08:13:14Z",
+   "price": 3723.679932,
+   "at": "2026-12-03T10:36:42Z",
    "trend": {
-    "price": 3642.800048828125,
-    "asOf": "2026-12-02",
-    "sma50": 3989.719990234375,
-    "sma200": 4388.7784973144535,
-    "ret20": -10.562237936947582,
+    "price": 3741.60009765625,
+    "asOf": "2026-12-03",
+    "sma50": 3979.3259912109374,
+    "sma200": 4382.682998046875,
+    "ret20": -9.040960309803092,
     "state": "down",
-    "points": 528
+    "points": 529
    }
   },
   "silver": {
-   "price": 43.6115,
-   "at": "2026-12-02T08:13:14Z",
+   "price": 46.2925,
+   "at": "2026-12-03T10:36:42Z",
    "trend": {
-    "price": 43.81999969482422,
-    "asOf": "2026-12-02",
-    "sma50": 52.76631996154785,
-    "sma200": 66.06627481460572,
-    "ret20": -15.924787811119788,
+    "price": 46.48500061035156,
+    "asOf": "2026-12-03",
+    "sma50": 52.43521995544434,
+    "sma200": 65.9129598045349,
+    "ret20": -11.004539104717248,
     "state": "down",
-    "points": 528
+    "points": 529
    }
   },
-  "goldInr10g": 107975,
+  "goldInr10g": 111231,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
   },
   "brent": {
-   "value": 91.8,
-   "asOf": "2026-11-24",
+   "value": 98.28,
+   "asOf": "2026-12-01",
    "label": "Brent"
   },
   "wti": {
-   "value": 82.24,
-   "asOf": "2026-11-24",
+   "value": 86.72,
+   "asOf": "2026-12-01",
    "label": "WTI"
   },
   "fedUpper": {
    "value": 4,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "label": "Fed funds ceiling"
   },
   "y2": {
-   "value": 4.74,
-   "asOf": "2026-11-30",
+   "value": 4.84,
+   "asOf": "2026-12-01",
    "label": "2y yield"
   },
   "y10": {
-   "value": 4.93,
-   "asOf": "2026-11-30",
+   "value": 5.06,
+   "asOf": "2026-12-01",
    "label": "10y yield"
   },
   "real10": {
-   "value": 2.78,
-   "asOf": "2026-11-30",
+   "value": 2.88,
+   "asOf": "2026-12-01",
    "label": "10y real yield"
   },
   "be10": {
-   "value": 2.15,
-   "asOf": "2026-11-30",
+   "value": 2.16,
+   "asOf": "2026-12-02",
    "label": "10y breakeven"
   },
   "usdinr": {
@@ -2234,8 +2234,8 @@
    "label": "USD/INR"
   },
   "dxy": {
-   "value": 104.29156738833021,
-   "asOf": "2026-12-01",
+   "value": 104.80312465659308,
+   "asOf": "2026-12-02",
    "label": "DXY"
   },
   "sahm": {
@@ -2259,7 +2259,6 @@
   }
  },
  "goldSpark": [
-  4351.60009765625,
   4354.39990234375,
   4381.39990234375,
   4245.89990234375,
@@ -2378,7 +2377,8 @@
   3639.60009765625,
   3665.800048828125,
   3627.699951171875,
-  3642.800048828125
+  3679.5,
+  3741.60009765625
  ],
  "events": [],
  "calendar": {
@@ -2390,7 +2390,7 @@
     "time": "08:30",
     "id": "jobs-2026-12-04",
     "at": "2026-12-04T13:30:00.000Z",
-    "hoursAway": 53.3
+    "hoursAway": 26.9
    },
    {
     "kind": "fomc",
@@ -2399,7 +2399,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 178.8
+    "hoursAway": 152.4
    },
    {
     "kind": "cpi",
@@ -2408,7 +2408,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 197.3
+    "hoursAway": 170.9
    },
    {
     "kind": "gdp",
@@ -2418,7 +2418,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 509.3
+    "hoursAway": 482.9
    },
    {
     "kind": "pce",
@@ -2428,7 +2428,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 509.3
+    "hoursAway": 482.9
    },
    {
     "kind": "jobs",
@@ -2437,7 +2437,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 893.3
+    "hoursAway": 866.9
    },
    {
     "kind": "cpi",
@@ -2446,7 +2446,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 1013.3
+    "hoursAway": 986.9
    }
   ],
   "refreshSoon": false
