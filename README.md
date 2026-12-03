@@ -157,10 +157,16 @@ src/calendar.mjs     FOMC dates (Fed page) and PCE/GDP dates (BEA calendar), rea
 src/sources.mjs      free data fetchers (FRED queue + circuit breaker, GPR, COT, GLD, spot, futures)
 src/engine.mjs       ranking, gauges, liquidity + Fed-cycle gates, trend, trade read, silver tilt, back-fill
 src/alerts.mjs       alert rules, cooldowns, Telegram + ntfy delivery
-src/run.mjs          entry point; writes docs/data/latest.json, history.json and signal.json
-integrations/        MT5 include, pipeline patch, Python helper
-docs/index.html      the dashboard (static, no build step)
+src/move.mjs         "why gold is moving": session move vs dollar, yields, VIX, oil, stocks, silver, headlines
+src/positioning.mjs  COMEX speculators, GLD flow and central banks, with what followed since 2008
+src/comex.mjs        CFTC detail for COMEX gold: every trader group, open interest and its reading
+src/centralbanks.mjs central-bank gold buying from IMF reserve data (a meter input since Dec 2026)
+src/run.mjs          entry point; writes docs/data/latest.json, history.json, signal.json, shadow-log.json
+backtest/            19-year backtest, split test of rule changes, report (docs/backtest.html)
+integrations/        MT5 include, pipeline patch, Python helper, Telegram bot (Cloudflare Worker)
+docs/index.html      the dashboard (static, no build step); docs/card.html is the phone edition
 .github/workflows/   the 30-minute schedule
+DECISIONS.md         what changed, why, the evidence, and open items (read this first when coming back)
 ```
 
 ## Limits

@@ -1,0 +1,226 @@
+# Decision log: gold safe-haven meter
+
+What was discussed, what changed, **why**, and what is still open, so the project can be picked up
+again later. Newest decisions first. Scope: **XAUUSD (international gold)**. Indian-market (MCX) ideas
+belong in a separate project (see [Parked](#parked-ideas-and-scope)).
+
+Numbers below are from the backtest as re-run on 4 Dec 2026 (`backtest/results.json` has the current
+figures; re-running the backtest updates them). "Sharpe" = return per unit of risk. "Link" = rank
+correlation between a reading and gold's move over the next 20 trading days (-1 to +1).
+
+---
+
+## At a glance (as of 4 Dec 2026)
+
+| Part | What it does | Status |
+|---|---|---|
+| Meter (0-100) | 4 forces from ~18 inputs: fear 40%, rate and dollar headwind 30% (inverted), inflation 15%, flows 15% | Live, every ~2-5 h on GitHub Actions |
+| Gates | Fed-cycle gate (tightening halves fear, flips inflation) and credit-stress gate | Live; both earned their place in the backtest |
+| Trade read and bot rules | bullish / neutral / caution / bearish -> `signal.json` for DollarDesk | Live, **unchanged** |
+| Trial ("shadow") rules | Alternative bot rules, published and logged, not traded | Trial since 2 Dec 2026, **review early March 2027** |
+| Alerts | Telegram + ntfy: zones, Fed regime, war, oil, VIX, yields, dollar, recession, releases, gold moves, positioning, central banks, weekly COMEX digest | Live |
+| Dashboards | `index.html` (full), `card.html` (phone, dark), `backtest.html` (report) | Live on GitHub Pages |
+
+---
+
+## 4 Dec 2026: positioning, central banks, COMEX detail; options data decision
+
+### Question: can COMEX futures and gold ETF positions tell institutions' predictions (what price, when)?
+**Answer given:** they show *who* is positioned how, not *when* or *at what price*.
+- Most positions are not forecasts: banks/swap dealers and miners hedge; hedge funds mostly follow price.
+- The CFTC report is weekly and 3 days late (Tuesday data, Friday release).
+- Tested since 2008: the Flows force had **no 1-month edge** (link 0.01). Positioning only had a mild
+  trend-confirming effect over 3 months. Crowded longs were followed by *further gains* (+3.8% over 3 months,
+  higher 65% of the time), so "everyone is long, so it will fall" did not hold.
+- Later-month futures prices are not forecasts either (today's price + carry).
+- The closest thing to "what and when" is the **options market** (market-implied odds by strike and expiry).
+
+### Changes
+1. **Central-bank gold buying added to the meter** (Flows force, weight 0.5 alongside COMEX and GLD).
+   - Source: IMF IRFCL official gold volumes, ~80 reporting countries, monthly, free (`src/centralbanks.mjs`).
+   - Data cleaning: holdings above 9,000 t dropped (Brazil and Angola report 1,000x unit errors);
+     one-month zeros from large holders treated as gaps (Kazakhstan, Mar 2026). History then matches known
+     facts: net sellers 2000-2008, net buyers from 2009; top holders correct (US 8,134 t ... India 881 t).
+   - **Why it went in:** it passed the split test (rule below): Sharpe +0.028 on 2008-2019, +0.006 on
+     2020-2026, link 0.034 -> 0.053 and 0.156 -> 0.161. Small but consistent.
+   - Caveat: *reported* buying only; the World Gold Council's estimates (incl. unreported buying) are larger.
+     The newest month is partial until late reporters arrive (shown as "58 of about 71 countries").
+   - Settings: 12-month total, ranked against 10 years, 60 days of publication lag.
+2. **Positioning line** (`src/positioning.mjs`): COMEX speculators (3-year rank), GLD 20-day flow (2-year rank),
+   central banks; each quotes what followed similar levels since 2008. Shown as context, not a signal.
+   - Alerts: speculators **crowded long** (top 10%) / **washed out** (bottom 10%), start and clear; one alert per
+     newly reported month of central-bank buying (net selling = high priority).
+   - "Why gold is moving" notes when speculators were short (short covering adds fuel) or long going in.
+3. **Full COMEX breakdown** (`src/comex.mjs`, CFTC Disaggregated COT, free public API): net position and weekly
+   change for hedge funds, other large traders, small traders, banks/swap dealers, miners/refiners; open
+   interest; largest-4 concentration; and the **price + open interest reading**, with what followed since 2008:
+
+   | Reading | Gold next 3 months |
+   |---|---|
+   | Longs selling out (price down, OI down) | +3.2%, higher 65% |
+   | Short covering (price up, OI down) | +3.6%, higher 62% |
+   | New buying (price up, OI up) | +1.9%, higher 56% |
+   | New selling (price down, OI up) | +0.6%, higher 50% (weakest) |
+   | Any week | +2.2%, higher 59% |
+
+   Weekly digest alert when a new report lands. First reading (week to 24 Nov): longs selling out
+   (OI -8.4%, gold -7.8%).
+4. "Who is buying gold" section on both dashboards; Telegram summary and `/meter` lines.
+5. Fixes: full dashboard printed "null" when the credit input was missing and in the move panel on a day
+   with no notes.
+
+### Decision: options data (market-implied odds) - **not built**
+- Free option-chain sources block automated access: CME (403), Cboe (403), Yahoo (needs a session cookie and
+  "crumb"). A test that tried to get around these with browser headers was stopped before it ran, correctly:
+  **we do not bypass sites' access controls.**
+- Dhan's Data API has option chains (OI, IV, greeks) but is paid and is for the Indian market (MCX).
+- **User decision (4 Dec): keep this project XAUUSD only; MCX work goes to a separate project later.**
+- If revisited: needs a provider that permits programmatic access to GLD or COMEX gold options with an API key
+  (typically paid; free tiers often need a US brokerage account). Treat implied odds as prices, not forecasts.
+
+---
+
+## 3 Dec 2026: "Why gold is moving"
+
+**Trigger:** gold +2.4% on 3 Dec (COMEX ~$3,764). Reported reasons: soft ADP jobs data (less fear of more Fed
+hikes), short covering after the 25 Nov low near $3,500, haven buying (crypto selloff, Middle East),
+positioning before the 4 Dec jobs report. Our data showed the dollar *up* and yields flat, so the usual drivers
+did not explain it; fear (VIX +1.7) and silver (+4.5%) moved with gold.
+
+**Changes** (`src/move.mjs`):
+- Compares gold's move in the session with the dollar index, US 10y yield, VIX, Brent and S&P 500 (Yahoo daily
+  bars) and silver; adds releases in the last 24 h, the next big release, trend and Fed context, and two news
+  headlines (Google News RSS; GDELT was tried first and failed on GitHub).
+- Says plainly when dollar/yields/fear do not explain a move ("likely news, positioning or short covering").
+- Thresholds (`ALERTS.move`): dollar 0.3%, yield 4 bp, VIX 1.5 pts, oil 3%, stocks 1.5%; quiet below 0.5%.
+- Alert at 1.5% and again at 3%, once per session and direction.
+- Robustness: Yahoo throttled a burst of runs; each driver now retries Yahoo's second host, keeps the session's
+  earlier value (marked `*`) if a run can't fetch it, and the summary says when data is missing.
+- The "nothing changed, don't save" check now includes the move, its drivers and headlines.
+
+**Parked:** add ADP, weekly jobless claims and ISM to the calendar (they moved gold on 3 Dec but the calendar only
+knows FOMC, CPI, jobs report, PCE, GDP).
+
+---
+
+## 2 Dec 2026: corrections tested fairly; trial rules; alert history
+
+**Question:** is the meter configured correctly, or should the backtest's learnings change it?
+
+**Split test** (`backtest/split.py`). Rule fixed *before* running: a change is adopted only if on **2008-2019**
+it raises Sharpe by >= 0.02 without deepening the worst dip by > 1 point, and is then confirmed on **2020-2026**
+(Sharpe not lower, dip not > 2 points deeper).
+
+| Candidate | 2008-2019 | 2020-2026 | Result |
+|---|---|---|---|
+| C1a bearish read: no shorts | worse | better | failed |
+| C1b bearish read: shorts at half size | worse | better | failed |
+| C2 Fed tightening: longs at half size | worse | better | failed |
+| C3 divergence from fear gauge (as a bot rule) | ~0 | ~0 | failed |
+| C5 central-bank buying in the meter (4 Dec) | +0.028 | +0.006 | **passed, added** |
+
+**Why the bot rules stayed unchanged:** every rule change helped only in recent years (e.g. shorting on a
+bearish read paid in the 2013-2015 gold bear market). Rewriting rules from recent years alone risks fitting the
+past.
+
+**Changes:**
+- **Trial ("shadow") rules** (`config/factors.mjs` -> `SHADOW`): half-size longs while the Fed tightens, half-size
+  shorts on a bearish read, fear-based divergence. Published next to the live policy (`shadow*` keys in
+  `signal.json`, which the EA ignores; checked against its key search), shown on both dashboards and in Telegram,
+  logged daily in `docs/data/shadow-log.json`.
+- **Divergence alert redefined:** fear 65+ while gold trends down (the old meter-60+ version never fired in 19
+  years). It held in both halves: gold higher 20 days later 64% (2008-19) and 71% (2020-26); 22 cases, +2.1% avg.
+  Alert only; it doesn't change bot rules.
+- **Alerts quote their history** from `backtest/results.json`, e.g. "Since 2008: gold was higher 20 trading days
+  later in 67% of 25 cases" (VIX above 30).
+- Full dashboard got a "What bots should do" panel (live rules + trial box), read from `signal.json`.
+
+**Review (open):** early **March 2027**. Switch to the trial rules only if they beat the live rules in the shadow
+log *and* the period included a bearish or tightening stretch; otherwise keep live rules and extend to 6 months.
+If the trial wins, DollarDesk needs separate long/short lot sizes (it reads one `lotFactor` today).
+
+---
+
+## 1 Dec 2026: backtest
+
+**Question:** backtest a complete year to understand the tool.
+
+**Method** (`backtest/`): rebuilt the meter for every trading day since 2007 with the live engine, using only data
+published by each day (lags per input); gold = SPDR GLD close / gold per share (4pm NY); a reading trades at that
+day's close; 3 bp cost per position change; placebos (shuffled reads, circular shifts) to separate skill from luck.
+History back to 2003 (`fetch.mjs`); licensed inputs stay in git-ignored `backtest/.cache/`.
+
+**Findings:**
+- **The year (Dec 2025-Nov 2026):** gold -14.9% (worst dip -34.7%); trend system +19.8% (-19.7%);
+  **trend + meter bot rules +25.4% (-13.9%)**.
+- **19 years:** trend + meter Sharpe 0.32 vs 0.19 for trend alone; worst dip -35.9% vs -44.3%; beat 96% of placebos.
+  Holding gold still made most (+8.0%/yr, Sharpe 0.51) with a -44.6% fall.
+- **The meter number alone does not call direction** (link 0.09, could be luck). Its value is sizing and avoiding
+  bad trades.
+- **Fed regime is the most useful piece:** easing -> gold +2.0% avg next 20 days (higher 64%) vs ~+0.6% tightening;
+  in the year +2.7% vs -2.2%.
+- Bullish read is the best state (+1.8%, higher 64%) but rare; bearish = "no new longs", not "go short".
+- Alerts: 2y yield jump -> gold weak (higher 36%); oil +8% in 5 days -> not bullish (42%); VIX > 30 -> gold up after
+  (67%); war spikes alone -> no edge; credit stress on 2 Mar 2026 -> gold -15.4% in 20 days.
+- Both gates helped (Sharpe 0.21 -> 0.31, worst dip -43.6% -> -36.1%), partly hindsight.
+
+**Fixes from the backtest:**
+- CPI and core CPI now download 12 years, so their 120-month ranking is real (live had only ~6 years).
+- Keyless FRED requests send a named User-Agent (Node's default got HTTP 503).
+
+**Limits:** the daily trend system stands in for DollarDesk (which trades 4-hour breakouts with adds); inflation
+data is today's revised figures; shorting/financing costs not included; one year is a small sample.
+
+---
+
+## Earlier milestones (30 Oct - 30 Nov 2026)
+
+- Built the meter, dashboards and alerts on free tools (GitHub Actions + Pages, Telegram/ntfy).
+- Fed-cycle gate and hawkish inflation flip; credit-stress (liquidity) gate.
+- Integrated with the gold-trading-intelligence pipeline (PR) and DollarDesk EA (`signal.json`, 26 h max age).
+- Daily DXY rebuilt from ECB rates; event calendar (FOMC, CPI, jobs, PCE, GDP; BLS dates fixed to Dec 2027);
+  Sahm recession rule; alerts fire once on start and once on clear (12 h flap guard; unknown inputs keep state).
+- Phone dashboard (dark, large type) with day-by-day meter.
+
+---
+
+## Standing constraints
+
+- Licensed inputs (ICE credit spread, GLD holdings) are published as ranks only; raw caches are git-ignored.
+- DollarDesk EA source stays out of this public repo.
+- Secrets live only in GitHub/Cloudflare secrets.
+- No personal data (e.g. email) sent to third-party services.
+- **Never bypass a site's access controls** (bot blocks, session cookies) to get data.
+- Rule changes must pass the split test before going live; anything else runs as a shadow first.
+
+---
+
+## Open items
+
+| Item | When / owner |
+|---|---|
+| Review trial rules vs live (shadow log) | Early March 2027 (offer: a scheduled task to do it automatically) |
+| Refresh BLS CPI/jobs dates in `config/events.mjs` | Before Dec 2027 (list ends 2027-12-10) |
+| Update the Telegram Worker with the new `worker.js` (adds move, positioning, COMEX lines) | You, if the bot is set up |
+| Merge pipeline PR; compile and test DollarDesk in MT5 | You |
+| Export 19-year daily readings so MT5's tester can run DollarDesk with the filter | Offered |
+
+## Parked ideas and scope
+
+- **Options-implied odds for XAUUSD** (GLD or COMEX options): needs a permitted, keyed data source; see 4 Dec.
+- **Calendar:** ADP, weekly jobless claims, ISM.
+- **Separate future project (Indian market):** MCX gold options (e.g. via Dhan Data API), MCX vs international
+  price premium/discount, Indian gold ETF flows (AMFI). Ideas from this project (meter design, split test, alerts
+  with history, "why it's moving") can be reused there.
+- Earlier offers not taken up: append-only daily meter log, GDELT war-news nowcast, private repo for the EA,
+  Telegram `/meter` sending the card image.
+
+## How to re-run the backtest
+
+```
+npm ci
+node backtest/fetch.mjs        # history into backtest/.cache/ (git-ignored)
+node backtest/build.mjs        # daily meter, all variants
+python3 backtest/split.py      # split test of rule changes
+python3 backtest/analyze.py    # results.json + docs/backtest.html
+```
