@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T14:33:52.441Z",
+ "generatedAt": "2026-12-03T14:36:28.030Z",
  "meter": 35.4,
  "coverage": 1,
  "zone": {
@@ -2157,38 +2157,38 @@
   ]
  },
  "silver": {
-  "ratio": 81.50967985090709,
-  "chg20": 2.7567867486051654,
+  "ratio": 81.51633219371004,
+  "chg20": 2.7634390914081166,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3751.189941,
-   "at": "2026-12-03T14:33:13Z",
+   "price": 3754.23999,
+   "at": "2026-12-03T14:35:43Z",
    "trend": {
-    "price": 3768.60009765625,
+    "price": 3768.5,
     "asOf": "2026-12-03",
-    "sma50": 3979.8659912109374,
-    "sma200": 4382.817998046875,
-    "ret20": -8.384584960343988,
+    "sma50": 3979.8639892578126,
+    "sma200": 4382.8174975585935,
+    "ret20": -8.387018354199583,
     "state": "down",
     "points": 529
    }
   },
   "silver": {
-   "price": 46.137001,
-   "at": "2026-12-03T14:33:12Z",
+   "price": 46.154999,
+   "at": "2026-12-03T14:36:12Z",
    "trend": {
-    "price": 46.23500061035156,
+    "price": 46.22999954223633,
     "asOf": "2026-12-03",
-    "sma50": 52.430219955444336,
-    "sma200": 65.91170980453491,
-    "ret20": -11.483163713337042,
+    "sma50": 52.43011993408203,
+    "sma200": 65.91168479919433,
+    "ret20": -11.49273825041438,
     "state": "down",
     "points": 529
    }
   },
-  "goldInr10g": 112053,
+  "goldInr10g": 112144,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2378,7 +2378,7 @@
   3665.800048828125,
   3627.699951171875,
   3679.5,
-  3768.60009765625
+  3768.5
  ],
  "events": [],
  "calendar": {
@@ -2456,55 +2456,65 @@
   "gold": {
    "d": "2026-12-03",
    "prev": 3679.5,
-   "now": 3768.60009765625,
+   "now": 3768.5,
    "chg": 2.42,
    "kind": "pct"
   },
   "silver": {
    "d": "2026-12-03",
    "prev": 44.23699951171875,
-   "now": 46.23500061035156,
-   "chg": 4.52
+   "now": 46.22999954223633,
+   "chg": 4.51
   },
   "drivers": [
    {
     "key": "dxy",
     "label": "Dollar index",
     "kind": "pct",
-    "chg": null,
-    "note": "n/a",
+    "d": "2026-12-03",
+    "prev": 104.83999633789062,
+    "now": 105.06199645996094,
+    "chg": 0.21,
     "effect": null
    },
    {
     "key": "y10",
     "label": "US 10y yield",
     "kind": "bp",
-    "chg": null,
-    "note": "n/a",
+    "d": "2026-12-03",
+    "prev": 5.076000213623047,
+    "now": 5.058000087738037,
+    "chg": -1.8,
     "effect": null
    },
    {
     "key": "vix",
     "label": "VIX (fear)",
     "kind": "pts",
-    "chg": null,
-    "note": "n/a",
-    "effect": null
+    "d": "2026-12-03",
+    "prev": 18.3799991607666,
+    "now": 20.15999984741211,
+    "chg": 1.8,
+    "effect": "up"
    },
    {
     "key": "oil",
     "label": "Brent oil",
     "kind": "pct",
-    "chg": null,
-    "note": "n/a",
-    "effect": null
+    "d": "2026-12-03",
+    "prev": 95.33000183105469,
+    "now": 90.7300033569336,
+    "chg": -4.83,
+    "effect": "down"
    },
    {
     "key": "spx",
     "label": "S&P 500",
     "kind": "pct",
-    "chg": null,
-    "note": "n/a",
+    "d": "2026-12-03",
+    "prev": 7401.259765625,
+    "now": 7355.3798828125,
+    "chg": -0.62,
     "effect": null
    }
   ],
@@ -2512,16 +2522,19 @@
   "tier": 1,
   "dir": "up",
   "withIt": [
+   "Fear rising (VIX +1.8)",
    "Silver +4.5%: broad metals buying (flows, short covering)"
   ],
-  "against": [],
+  "against": [
+   "Oil drop (−4.8%)"
+  ],
   "notes": [
    "Positioning before the US jobs report (in 23 h)",
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
-  "summary": "Gold up 2.4%, moving with: silver +4.5%: broad metals buying (flows, short covering).",
-  "short": "Gold +2.4% this session, with silver +4.5%",
+  "summary": "Gold up 2.4%, moving with: fear rising (VIX +1.8), silver +4.5%: broad metals buying (flows, short covering). Against it: oil drop (−4.8%).",
+  "short": "Gold +2.4% this session, with fear rising (VIX +1.8), silver +4.5%",
   "headlines": [
    {
     "title": "Gold Rebound Possible, But Patience Is Required",
