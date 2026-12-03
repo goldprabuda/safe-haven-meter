@@ -3,13 +3,14 @@
 import { ALERTS } from '../config/factors.mjs';
 import { zoneOf, REGIME_TEXT } from './engine.mjs';
 import { transform } from './lib.mjs';
+import { moveAlert, fmtChg } from './move.mjs';
 
 const last = s => (s?.length ? s[s.length - 1].v : null);
 
 // history: backtest/results.json (optional). Adds what gold did after the same alert since 2008.
 // shadowRead: the trial read; the divergence alert uses its fear-based definition, because the
 // meter-based one never fired in 19 years.
-export function evaluate({ live, data, display, read, shadowRead, prevState, calendar = { upcoming: [] }, history = null }) {
+export function evaluate({ live, data, display, read, shadowRead, prevState, calendar = { upcoming: [] }, history = null, move = null }) {
   const A = ALERTS;
   const hits = [];
   const add = (key, title, body, level = 'info') => hits.push({ key, title, body: body + pastLine(history, key), level });
@@ -102,6 +103,12 @@ export function evaluate({ live, data, display, read, shadowRead, prevState, cal
   miss(!Array.isArray(display.real10), 'realyield');
   miss(!data.dollar?.raw?.length, 'usd');
 
+  // 5d) Big gold move in this session, with the likely reasons (fires once per session and
+  // direction at 1.5%, again if it reaches 3%)
+  if (move?.tier) add(`move:${move.session}:${move.dir}:${move.tier}`,
+    `Gold ${fmtChg(move.gold.chg, 'pct')} this session ($${Math.round(move.gold.now).toLocaleString('en-US')})${move.tier === 2 ? ', big move' : ''}`,
+    moveAlert(move, { readText: read.text }), move.tier === 2 ? 'high' : 'info');
+
   // 6) Structural flags from the trade read
   if (read.flags.includes('tug_of_war')) add('tug', 'Tug-of-war: fear vs Fed', read.text, 'high');
   if ((shadowRead ?? read).flags.includes('divergence')) add('divergence', 'Divergence: fear high, gold falling',
@@ -126,7 +133,7 @@ function regimeLine(history, regime) {
 // Conditions (war spike, credit stress, tug-of-war ...) alert once when they START and once
 // when they CLEAR, not again while they last. Zone and Fed-regime changes are already one-off
 // events. ALERTS.flapHours stops the same message repeating if a value hovers at a threshold.
-const isEvent = key => key.startsWith('zone:') || key.startsWith('regime:');
+const isEvent = key => key.startsWith('zone:') || key.startsWith('regime:') || key.startsWith('move:');
 export const CLEAR_TEXT = {
   war_threats: ['War threats back to normal', 'The geopolitical risk index (war threats) is back below 2 standard deviations above normal.'],
   war_acts:    ['War acts back to normal', 'The geopolitical risk index (war acts) is back below 2 standard deviations above normal.'],
@@ -140,6 +147,8 @@ export const CLEAR_TEXT = {
 export function applyTransitions(hits, prevState, now = Date.now(), unknown = []) {
   const sent = { ...(prevState.sent ?? {}) };
   const nowIso = new Date(now).toISOString();
+  // move:<session>:<dir>:<tier> alerts fire once ever; forget them after a week
+  for (const k of Object.keys(sent)) if (k.startsWith('move:') && now - new Date(sent[k]).getTime() > 7 * 864e5) delete sent[k];
   const recent = key => sent[key] && now - new Date(sent[key]).getTime() < ALERTS.flapHours * 36e5;
   const conditions = hits.filter(h => !isEvent(h.key));
   // First run with this logic: treat what is true now as already announced (it was, under the old rules).
@@ -148,6 +157,7 @@ export function applyTransitions(hits, prevState, now = Date.now(), unknown = []
   const due = [];
   for (const h of hits) {
     const isNew = isEvent(h.key) || !prevActive.has(h.key);
+    if (h.key.startsWith('move:') && sent[h.key]) continue;
     if (isNew && !recent(h.key)) { due.push(h); sent[h.key] = nowIso; }
   }
   for (const key of prevActive) {

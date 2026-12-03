@@ -71,6 +71,16 @@ h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em;
 
 /* numbers */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.mvhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.mvbig { font: 900 44px/1 var(--display); font-stretch: 75% }
+.mvsub { font: 600 14px/1.3 var(--mono); color: var(--muted) }
+.mvsum { margin: 10px 0 0; font: 600 17px/1.45 var(--display) }
+.mvnotes { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 4px }
+.mvtbl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 12px }
+.mvrow { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; border-bottom: 1px solid var(--line); padding: 5px 0 }
+.mvv { font: 700 15px/1.2 var(--mono) }
+.mvkey { font: 500 13px/1.4 var(--mono); color: var(--faint); margin-top: 8px }
+.mvnews { display: block; margin-top: 10px; color: var(--gold); font-size: 15px; line-height: 1.4 }
 .stat { background: var(--card2); border-radius: 14px; padding: 12px }
 .stat .k { font: 700 14px/1.2 var(--display); color: var(--muted) }
 .stat .v { font: 900 28px/1.15 var(--display); font-stretch: 80%; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--c, var(--fg)) }
@@ -153,6 +163,7 @@ footer a { color: var(--muted) }
     <div class="pills" id="pills"></div>
     <div class="readbox" id="readbox"></div>
   </section>
+  <section class="card" aria-labelledby="h-mv" id="movecard" hidden><h2 id="h-mv">Why gold is moving</h2><div id="movebody"></div></section>
 
   <section class="card" aria-labelledby="h-g"><h2 id="h-g">What's moving the needle</h2><div id="gauges"></div></section>
   <section class="card" aria-labelledby="h-c"><h2 id="h-c">War → gold chain</h2><div class="chain" id="chain"></div></section>
@@ -310,6 +321,26 @@ function render(L, S, H) {
     ['USD / INR', fx(M.usdinr?.value, 2), '', '--fg'],
     ['VIX', fx(F.vix?.value, 1), 'equity fear', (F.vix?.value ?? 0) >= 30 ? '--bad' : '--fg'],
   ];
+  // why gold is moving (this session)
+  const MV = L.move, mc = $('movecard');
+  if (!MV?.gold) mc.hidden = true;
+  else {
+    mc.hidden = false;
+    const sg = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
+    const fc = (c, k) => (c == null ? '–' : k === 'pct' ? `${sg(c)}%` : k === 'bp' ? `${sg(c, 0)}bp` : sg(c));
+    const col = e => (e === 'up' ? '--good' : e === 'down' ? '--bad' : '--muted');
+    const day = new Date(MV.session + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const rows = [...MV.drivers, ...(MV.silver ? [{ label: 'Silver', kind: 'pct', chg: MV.silver.chg, effect: null }] : [])];
+    $('movebody').replaceChildren(
+      el('div', { class: 'mvhead' }, [el('span', { class: 'mvbig', style: `color:var(${MV.dir === 'up' ? '--good' : '--bad'})`, text: `${sg(MV.gold.chg)}%` }),
+        el('span', { class: 'mvsub', text: `gold, ${day} session · $${Math.round(MV.gold.now).toLocaleString('en-US')}` })]),
+      el('p', { class: 'mvsum', text: MV.summary }),
+      MV.notes.length ? el('ul', { class: 'mvnotes' }, MV.notes.map(n => el('li', { text: n }))) : null,
+      el('div', { class: 'mvtbl' }, rows.map(d => el('div', { class: 'mvrow' }, [el('span', { text: d.label }),
+        el('span', { class: 'mvv', style: `color:var(${col(d.effect)})`, text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) })]))),
+      el('div', { class: 'mvkey', text: 'Green = helps gold today, red = weighs on it, grey = too small to matter.' }),
+      ...(MV.headlines ?? []).map(h => el('a', { class: 'mvnews', href: h.url, target: '_blank', rel: 'noopener', text: `${h.title} (${h.source})` })));
+  }
   $('numbers').replaceChildren(...nums.map(([k, v, t, c]) => el('div', { class: 'stat', style: `--c:var(${c})` }, [el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), t ? el('div', { class: 't', text: t }) : null])));
 
   // events

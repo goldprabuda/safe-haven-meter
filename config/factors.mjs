@@ -171,6 +171,9 @@ export const ALERTS = {
   dollarJumpPct: 2,            // DXY over 10 sessions
   sahmRecession: 0.5,          // Sahm rule at or above this = recession signal (Fed cuts usually follow)
   eventLeadHours: 24,          // alert this many hours before FOMC / CPI / jobs / PCE
+  goldMovePct: 1.5,            // "why is gold moving" alert when gold moves this much in a session (again at 3%)
+  // what counts as a real move in gold's usual drivers on the same day
+  move: { dollarPct: 0.3, yieldBp: 4, vixPts: 1.5, oilPct: 3, stocksPct: 1.5, quietPct: 0.5 },
   tugOfWar: 65,                // fear AND headwind both above this
 };
 

@@ -101,6 +101,9 @@ export async function upcomingEvents(days = 45, now = Date.now()) {
   const end = now + days * 864e5;
   const upcoming = all.filter(e => new Date(e.at).getTime() > now - 3 * 36e5 && new Date(e.at).getTime() <= end)
     .map(({ d, v, ...e }) => ({ ...e, hoursAway: Math.round((new Date(e.at).getTime() - now) / 36e5 * 10) / 10 }));
+  // releases out in the last 24 h (the "why is gold moving" note can point at them)
+  const recent = all.filter(e => { const t = new Date(e.at).getTime(); return t <= now && t > now - 24 * 36e5; })
+    .map(({ d, v, ...e }) => ({ ...e, hoursAgo: Math.round((now - new Date(e.at).getTime()) / 36e5 * 10) / 10 }));
   const refreshSoon = (new Date(`${FIXED_LIST_ENDS}T00:00:00Z`).getTime() - now) < 60 * 864e5;
-  return { upcoming, refreshSoon };
+  return { upcoming, recent, refreshSoon };
 }

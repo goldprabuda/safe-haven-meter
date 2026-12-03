@@ -145,6 +145,13 @@ td .lab small { color: var(--faint); font: 400 11px var(--mono) }
 .mini .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--faint) }
 .spark { width: 110px; height: 28px; display: block }
 .side { display: grid; gap: 18px }
+.movegrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; margin-top: 8px }
+@media (max-width: 760px) { .movegrid { grid-template-columns: 1fr } }
+.movebig { font: 800 40px/1 var(--display) } .movebig.lift { color: var(--lift-ink) } .movebig.weigh { color: var(--weigh-ink) }
+.movenotes { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 3px }
+.movenews { display: block; margin-top: 8px; font-size: 14px }
+.moverow { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px }
+.moveval { font-weight: 700 } .moveval.lift { color: var(--lift-ink) } .moveval.weigh { color: var(--weigh-ink) }
 .botgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px }
 .bot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px }
 .bot .v { font: 700 16px/1 var(--mono) }
@@ -209,6 +216,11 @@ footer p { margin: 4px 0; max-width: 110ch }
         <div class="gauges" id="gauges"></div>
       </div>
     </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-move" id="movePanel" hidden>
+    <div class="charthead"><h2 id="h-move">Why gold is moving</h2><span class="sub" id="moveSession"></span></div>
+    <div class="movegrid"><div id="moveMain"></div><div id="moveTbl"></div></div>
   </section>
 
   <section class="panel" aria-labelledby="h-chain">
@@ -534,6 +546,26 @@ function comingUp(L) {
   if (C.refreshSoon) box.append(el('li', { class: 'sub', text: 'The fixed BLS dates (CPI, jobs) end soon: refresh config/events.mjs.' }));
 }
 
+// Why gold is moving: this session's gold move against its usual drivers.
+function movePanel(L) {
+  const MV = L.move, P = $('movePanel');
+  if (!MV?.gold) { P.hidden = true; return; }
+  P.hidden = false;
+  const sg = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
+  const fc = (c, k) => (c == null ? '–' : k === 'pct' ? `${sg(c)}%` : k === 'bp' ? `${sg(c, 0)}bp` : sg(c));
+  const cls = e => (e === 'up' ? 'lift' : e === 'down' ? 'weigh' : '');
+  $('moveSession').textContent = `${fmtDate(MV.session)} session · gold $${Math.round(MV.gold.now).toLocaleString('en-US')}`;
+  $('moveMain').replaceChildren(
+    el('div', { class: 'movebig ' + (MV.dir === 'up' ? 'lift' : 'weigh'), text: `${sg(MV.gold.chg)}%` }),
+    el('p', { style: 'margin:6px 0 0', text: MV.summary }),
+    MV.notes.length ? el('ul', { class: 'movenotes' }, MV.notes.map(n => el('li', { text: n }))) : null,
+    ...(MV.headlines ?? []).map(h => el('a', { class: 'movenews', href: h.url, target: '_blank', rel: 'noopener', text: `${h.title} (${h.source})` })));
+  const rows = [...MV.drivers, ...(MV.silver ? [{ label: 'Silver', kind: 'pct', chg: MV.silver.chg, effect: null }] : [])];
+  $('moveTbl').replaceChildren(...rows.map(d => el('div', { class: 'moverow' }, [el('span', { text: d.label }),
+    el('span', { class: 'mono moveval ' + cls(d.effect), text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) })])),
+    el('div', { class: 'sub', style: 'margin-top:6px', text: 'Brass = helps gold today, indigo = weighs on it, plain = too small to matter.' }));
+}
+
 // Live bot rules (what the EA uses) and, below them, the trial rules that are only logged.
 function bots(S) {
   const box = $('bots'), tr = $('trial');
@@ -591,7 +623,7 @@ function render({ latest: L, history: H, signal: S }) {
   $('regimeLine').replaceChildren(R ? el('span', {}, [el('span', { class: 'chip ' + (R.key === 'tightening' ? 'weigh' : R.key === 'easing' ? 'lift' : ''), text: R.label }), ' ', R.text]) : '');
   $('flags').replaceChildren(...L.read.flags.filter(f => F[f] !== null).map(f => el('span', { class: 'chip ' + (F[f]?.[1] || ''), text: F[f]?.[0] || f })),
     L.gate?.score != null ? el('span', { class: 'chip', text: `Credit stress rank ${Math.round(L.gate.score)} (gate at ${L.gate.threshold})` }) : null);
-  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S);
+  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S); movePanel(L);
   history(H);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => history(H), 150); });
 }

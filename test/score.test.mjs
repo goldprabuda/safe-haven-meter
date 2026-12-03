@@ -5,6 +5,7 @@ import { transform, rankAt, combine } from '../src/lib.mjs';
 import { zoneOf, tradeRead, scoreAt, fedRegime, botPolicy } from '../src/engine.mjs';
 import { FACTORS, EA_POLICY, SHADOW } from '../config/factors.mjs';
 import { applyTransitions, evaluate, pastLine } from '../src/alerts.mjs';
+import { explainMove } from '../src/move.mjs';
 import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
 const S = pairs => pairs.map(([d, v]) => ({ d, v }));
@@ -204,4 +205,27 @@ test('alerts carry what gold did after the same alert since 2008', () => {
   assert.match(pastLine(history, 'vix'), /higher 20 trading days later in 67% of 25 cases \(average \+1\.9%; any day: 55%\)/);
   assert.equal(pastLine(history, 'oil'), '');
   assert.equal(pastLine(null, 'vix'), '');
+});
+
+test('why gold is moving: drivers with and against the move, unexplained moves, alert once per session', () => {
+  const dr = (dxy, y10, vix, oil = 0, spx = 0) => [['dxy', dxy, 'pct'], ['y10', y10, 'bp'], ['vix', vix, 'pts'], ['oil', oil, 'pct'], ['spx', spx, 'pct']]
+    .map(([key, chg, kind]) => ({ key, label: key, kind, chg }));
+  const gold = chg => ({ d: '2026-12-03', prev: 3680, now: 3680 * (1 + chg / 100), chg });
+  const up = explainMove({ gold: gold(2.4), silver: { d: '2026-12-03', chg: 4.3 }, drivers: dr(0.2, -2, 1.6, -4.9) }, { goldTrend: { state: 'down' } });
+  assert.equal(up.tier, 1); assert.equal(up.dir, 'up');
+  assert.deepEqual(up.withIt.map(t => t.split(' ')[0]), ['Fear', 'Silver']);
+  assert.deepEqual(up.against, ['Oil drop (−4.9%)']);
+  assert.ok(up.notes.some(n => n.startsWith('Bounce inside a downtrend')));
+  assert.equal(up.drivers.find(d => d.key === 'dxy').effect, null);        // +0.2% is below the 0.3% bar
+  const down = explainMove({ gold: gold(-3.2), silver: null, drivers: dr(0.6, 7, 0) });
+  assert.equal(down.tier, 2); assert.match(down.summary, /^Gold down 3\.2%, moving with: stronger dollar/);
+  const odd = explainMove({ gold: gold(1.7), silver: null, drivers: dr(0.5, 0, 0) });
+  assert.match(odd.summary, /don't explain it .*likely news, positioning or short covering/);
+  assert.equal(explainMove({ gold: gold(0.2), silver: null, drivers: dr(0, 0, 0) }).summary, 'Quiet session: gold +0.2%.');
+  // the alert fires once per session, direction and size step, never again
+  const h = [{ key: 'move:2026-12-03:up:1', title: 't', body: 'b' }];
+  const first = applyTransitions(h, { active: [], sent: {} }, Date.parse('2026-12-03T10:00:00Z'));
+  assert.equal(first.due.length, 1);
+  const later = applyTransitions(h, { active: [], sent: first.sent }, Date.parse('2026-12-03T23:30:00Z'));
+  assert.equal(later.due.length, 0);
 });
