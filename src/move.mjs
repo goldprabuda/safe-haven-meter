@@ -38,16 +38,31 @@ export async function sessionMoves(prices, log = () => {}) {
   return { gold, silver: silver && silver.d === gold.d ? silver : null, drivers };
 }
 
-// Top English headlines about gold from the last 12 hours (GDELT, keyless). Best effort.
-export async function goldHeadlines(n = 2) {
-  const q = encodeURIComponent('gold (price OR prices OR bullion OR ounce) sourcelang:english');
-  const j = await http(`https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=artlist&maxrecords=15&format=json&timespan=12h&sort=hybridrel`,
-    { as: 'json', retries: 0, timeoutMs: 12000 });
+// Latest English headlines about gold's price (Google News RSS, keyless). Best effort:
+// newest first from the last 12 hours, preferring titles that describe a move.
+const ENT = { '&amp;': '&', '&quot;': '"', '&#39;': "'", '&apos;': "'", '&lt;': '<', '&gt;': '>', '&nbsp;': ' ' };
+const unent = t => t.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&(amp|quot|#39|apos|lt|gt|nbsp);/g, m => ENT[m]).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+export function parseNewsRss(xml, now = Date.now(), n = 2) {
+  const MOVE = /\b(rise|rises|rose|jump|jumps|jumped|climb|climbs|gain|gains|rall(y|ies|ied)|surge|surges|soar|soars|fall|falls|fell|drop|drops|slip|slips|slide|slides|tumble|tumbles|sink|sinks|rebound|rebounds|bounce|bounces|record|high|low)\b/i;
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, it]) => {
+    const tag = t => { const m = it.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? unent(m[1]) : ''; };
+    const source = tag('source');
+    let title = tag('title');
+    if (source && title.endsWith(` - ${source}`)) title = title.slice(0, -(source.length + 3));
+    return { title, url: tag('link'), source, at: Date.parse(tag('pubDate')) };
+  }).filter(a => /\bgold\b/i.test(a.title) && a.url.startsWith('http') && now - a.at < 12 * 36e5);
+  // news about the move first; forecasts and opinion pieces last
+  const OPINION = /forecast|outlook|prediction|should you|\bwhy i\b|\?|price today/i;
+  const score = a => (MOVE.test(a.title) ? 2 : 0) - (OPINION.test(a.title) ? 3 : 0);
   const seen = new Set();
-  return (j.articles ?? [])
-    .map(a => ({ title: String(a.title ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(), url: a.url, source: a.domain }))
-    .filter(a => /\bgold\b/i.test(a.title) && a.url?.startsWith('http') && !seen.has(a.title.toLowerCase()) && seen.add(a.title.toLowerCase()))
-    .slice(0, n);
+  return items.sort((a, b) => (score(b) - score(a)) || (b.at - a.at))
+    .filter(a => !seen.has(a.title.toLowerCase()) && seen.add(a.title.toLowerCase()))
+    .slice(0, n).map(({ title, url, source, at }) => ({ title, url, source, at: new Date(at).toISOString() }));
+}
+export async function goldHeadlines(n = 2) {
+  const xml = await http('https://news.google.com/rss/search?q=gold+price+when:1d&hl=en-US&gl=US&ceid=US:en',
+    { retries: 1, backoffMs: 3000, timeoutMs: 12000, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; safe-haven-meter; +https://github.com/goldprabuda/safe-haven-meter)', Accept: 'application/rss+xml' } });
+  return parseNewsRss(xml, Date.now(), n);
 }
 
 const sg = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;

@@ -5,7 +5,7 @@ import { transform, rankAt, combine } from '../src/lib.mjs';
 import { zoneOf, tradeRead, scoreAt, fedRegime, botPolicy } from '../src/engine.mjs';
 import { FACTORS, EA_POLICY, SHADOW } from '../config/factors.mjs';
 import { applyTransitions, evaluate, pastLine } from '../src/alerts.mjs';
-import { explainMove } from '../src/move.mjs';
+import { explainMove, parseNewsRss } from '../src/move.mjs';
 import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
 const S = pairs => pairs.map(([d, v]) => ({ d, v }));
@@ -228,4 +228,18 @@ test('why gold is moving: drivers with and against the move, unexplained moves, 
   assert.equal(first.due.length, 1);
   const later = applyTransitions(h, { active: [], sent: first.sent }, Date.parse('2026-12-03T23:30:00Z'));
   assert.equal(later.due.length, 0);
+});
+
+test('news headlines: recent gold-move news first, opinion last, source suffix removed', () => {
+  const item = (t, src, at) => `<item><title>${t} - ${src}</title><link>https://news.example/${encodeURIComponent(t)}</link><pubDate>${new Date(at).toUTCString()}</pubDate><source url="x">${src}</source></item>`;
+  const now = Date.parse('2026-12-03T14:40:00Z');
+  const xml = `<rss><channel>${[
+    item('Gold Price Forecast: Is the rally over?', 'Blog', now - 1e6),
+    item('Gold surges above $3,750 as jobless claims fall', 'Kitco', now - 3e6),
+    item('Copper hits record', 'Mining', now - 1e5),
+    item('Gold jumps 2% &amp; silver rallies', 'Reuters', now - 20 * 36e5),
+  ].join('')}</channel></rss>`;
+  const h = parseNewsRss(xml, now, 2);
+  assert.deepEqual(h.map(x => x.source), ['Kitco', 'Blog']);        // Reuters item is too old, copper isn't gold
+  assert.equal(h[0].title, 'Gold surges above $3,750 as jobless claims fall');
 });
