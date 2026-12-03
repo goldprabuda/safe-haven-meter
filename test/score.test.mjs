@@ -8,6 +8,7 @@ import { applyTransitions, evaluate, pastLine } from '../src/alerts.mjs';
 import { explainMove, parseNewsRss } from '../src/move.mjs';
 import { summarize } from '../src/centralbanks.mjs';
 import { positioning } from '../src/positioning.mjs';
+import { readWeek, comexWeek, parseCot } from '../src/comex.mjs';
 import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
 const S = pairs => pairs.map(([d, v]) => ({ d, v }));
@@ -283,4 +284,19 @@ test('positioning: bands, history text, and alerts for extremes and each new cen
   const first = applyTransitions([cbHit], { active: [], sent: {} }, Date.parse('2026-12-04T00:00:00Z'));
   assert.equal(first.due.length, 1);
   assert.equal(applyTransitions([cbHit], { active: [], sent: first.sent }, Date.parse('2026-12-20T00:00:00Z')).due.length, 0);
+});
+
+test('COMEX week: price + open interest reading, group nets and weekly changes', () => {
+  assert.equal(readWeek(2.0, 3.0), 'new_buying'); assert.equal(readWeek(2.0, -3.0), 'short_covering');
+  assert.equal(readWeek(-2.0, 3.0), 'new_selling'); assert.equal(readWeek(-7.7, -8.4), 'liquidation'); assert.equal(readWeek(0.2, 5), 'quiet');
+  const row = (d, oi, mmL, mmS, swL, swS) => ({ report_date_as_yyyy_mm_dd: d + 'T00:00:00.000', open_interest_all: oi, m_money_positions_long_all: mmL, m_money_positions_short_all: mmS,
+    swap_positions_long_all: swL, swap__positions_short_all: swS, conc_net_le_4_tdr_long_all: '19.3', conc_net_le_4_tdr_short_all: '34.5' });
+  const rows = parseCot([row('2026-11-24', 373563, 150000, 48589, 20000, 193679), row('2026-11-17', 407834, 160000, 57058, 25000, 214159)]);
+  assert.equal(rows[0].d, '2026-11-17');                                   // sorted oldest first
+  const gold = [{ d: '2026-11-17', v: 3847 }, { d: '2026-11-24', v: 3552 }];
+  const history = { positioning: { oi: { base: { fwd20: 0.72, up20: 55 }, rows: [{ key: 'liquidation', n: 156, fwd20: 1.16, up20: 58 }] } } };
+  const c = comexWeek(rows, gold, history);
+  assert.equal(c.reading.key, 'liquidation'); assert.equal(c.oiChg, -8.4); assert.equal(c.goldChg, -7.7);
+  const mm = c.groups.find(g => g.key === 'mm'); assert.equal(mm.net, 101411); assert.equal(mm.change, 101411 - 102942);
+  assert.match(c.reading.pastText, /\+1\.2% over the next month, higher 58%/);
 });

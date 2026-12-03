@@ -284,7 +284,23 @@ def positioning_stats():
     t = _series('gld-tonnes'); gld = rk((t / t.shift(20) - 1).dropna(), 504, 250); gld = gld[gld.index >= EVAL_START]
     COT = [(0, 10, 'washed_out', 'Washed out (very short)'), (10, 30, 'short', 'Short'), (30, 70, 'neutral', 'Neutral'), (70, 90, 'long', 'Long'), (90, 101, 'crowded', 'Crowded long')]
     GLD = [(0, 10, 'big_out', 'Big outflows'), (10, 30, 'out', 'Outflows'), (30, 70, 'steady', 'Steady'), (70, 90, 'in', 'Inflows'), (90, 101, 'big_in', 'Big inflows')]
-    return dict(cot=rows(cot, COT, 3), gld=rows(gld, GLD, 0), note='COT ranked against the last 3 years of weekly reports (counted from publication, 3 days after the Tuesday data); GLD 20-day change ranked against 2 years.')
+    # price + open interest reading of each weekly COMEX report (thresholds as src/comex.mjs)
+    oi_rows = json.load(open(os.path.join(CACHE, 'cot-detail.json')))['rows']
+    oi = pd.Series({r['d']: r['oi'] for r in oi_rows}); oi.index = pd.to_datetime(oi.index); oi = oi.sort_index()
+    gw = g.reindex(oi.index, method='ffill')
+    gch, och = (gw / gw.shift(1) - 1) * 100, (oi / oi.shift(1) - 1) * 100
+    def reading(gc, oc):
+        if gc >= 0.5 and oc >= 1.5: return 'new_buying'
+        if gc >= 0.5 and oc <= -1.5: return 'short_covering'
+        if gc <= -0.5 and oc >= 1.5: return 'new_selling'
+        if gc <= -0.5 and oc <= -1.5: return 'liquidation'
+        return 'quiet'
+    rd = pd.Series({d: reading(gch[d], och[d]) for d in oi.index[1:] if pd.notna(gch[d]) and pd.notna(och[d])})
+    rd = rd[rd.index >= EVAL_START]
+    code = rd.map({'new_buying': 0, 'short_covering': 1, 'new_selling': 2, 'liquidation': 3, 'quiet': 4}).astype(float)
+    OI = [(0, 0.5, 'new_buying', 'New buying'), (1, 1.5, 'short_covering', 'Short covering'), (2, 2.5, 'new_selling', 'New selling'),
+          (3, 3.5, 'liquidation', 'Longs selling out'), (4, 4.5, 'quiet', 'Little change')]
+    return dict(cot=rows(cot, COT, 3), gld=rows(gld, GLD, 0), oi=rows(code, OI, 3), note='COT ranked against the last 3 years of weekly reports (counted from publication, 3 days after the Tuesday data); GLD 20-day change ranked against 2 years.')
 
 
 res['positioning'] = positioning_stats()

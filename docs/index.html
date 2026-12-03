@@ -167,6 +167,8 @@ td .lab small { color: var(--faint); font: 400 11px var(--mono) }
 .wtrack { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden } .wfill { height: 100%; border-radius: 4px; background: var(--lift) }
 .wsub { font-size: 12.5px; line-height: 1.45; color: var(--muted) } .wpast { font-size: 13px; line-height: 1.45 }
 .wchart svg { display: block }
+.wtbl { display: grid; margin-top: 2px } .wth, .wtr { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line) }
+.wth { font: 600 11.5px/1.2 var(--mono); color: var(--muted) } .wtr { font-size: 13px } .wth span:not(:first-child), .wtr span:not(:first-child) { text-align: right; font-family: var(--mono); font-weight: 600; min-width: 3.8em }
 .side ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px }
 .side li { font-size: 13.5px; line-height: 1.4 }
 .side li time { display: block; font: 400 11px var(--mono); color: var(--faint) }
@@ -588,6 +590,19 @@ function whoBlock(PS, C) {
     x.pastText ? el('div', { class: C.past, text: x.pastText }) : null]);
   const kids = [];
   if (PS.cot) kids.push(rankRow('COMEX speculators', PS.cot, `Net long ${PS.cot.netLongPct}% of open interest (CFTC, ${PS.cot.asOf}); rank against the last 3 years.`));
+  const CX = PS.comex;
+  if (CX) {
+    const k = v => `${v < 0 ? '−' : v > 0 ? '+' : ''}${(Math.abs(v) / 1000).toFixed(1)}k`;
+    const d = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const tbl = el('div', { class: C.tbl }, [el('div', { class: C.th }, [el('span', { text: 'Group (contracts)' }), el('span', { text: 'Net' }), el('span', { text: 'Week' })]),
+      ...CX.groups.map(g => el('div', { class: C.tr, title: g.note }, [el('span', { text: g.label }), el('span', { text: k(g.net) }), el('span', { text: k(g.change) })]))]);
+    kids.push(el('div', { class: C.row }, [
+      el('div', { class: C.top }, [el('span', { class: C.title, text: `COMEX week to ${d(CX.week)}` }), el('span', { class: C.label, text: CX.reading.label })]),
+      el('div', { class: C.sub, text: `Open interest ${sg(CX.oiChg)}% to ${(CX.oi / 1000).toFixed(0)}k contracts; gold ${sg(CX.goldChg ?? 0)}% (${d(CX.prevWeek)} to ${d(CX.week)}). ${CX.reading.text.charAt(0).toUpperCase() + CX.reading.text.slice(1)}.` }),
+      CX.reading.pastText ? el('div', { class: C.past, text: CX.reading.pastText }) : null,
+      tbl,
+      el('div', { class: C.sub, text: `Largest 4 traders: ${CX.top4.long}% of longs, ${CX.top4.short}% of shorts. Banks and miners mostly hedge, so their shorts are not bets against gold. CFTC data for Tuesday, published Friday.` })]));
+  }
   if (PS.gld) kids.push(rankRow('Gold ETF (GLD)', PS.gld, '20-day change in holdings, ranked against the last 2 years.'));
   const cb = PS.centralBanks;
   if (cb) {
@@ -670,7 +685,7 @@ function render({ latest: L, history: H, signal: S }) {
   $('flags').replaceChildren(...[...L.read.flags.filter(f => F[f] !== null).map(f => el('span', { class: 'chip ' + (F[f]?.[1] || ''), text: F[f]?.[0] || f })),
     L.gate?.score != null ? el('span', { class: 'chip', text: `Credit stress rank ${Math.round(L.gate.score)} (gate at ${L.gate.threshold})` }) : null].filter(Boolean));
   gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S); movePanel(L);
-  { const PS = L.positioning, P = $('whoPanel'); if (!PS || !(PS.cot || PS.gld || PS.centralBanks)) P.hidden = true; else { P.hidden = false; $('whobody').replaceChildren(...whoBlock(PS, { row: 'wrow', top: 'wtop', title: 'wtitle', label: 'wlabel', track: 'wtrack', fill: 'wfill', sub: 'wsub', past: 'wpast', chart: 'wchart', pos: '--lift', neg: '--weigh', axis: '--line' })); } }
+  { const PS = L.positioning, P = $('whoPanel'); if (!PS || !(PS.cot || PS.gld || PS.centralBanks)) P.hidden = true; else { P.hidden = false; $('whobody').replaceChildren(...whoBlock(PS, { row: 'wrow', top: 'wtop', title: 'wtitle', label: 'wlabel', track: 'wtrack', fill: 'wfill', sub: 'wsub', past: 'wpast', chart: 'wchart', tbl: 'wtbl', th: 'wth', tr: 'wtr', pos: '--lift', neg: '--weigh', axis: '--line' })); } }
   history(H);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => history(H), 150); });
 }

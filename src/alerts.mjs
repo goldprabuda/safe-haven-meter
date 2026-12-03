@@ -5,6 +5,7 @@ import { zoneOf, REGIME_TEXT } from './engine.mjs';
 import { transform } from './lib.mjs';
 import { moveAlert, fmtChg } from './move.mjs';
 import { cbLine } from './positioning.mjs';
+import { comexDigest } from './comex.mjs';
 
 const last = s => (s?.length ? s[s.length - 1].v : null);
 
@@ -117,6 +118,8 @@ export function evaluate({ live, data, display, read, shadowRead, prevState, cal
     `Managed money is net long ${cot.netLongPct}% of open interest, near the top of the last 3 years. ${cot.pastText} Crowding has not meant a top for gold; it does mean more sellers if the trend breaks.`);
   if (cot?.key === 'washed_out') add('cot_washout', `COMEX speculators washed out (rank ${cot.rank})`,
     `Managed money is net long only ${cot.netLongPct}% of open interest, near the bottom of the last 3 years. ${cot.pastText} Little selling is left, so good news can trigger short covering.`);
+  const cx = positioning?.comex;
+  if (cx) add(`cot:${cx.week}`, `COMEX week to ${cx.week}: ${cx.reading.label.toLowerCase()}`, comexDigest(cx));
   const cbk = positioning?.centralBanks;
   if (cbk) add(`cb:${cbk.month}`, `Central banks: ${cbk.net >= 0 ? '+' : '−'}${Math.abs(cbk.net).toFixed(0)} t of gold in ${new Date(cbk.month + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}`,
     `${cbLine(cbk)}\nReported to the IMF only; the World Gold Council's estimates, which include unreported buying, are larger.`, cbk.net < 0 ? 'high' : 'info');
@@ -145,9 +148,9 @@ function regimeLine(history, regime) {
 // Conditions (war spike, credit stress, tug-of-war ...) alert once when they START and once
 // when they CLEAR, not again while they last. Zone and Fed-regime changes are already one-off
 // events. ALERTS.flapHours stops the same message repeating if a value hovers at a threshold.
-const isEvent = key => key.startsWith('zone:') || key.startsWith('regime:') || key.startsWith('move:') || key.startsWith('cb:');
+const isEvent = key => key.startsWith('zone:') || key.startsWith('regime:') || key.startsWith('move:') || key.startsWith('cb:') || key.startsWith('cot:');
 // one-off keys that fire once ever, and how many days to remember them
-const ONCE = { 'move:': 7, 'cb:': 150 };
+const ONCE = { 'move:': 7, 'cb:': 150, 'cot:': 30 };
 const onceKind = key => Object.keys(ONCE).find(p => key.startsWith(p));
 export const CLEAR_TEXT = {
   war_threats: ['War threats back to normal', 'The geopolitical risk index (war threats) is back below 2 standard deviations above normal.'],

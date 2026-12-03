@@ -1618,6 +1618,62 @@
     "up60": 60.0
    }
   },
+  "oi": {
+   "rows": [
+    {
+     "key": "new_buying",
+     "label": "New buying",
+     "n": 227,
+     "fwd20": 0.47,
+     "up20": 56.0,
+     "fwd60": 1.93,
+     "up60": 56.0
+    },
+    {
+     "key": "short_covering",
+     "label": "Short covering",
+     "n": 80,
+     "fwd20": 0.84,
+     "up20": 59.0,
+     "fwd60": 3.62,
+     "up60": 62.0
+    },
+    {
+     "key": "new_selling",
+     "label": "New selling",
+     "n": 52,
+     "fwd20": 0.49,
+     "up20": 50.0,
+     "fwd60": 0.6,
+     "up60": 50.0
+    },
+    {
+     "key": "liquidation",
+     "label": "Longs selling out",
+     "n": 156,
+     "fwd20": 1.16,
+     "up20": 58.0,
+     "fwd60": 3.2,
+     "up60": 65.0
+    },
+    {
+     "key": "quiet",
+     "label": "Little change",
+     "n": 467,
+     "fwd20": 0.7,
+     "up20": 55.0,
+     "fwd60": 1.91,
+     "up60": 58.0
+    }
+   ],
+   "base": {
+    "n": 982,
+    "fwd20": 0.72,
+    "up20": 55.0,
+    "fwd60": 2.19,
+    "up60": 59.0
+   }
+  },
   "note": "COT ranked against the last 3 years of weekly reports (counted from publication, 3 days after the Tuesday data); GLD 20-day change ranked against 2 years."
  },
  "chartAll": {

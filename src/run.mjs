@@ -9,7 +9,8 @@ import { upcomingEvents } from './calendar.mjs';
 import { sessionMoves, goldHeadlines, explainMove } from './move.mjs';
 import { cbGold } from './centralbanks.mjs';
 import { positioning } from './positioning.mjs';
-import { clean, iso, round, transform } from './lib.mjs';
+import { cotDetail, comexWeek } from './comex.mjs';
+import { clean, iso, round, transform, addDays } from './lib.mjs';
 
 const args = new Set(process.argv.slice(2));
 const NO_ALERTS = args.has('--no-alerts');
@@ -65,6 +66,11 @@ const backtest = await readJson('backtest/results.json', null);
 let cb = null;
 try { cb = await cbGold({ log }); } catch (e) { log(`central-bank gold unavailable: ${e.message}`); }
 const pos = positioning(live.factors, backtest, cb);
+// COMEX this week: every trader group, open interest and the price + OI reading (CFTC, weekly)
+try {
+  const rows = await cotDetail({ since: addDays(iso(Date.now()), -730), log });
+  pos.comex = comexWeek(rows, prices.XAU_F ?? [], backtest);
+} catch (e) { log(`COMEX detail unavailable: ${e.message}`); }
 // Why is gold moving? This session's gold move vs its usual drivers (+ headlines on bigger moves).
 let move = null;
 try {
@@ -107,6 +113,7 @@ if (args.has('--summary') || args.has('--test')) {
     read.text,
     move ? move.short : null,
     pos.short,
+    pos.comex?.summary ?? null,
     `Fear ${fmt(g.fear.score)} | Rate & dollar headwind ${fmt(g.headwind.score)} | Inflation ${fmt(g.inflation.score)} | Flows ${fmt(g.flows.score)}`,
     `Gold $${fmt(spotNow.XAU?.price, 2)} (trend ${goldTrend?.state ?? '-'}) | Silver $${fmt(spotNow.XAG?.price, 2)} | Gold/silver ${fmt(tilt?.ratio, 1)}`,
     `Brent $${fmt(lv('brent'), 2)} | DXY ${fmt(lv('dxy'), 1)} | 2y ${fmt(lv('y2'), 2)}% | 10y real ${fmt(lv('real10'), 2)}%`,
@@ -201,7 +208,7 @@ const signal = {
 const fingerprint = JSON.stringify([
   Math.round(latest.meter * 2) / 2, zone.key, live.regime, read.bias, read.flags, shadowRead.bias, move?.tier ?? 0,
   Math.round((move?.gold?.chg ?? 0) * 2) / 2, (move?.headlines ?? []).map(h => h.title),   // keep the "why" panel fresh
-  pos.cot?.key, pos.gld?.key, pos.centralBanks?.month, pos.centralBanks?.countries,
+  pos.cot?.key, pos.gld?.key, pos.centralBanks?.month, pos.centralBanks?.countries, pos.comex?.week,
   (move?.drivers ?? []).map(d => (d.chg == null ? 'x' : d.effect ?? '-')),                 // data back, or a driver flips
   ...Object.values(latest.gauges).map(g => Math.round(g.score ?? -1)),
   history.at(-1)?.d, latest.factors.map(f => f.asOf),
