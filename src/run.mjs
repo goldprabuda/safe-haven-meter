@@ -193,6 +193,7 @@ const signal = {
 const fingerprint = JSON.stringify([
   Math.round(latest.meter * 2) / 2, zone.key, live.regime, read.bias, read.flags, shadowRead.bias, move?.tier ?? 0,
   Math.round((move?.gold?.chg ?? 0) * 2) / 2, (move?.headlines ?? []).map(h => h.title),   // keep the "why" panel fresh
+  (move?.drivers ?? []).map(d => (d.chg == null ? 'x' : d.effect ?? '-')),                 // data back, or a driver flips
   ...Object.values(latest.gauges).map(g => Math.round(g.score ?? -1)),
   history.at(-1)?.d, latest.factors.map(f => f.asOf),
   (active ?? []).slice().sort(),         // a condition starting or clearing must always be saved
