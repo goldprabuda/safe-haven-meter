@@ -20,7 +20,7 @@ export const GAUGES = {
   fear:      { label: 'Fear bid',              weight: 0.40, effect: +1, blurb: 'War, panic and oil-shock demand for safety' },
   inflation: { label: 'Inflation impulse',     weight: 0.15, effect: +1, blurb: 'Rising inflation erodes cash and bonds; gold hedges it' },
   headwind:  { label: 'Rate & dollar headwind', weight: 0.30, effect: -1, blurb: 'Hawkish Fed, rising real yields and a firm dollar weigh on gold' },
-  flows:     { label: 'Flows & positioning',   weight: 0.15, effect: +1, blurb: 'ETF buying and speculative futures positioning' },
+  flows:     { label: 'Flows & positioning',   weight: 0.15, effect: +1, blurb: 'ETF buying, futures positioning and central-bank buying' },
 };
 
 const DAILY = { window: 504, lagDays: 1, maxAgeDays: 7 };
@@ -94,6 +94,11 @@ export const FACTORS = [
   { id: 'gld_flow', gauge: 'flows', label: 'Gold ETF holdings (GLD), 20-day change',
     source: { type: 'gld' }, transform: { kind: 'pct', n: 20 },
     ...DAILY, weight: 0.5, dir: +1, unit: '%', publishRaw: false },
+  // Added Dec 2026 after passing the split test (backtest/split.py, C5). IMF data, reported buying
+  // only; month-end dates, published ~4-8 weeks later, hence 60 days of lag.
+  { id: 'cb_buying', gauge: 'flows', label: 'Central-bank gold buying, 12-month total (t)',
+    source: { type: 'cbgold' }, transform: { kind: 'level' },
+    window: 120, lagDays: 60, maxAgeDays: 130, weight: 0.5, dir: +1, unit: 't' },
 ];
 
 // Raw levels shown on the dashboard alongside the scores (not scored).

@@ -136,3 +136,36 @@ res['divergenceAlert']['all'] = div_alert(df, 'divFD')
 json.dump(res, open(os.path.join(HERE, 'split.json'), 'w'), indent=1, default=float)
 print('trial', {k: res['trial'][k] for k in ('design', 'test', 'all', 'currentAll')})
 print('divergence alert all', res['divergenceAlert']['all'])
+
+# C5: central-bank buying (12-month total, IMF) in the Flows force. This changes the meter
+# itself, so it compares the rebuild WITHOUT it (nocb) against the one WITH it (cb, or full once
+# live), both with the live bot rules, by the same rule as C1-C4.
+def load_daily(name):
+    p = os.path.join(HERE, '.cache', f'daily-{name}.json')
+    if not os.path.exists(p):
+        return None
+    x = pd.DataFrame(json.load(open(p))); x['d'] = pd.to_datetime(x['d']); x = x.set_index('d').sort_index()
+    x = x[x.index >= DESIGN[0]]
+    x['ret1'] = x['gold'].shift(-1) / x['gold'] - 1; x['fwd20'] = x['gold'].shift(-20) / x['gold'] - 1
+    return x
+without, with_ = load_daily('nocb'), load_daily('cb') if os.path.exists(os.path.join(HERE, '.cache', 'daily-cb.json')) and not os.path.exists(os.path.join(HERE, '.cache', 'daily-nocb.json')) else load_daily('full')
+if without is None:
+    without, with_ = df, load_daily('cb')
+if with_ is not None:
+    cut = lambda x, a, b: x[(x.index >= a) & (x.index <= b)]
+    wd, wt, cd_, ct_ = cut(without, *DESIGN), cut(without, *TEST), cut(with_, *DESIGN), cut(with_, *TEST)
+    bd, bt = stats(wd, positions(wd, {})), stats(wt, positions(wt, {}))
+    sd, st = stats(cd_, positions(cd_, {})), stats(ct_, positions(ct_, {}))
+    dS, dD = round(sd['sharpe'] - bd['sharpe'], 3), round(sd['maxdd'] - bd['maxdd'], 1)
+    tS, tD = round(st['sharpe'] - bt['sharpe'], 3), round(st['maxdd'] - bt['maxdd'], 1)
+    passed = bool(dS >= RULE['designSharpe'] and dD >= RULE['designDd'])
+    ic = lambda d: round(float(d['meter'].rank().corr(d['fwd20'].rank())), 3)
+    res['cb'] = dict(label='Central-bank buying in the Flows force', without=dict(design=bd, test=bt), design=sd, test=st,
+                     designDeltaSharpe=dS, designDeltaDd=dD, testDeltaSharpe=tS, testDeltaDd=tD, passedDesign=passed,
+                     confirmed=bool(passed and tS >= RULE['testSharpe'] and tD >= RULE['testDd']),
+                     icDesign=dict(without=ic(wd), with_=ic(cd_)), icTest=dict(without=ic(wt), with_=ic(ct_)),
+                     meterChangeNow=round(float(with_['meter'].iloc[-1] - without['meter'].iloc[-1]), 1))
+    json.dump(res, open(os.path.join(HERE, 'split.json'), 'w'), indent=1, default=float)
+    c = res['cb']
+    print(f"C5 central banks: design dSharpe {dS:+.3f} dDd {dD:+.1f} -> {'ADOPT' if passed else 'reject'} | test dSharpe {tS:+.3f} dDd {tD:+.1f}"
+          f" -> {'CONFIRMED' if c['confirmed'] else 'not confirmed'} | link design {c['icDesign']} test {c['icTest']} | meter now {c['meterChangeNow']:+.1f}")

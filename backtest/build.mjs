@@ -30,6 +30,12 @@ for (const id of ['DCOILBRENTEU', 'OVXCLS', 'VIXCLS', 'GVZCLS', 'BAMLH0A0HYM2', 
   S[id] = await L(`fred-${id}`);
 const gprT = await L('gpr-GPRD_THREAT'), gprA = await L('gpr-GPRD_ACT');
 const dxy = await L('dxy'), cotGold = await L('cot-gold'), gldT = await L('gld-tonnes'), gold = await L('gold');
+const cbSum12 = (await L('cb-gold')).sum12;   // central banks' reported net buying, 12-month total (t)
+
+// Candidate input tested by the 'cb' variant (and by backtest/split.py). Month-end dates; the IMF
+// publishes about 4-8 weeks later, so 60 days of lag keeps it point-in-time.
+export const CB_FACTOR = { id: 'cb_buying', gauge: 'flows', label: 'Central-bank gold buying, 12-month total (t)', source: { type: 'cbgold' },
+  transform: { kind: 'level' }, window: 120, lagDays: 60, maxAgeDays: 130, weight: 0.5, dir: +1, unit: 't' };
 
 function rawFor(f, credit) {
   const s = f.source;
@@ -40,6 +46,7 @@ function rawFor(f, credit) {
   if (s.type === 'ecbdxy') return dxy;
   if (s.type === 'cot') return cotGold;
   if (s.type === 'gld') return gldT;
+  if (s.type === 'cbgold') return cbSum12;
   throw new Error(`no history for ${f.id}`);
 }
 function buildData(credit) {
@@ -75,6 +82,11 @@ function setGates(variant) {
 
 function run(variant) {
   setGates(variant);
+  // 'cb' forces central-bank buying in, 'nocb' takes it out; every other variant uses the live list
+  const cbAt = FACTORS.findIndex(f => f.id === 'cb_buying');
+  const wantCb = variant === 'cb' ? true : variant === 'nocb' ? false : LIVE_HAS_CB;
+  if (wantCb && cbAt < 0) FACTORS.push(CB_FACTOR);
+  if (!wantCb && cbAt >= 0) FACTORS.splice(cbAt, 1);
   const data = buildData(variant === 'hy' ? 'BAMLH0A0HYM2' : 'BAA10Y');
   const fedOff = variant === 'noFed' || variant === 'none';
   const rows = [];
@@ -108,7 +120,8 @@ function run(variant) {
   return rows;
 }
 
-const variants = (process.argv[2] ?? 'full,noFed,noLiq,none,hy').split(',');
+const LIVE_HAS_CB = FACTORS.some(f => f.id === 'cb_buying');
+const variants = (process.argv[2] ?? 'full,noFed,noLiq,none,hy,nocb').split(',');
 for (const v of variants) {
   const t = Date.now();
   const rows = run(v);

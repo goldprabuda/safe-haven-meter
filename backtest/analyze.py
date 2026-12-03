@@ -256,6 +256,40 @@ res['yearMix'] = dict(bias={b: r(100 * (yr['bias'] == b).mean(), 0) for b in bia
                       regime={k: r(100 * (yr['regime'] == k).mean(), 0) for k in ('tightening', 'neutral', 'easing')})
 
 
+# ---------- positioning: what followed each level of COMEX and ETF positioning ----------
+def _series(name):
+    x = pd.Series({r['d']: r['v'] for r in json.load(open(os.path.join(CACHE, f'{name}.json')))}); x.index = pd.to_datetime(x.index)
+    return x.sort_index()
+
+
+def positioning_stats():
+    g = _series('gold')
+    def fwd(dates, h, shift_days=0):
+        out = []
+        for d in dates:
+            i = g.index.searchsorted(d + pd.Timedelta(days=shift_days))
+            if i + h < len(g): out.append(g.iloc[i + h] / g.iloc[i] - 1)
+        return np.array(out)
+    def rows(rank, bands, shift_days):
+        out = []
+        for lo, hi, key, label in bands:
+            sel = rank[(rank >= lo) & (rank < hi)].index
+            a, b = fwd(sel, 20, shift_days), fwd(sel, 60, shift_days)
+            out.append(dict(key=key, label=label, n=int(len(a)), fwd20=r(100 * a.mean(), 2), up20=r(100 * (a > 0).mean(), 0),
+                            fwd60=r(100 * b.mean(), 2), up60=r(100 * (b > 0).mean(), 0)))
+        a, b = fwd(rank.index, 20, shift_days), fwd(rank.index, 60, shift_days)
+        return dict(rows=out, base=dict(n=int(len(a)), fwd20=r(100 * a.mean(), 2), up20=r(100 * (a > 0).mean(), 0), fwd60=r(100 * b.mean(), 2), up60=r(100 * (b > 0).mean(), 0)))
+    rk = lambda x, w, m: x.rolling(w, min_periods=m).apply(lambda v: (v[:-1] < v[-1]).mean() * 100, raw=True).dropna()
+    cot = rk(_series('cot-gold'), 156, 104); cot = cot[cot.index >= EVAL_START]
+    t = _series('gld-tonnes'); gld = rk((t / t.shift(20) - 1).dropna(), 504, 250); gld = gld[gld.index >= EVAL_START]
+    COT = [(0, 10, 'washed_out', 'Washed out (very short)'), (10, 30, 'short', 'Short'), (30, 70, 'neutral', 'Neutral'), (70, 90, 'long', 'Long'), (90, 101, 'crowded', 'Crowded long')]
+    GLD = [(0, 10, 'big_out', 'Big outflows'), (10, 30, 'out', 'Outflows'), (30, 70, 'steady', 'Steady'), (70, 90, 'in', 'Inflows'), (90, 101, 'big_in', 'Big inflows')]
+    return dict(cot=rows(cot, COT, 3), gld=rows(gld, GLD, 0), note='COT ranked against the last 3 years of weekly reports (counted from publication, 3 days after the Tuesday data); GLD 20-day change ranked against 2 years.')
+
+
+res['positioning'] = positioning_stats()
+
+
 # ---------- chart series ----------
 def equity(df, names):
     pos = positions(df)

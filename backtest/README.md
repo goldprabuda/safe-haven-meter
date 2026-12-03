@@ -24,3 +24,7 @@ python3 backtest/analyze.py    # stats -> backtest/results.json and docs/backtes
   bot policy (`shadow*` keys in `signal.json`, which the EA ignores) and logs both daily in
   `docs/data/shadow-log.json`. Review in early March 2027.
 - Alerts quote their own history from `backtest/results.json`, so re-running the backtest updates them.
+- Central-bank buying (`src/centralbanks.mjs`, IMF IRFCL gold volumes) joined the Flows force in Dec 2026 after
+  passing the split test (C5 in `split.py`, comparing the `nocb` and `full` rebuilds). Reported buying only.
+- `analyze.py` also writes `positioning` (what followed each band of COMEX and GLD positioning since 2008); the
+  live run quotes it on the dashboards and in alerts.

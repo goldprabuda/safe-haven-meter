@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { http, clean } from '../src/lib.mjs';
 import { gpr, ecbDxy, parseEcbDxy } from '../src/sources.mjs';
+import { cbGold } from '../src/centralbanks.mjs';
 
 const require = createRequire(import.meta.url);
 const DIR = new URL('./.cache/', import.meta.url).pathname;
@@ -92,4 +93,5 @@ for (const col of ['GPRD_THREAT', 'GPRD_ACT']) { const s = (await have(`gpr-${co
 { const s = await cot('088691'); await save('cot-gold', s); got.cot = `${s.length} ${s[0].d}..${s.at(-1).d}`; }
 { const { tonnes, gold } = await gldArchive(); await save('gld-tonnes', tonnes); await save('gold', gold);
   got.gld = `${tonnes.length} ${tonnes[0].d}..${tonnes.at(-1).d}`; got.gold = `${gold.length} ${gold[0].d}..${gold.at(-1).d} last $${gold.at(-1).v.toFixed(0)}`; }
+{ const cb = await cbGold({ cacheFile: `${DIR}cb-gold.json`, ttlHours: process.argv.includes('--refresh') ? 0 : 20 }); got.cbGold = `${cb.monthly.length} months ${cb.monthly[0].d}..${cb.monthly.at(-1).d}, 12m ${cb.sum12.at(-1).v} t`; }
 console.table(got);

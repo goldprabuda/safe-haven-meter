@@ -1,6 +1,7 @@
 // Scoring engine: factor z-scores -> gauges -> meter -> regime, trend and silver tilt.
 import { GAUGES, FACTORS, ZONES, GATES } from '../config/factors.mjs';
 import { fred, gpr, cotManagedMoney, gldHoldings, ecbDxy, withCache } from './sources.mjs';
+import { cbGold } from './centralbanks.mjs';
 import { transform, combine, asOfIndex, zAt, rankAt, daysBetween, addDays, sma, round, iso } from './lib.mjs';
 
 // ---------- loading ----------
@@ -13,6 +14,7 @@ function loadSource(src) {
     else if (src.type === 'gpr') p = withCache(`gpr-${src.column}`, () => gpr(src.column));
     else if (src.type === 'gld') p = withCache('gld', gldHoldings);
     else if (src.type === 'ecbdxy') p = withCache('ecb-dxy', ecbDxy);
+    else if (src.type === 'cbgold') p = cbGold().then(c => c.sum12);
     else if (src.type === 'cot') p = withCache(`cot-${src.code}`, () => cotManagedMoney(src.code));
     else if (src.type === 'spread') p = Promise.all([fred(src.a), fred(src.b)]).then(([a, b]) => combine(a, b, (x, y) => x - y));
     else p = Promise.reject(new Error(`unknown source ${src.type}`));

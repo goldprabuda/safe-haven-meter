@@ -99,6 +99,10 @@ export function explainMove(m, { regime, calendar = {}, factors = {}, goldTrend 
   if (goldTrend?.state === 'down' && dir === 'up') notes.push('Bounce inside a downtrend (still below its 50-day average)');
   if (goldTrend?.state === 'up' && dir === 'down') notes.push('Dip inside an uptrend');
   if (regime === 'tightening' && dir === 'up') notes.push('The Fed is still tightening, which caps rallies');
+  // positioning (weekly COMEX report, so it describes the set-up going in, not today's trading)
+  const cr = factors.cot_gold?.score;
+  if (cr != null && dir === 'up' && cr <= 30) notes.push(`Speculators were short going in (rank ${Math.round(cr)}/100): short covering adds fuel`);
+  if (cr != null && dir === 'down' && cr >= 70) notes.push(`Speculators were long going in (rank ${Math.round(cr)}/100): long liquidation can deepen the fall`);
 
   const withIt = out.filter(r => r.effect === dir).map(r => r.text);
   const against = out.filter(r => r.effect !== dir).map(r => r.text);

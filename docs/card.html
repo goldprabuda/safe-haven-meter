@@ -81,6 +81,13 @@ h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em;
 .mvv { font: 700 15px/1.2 var(--mono) }
 .mvkey { font: 500 13px/1.4 var(--mono); color: var(--faint); margin-top: 8px }
 .mvnews { display: block; margin-top: 10px; color: var(--gold); font-size: 15px; line-height: 1.4 }
+.who { display: grid; gap: 16px }
+.wrow { display: grid; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line) }
+.wtop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.wtitle { font: 800 17px/1.2 var(--display) } .wlabel { font: 700 15px/1.2 var(--mono); color: var(--gold) }
+.wtrack { height: 10px; border-radius: 5px; background: var(--card2); overflow: hidden } .wfill { height: 100%; border-radius: 5px; background: var(--gold) }
+.wsub { font: 500 14px/1.45 var(--display); color: var(--muted) } .wpast { font: 600 14px/1.45 var(--display); color: var(--fg) }
+.wchart svg { display: block }
 .stat { background: var(--card2); border-radius: 14px; padding: 12px }
 .stat .k { font: 700 14px/1.2 var(--display); color: var(--muted) }
 .stat .v { font: 900 28px/1.15 var(--display); font-stretch: 80%; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--c, var(--fg)) }
@@ -164,6 +171,7 @@ footer a { color: var(--muted) }
     <div class="readbox" id="readbox"></div>
   </section>
   <section class="card" aria-labelledby="h-mv" id="movecard" hidden><h2 id="h-mv">Why gold is moving</h2><div id="movebody"></div></section>
+  <section class="card" aria-labelledby="h-who" id="whocard" hidden><h2 id="h-who">Who is buying gold</h2><div id="whobody" class="who"></div></section>
 
   <section class="card" aria-labelledby="h-g"><h2 id="h-g">What's moving the needle</h2><div id="gauges"></div></section>
   <section class="card" aria-labelledby="h-c"><h2 id="h-c">War → gold chain</h2><div class="chain" id="chain"></div></section>
@@ -180,6 +188,41 @@ footer a { color: var(--muted) }
 </div>
 
 <script>
+// Who is buying gold: COMEX speculators, GLD holders, central banks (latest.json -> positioning)
+function whoBlock(PS, C) {
+  const sg = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
+  const mon = m => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const rankRow = (title, x, sub) => el('div', { class: C.row }, [
+    el('div', { class: C.top }, [el('span', { class: C.title, text: title }), el('span', { class: C.label, text: `${x.label} · ${x.rank}/100` })]),
+    el('div', { class: C.track, role: 'img', 'aria-label': `rank ${x.rank} of 100` }, [el('div', { class: C.fill, style: `width:${Math.max(2, Math.min(100, x.rank))}%` })]),
+    el('div', { class: C.sub, text: sub }),
+    x.pastText ? el('div', { class: C.past, text: x.pastText }) : null]);
+  const kids = [];
+  if (PS.cot) kids.push(rankRow('COMEX speculators', PS.cot, `Net long ${PS.cot.netLongPct}% of open interest (CFTC, ${PS.cot.asOf}); rank against the last 3 years.`));
+  if (PS.gld) kids.push(rankRow('Gold ETF (GLD)', PS.gld, '20-day change in holdings, ranked against the last 2 years.'));
+  const cb = PS.centralBanks;
+  if (cb) {
+    const v = cb.last24.map(x => x.v), hi = Math.max(1, ...v.map(Math.abs)), W = 360, H = 70, bw = W / v.length;
+    const bars = cb.last24.map((x, i) => {
+      const h = Math.abs(x.v) / hi * (H / 2 - 4), y = x.v >= 0 ? H / 2 - h : H / 2;
+      return `<rect x="${(i * bw + 1).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="1.5" fill="var(${x.v >= 0 ? C.pos : C.neg})"><title>${mon(x.d)}: ${sg(x.v)} t</title></rect>`;
+    }).join('');
+    const chart = el('div', { class: C.chart });
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Central-bank net buying, last 24 months"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(${C.axis})" stroke-width="1"/>${bars}</svg>`;
+    const who = xs => xs.map(x => `${x.name} ${sg(x.tonnes)} t`).join(', ');
+    kids.push(el('div', { class: C.row }, [
+      el('div', { class: C.top }, [el('span', { class: C.title, text: 'Central banks' }), el('span', { class: C.label, text: `${sg(cb.net, 0)} t in ${mon(cb.month)}` })]),
+      el('div', { class: C.sub, text: `Last 12 months ${sg(cb.sum12, 0)} t${cb.sum12Rank != null ? `, rank ${cb.sum12Rank}/100 against 10 years` : ''}${cb.partial ? `. ${cb.countries} of about ${cb.usualCountries} countries have reported ${mon(cb.month).split(' ')[0]} so far` : ''}.` }),
+      chart,
+      el('div', { class: C.sub, text: `${mon(cb.last24[0].d)} to ${mon(cb.last24.at(-1).d)}, net tonnes per month (hover a bar).` }),
+      cb.buyers.length ? el('div', { class: C.past, text: `Buyers: ${who(cb.buyers)}` }) : null,
+      cb.sellers.length ? el('div', { class: C.past, text: `Sellers: ${who(cb.sellers)}` }) : null,
+      el('div', { class: C.sub, text: 'Reported to the IMF only; the World Gold Council’s estimates, which include unreported buying, are larger.' })]));
+  }
+  kids.push(el('div', { class: C.sub, text: 'Context, not a timing signal: since 2008 positioning gave no 1-month edge, only a mild trend-confirming effect over 3 months.' }));
+  return kids;
+}
+
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, kids = []) => {
@@ -335,12 +378,15 @@ function render(L, S, H) {
       el('div', { class: 'mvhead' }, [el('span', { class: 'mvbig', style: `color:var(${MV.dir === 'up' ? '--good' : '--bad'})`, text: `${sg(MV.gold.chg)}%` }),
         el('span', { class: 'mvsub', text: `gold, ${day} session · $${Math.round(MV.gold.now).toLocaleString('en-US')}` })]),
       el('p', { class: 'mvsum', text: MV.summary }),
-      MV.notes.length ? el('ul', { class: 'mvnotes' }, MV.notes.map(n => el('li', { text: n }))) : null,
+      el('ul', { class: 'mvnotes', hidden: MV.notes.length ? null : '' }, MV.notes.map(n => el('li', { text: n }))),
       el('div', { class: 'mvtbl' }, rows.map(d => el('div', { class: 'mvrow' }, [el('span', { text: d.label }),
         el('span', { class: 'mvv', style: `color:var(${col(d.effect)})`, text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) + (d.stale ? '*' : '') })]))),
       el('div', { class: 'mvkey', text: 'Green = helps gold today, red = weighs on it, grey = too small to matter.' + (MV.drivers.some(d => d.stale) ? ' * = from an earlier run this session.' : '') }),
       ...(MV.headlines ?? []).map(h => el('a', { class: 'mvnews', href: h.url, target: '_blank', rel: 'noopener', text: `${h.title} (${h.source})` })));
   }
+  const PS = L.positioning, wc = $('whocard');
+  if (!PS || !(PS.cot || PS.gld || PS.centralBanks)) wc.hidden = true;
+  else { wc.hidden = false; $('whobody').replaceChildren(...whoBlock(PS, { row: 'wrow', top: 'wtop', title: 'wtitle', label: 'wlabel', track: 'wtrack', fill: 'wfill', sub: 'wsub', past: 'wpast', chart: 'wchart', pos: '--good', neg: '--bad', axis: '--line' })); }
   $('numbers').replaceChildren(...nums.map(([k, v, t, c]) => el('div', { class: 'stat', style: `--c:var(${c})` }, [el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), t ? el('div', { class: 't', text: t }) : null])));
 
   // events

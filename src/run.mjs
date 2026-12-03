@@ -7,6 +7,8 @@ import { evaluate, applyTransitions, deliver } from './alerts.mjs';
 import { spot, yahoo, gprEvents } from './sources.mjs';
 import { upcomingEvents } from './calendar.mjs';
 import { sessionMoves, goldHeadlines, explainMove } from './move.mjs';
+import { cbGold } from './centralbanks.mjs';
+import { positioning } from './positioning.mjs';
 import { clean, iso, round, transform } from './lib.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -59,6 +61,10 @@ const read = tradeRead(live.meter, live.gauges, goldTrend, ALERTS.tugOfWar, live
 const shadowRead = tradeRead(live.meter, live.gauges, goldTrend, ALERTS.tugOfWar, live.gate, live.regime, { divergenceOn: SHADOW.divergenceOn });
 const shadowPol = botPolicy(shadowRead.bias, live.regime, SHADOW);
 const backtest = await readJson('backtest/results.json', null);
+// Who is positioned how: COMEX speculators, GLD holders, central banks (IMF, cached ~daily).
+let cb = null;
+try { cb = await cbGold({ log }); } catch (e) { log(`central-bank gold unavailable: ${e.message}`); }
+const pos = positioning(live.factors, backtest, cb);
 // Why is gold moving? This session's gold move vs its usual drivers (+ headlines on bigger moves).
 let move = null;
 try {
@@ -71,7 +77,7 @@ try {
 const tilt = silverTilt(prices.XAU_F, prices.XAG_F, live.meter);
 
 // ---- 3. Alerts ----
-const { zone, hits, unknown } = evaluate({ live, data, display, read, shadowRead, prevState: state, calendar, history: backtest, move });
+const { zone, hits, unknown } = evaluate({ live, data, display, read, shadowRead, prevState: state, calendar, history: backtest, move, positioning: pos });
 let sentLog = state.log ?? [];
 let alertsFired = false;
 let sent = state.sent ?? {};
@@ -100,6 +106,7 @@ if (args.has('--summary') || args.has('--test')) {
     `${zone.label} | ${REGIME_TEXT[live.regime].label} | read: ${read.bias}`,
     read.text,
     move ? move.short : null,
+    pos.short,
     `Fear ${fmt(g.fear.score)} | Rate & dollar headwind ${fmt(g.headwind.score)} | Inflation ${fmt(g.inflation.score)} | Flows ${fmt(g.flows.score)}`,
     `Gold $${fmt(spotNow.XAU?.price, 2)} (trend ${goldTrend?.state ?? '-'}) | Silver $${fmt(spotNow.XAG?.price, 2)} | Gold/silver ${fmt(tilt?.ratio, 1)}`,
     `Brent $${fmt(lv('brent'), 2)} | DXY ${fmt(lv('dxy'), 1)} | 2y ${fmt(lv('y2'), 2)}% | 10y real ${fmt(lv('real10'), 2)}%`,
@@ -162,6 +169,7 @@ const latest = {
   events,
   calendar: { upcoming: calendar.upcoming.slice(0, 8), refreshSoon: calendar.refreshSoon },
   move,
+  positioning: pos,
   shadow: { label: SHADOW.label, since: SHADOW.since, bias: shadowRead.bias, text: shadowRead.text, flags: shadowRead.flags, ...shadowPol },
   alerts: sentLog.slice(0, 15),
   pending: hits.map(h => h.key),
@@ -193,6 +201,7 @@ const signal = {
 const fingerprint = JSON.stringify([
   Math.round(latest.meter * 2) / 2, zone.key, live.regime, read.bias, read.flags, shadowRead.bias, move?.tier ?? 0,
   Math.round((move?.gold?.chg ?? 0) * 2) / 2, (move?.headlines ?? []).map(h => h.title),   // keep the "why" panel fresh
+  pos.cot?.key, pos.gld?.key, pos.centralBanks?.month, pos.centralBanks?.countries,
   (move?.drivers ?? []).map(d => (d.chg == null ? 'x' : d.effect ?? '-')),                 // data back, or a driver flips
   ...Object.values(latest.gauges).map(g => Math.round(g.score ?? -1)),
   history.at(-1)?.d, latest.factors.map(f => f.asOf),

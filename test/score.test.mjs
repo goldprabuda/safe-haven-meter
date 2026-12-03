@@ -6,6 +6,8 @@ import { zoneOf, tradeRead, scoreAt, fedRegime, botPolicy } from '../src/engine.
 import { FACTORS, EA_POLICY, SHADOW } from '../config/factors.mjs';
 import { applyTransitions, evaluate, pastLine } from '../src/alerts.mjs';
 import { explainMove, parseNewsRss } from '../src/move.mjs';
+import { summarize } from '../src/centralbanks.mjs';
+import { positioning } from '../src/positioning.mjs';
 import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
 const S = pairs => pairs.map(([d, v]) => ({ d, v }));
@@ -248,4 +250,37 @@ test('why gold is moving: says so when the market data could not be fetched', ()
   const d = ['dxy', 'y10', 'vix', 'oil', 'spx'].map(key => ({ key, label: key, kind: 'pct', chg: null, note: 'n/a' }));
   const x = explainMove({ gold: { d: '2026-12-03', prev: 3680, now: 3768, chg: 2.4 }, silver: { d: '2026-12-03', chg: 4.5 }, drivers: d });
   assert.match(x.summary, /couldn't be fetched this run; moving with it: silver \+4\.5%/);
+});
+
+test('central-bank buying: sums reported changes and drops unit errors and one-month gaps', () => {
+  const T = 32150.7466, m = ['2026-07-31', '2026-08-31', '2026-09-30', '2026-10-31'];
+  const ser = vals => Object.fromEntries(m.map((d, i) => [d, vals[i] == null ? undefined : vals[i] * T]).filter(([, v]) => v != null));
+  const s = summarize({
+    CHN: ser([2400, 2410, 2420, 2435.8]),          // +10, +10, +15.8
+    POL: ser([600, 600, 610, 627.1]),              // 0, +10, +17.1
+    BRA: ser([172, 172, 172446, 172]),             // 1000x unit error: ignored
+    KAZ: ser([348, 0, 354, 354]),                  // one-month zero: a gap, not a sale
+    RUS: ser([2270, 2270, 2264.3, 2255]),          // seller
+  });
+  assert.deepEqual(s.monthly.map(x => x.v), [10, 14.3, 23.6]);   // Sep: +10 +10 −5.7 (Russia)
+  assert.equal(s.latest.month, '2026-10'); assert.equal(s.latest.net, 23.6);
+  assert.deepEqual(s.latest.buyers.map(b => b.code), ['POL', 'CHN']); assert.deepEqual(s.latest.sellers.map(b => b.code), ['RUS']);
+  assert.ok(!s.holders.some(h => h.tonnes > 9000));
+});
+
+test('positioning: bands, history text, and alerts for extremes and each new central-bank month', () => {
+  const history = { positioning: { cot: { base: { fwd60: 2.3, up60: 59 }, rows: [{ key: 'crowded', n: 130, fwd60: 3.8, up60: 65 }] }, gld: { base: {}, rows: [] } } };
+  const cb = { fetchedAt: '2026-12-03', sum12: [{ d: '2026-10-31', v: 320.9 }], monthly: [{ d: '2026-10-31', v: 38.1 }],
+    latest: { month: '2026-10', net: 38.1, countries: 58, usualCountries: 71, buyers: [{ name: 'China', tonnes: 25.8 }], sellers: [] } };
+  const p = positioning({ cot_gold: { score: 93, value: 48.2, asOf: '2026-11-24' }, gld_flow: { score: 50 } }, history, cb);
+  assert.equal(p.cot.key, 'crowded'); assert.match(p.cot.pastText, /\+3\.8% over the next 3 months, higher 65%/);
+  assert.equal(p.gld.label, 'Steady'); assert.ok(p.centralBanks.partial);
+  const live = { meter: 50, factors: {}, gauges: {}, regime: 'neutral', gate: {} };
+  const { hits } = evaluate({ live, data: {}, display: {}, read: { flags: [], text: '' }, prevState: {}, positioning: p });
+  assert.ok(hits.some(h => h.key === 'cot_crowded'));
+  const cbHit = hits.find(h => h.key === 'cb:2026-10');
+  assert.match(cbHit.body, /net buying of 38 t in Oct 2026 \(58 of about 71 countries so far\)/);
+  const first = applyTransitions([cbHit], { active: [], sent: {} }, Date.parse('2026-12-04T00:00:00Z'));
+  assert.equal(first.due.length, 1);
+  assert.equal(applyTransitions([cbHit], { active: [], sent: first.sent }, Date.parse('2026-12-20T00:00:00Z')).due.length, 0);
 });

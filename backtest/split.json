@@ -11,85 +11,85 @@
  },
  "test": {
   "start": "2020-01-02",
-  "end": "2026-11-30"
+  "end": "2026-12-02"
  },
  "candidates": {
   "C1a": {
    "label": "Bearish: no shorts",
    "design": {
-    "sharpe": -0.026,
-    "maxdd": -39.4,
-    "cagr": -0.84,
-    "total": -9.6
+    "sharpe": 0.121,
+    "maxdd": -29.3,
+    "cagr": 0.74,
+    "total": 9.2
    },
    "test": {
-    "sharpe": 0.651,
-    "maxdd": -27.7,
-    "cagr": 8.16,
-    "total": 71.7
+    "sharpe": 0.583,
+    "maxdd": -30.5,
+    "cagr": 7.19,
+    "total": 61.4
    },
-   "designDeltaSharpe": -0.127,
-   "designDeltaDd": -9.7,
-   "testDeltaSharpe": 0.029,
-   "testDeltaDd": 6.0,
+   "designDeltaSharpe": -0.008,
+   "designDeltaDd": 0.3,
+   "testDeltaSharpe": -0.034,
+   "testDeltaDd": 3.3,
    "passedDesign": false
   },
   "C1b": {
    "label": "Bearish: shorts at half size",
    "design": {
-    "sharpe": 0.045,
-    "maxdd": -33.9,
-    "cagr": -0.12,
-    "total": -1.4
+    "sharpe": 0.128,
+    "maxdd": -29.0,
+    "cagr": 0.81,
+    "total": 10.2
    },
    "test": {
-    "sharpe": 0.647,
-    "maxdd": -30.6,
-    "cagr": 8.22,
-    "total": 72.3
+    "sharpe": 0.611,
+    "maxdd": -32.0,
+    "cagr": 7.69,
+    "total": 66.7
    },
-   "designDeltaSharpe": -0.056,
-   "designDeltaDd": -4.2,
-   "testDeltaSharpe": 0.025,
-   "testDeltaDd": 3.1,
+   "designDeltaSharpe": -0.001,
+   "designDeltaDd": 0.6,
+   "testDeltaSharpe": -0.006,
+   "testDeltaDd": 1.8,
    "passedDesign": false
   },
   "C2": {
    "label": "Fed tightening: longs at half size",
    "design": {
-    "sharpe": 0.034,
-    "maxdd": -27.5,
-    "cagr": -0.2,
-    "total": -2.3
+    "sharpe": 0.049,
+    "maxdd": -27.4,
+    "cagr": -0.04,
+    "total": -0.5
    },
    "test": {
-    "sharpe": 0.651,
-    "maxdd": -32.0,
-    "cagr": 8.4,
-    "total": 74.3
+    "sharpe": 0.643,
+    "maxdd": -32.1,
+    "cagr": 8.28,
+    "total": 73.1
    },
-   "designDeltaSharpe": -0.067,
+   "designDeltaSharpe": -0.08,
    "designDeltaDd": 2.2,
-   "testDeltaSharpe": 0.029,
+   "testDeltaSharpe": 0.026,
    "testDeltaDd": 1.7,
    "passedDesign": false
   },
   "C3": {
    "label": "Divergence from the fear gauge",
    "design": {
-    "sharpe": 0.108,
+    "sharpe": 0.131,
     "maxdd": -29.3,
-    "cagr": 0.58,
-    "total": 7.2
+    "cagr": 0.86,
+    "total": 10.9
    },
    "test": {
-    "sharpe": 0.622,
-    "maxdd": -33.7,
-    "cagr": 8.17,
-    "total": 71.8
+    "sharpe": 0.617,
+    "maxdd": -33.8,
+    "cagr": 8.1,
+    "total": 71.1
    },
-   "designDeltaSharpe": 0.007,
-   "designDeltaDd": 0.4,
+   "designDeltaSharpe": 0.002,
+   "designDeltaDd": 0.3,
    "testDeltaSharpe": 0.0,
    "testDeltaDd": 0.0,
    "passedDesign": false
@@ -97,31 +97,31 @@
  },
  "current": {
   "design": {
-   "sharpe": 0.101,
-   "maxdd": -29.7,
-   "cagr": 0.49,
-   "total": 6.0
+   "sharpe": 0.129,
+   "maxdd": -29.6,
+   "cagr": 0.83,
+   "total": 10.4
   },
   "test": {
-   "sharpe": 0.622,
-   "maxdd": -33.7,
-   "cagr": 8.17,
-   "total": 71.8
+   "sharpe": 0.617,
+   "maxdd": -33.8,
+   "cagr": 8.1,
+   "total": 71.1
   }
  },
  "adopted": [],
  "combined": {
   "design": {
-   "sharpe": 0.101,
-   "maxdd": -29.7,
-   "cagr": 0.49,
-   "total": 6.0
+   "sharpe": 0.129,
+   "maxdd": -29.6,
+   "cagr": 0.83,
+   "total": 10.4
   },
   "test": {
-   "sharpe": 0.622,
-   "maxdd": -33.7,
-   "cagr": 8.17,
-   "total": 71.8
+   "sharpe": 0.617,
+   "maxdd": -33.8,
+   "cagr": 8.1,
+   "total": 71.1
   },
   "confirmed": false,
   "spec": {},
@@ -139,7 +139,7 @@
    "starts": 8,
    "fwd20": 2.67,
    "up20": 71,
-   "base20": 1.17
+   "base20": 1.16
   },
   "all": {
    "starts": 22,
@@ -163,28 +163,72 @@
    "fearDivergence": true
   },
   "design": {
-   "sharpe": -0.031,
-   "maxdd": -31.0,
-   "cagr": -0.71,
-   "total": -8.2
+   "sharpe": 0.047,
+   "maxdd": -26.6,
+   "cagr": -0.02,
+   "total": -0.3
   },
   "test": {
-   "sharpe": 0.679,
-   "maxdd": -28.8,
-   "cagr": 8.45,
-   "total": 74.8
+   "sharpe": 0.639,
+   "maxdd": -30.2,
+   "cagr": 7.87,
+   "total": 68.7
   },
   "all": {
-   "sharpe": 0.285,
-   "maxdd": -33.4,
-   "cagr": 2.54,
-   "total": 60.5
+   "sharpe": 0.302,
+   "maxdd": -30.2,
+   "cagr": 2.79,
+   "total": 68.3
   },
   "currentAll": {
-   "sharpe": 0.31,
-   "maxdd": -36.1,
-   "cagr": 3.23,
-   "total": 82.2
+   "sharpe": 0.325,
+   "maxdd": -35.9,
+   "cagr": 3.43,
+   "total": 89.0
   }
+ },
+ "cb": {
+  "label": "Central-bank buying in the Flows force",
+  "without": {
+   "design": {
+    "sharpe": 0.101,
+    "maxdd": -29.7,
+    "cagr": 0.49,
+    "total": 6.0
+   },
+   "test": {
+    "sharpe": 0.611,
+    "maxdd": -33.7,
+    "cagr": 8.0,
+    "total": 70.0
+   }
+  },
+  "design": {
+   "sharpe": 0.129,
+   "maxdd": -29.6,
+   "cagr": 0.83,
+   "total": 10.4
+  },
+  "test": {
+   "sharpe": 0.617,
+   "maxdd": -33.8,
+   "cagr": 8.1,
+   "total": 71.1
+  },
+  "designDeltaSharpe": 0.028,
+  "designDeltaDd": 0.1,
+  "testDeltaSharpe": 0.006,
+  "testDeltaDd": -0.1,
+  "passedDesign": true,
+  "confirmed": true,
+  "icDesign": {
+   "without": 0.034,
+   "with_": 0.053
+  },
+  "icTest": {
+   "without": 0.156,
+   "with_": 0.161
+  },
+  "meterChangeNow": 1.0
  }
 }
