@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-03T19:38:47.117Z",
- "meter": 36.8,
+ "generatedAt": "2026-12-04T06:52:17.598Z",
+ "meter": 37,
  "coverage": 1,
  "zone": {
   "key": "calm",
@@ -24,7 +24,7 @@
    "weight": 0.15,
    "effect": -1,
    "baseEffect": 1,
-   "score": 42.8,
+   "score": 40.8,
    "coverage": 1
   },
   "headwind": {
@@ -33,7 +33,7 @@
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
-   "score": 95.7,
+   "score": 96.2,
    "coverage": 1
   },
   "flows": {
@@ -50,8 +50,8 @@
   "key": "tightening",
   "label": "Fed tightening",
   "text": "Hikes are priced. War fear counts half, and hot inflation now counts against gold because it means more hikes.",
-  "fedPath": 0.84,
-  "y2Trend60": 0.45,
+  "fedPath": 0.86,
+  "y2Trend60": 0.52,
   "rules": {
    "tighten": {
     "enterPath": 0.25,
@@ -913,15 +913,14 @@
    "gauge": "gate",
    "chain": null,
    "unit": "pp",
-   "asOf": "2026-12-01",
-   "z": 1.06,
-   "score": 84.1,
+   "asOf": "2026-12-02",
+   "z": 1.27,
+   "score": 89.6,
    "stale": false,
    "error": null,
    "weight": 1,
-   "value": 0.45,
+   "value": 0.52,
    "spark": [
-    0.45,
     0.45,
     0.29,
     0.3,
@@ -1040,7 +1039,8 @@
     0.27,
     0.35,
     0.35,
-    0.45
+    0.45,
+    0.52
    ]
   },
   {
@@ -1049,15 +1049,14 @@
    "gauge": "inflation",
    "chain": "inflation",
    "unit": "pp",
-   "asOf": "2026-12-02",
-   "z": -1.53,
-   "score": 8.1,
+   "asOf": "2026-12-03",
+   "z": -2,
+   "score": 3.3,
    "stale": false,
    "error": null,
    "weight": 0.4,
-   "value": -0.13,
+   "value": -0.17,
    "spark": [
-    -0.13,
     -0.18,
     -0.16,
     -0.17,
@@ -1176,7 +1175,8 @@
     -0.23,
     -0.2,
     -0.16,
-    -0.13
+    -0.13,
+    -0.17
    ]
   },
   {
@@ -1457,15 +1457,14 @@
    "gauge": "headwind",
    "chain": "fed",
    "unit": "pp",
-   "asOf": "2026-12-01",
-   "z": 1.95,
-   "score": 97.6,
+   "asOf": "2026-12-02",
+   "z": 1.98,
+   "score": 98,
    "stale": false,
    "error": null,
    "weight": 0.25,
-   "value": 0.84,
+   "value": 0.86,
    "spark": [
-    0.38,
     0.38,
     0.3,
     0.34,
@@ -1584,7 +1583,8 @@
     0.61,
     0.69,
     0.74,
-    0.84
+    0.84,
+    0.86
    ]
   },
   {
@@ -1593,15 +1593,14 @@
    "gauge": "headwind",
    "chain": null,
    "unit": "pp",
-   "asOf": "2026-12-01",
-   "z": 1.42,
-   "score": 92.6,
+   "asOf": "2026-12-02",
+   "z": 1.37,
+   "score": 92,
    "stale": false,
    "error": null,
    "weight": 0.2,
-   "value": 0.28,
+   "value": 0.27,
    "spark": [
-    0.18,
     0.13,
     0.07,
     0.09,
@@ -1720,7 +1719,8 @@
     -0.09,
     0.02,
     0.13,
-    0.28
+    0.28,
+    0.27
    ]
   },
   {
@@ -1729,15 +1729,14 @@
    "gauge": "headwind",
    "chain": "real",
    "unit": "pp",
-   "asOf": "2026-12-01",
-   "z": 1.57,
-   "score": 93.5,
+   "asOf": "2026-12-02",
+   "z": 1.62,
+   "score": 94.9,
    "stale": false,
    "error": null,
    "weight": 0.3,
-   "value": 0.28,
+   "value": 0.29,
    "spark": [
-    0.25,
     0.22,
     0.17,
     0.17,
@@ -1856,7 +1855,8 @@
     0.09,
     0.12,
     0.15,
-    0.28
+    0.28,
+    0.29
    ]
   },
   {
@@ -2137,9 +2137,9 @@
    "gauge": "flows",
    "chain": null,
    "unit": "%",
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-03",
    "z": -0.68,
-   "score": 28.7,
+   "score": 28.9,
    "stale": false,
    "error": null,
    "weight": 0.5,
@@ -2293,38 +2293,38 @@
   ]
  },
  "silver": {
-  "ratio": 81.1610656100077,
-  "chg20": 2.408172507705771,
+  "ratio": 84.280799173386,
+  "chg20": 5.619335707600015,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3755.120117,
-   "at": "2026-12-03T19:38:13Z",
+   "price": 3650.719971,
+   "at": "2026-12-04T06:51:44Z",
    "trend": {
-    "price": 3781.699951171875,
-    "asOf": "2026-12-03",
-    "sma50": 3980.12798828125,
-    "sma200": 4382.883497314453,
-    "ret20": -8.066124925929863,
+    "price": 3673.800048828125,
+    "asOf": "2026-12-04",
+    "sma50": 3966.963984375,
+    "sma200": 4375.793997802734,
+    "ret20": -9.843182976959152,
     "state": "down",
-    "points": 529
+    "points": 530
    }
   },
   "silver": {
-   "price": 46.424,
-   "at": "2026-12-03T19:38:13Z",
+   "price": 43.5285,
+   "at": "2026-12-04T06:51:43Z",
    "trend": {
-    "price": 46.595001220703125,
-    "asOf": "2026-12-03",
-    "sma50": 52.437419967651365,
-    "sma200": 65.91350980758666,
-    "ret20": -10.793943108407422,
+    "price": 43.59000015258789,
+    "asOf": "2026-12-04",
+    "sma50": 52.010939865112306,
+    "sma200": 65.71669981002808,
+    "ret20": -15.854296138557089,
     "state": "down",
-    "points": 529
+    "points": 530
    }
   },
-  "goldInr10g": 112170,
+  "goldInr10g": 109052,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2345,23 +2345,23 @@
    "label": "Fed funds ceiling"
   },
   "y2": {
-   "value": 4.84,
-   "asOf": "2026-12-01",
+   "value": 4.86,
+   "asOf": "2026-12-02",
    "label": "2y yield"
   },
   "y10": {
-   "value": 5.06,
-   "asOf": "2026-12-01",
+   "value": 5.07,
+   "asOf": "2026-12-02",
    "label": "10y yield"
   },
   "real10": {
-   "value": 2.88,
-   "asOf": "2026-12-01",
+   "value": 2.91,
+   "asOf": "2026-12-02",
    "label": "10y real yield"
   },
   "be10": {
-   "value": 2.16,
-   "asOf": "2026-12-02",
+   "value": 2.13,
+   "asOf": "2026-12-03",
    "label": "10y breakeven"
   },
   "usdinr": {
@@ -2395,7 +2395,6 @@
   }
  },
  "goldSpark": [
-  4354.39990234375,
   4381.39990234375,
   4245.89990234375,
   4202.7001953125,
@@ -2514,7 +2513,8 @@
   3665.800048828125,
   3627.699951171875,
   3679.5,
-  3781.699951171875
+  3770.89990234375,
+  3673.800048828125
  ],
  "events": [],
  "calendar": {
@@ -2526,7 +2526,7 @@
     "time": "08:30",
     "id": "jobs-2026-12-04",
     "at": "2026-12-04T13:30:00.000Z",
-    "hoursAway": 17.9
+    "hoursAway": 6.6
    },
    {
     "kind": "fomc",
@@ -2535,7 +2535,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 143.4
+    "hoursAway": 132.1
    },
    {
     "kind": "cpi",
@@ -2544,7 +2544,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 161.9
+    "hoursAway": 150.6
    },
    {
     "kind": "gdp",
@@ -2554,7 +2554,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 473.9
+    "hoursAway": 462.6
    },
    {
     "kind": "pce",
@@ -2564,7 +2564,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 473.9
+    "hoursAway": 462.6
    },
    {
     "kind": "jobs",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 857.9
+    "hoursAway": 846.6
    },
    {
     "kind": "cpi",
@@ -2582,106 +2582,97 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 977.9
+    "hoursAway": 966.6
    }
   ],
   "refreshSoon": false
  },
  "move": {
-  "session": "2026-12-03",
+  "session": "2026-12-04",
   "gold": {
-   "d": "2026-12-03",
-   "prev": 3679.5,
-   "now": 3781.699951171875,
-   "chg": 2.78,
+   "d": "2026-12-04",
+   "prev": 3770.89990234375,
+   "now": 3673.800048828125,
+   "chg": -2.57,
    "kind": "pct"
   },
   "silver": {
-   "d": "2026-12-03",
-   "prev": 44.23699951171875,
-   "now": 46.595001220703125,
-   "chg": 5.33
+   "d": "2026-12-04",
+   "prev": 45.92599868774414,
+   "now": 43.59000015258789,
+   "chg": -5.09
   },
   "drivers": [
    {
     "key": "dxy",
     "label": "Dollar index",
     "kind": "pct",
-    "d": "2026-12-03",
-    "prev": 104.83999633789062,
-    "now": 105.00299835205078,
-    "chg": 0.16,
+    "d": "2026-12-04",
+    "prev": 105.04000091552734,
+    "now": 105.13800048828125,
+    "chg": 0.09,
     "effect": null
    },
    {
     "key": "y10",
     "label": "US 10y yield",
     "kind": "bp",
-    "d": "2026-12-03",
-    "prev": 5.076000213623047,
-    "now": 5.072000026702881,
-    "chg": -0.4,
+    "chg": null,
+    "note": "not open yet",
     "effect": null
    },
    {
     "key": "vix",
     "label": "VIX (fear)",
     "kind": "pts",
-    "d": "2026-12-03",
-    "prev": 18.3799991607666,
-    "now": 18.700000762939453,
-    "chg": 0.3,
+    "chg": null,
+    "note": "not open yet",
     "effect": null
    },
    {
     "key": "oil",
     "label": "Brent oil",
     "kind": "pct",
-    "d": "2026-12-03",
-    "prev": 95.33000183105469,
-    "now": 90.30999755859375,
-    "chg": -5.27,
+    "d": "2026-12-04",
+    "prev": 92.94000244140625,
+    "now": 89.83999633789062,
+    "chg": -3.34,
     "effect": "down"
    },
    {
     "key": "spx",
     "label": "S&P 500",
     "kind": "pct",
-    "d": "2026-12-03",
-    "prev": 7401.259765625,
-    "now": 7395.39013671875,
-    "chg": -0.08,
+    "chg": null,
+    "note": "not open yet",
     "effect": null
    }
   ],
   "big": true,
   "tier": 1,
-  "dir": "up",
+  "dir": "down",
   "withIt": [
-   "Silver +5.3%: broad metals buying (flows, short covering)"
+   "Oil drop (−3.3%)",
+   "Silver −5.1%: broad metals selling (flows, short covering)"
   ],
-  "against": [
-   "Oil drop (−5.3%)"
-  ],
+  "against": [],
   "notes": [
-   "Positioning before the US jobs report (in 18 h)",
-   "Bounce inside a downtrend (still below its 50-day average)",
-   "The Fed is still tightening, which caps rallies"
+   "Positioning before the US jobs report (in 7 h)"
   ],
-  "summary": "Gold up 2.8%, moving with: silver +5.3%: broad metals buying (flows, short covering). Against it: oil drop (−5.3%).",
-  "short": "Gold +2.8% this session, with silver +5.3%",
+  "summary": "Gold down 2.6%, moving with: oil drop (−3.3%), silver −5.1%: broad metals selling (flows, short covering).",
+  "short": "Gold −2.6% this session, with oil drop (−3.3%), silver −5.1%",
   "headlines": [
    {
-    "title": "Gold News: Gold Rally Defies Strong Dollar as Bitcoin Tumbles on Security Fears",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaXJOVm1heTlndTBjRTh3NnJLVXV5enlXeWJRRHhxRHp3eGVwYTRJR0p2ckYyZ0FLT2EtWGpOVG01MFJIUldUMGdnc3FkRkU1Ym56X1RzUmx0ckxlNnRvRlk5YzRDbVVNd3diV0d0cVNlMWJRRWF6bjBWWWwtblU4a0VkZWNhVW1Sb005blBHci1Kd2lLa0libWRBTk8wTFNtcC1jQlJERG1yRWxWUjFqdk1YVDBFeGZwLTNZbVlXdUJQa0liSTh1Mw?oc=5",
-    "source": "FXEmpire",
-    "at": "2026-12-03T18:46:29.000Z"
+    "title": "Antam gold price rises IDR 20,000 per gram on Friday (4/12)",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV3dnS3dKQ1FWcFpwa1A5LUQ4Z1IyVVRaSWtLbU9BTlpLNi1JUUVwQ0NwMV92R25aTDJEQUQ1YUxZdTlzdUtNSk9CVEthbWp0MFowV1hESUt5WjdVRzBJbEtHb1NLdFFyeVpVMVBBNUZqS0lTeDJqRUwxTGQ2dnFQQXJiUU9XQjd4eXgzTkVzcEFlNENZSllmRTNwcXdZUQ?oc=5",
+    "source": "IDNFinancials",
+    "at": "2026-12-04T06:30:00.000Z"
    },
    {
-    "title": "The Drop In Gold Prices Provides A Good Window To Take Advantage Of AEM's Leverage",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcHh6SjE4bGprT3Z3OEtMYUczM3dZNERrSHpKR3RSSWRBOXVGMnN0U2R6N0kwckhMN252VnhRazB5TlY5bEt0Qk5HM0pFU2N6T3FGZnNEb25ubXd6WGREX2Y0X2FIUG1Sa1hYRmRROXdqVEF5bGNvaUs3dWF6MXZxTnNUbE4tZmpmaHI0Y250RTlqb1ZkRnh0bV8wdHkwajRCNVdMVjdzSUR1c3kwdGR4akdKMU1PTmxmWHhLeTZMdw?oc=5",
-    "source": "Seeking Alpha",
-    "at": "2026-12-03T16:23:31.000Z"
+    "title": "Asia gold price drop draws some Indian buyers back, others wait for deeper fall",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdFc5ZzJPa3dWSmE2dE85bnBCLXBvaGtnTmRSRE9fZk5EM0N1NkhIR2g0M1cxMmlpd1g3MzhTVjhidVM0aTkxUGxyYmU4TjlGRGZCRkZKazNnVzRQTnRsZWNEZnNzRVFQa0Q1SkVtQkZtN0FadVcwYk5DZTdlZzE2TktQNkZhOVJsRndkajdoX3lnZGwwMHpqeWxUczlDUk1VbWJONmVGdmdmM21zR2F6ZWVFYVhNMEVHeEJxdkFEQm1EandyV3Y0N2JMZw?oc=5",
+    "source": "Bangkok Post",
+    "at": "2026-12-04T06:21:00.000Z"
    }
   ]
  },
@@ -2705,7 +2696,7 @@
   },
   "gld": {
    "rank": 29,
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-03",
    "key": "out",
    "label": "Outflows",
    "past": {
@@ -3019,6 +3010,13 @@
  },
  "alerts": [
   {
+   "at": "2026-12-04T06:52:17.188Z",
+   "key": "move:2026-12-04:down:1",
+   "title": "Gold −2.6% this session ($3,674)",
+   "body": "Gold down 2.6%, moving with: oil drop (−3.3%), silver −5.1%: broad metals selling (flows, short covering).\n• Positioning before the US jobs report (in 7 h)\nSame session: Dollar index +0.1% | Brent oil −3.3% | Silver −5.1%\nNews: Antam gold price rises IDR 20,000 per gram on Friday (4/12) (IDNFinancials)\nNews: Asia gold price drop draws some Indian buyers back, others wait for deeper fall (Bangkok Post)\nMeter read: Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
+   "level": "info"
+  },
+  {
    "at": "2026-12-03T19:38:47.109Z",
    "key": "cot:2026-11-24",
    "title": "COMEX week to 2026-11-24: longs selling out",
@@ -3115,19 +3113,12 @@
    "title": "Credit stress: dash-for-cash risk",
    "body": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
    "level": "high"
-  },
-  {
-   "at": "2026-11-17T00:28:26.153Z",
-   "key": "zone:calm",
-   "title": "Meter now Calm (42)",
-   "body": "Safe-haven meter moved from Watchful to Calm. No strong macro edge. Let price structure lead.",
-   "level": "info"
   }
  ],
  "pending": [
   "liquidity",
   "event:jobs-2026-12-04",
-  "move:2026-12-03:up:1",
+  "move:2026-12-04:down:1",
   "cot:2026-11-24",
   "cb:2026-10"
  ]

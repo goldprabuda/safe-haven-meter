@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[37,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,3,[\"Gold News: Gold Rally Defies Strong Dollar as Bitcoin Tumbles on Security Fears\",\"The Drop In Gold Prices Provides A Good Window To Take Advantage Of AEM's Leverage\"],\"neutral\",\"out\",\"2026-10\",58,\"2026-11-24\",[\"-\",\"-\",\"-\",\"down\",\"-\"],52,43,96,41,\"2026-12-03\",[\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-01\",\"2026-12-02\",\"2026-10-01\",\"2026-10-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-03\",\"2026-11-24\",\"2026-12-02\",\"2026-10-31\"],[\"event:jobs-2026-12-04\",\"liquidity\"]]",
+ "fingerprint": "[37,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,-2.5,[\"Antam gold price rises IDR 20,000 per gram on Friday (4/12)\",\"Asia gold price drop draws some Indian buyers back, others wait for deeper fall\"],\"neutral\",\"out\",\"2026-10\",58,\"2026-11-24\",[\"-\",\"x\",\"x\",\"down\",\"x\"],52,41,96,41,\"2026-12-04\",[\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-03\",\"2026-10-01\",\"2026-10-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-03\",\"2026-11-24\",\"2026-12-03\",\"2026-10-31\"],[\"event:jobs-2026-12-04\",\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -14,13 +14,21 @@
   "event:jobs-2026-12-04": "2026-12-03T14:31:00.310Z",
   "move:2026-12-03:up:1": "2026-12-03T14:31:00.310Z",
   "cb:2026-10": "2026-12-03T19:24:03.765Z",
-  "cot:2026-11-24": "2026-12-03T19:38:46.578Z"
+  "cot:2026-11-24": "2026-12-03T19:38:46.578Z",
+  "move:2026-12-04:down:1": "2026-12-04T06:52:15.769Z"
  },
  "active": [
   "liquidity",
   "event:jobs-2026-12-04"
  ],
  "log": [
+  {
+   "at": "2026-12-04T06:52:17.188Z",
+   "key": "move:2026-12-04:down:1",
+   "title": "Gold −2.6% this session ($3,674)",
+   "body": "Gold down 2.6%, moving with: oil drop (−3.3%), silver −5.1%: broad metals selling (flows, short covering).\n• Positioning before the US jobs report (in 7 h)\nSame session: Dollar index +0.1% | Brent oil −3.3% | Silver −5.1%\nNews: Antam gold price rises IDR 20,000 per gram on Friday (4/12) (IDNFinancials)\nNews: Asia gold price drop draws some Indian buyers back, others wait for deeper fall (Bangkok Post)\nMeter read: Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
+   "level": "info"
+  },
   {
    "at": "2026-12-03T19:38:47.109Z",
    "key": "cot:2026-11-24",
@@ -169,5 +177,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-03T19:38:47.117Z"
+ "updatedAt": "2026-12-04T06:52:17.598Z"
 }
