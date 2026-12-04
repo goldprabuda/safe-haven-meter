@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[37,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,-3,[\"Gold Prices Drop Rs 2,800 to Rs 1.25 Lakh/10gm; Silver Steady\",\"Gold price rises by Tk 2,100 per bhari\"],\"neutral\",\"out\",\"2026-10\",58,\"2026-11-24\",[\"-\",\"x\",\"up\",\"-\",\"x\"],52,41,96,41,\"2026-12-04\",[\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-03\",\"2026-10-01\",\"2026-10-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-03\",\"2026-11-24\",\"2026-12-03\",\"2026-10-31\"],[\"liquidity\"]]",
+ "fingerprint": "[36,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",0,0,[],\"neutral\",\"out\",\"2026-11\",1,\"2026-11-24\",[\"-\",\"up\",\"up\",\"down\",\"-\"],52,41,96,34,\"2026-12-04\",[\"2026-12-01\",\"2026-12-01\",\"2026-12-01\",\"2026-12-03\",\"2026-12-03\",\"2026-12-03\",\"2026-12-03\",\"2026-12-02\",\"2026-12-03\",\"2026-10-01\",\"2026-10-01\",\"2026-12-02\",\"2026-12-02\",\"2026-12-02\",\"2026-12-04\",\"2026-11-24\",\"2026-12-03\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -16,12 +16,20 @@
   "cb:2026-10": "2026-12-03T19:24:03.765Z",
   "cot:2026-11-24": "2026-12-03T19:38:46.578Z",
   "move:2026-12-04:down:1": "2026-12-04T06:52:15.769Z",
-  "move:2026-12-04:down:2": "2026-12-04T07:14:25.503Z"
+  "move:2026-12-04:down:2": "2026-12-04T07:14:25.503Z",
+  "cb:2026-11": "2026-12-04T16:22:45.092Z"
  },
  "active": [
   "liquidity"
  ],
  "log": [
+  {
+   "at": "2026-12-04T16:22:46.173Z",
+   "key": "cb:2026-11",
+   "title": "Central banks: +0 t of gold in November",
+   "body": "Central banks reported net buying of 0 t in Nov 2026 (1 of about 58 countries so far); last 12 months +280 t (rank 35/100 against the last 10 years).\nReported to the IMF only; the World Gold Council's estimates, which include unreported buying, are larger.",
+   "level": "info"
+  },
   {
    "at": "2026-12-04T07:14:26.560Z",
    "key": "move:2026-12-04:down:2",
@@ -184,5 +192,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-04T13:34:20.595Z"
+ "updatedAt": "2026-12-04T16:22:46.180Z"
 }
