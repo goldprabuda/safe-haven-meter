@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-04T16:22:46.180Z",
- "meter": 36.1,
+ "generatedAt": "2026-12-04T23:29:51.027Z",
+ "meter": 35.9,
  "coverage": 1,
  "zone": {
   "key": "calm",
@@ -24,7 +24,7 @@
    "weight": 0.15,
    "effect": -1,
    "baseEffect": 1,
-   "score": 40.8,
+   "score": 41.8,
    "coverage": 1
   },
   "headwind": {
@@ -33,7 +33,7 @@
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
-   "score": 95.9,
+   "score": 95.5,
    "coverage": 1
   },
   "flows": {
@@ -42,7 +42,7 @@
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
-   "score": 34.1,
+   "score": 32.8,
    "coverage": 1
   }
  },
@@ -51,7 +51,7 @@
   "label": "Fed tightening",
   "text": "Hikes are priced. War fear counts half, and hot inflation now counts against gold because it means more hikes.",
   "fedPath": 0.86,
-  "y2Trend60": 0.52,
+  "y2Trend60": 0.49,
   "rules": {
    "tighten": {
     "enterPath": 0.25,
@@ -913,15 +913,14 @@
    "gauge": "gate",
    "chain": null,
    "unit": "pp",
-   "asOf": "2026-12-02",
-   "z": 1.27,
-   "score": 89.6,
+   "asOf": "2026-12-03",
+   "z": 1.18,
+   "score": 86.8,
    "stale": false,
    "error": null,
    "weight": 1,
-   "value": 0.52,
+   "value": 0.49,
    "spark": [
-    0.45,
     0.29,
     0.3,
     0.19,
@@ -1040,7 +1039,8 @@
     0.35,
     0.35,
     0.45,
-    0.52
+    0.52,
+    0.49
    ]
   },
   {
@@ -1049,15 +1049,14 @@
    "gauge": "inflation",
    "chain": "inflation",
    "unit": "pp",
-   "asOf": "2026-12-03",
-   "z": -2,
-   "score": 3.3,
+   "asOf": "2026-12-04",
+   "z": -1.75,
+   "score": 5.7,
    "stale": false,
    "error": null,
    "weight": 0.4,
-   "value": -0.17,
+   "value": -0.15,
    "spark": [
-    -0.18,
     -0.16,
     -0.17,
     -0.19,
@@ -1176,7 +1175,8 @@
     -0.2,
     -0.16,
     -0.13,
-    -0.17
+    -0.17,
+    -0.15
    ]
   },
   {
@@ -1457,15 +1457,14 @@
    "gauge": "headwind",
    "chain": "fed",
    "unit": "pp",
-   "asOf": "2026-12-02",
-   "z": 1.98,
-   "score": 98,
+   "asOf": "2026-12-03",
+   "z": 1.96,
+   "score": 97.9,
    "stale": false,
    "error": null,
    "weight": 0.25,
    "value": 0.86,
    "spark": [
-    0.38,
     0.3,
     0.34,
     0.32,
@@ -1584,6 +1583,7 @@
     0.69,
     0.74,
     0.84,
+    0.86,
     0.86
    ]
   },
@@ -1593,15 +1593,14 @@
    "gauge": "headwind",
    "chain": null,
    "unit": "pp",
-   "asOf": "2026-12-02",
-   "z": 1.37,
-   "score": 92,
+   "asOf": "2026-12-03",
+   "z": 1.25,
+   "score": 90.2,
    "stale": false,
    "error": null,
    "weight": 0.2,
-   "value": 0.27,
+   "value": 0.25,
    "spark": [
-    0.13,
     0.07,
     0.09,
     -0.02,
@@ -1720,7 +1719,8 @@
     0.02,
     0.13,
     0.28,
-    0.27
+    0.27,
+    0.25
    ]
   },
   {
@@ -1729,15 +1729,14 @@
    "gauge": "headwind",
    "chain": "real",
    "unit": "pp",
-   "asOf": "2026-12-02",
-   "z": 1.62,
+   "asOf": "2026-12-03",
+   "z": 1.68,
    "score": 94.9,
    "stale": false,
    "error": null,
    "weight": 0.3,
-   "value": 0.29,
+   "value": 0.3,
    "spark": [
-    0.22,
     0.17,
     0.17,
     0.05,
@@ -1856,7 +1855,8 @@
     0.12,
     0.15,
     0.28,
-    0.29
+    0.29,
+    0.3
    ]
   },
   {
@@ -2001,15 +2001,14 @@
    "gauge": "flows",
    "chain": null,
    "unit": "%",
-   "asOf": "2026-11-24",
-   "z": -0.3,
-   "score": 38.8,
+   "asOf": "2026-12-01",
+   "z": -0.43,
+   "score": 34.9,
    "stale": false,
    "error": null,
    "weight": 0.5,
-   "value": 27.147,
+   "value": 26.39,
    "spark": [
-    35.17,
     36.276,
     38.388,
     37.581,
@@ -2128,7 +2127,8 @@
     25.957,
     27.757,
     25.241,
-    27.147
+    27.147,
+    26.39
    ]
   },
   {
@@ -2293,38 +2293,38 @@
   ]
  },
  "silver": {
-  "ratio": 82.14394239948348,
-  "chg20": 3.482478933697493,
+  "ratio": 82.15269027217742,
+  "chg20": 3.4912268063914382,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3758.110107,
-   "at": "2026-12-04T16:22:15Z",
+   "price": 3795.149902,
+   "at": "2026-12-04T23:29:15Z",
    "trend": {
-    "price": 3777.800048828125,
+    "price": 3820.10009765625,
     "asOf": "2026-12-04",
-    "sma50": 3969.043984375,
-    "sma200": 4376.313997802735,
-    "ret20": -7.2909730456137805,
+    "sma50": 3969.8899853515627,
+    "sma200": 4376.525498046875,
+    "ret20": -6.2529095387336415,
     "state": "down",
     "points": 530
    }
   },
   "silver": {
-   "price": 45.874001,
-   "at": "2026-12-04T16:22:14Z",
+   "price": 46.3535,
+   "at": "2026-12-04T23:29:15Z",
    "trend": {
-    "price": 45.9900016784668,
+    "price": 46.5,
     "asOf": "2026-12-04",
-    "sma50": 52.058939895629884,
-    "sma200": 65.72869981765747,
-    "ret20": -11.221357002133903,
+    "sma50": 52.069139862060545,
+    "sma200": 65.73124980926514,
+    "ret20": -10.236861301667188,
     "state": "down",
     "points": 530
    }
   },
-  "goldInr10g": 112259,
+  "goldInr10g": 113366,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2346,22 +2346,22 @@
   },
   "y2": {
    "value": 4.86,
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-03",
    "label": "2y yield"
   },
   "y10": {
-   "value": 5.07,
-   "asOf": "2026-12-02",
+   "value": 5.08,
+   "asOf": "2026-12-03",
    "label": "10y yield"
   },
   "real10": {
-   "value": 2.91,
-   "asOf": "2026-12-02",
+   "value": 2.95,
+   "asOf": "2026-12-03",
    "label": "10y real yield"
   },
   "be10": {
-   "value": 2.13,
-   "asOf": "2026-12-03",
+   "value": 2.11,
+   "asOf": "2026-12-04",
    "label": "10y breakeven"
   },
   "usdinr": {
@@ -2390,8 +2390,8 @@
    "label": "Core PCE index"
   },
   "cotSilver": {
-   "value": -0.8,
-   "asOf": "2026-11-24"
+   "value": -1.1,
+   "asOf": "2026-12-01"
   }
  },
  "goldSpark": [
@@ -2514,20 +2514,11 @@
   3627.699951171875,
   3679.5,
   3770.89990234375,
-  3777.800048828125
+  3820.10009765625
  ],
  "events": [],
  "calendar": {
   "upcoming": [
-   {
-    "kind": "jobs",
-    "name": "US jobs report",
-    "date": "2026-12-04",
-    "time": "08:30",
-    "id": "jobs-2026-12-04",
-    "at": "2026-12-04T13:30:00.000Z",
-    "hoursAway": -2.9
-   },
    {
     "kind": "fomc",
     "name": "FOMC decision + projections",
@@ -2535,7 +2526,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 122.6
+    "hoursAway": 115.5
    },
    {
     "kind": "cpi",
@@ -2544,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 141.1
+    "hoursAway": 134
    },
    {
     "kind": "gdp",
@@ -2554,7 +2545,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 453.1
+    "hoursAway": 446
    },
    {
     "kind": "pce",
@@ -2564,7 +2555,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 453.1
+    "hoursAway": 446
    },
    {
     "kind": "jobs",
@@ -2573,7 +2564,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 837.1
+    "hoursAway": 830
    },
    {
     "kind": "cpi",
@@ -2582,7 +2573,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 957.1
+    "hoursAway": 950
    }
   ],
   "refreshSoon": false
@@ -2592,15 +2583,15 @@
   "gold": {
    "d": "2026-12-04",
    "prev": 3770.89990234375,
-   "now": 3777.800048828125,
-   "chg": 0.18,
+   "now": 3820.10009765625,
+   "chg": 1.3,
    "kind": "pct"
   },
   "silver": {
    "d": "2026-12-04",
    "prev": 45.92599868774414,
-   "now": 45.9900016784668,
-   "chg": 0.14
+   "now": 46.5,
+   "chg": 1.25
   },
   "drivers": [
    {
@@ -2609,8 +2600,8 @@
     "kind": "pct",
     "d": "2026-12-04",
     "prev": 105.04000091552734,
-    "now": 104.84500122070312,
-    "chg": -0.19,
+    "now": 104.94499969482422,
+    "chg": -0.09,
     "effect": null
    },
    {
@@ -2619,8 +2610,8 @@
     "kind": "bp",
     "d": "2026-12-04",
     "prev": 5.076000213623047,
-    "now": 4.995999813079834,
-    "chg": -8,
+    "now": 5.022000312805176,
+    "chg": -5.4,
     "effect": "up"
    },
    {
@@ -2629,8 +2620,8 @@
     "kind": "pts",
     "d": "2026-12-04",
     "prev": 18.459999084472656,
-    "now": 21.06999969482422,
-    "chg": 2.6,
+    "now": 21.670000076293945,
+    "chg": 3.2,
     "effect": "up"
    },
    {
@@ -2639,9 +2630,9 @@
     "kind": "pct",
     "d": "2026-12-04",
     "prev": 92.94000244140625,
-    "now": 87.9800033569336,
-    "chg": -5.34,
-    "effect": "down"
+    "now": 91.44000244140625,
+    "chg": -1.61,
+    "effect": null
    },
    {
     "key": "spx",
@@ -2649,8 +2640,8 @@
     "kind": "pct",
     "d": "2026-12-04",
     "prev": 7405.97998046875,
-    "now": 7325.14990234375,
-    "chg": -1.09,
+    "now": 7297.06982421875,
+    "chg": -1.47,
     "effect": null
    }
   ],
@@ -2658,25 +2649,36 @@
   "tier": 0,
   "dir": "up",
   "withIt": [
-   "Lower US yields (−8bp)",
-   "Fear rising (VIX +2.6)"
+   "Lower US yields (−5bp)",
+   "Fear rising (VIX +3.2)"
   ],
-  "against": [
-   "Oil drop (−5.3%)"
-  ],
+  "against": [],
   "notes": [
-   "After the US jobs report (3 h ago)",
+   "After the US jobs report (10 h ago)",
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
-  "summary": "Quiet session: gold +0.2%.",
-  "short": "Gold +0.2% this session",
-  "headlines": []
+  "summary": "Gold up 1.3%, moving with: lower US yields (−5bp), fear rising (VIX +3.2).",
+  "short": "Gold +1.3% this session, with lower US yields (−5bp), fear rising (VIX +3.2)",
+  "headlines": [
+   {
+    "title": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNem8wSEFfLUhNYTYybnRyM19vVFkwRGJNRTAxS1I3bmZZcGhkOWZDd25DMFZBUm5peVpBay1wZWk1dl9TQ202WXFGOC1wc2VKdWdxNm0zX1M0QTJHeFFxdi1DRDRTalpiVkQyTWxxOXFKMTRLTjFaYWJkY3BlMFVwNFRzRnpuUTVONXJKRUF4TC02SDBuSHFOU2FKcllqRnJXZmlhT3hRWW5id3dZUnZMWS1hb0FlNUJYWmxn?oc=5",
+    "source": "Kitco",
+    "at": "2026-12-04T22:24:19.000Z"
+   },
+   {
+    "title": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcDRzdy12N0RaSDg1NWRucHRkZ0g2UEJ0azVEOC1QQzNkTm1ra2N1LU5INnNKRzVMeXV6VllKQXJ5T1ltZXBGRFhkb0U4MDhxWjRqTEFDVkM3SmFEVTRuQVlKRkJyQXdtUVplUTQ3QXVLYzFjeXNGeDU5Rm41eGpuSHlPYWcxdm9ucHQtaWtGT25WMU1YTDVqZDdxLWdJZWlBay13?oc=5",
+    "source": "Mining.com",
+    "at": "2026-12-04T20:38:55.000Z"
+   }
+  ]
  },
  "positioning": {
   "cot": {
-   "rank": 39,
-   "asOf": "2026-11-24",
+   "rank": 35,
+   "asOf": "2026-12-01",
    "key": "neutral",
    "label": "Neutral",
    "past": {
@@ -2689,7 +2691,7 @@
     "up60": 56
    },
    "pastText": "After this level since 2008: gold +1.9% over the next 3 months, higher 56% of the time (any time: +2.3%, 59%).",
-   "netLongPct": 27.1
+   "netLongPct": 26.4
   },
   "gld": {
    "rank": 29,
@@ -2818,11 +2820,11 @@
    "fetchedAt": "2026-12-04T16:22:35.458Z"
   },
   "lines": [
-   "COMEX speculators: neutral (rank 39/100, net long 27.1% of open interest, 2026-11-24). After this level since 2008: gold +1.9% over the next 3 months, higher 56% of the time (any time: +2.3%, 59%).",
+   "COMEX speculators: neutral (rank 35/100, net long 26.4% of open interest, 2026-12-01). After this level since 2008: gold +1.9% over the next 3 months, higher 56% of the time (any time: +2.3%, 59%).",
    "Gold ETF (GLD): outflows (rank 29/100 for the 20-day change). After this level since 2008: gold +2.5% over the next 3 months, higher 62% of the time (any time: +2.2%, 60%).",
    "Central banks reported net buying of 0 t in Nov 2026 (1 of about 58 countries so far); last 12 months +280 t (rank 35/100 against the last 10 years)."
   ],
-  "short": "Positioning: speculators neutral (39), ETF outflows, central banks 0 t in Nov (12m +280 t)",
+  "short": "Positioning: speculators neutral (35), ETF outflows, central banks 0 t in Nov (12m +280 t)",
   "comex": {
    "week": "2026-11-24",
    "prevWeek": "2026-11-17",
