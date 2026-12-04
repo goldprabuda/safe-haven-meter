@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T07:14:26.567Z",
+ "generatedAt": "2026-12-04T13:34:20.595Z",
  "meter": 37,
  "coverage": 1,
  "zone": {
@@ -2293,38 +2293,38 @@
   ]
  },
  "silver": {
-  "ratio": 84.51068335572053,
-  "chg20": 5.849219889934545,
+  "ratio": 83.80265509215795,
+  "chg20": 5.141191626371963,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3641.699951,
-   "at": "2026-12-04T07:13:44Z",
+   "price": 3637.550049,
+   "at": "2026-12-04T13:33:14Z",
    "trend": {
-    "price": 3657.199951171875,
+    "price": 3660.5,
     "asOf": "2026-12-04",
-    "sma50": 3966.631982421875,
-    "sma200": 4375.710997314453,
-    "ret20": -10.250557343301303,
+    "sma50": 3966.6979833984374,
+    "sma200": 4375.727497558593,
+    "ret20": -10.169572560675677,
     "state": "down",
     "points": 530
    }
   },
   "silver": {
-   "price": 43.202999,
-   "at": "2026-12-04T07:13:44Z",
+   "price": 44.809502,
+   "at": "2026-12-04T13:33:14Z",
    "trend": {
-    "price": 43.275001525878906,
+    "price": 43.68000030517578,
     "asOf": "2026-12-04",
-    "sma50": 52.004639892578126,
-    "sma200": 65.71512481689453,
-    "ret20": -16.46236636262296,
+    "sma50": 52.01273986816406,
+    "sma200": 65.71714981079101,
+    "ret20": -15.680560736844884,
     "state": "down",
     "points": 530
    }
   },
-  "goldInr10g": 108782,
+  "goldInr10g": 108658,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2341,7 +2341,7 @@
   },
   "fedUpper": {
    "value": 4,
-   "asOf": "2026-12-03",
+   "asOf": "2026-12-04",
    "label": "Fed funds ceiling"
   },
   "y2": {
@@ -2514,7 +2514,7 @@
   3627.699951171875,
   3679.5,
   3770.89990234375,
-  3657.199951171875
+  3660.5
  ],
  "events": [],
  "calendar": {
@@ -2526,7 +2526,7 @@
     "time": "08:30",
     "id": "jobs-2026-12-04",
     "at": "2026-12-04T13:30:00.000Z",
-    "hoursAway": 6.3
+    "hoursAway": -0.1
    },
    {
     "kind": "fomc",
@@ -2535,7 +2535,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 131.8
+    "hoursAway": 125.4
    },
    {
     "kind": "cpi",
@@ -2544,7 +2544,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 150.3
+    "hoursAway": 143.9
    },
    {
     "kind": "gdp",
@@ -2554,7 +2554,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 462.3
+    "hoursAway": 455.9
    },
    {
     "kind": "pce",
@@ -2564,7 +2564,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 462.3
+    "hoursAway": 455.9
    },
    {
     "kind": "jobs",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 846.3
+    "hoursAway": 839.9
    },
    {
     "kind": "cpi",
@@ -2582,7 +2582,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 966.3
+    "hoursAway": 959.9
    }
   ],
   "refreshSoon": false
@@ -2592,15 +2592,15 @@
   "gold": {
    "d": "2026-12-04",
    "prev": 3770.89990234375,
-   "now": 3657.199951171875,
-   "chg": -3.02,
+   "now": 3660.5,
+   "chg": -2.93,
    "kind": "pct"
   },
   "silver": {
    "d": "2026-12-04",
    "prev": 45.92599868774414,
-   "now": 43.275001525878906,
-   "chg": -5.77
+   "now": 43.68000030517578,
+   "chg": -4.89
   },
   "drivers": [
    {
@@ -2609,7 +2609,7 @@
     "kind": "pct",
     "d": "2026-12-04",
     "prev": 105.04000091552734,
-    "now": 105.177001953125,
+    "now": 105.18099975585938,
     "chg": 0.13,
     "effect": null
    },
@@ -2625,9 +2625,11 @@
     "key": "vix",
     "label": "VIX (fear)",
     "kind": "pts",
-    "chg": null,
-    "note": "not open yet",
-    "effect": null
+    "d": "2026-12-04",
+    "prev": 18.459999084472656,
+    "now": 19.940000534057617,
+    "chg": 1.5,
+    "effect": "up"
    },
    {
     "key": "oil",
@@ -2635,9 +2637,9 @@
     "kind": "pct",
     "d": "2026-12-04",
     "prev": 92.94000244140625,
-    "now": 89.94000244140625,
-    "chg": -3.23,
-    "effect": "down"
+    "now": 90.62999725341797,
+    "chg": -2.49,
+    "effect": null
    },
    {
     "key": "spx",
@@ -2649,30 +2651,31 @@
    }
   ],
   "big": true,
-  "tier": 2,
+  "tier": 1,
   "dir": "down",
   "withIt": [
-   "Oil drop (−3.2%)",
-   "Silver −5.8%: broad metals selling (flows, short covering)"
+   "Silver −4.9%: broad metals selling (flows, short covering)"
   ],
-  "against": [],
+  "against": [
+   "Fear rising (VIX +1.5)"
+  ],
   "notes": [
-   "Positioning before the US jobs report (in 6 h)"
+   "After the US jobs report (0 h ago)"
   ],
-  "summary": "Gold down 3.0%, moving with: oil drop (−3.2%), silver −5.8%: broad metals selling (flows, short covering).",
-  "short": "Gold −3.0% this session, with oil drop (−3.2%), silver −5.8%",
+  "summary": "Gold down 2.9%, moving with: silver −4.9%: broad metals selling (flows, short covering). Against it: fear rising (VIX +1.5).",
+  "short": "Gold −2.9% this session, with silver −4.9%",
   "headlines": [
    {
-    "title": "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
-    "source": "Reuters",
-    "at": "2026-12-04T06:51:30.000Z"
+    "title": "Gold Prices Drop Rs 2,800 to Rs 1.25 Lakh/10gm; Silver Steady",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNV0xBdjVKaXZMS1NidHp6anV3YjgtcF9pZmlFLW9WZ185UGF5WlpUZFgzYXRneHFPa1ZQNHJkd0RMVHRUUHlrZlUxVERFemp3YjdOQUJhUmQyNDdGVThrR0FSTlJkZF9SQnE4T3VRYkZacGxMNXk2dUJWUFZqZkVkMUdxWjZZaTZXdnhXOFNDRmtQaU1Xcmxrb2YwNVNiWDFNWWZKbkRxSEpSQ1FXS05zbEhn0gG3AUFVX3lxTFBVakRPcm1Kek4zX0M1T1RtY2ZQMkE2U2p5MWpMSzFrZlhEdlJCbUVHY1ZySWRkUVQwcG5wYnFBSVVHSWp3TWp0Q2R1YVllbzZFYk8wV0IwS1RnM2dMOUxxSldxWFRfc3lQWXdkZkFnbDFIM3JYM3JZS1NJZkZHVmhiYWdhQUJMNnozR2FJZXhfTHNrRFc0SG52ZEJvZnh4Tm14YkJNQ0FWX2s2b3NvTFBjaklwUUNIaw?oc=5",
+    "source": "Rediff MoneyWiz",
+    "at": "2026-12-04T12:53:07.000Z"
    },
    {
-    "title": "Antam gold price rises IDR 20,000 per gram on Friday (4/12)",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV3dnS3dKQ1FWcFpwa1A5LUQ4Z1IyVVRaSWtLbU9BTlpLNi1JUUVwQ0NwMV92R25aTDJEQUQ1YUxZdTlzdUtNSk9CVEthbWp0MFowV1hESUt5WjdVRzBJbEtHb1NLdFFyeVpVMVBBNUZqS0lTeDJqRUwxTGQ2dnFQQXJiUU9XQjd4eXgzTkVzcEFlNENZSllmRTNwcXdZUQ?oc=5",
-    "source": "IDNFinancials",
-    "at": "2026-12-04T06:30:00.000Z"
+    "title": "Gold price rises by Tk 2,100 per bhari",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQLTJWdTdtLUdpMU9KbjNicGJBOTZLWnNET1Awak5CNk5VekFnNjZlRThnRElQeEo2akJfLWVxajVkSHdkYmZzZ0RTUE9FZlVvaHg4cFhIeU0tT0Zfd3FsbXlSUWotcU1qeEhNVk5vU1JYYWR2NjhKbVJzRnc4MEVnX0lKZkJfa1N0cWVlQU5ETFp3Rjg?oc=5",
+    "source": "New Age BD",
+    "at": "2026-12-04T12:14:54.000Z"
    }
   ]
  },
@@ -3117,8 +3120,7 @@
  ],
  "pending": [
   "liquidity",
-  "event:jobs-2026-12-04",
-  "move:2026-12-04:down:2",
+  "move:2026-12-04:down:1",
   "cot:2026-11-24",
   "cb:2026-10"
  ]
