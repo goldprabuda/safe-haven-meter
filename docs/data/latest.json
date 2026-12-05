@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T23:29:51.027Z",
+ "generatedAt": "2026-12-05T04:42:25.120Z",
  "meter": 35.9,
  "coverage": 1,
  "zone": {
@@ -2293,33 +2293,33 @@
   ]
  },
  "silver": {
-  "ratio": 82.15269027217742,
-  "chg20": 3.4912268063914382,
+  "ratio": 82.02632002929815,
+  "chg20": 3.364856563512163,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
    "price": 3795.149902,
-   "at": "2026-12-04T23:29:15Z",
+   "at": "2026-12-05T04:41:46Z",
    "trend": {
-    "price": 3820.10009765625,
+    "price": 3783.300048828125,
     "asOf": "2026-12-04",
-    "sma50": 3969.8899853515627,
-    "sma200": 4376.525498046875,
-    "ret20": -6.2529095387336415,
+    "sma50": 3969.153984375,
+    "sma200": 4376.341497802734,
+    "ret20": -7.156000405013785,
     "state": "down",
     "points": 530
    }
   },
   "silver": {
    "price": 46.3535,
-   "at": "2026-12-04T23:29:15Z",
+   "at": "2026-12-05T04:41:45Z",
    "trend": {
-    "price": 46.5,
+    "price": 46.12300109863281,
     "asOf": "2026-12-04",
-    "sma50": 52.069139862060545,
-    "sma200": 65.73124980926514,
-    "ret20": -10.236861301667188,
+    "sma50": 52.0615998840332,
+    "sma200": 65.7293648147583,
+    "ret20": -10.964616240861647,
     "state": "down",
     "points": 530
    }
@@ -2514,7 +2514,7 @@
   3627.699951171875,
   3679.5,
   3770.89990234375,
-  3820.10009765625
+  3783.300048828125
  ],
  "events": [],
  "calendar": {
@@ -2526,7 +2526,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 115.5
+    "hoursAway": 110.3
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 134
+    "hoursAway": 128.8
    },
    {
     "kind": "gdp",
@@ -2545,7 +2545,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 446
+    "hoursAway": 440.8
    },
    {
     "kind": "pce",
@@ -2555,7 +2555,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 446
+    "hoursAway": 440.8
    },
    {
     "kind": "jobs",
@@ -2564,7 +2564,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 830
+    "hoursAway": 824.8
    },
    {
     "kind": "cpi",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 950
+    "hoursAway": 944.8
    }
   ],
   "refreshSoon": false
@@ -2583,15 +2583,15 @@
   "gold": {
    "d": "2026-12-04",
    "prev": 3770.89990234375,
-   "now": 3820.10009765625,
-   "chg": 1.3,
+   "now": 3783.300048828125,
+   "chg": 0.33,
    "kind": "pct"
   },
   "silver": {
    "d": "2026-12-04",
    "prev": 45.92599868774414,
-   "now": 46.5,
-   "chg": 1.25
+   "now": 46.12300109863281,
+   "chg": 0.43
   },
   "drivers": [
    {
@@ -2654,26 +2654,13 @@
   ],
   "against": [],
   "notes": [
-   "After the US jobs report (10 h ago)",
+   "After the US jobs report (15 h ago)",
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
-  "summary": "Gold up 1.3%, moving with: lower US yields (−5bp), fear rising (VIX +3.2).",
-  "short": "Gold +1.3% this session, with lower US yields (−5bp), fear rising (VIX +3.2)",
-  "headlines": [
-   {
-    "title": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNem8wSEFfLUhNYTYybnRyM19vVFkwRGJNRTAxS1I3bmZZcGhkOWZDd25DMFZBUm5peVpBay1wZWk1dl9TQ202WXFGOC1wc2VKdWdxNm0zX1M0QTJHeFFxdi1DRDRTalpiVkQyTWxxOXFKMTRLTjFaYWJkY3BlMFVwNFRzRnpuUTVONXJKRUF4TC02SDBuSHFOU2FKcllqRnJXZmlhT3hRWW5id3dZUnZMWS1hb0FlNUJYWmxn?oc=5",
-    "source": "Kitco",
-    "at": "2026-12-04T22:24:19.000Z"
-   },
-   {
-    "title": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcDRzdy12N0RaSDg1NWRucHRkZ0g2UEJ0azVEOC1QQzNkTm1ra2N1LU5INnNKRzVMeXV6VllKQXJ5T1ltZXBGRFhkb0U4MDhxWjRqTEFDVkM3SmFEVTRuQVlKRkJyQXdtUVplUTQ3QXVLYzFjeXNGeDU5Rm41eGpuSHlPYWcxdm9ucHQtaWtGT25WMU1YTDVqZDdxLWdJZWlBay13?oc=5",
-    "source": "Mining.com",
-    "at": "2026-12-04T20:38:55.000Z"
-   }
-  ]
+  "summary": "Quiet session: gold +0.3%.",
+  "short": "Gold +0.3% this session",
+  "headlines": []
  },
  "positioning": {
   "cot": {
@@ -2826,83 +2813,79 @@
   ],
   "short": "Positioning: speculators neutral (35), ETF outflows, central banks 0 t in Nov (12m +280 t)",
   "comex": {
-   "week": "2026-11-24",
-   "prevWeek": "2026-11-17",
-   "oi": 373563,
-   "oiChg": -8.4,
-   "goldChg": -7.8,
+   "week": "2026-12-01",
+   "prevWeek": "2026-11-24",
+   "oi": 349733,
+   "oiChg": -6.4,
+   "goldChg": 1.8,
    "reading": {
-    "key": "liquidation",
-    "label": "Longs selling out",
-    "text": "gold fell while open interest fell: holders closing positions",
+    "key": "short_covering",
+    "label": "Short covering",
+    "text": "gold rose while open interest fell: shorts closing more than new buyers arriving",
     "past": {
-     "key": "liquidation",
-     "label": "Longs selling out",
-     "n": 156,
-     "fwd20": 1.16,
-     "up20": 58,
-     "fwd60": 3.2,
-     "up60": 65
+     "key": "short_covering",
+     "label": "Short covering",
+     "n": 80,
+     "fwd20": 0.84,
+     "up20": 59,
+     "fwd60": 3.62,
+     "up60": 62
     },
-    "pastText": "After weeks like this since 2008: gold +1.2% over the next month, higher 58% of the time (any week: +0.7%, 55%)."
+    "pastText": "After weeks like this since 2008: gold +0.8% over the next month, higher 59% of the time (any week: +0.7%, 55%)."
    },
    "groups": [
     {
      "key": "mm",
      "label": "Hedge funds (managed money)",
      "note": "bets, mostly trend-following",
-     "net": 101411,
-     "change": -1531,
-     "long": 122882,
-     "short": 21471
+     "net": 92294,
+     "change": -9117,
+     "long": 120824,
+     "short": 28530
     },
     {
      "key": "other",
      "label": "Other large traders",
      "note": "investors, family offices, other funds",
-     "net": 55938,
-     "change": -7252,
-     "long": 79825,
-     "short": 23887
+     "net": 58944,
+     "change": 3006,
+     "long": 84178,
+     "short": 25234
     },
     {
      "key": "small",
      "label": "Small traders",
      "note": "retail",
-     "net": 23451,
-     "change": -4167,
-     "long": 43019,
-     "short": 19568
+     "net": 20352,
+     "change": -3099,
+     "long": 40457,
+     "short": 20105
     },
     {
      "key": "swap",
      "label": "Banks / swap dealers",
      "note": "other side of client and ETF trades",
-     "net": -173679,
-     "change": 15480,
-     "long": 20899,
-     "short": 194578
+     "net": -171045,
+     "change": 2634,
+     "long": 25156,
+     "short": 196201
     },
     {
      "key": "prod",
      "label": "Miners and refiners",
      "note": "hedging production",
-     "net": -7121,
-     "change": -2530,
-     "long": 12801,
-     "short": 19922
+     "net": -545,
+     "change": 6576,
+     "long": 12686,
+     "short": 13231
     }
    ],
    "top4": {
-    "long": 19.3,
-    "short": 34.5
+    "long": 21.6,
+    "short": 37.6
    },
-   "traders": 247,
+   "traders": 245,
    "oi13": [
-    {
-     "d": "2026-09-01",
-     "oi": 415196
-    },
     {
      "d": "2026-09-08",
      "oi": 411227
@@ -2950,9 +2933,13 @@
     {
      "d": "2026-11-24",
      "oi": 373563
+    },
+    {
+     "d": "2026-12-01",
+     "oi": 349733
     }
    ],
-   "summary": "COMEX week to 2026-11-24: longs selling out (open interest -8.4%, gold -7.8%)"
+   "summary": "COMEX week to 2026-12-01: short covering (open interest -6.4%, gold +1.8%)"
   }
  },
  "shadow": {
@@ -2971,6 +2958,13 @@
   "lotShort": 0.5
  },
  "alerts": [
+  {
+   "at": "2026-12-05T04:42:25.114Z",
+   "key": "cot:2026-12-01",
+   "title": "COMEX week to 2026-12-01: short covering",
+   "body": "Short covering: gold rose while open interest fell: shorts closing more than new buyers arriving. Open interest -6.4% to 350k contracts; gold +1.8% (2026-11-24 to 2026-12-01).\nAfter weeks like this since 2008: gold +0.8% over the next month, higher 59% of the time (any week: +0.7%, 55%).\nHedge funds (managed money): net +92.3k (week −9.1k)\nOther large traders: net +58.9k (week +3.0k)\nSmall traders: net +20.4k (week −3.1k)\nBanks / swap dealers: net −171.0k (week +2.6k)\nMiners and refiners: net −0.5k (week +6.6k)\nLargest 4 traders hold 21.6% of longs and 37.6% of shorts.\nPositions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.",
+   "level": "info"
+  },
   {
    "at": "2026-12-04T16:22:46.173Z",
    "key": "cb:2026-11",
@@ -3068,18 +3062,11 @@
    "title": "Real yield +24bp in 10 sessions",
    "body": "10y TIPS yield 2.88%. Rising real yields raise the cost of holding gold.",
    "level": "info"
-  },
-  {
-   "at": "2026-11-20T20:42:11.659Z",
-   "key": "liquidity",
-   "title": "Credit stress: dash-for-cash risk",
-   "body": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
-   "level": "high"
   }
  ],
  "pending": [
   "liquidity",
-  "cot:2026-11-24",
+  "cot:2026-12-01",
   "cb:2026-11"
  ]
 }
