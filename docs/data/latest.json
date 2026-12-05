@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T04:42:25.120Z",
+ "generatedAt": "2026-12-05T07:52:14.697Z",
  "meter": 35.9,
  "coverage": 1,
  "zone": {
@@ -2293,14 +2293,14 @@
   ]
  },
  "silver": {
-  "ratio": 82.02632002929815,
-  "chg20": 3.364856563512163,
+  "ratio": 82.81636845285433,
+  "chg20": 4.154904987068349,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
    "price": 3795.149902,
-   "at": "2026-12-05T04:41:46Z",
+   "at": "2026-12-05T07:51:46Z",
    "trend": {
     "price": 3783.300048828125,
     "asOf": "2026-12-04",
@@ -2313,13 +2313,13 @@
   },
   "silver": {
    "price": 46.3535,
-   "at": "2026-12-05T04:41:45Z",
+   "at": "2026-12-05T07:51:45Z",
    "trend": {
-    "price": 46.12300109863281,
+    "price": 45.68299865722656,
     "asOf": "2026-12-04",
-    "sma50": 52.0615998840332,
-    "sma200": 65.7293648147583,
-    "ret20": -10.964616240861647,
+    "sma50": 52.05279983520508,
+    "sma200": 65.72716480255127,
+    "ret20": -11.813992588723021,
     "state": "down",
     "points": 530
    }
@@ -2526,7 +2526,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 110.3
+    "hoursAway": 107.1
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 128.8
+    "hoursAway": 125.6
    },
    {
     "kind": "gdp",
@@ -2545,7 +2545,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 440.8
+    "hoursAway": 437.6
    },
    {
     "kind": "pce",
@@ -2555,7 +2555,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 440.8
+    "hoursAway": 437.6
    },
    {
     "kind": "jobs",
@@ -2564,7 +2564,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 824.8
+    "hoursAway": 821.6
    },
    {
     "kind": "cpi",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 944.8
+    "hoursAway": 941.6
    }
   ],
   "refreshSoon": false
@@ -2590,8 +2590,8 @@
   "silver": {
    "d": "2026-12-04",
    "prev": 45.92599868774414,
-   "now": 46.12300109863281,
-   "chg": 0.43
+   "now": 45.68299865722656,
+   "chg": -0.53
   },
   "drivers": [
    {
@@ -2600,8 +2600,8 @@
     "kind": "pct",
     "d": "2026-12-04",
     "prev": 105.04000091552734,
-    "now": 104.94499969482422,
-    "chg": -0.09,
+    "now": 104.9000015258789,
+    "chg": -0.13,
     "effect": null
    },
    {
@@ -2610,7 +2610,7 @@
     "kind": "bp",
     "d": "2026-12-04",
     "prev": 5.076000213623047,
-    "now": 5.022000312805176,
+    "now": 5.021999835968018,
     "chg": -5.4,
     "effect": "up"
    },
@@ -2630,8 +2630,8 @@
     "kind": "pct",
     "d": "2026-12-04",
     "prev": 92.94000244140625,
-    "now": 91.44000244140625,
-    "chg": -1.61,
+    "now": 91.62999725341797,
+    "chg": -1.41,
     "effect": null
    },
    {
@@ -2654,7 +2654,7 @@
   ],
   "against": [],
   "notes": [
-   "After the US jobs report (15 h ago)",
+   "After the US jobs report (18 h ago)",
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
