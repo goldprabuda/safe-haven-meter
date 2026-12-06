@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T20:32:59.776Z",
+ "generatedAt": "2026-12-06T07:38:59.735Z",
  "meter": 35.9,
  "coverage": 1,
  "zone": {
@@ -2293,14 +2293,14 @@
   ]
  },
  "silver": {
-  "ratio": 82.81636845285433,
-  "chg20": 4.154904987068349,
+  "ratio": 82.02632002929815,
+  "chg20": 3.364856563512163,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
    "price": 3795.149902,
-   "at": "2026-12-05T20:32:17Z",
+   "at": "2026-12-06T07:38:48Z",
    "trend": {
     "price": 3783.300048828125,
     "asOf": "2026-12-04",
@@ -2313,13 +2313,13 @@
   },
   "silver": {
    "price": 46.3535,
-   "at": "2026-12-05T20:32:16Z",
+   "at": "2026-12-06T07:38:47Z",
    "trend": {
-    "price": 45.68299865722656,
+    "price": 46.12300109863281,
     "asOf": "2026-12-04",
-    "sma50": 52.05279983520508,
-    "sma200": 65.72716480255127,
-    "ret20": -11.813992588723021,
+    "sma50": 52.0615998840332,
+    "sma200": 65.7293648147583,
+    "ret20": -10.964616240861647,
     "state": "down",
     "points": 530
    }
@@ -2526,7 +2526,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 94.5
+    "hoursAway": 83.4
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 113
+    "hoursAway": 101.9
    },
    {
     "kind": "gdp",
@@ -2545,7 +2545,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 425
+    "hoursAway": 413.9
    },
    {
     "kind": "pce",
@@ -2555,7 +2555,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 425
+    "hoursAway": 413.9
    },
    {
     "kind": "jobs",
@@ -2564,7 +2564,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 809
+    "hoursAway": 797.9
    },
    {
     "kind": "cpi",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 929
+    "hoursAway": 917.9
    }
   ],
   "refreshSoon": false
@@ -2590,8 +2590,8 @@
   "silver": {
    "d": "2026-12-04",
    "prev": 45.92599868774414,
-   "now": 45.68299865722656,
-   "chg": -0.53
+   "now": 46.12300109863281,
+   "chg": 0.43
   },
   "drivers": [
    {
