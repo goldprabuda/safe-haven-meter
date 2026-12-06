@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T07:38:59.735Z",
+ "generatedAt": "2026-12-06T20:35:24.448Z",
  "meter": 35.9,
  "coverage": 1,
  "zone": {
@@ -2154,12 +2154,12 @@
    "chain": null,
    "unit": "t",
    "asOf": "2026-11-30",
-   "z": -0.4,
+   "z": -0.38,
    "score": 34.6,
    "stale": false,
    "error": null,
    "weight": 0.5,
-   "value": 280.1,
+   "value": 281.8,
    "spark": [
     173.4,
     207.6,
@@ -2280,7 +2280,7 @@
     312.1,
     315.3,
     320.9,
-    280.1
+    281.8
    ]
   }
  ],
@@ -2300,7 +2300,7 @@
  "market": {
   "gold": {
    "price": 3795.149902,
-   "at": "2026-12-06T07:38:48Z",
+   "at": "2026-12-06T20:34:49Z",
    "trend": {
     "price": 3783.300048828125,
     "asOf": "2026-12-04",
@@ -2313,7 +2313,7 @@
   },
   "silver": {
    "price": 46.3535,
-   "at": "2026-12-06T07:38:47Z",
+   "at": "2026-12-06T20:34:48Z",
    "trend": {
     "price": 46.12300109863281,
     "asOf": "2026-12-04",
@@ -2341,7 +2341,7 @@
   },
   "fedUpper": {
    "value": 4,
-   "asOf": "2026-12-05",
+   "asOf": "2026-12-06",
    "label": "Fed funds ceiling"
   },
   "y2": {
@@ -2526,7 +2526,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 83.4
+    "hoursAway": 70.4
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 101.9
+    "hoursAway": 88.9
    },
    {
     "kind": "gdp",
@@ -2545,7 +2545,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 413.9
+    "hoursAway": 400.9
    },
    {
     "kind": "pce",
@@ -2555,7 +2555,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 413.9
+    "hoursAway": 400.9
    },
    {
     "kind": "jobs",
@@ -2564,7 +2564,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 797.9
+    "hoursAway": 784.9
    },
    {
     "kind": "cpi",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 917.9
+    "hoursAway": 904.9
    }
   ],
   "refreshSoon": false
@@ -2697,13 +2697,19 @@
   },
   "centralBanks": {
    "month": "2026-11",
-   "net": 0,
-   "countries": 4,
+   "net": 1.7,
+   "countries": 5,
    "usualCountries": 58,
    "partial": true,
-   "sum12": 280.1,
+   "sum12": 281.8,
    "sum12Rank": 35,
-   "buyers": [],
+   "buyers": [
+    {
+     "code": "CZE",
+     "name": "Czechia",
+     "tonnes": 1.7
+    }
+   ],
    "sellers": [],
    "last24": [
     {
@@ -2800,17 +2806,17 @@
     },
     {
      "d": "2026-11",
-     "v": 0
+     "v": 1.7
     }
    ],
-   "fetchedAt": "2026-12-05T20:32:50.006Z"
+   "fetchedAt": "2026-12-06T20:35:06.415Z"
   },
   "lines": [
    "COMEX speculators: neutral (rank 35/100, net long 26.4% of open interest, 2026-12-01). After this level since 2008: gold +1.9% over the next 3 months, higher 56% of the time (any time: +2.3%, 59%).",
    "Gold ETF (GLD): outflows (rank 29/100 for the 20-day change). After this level since 2008: gold +2.5% over the next 3 months, higher 62% of the time (any time: +2.2%, 60%).",
-   "Central banks reported net buying of 0 t in Nov 2026 (4 of about 58 countries so far); last 12 months +280 t (rank 35/100 against the last 10 years)."
+   "Central banks reported net buying of 2 t in Nov 2026 (5 of about 58 countries so far); last 12 months +282 t (rank 35/100 against the last 10 years). Buyers: Czechia +1.7."
   ],
-  "short": "Positioning: speculators neutral (35), ETF outflows, central banks 0 t in Nov (12m +280 t)",
+  "short": "Positioning: speculators neutral (35), ETF outflows, central banks +2 t in Nov (12m +282 t)",
   "comex": {
    "week": "2026-12-01",
    "prevWeek": "2026-11-24",
