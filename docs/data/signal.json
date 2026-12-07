@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generatedAt": "2026-12-06T20:35:24.448Z",
- "generatedUnix": 1796589324,
- "meter": 35.9,
+ "generatedAt": "2026-12-07T07:53:50.434Z",
+ "generatedUnix": 1796630030,
+ "meter": 36,
  "zone": "calm",
  "bias": "caution",
  "regime": "tightening",
@@ -10,9 +10,9 @@
  "fear": 52.1,
  "headwind": 95.5,
  "inflation": 41.8,
- "flows": 32.8,
+ "flows": 33.9,
  "goldTrend": "down",
- "silverRatio": 82.03,
+ "silverRatio": 82.41,
  "allowLong": 1,
  "allowShort": 1,
  "lotFactor": 0.5,
@@ -26,6 +26,6 @@
  "shadowSince": "2026-12-02",
  "nextEvent": "FOMC decision + projections",
  "nextEventAt": "2026-12-09T19:00:00.000Z",
- "nextEventHours": 70.4,
+ "nextEventHours": 59.1,
  "note": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening."
 }
