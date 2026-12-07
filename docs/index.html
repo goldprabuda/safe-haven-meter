@@ -146,6 +146,14 @@ td .lab small { color: var(--faint); font: 400 11px var(--mono) }
 .spark { width: 110px; height: 28px; display: block }
 .side { display: grid; gap: 18px }
 .movegrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; margin-top: 8px }
+.fc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 28px; margin-top: 8px; align-items: start } .fc > .fclead, .fc > .fckey, .fc > .fctrack { grid-column: 1 / -1 }
+.fcwrap { display: grid; gap: 6px } .fcchart svg { max-width: 520px }
+@media (max-width: 760px) { .fc { grid-template-columns: 1fr } }
+.fclead { margin: 0; font-size: 15px } .fcchart svg { display: block; font-family: var(--mono) } .fckey { font-size: 12px; color: var(--muted) }
+.fctbl { display: grid; align-content: start } .fcrow { display: grid; gap: 3px; padding: 8px 0; border-bottom: 1px solid var(--line) }
+.fctop { display: flex; justify-content: space-between; gap: 8px; align-items: baseline } .fcname { font-weight: 700; font-size: 14px } .fcdate { font: 600 12px/1.2 var(--mono); color: var(--muted) } .fcstale { color: var(--warn) }
+.fcfigs { font: 600 13px/1.45 var(--mono) } .fcnote { font-size: 12.5px; line-height: 1.45; color: var(--muted) }
+.fctrack { display: grid; gap: 5px; padding: 10px 12px; border: 1px dashed var(--faint); border-radius: 8px }
 @media (max-width: 760px) { .movegrid { grid-template-columns: 1fr } }
 .movebig { font: 800 40px/1 var(--display) } .movebig.lift { color: var(--lift-ink) } .movebig.weigh { color: var(--weigh-ink) }
 .movenotes { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 3px }
@@ -230,6 +238,11 @@ footer p { margin: 4px 0; max-width: 110ch }
   <section class="panel" aria-labelledby="h-move" id="movePanel" hidden>
     <div class="charthead"><h2 id="h-move">Why gold is moving</h2><span class="sub" id="moveSession"></span></div>
     <div class="movegrid"><div id="moveMain"></div><div id="moveTbl"></div></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-fc" id="fcPanel" hidden>
+    <h2 id="h-fc">What banks forecast</h2>
+    <div class="fc" id="fcbody"></div>
   </section>
 
   <section class="panel" aria-labelledby="h-chain">
@@ -627,6 +640,54 @@ function whoBlock(PS, C) {
   return kids;
 }
 
+// What banks forecast (latest.json -> forecasts; figures kept by hand in config/forecasts.json)
+function forecastBlock(F, C) {
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+  const sgp = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}%`;
+  const day = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const short = { '2026-Q4': 'End 26', '2027-Q1': 'Q1 27', '2027-Q2': 'Q2 27', '2027-Q3': 'Q3 27', '2027-Q4': 'Q4 27', '2027-avg': '2027 avg' };
+  const kindTxt = { end: 'end of period', avg: 'average', approx: 'about', above: 'above' };
+  const cols = ['2026-Q4', '2027-Q1', '2027-Q2', '2027-Q3', '2027-Q4'];
+  const pts = F.banks.flatMap(b => b.points.filter(p => cols.includes(p.col)).map(p => ({ ...p, bank: b.bank, published: b.published })));
+  const vals = [F.goldNow, ...pts.map(p => p.value)];
+  const lo = Math.floor((Math.min(...vals) - 150) / 250) * 250, hi = Math.ceil((Math.max(...vals) + 150) / 250) * 250;
+  const W = 360, H = 210, L = 46, R = 8, T = 10, B = 24, pw = W - L - R, ph = H - T - B;
+  const x = i => L + pw * (i + 0.5) / cols.length, y = v => T + ph * (1 - (v - lo) / (hi - lo));
+  let svg = '';
+  for (let v = lo; v <= hi; v += 250) if ((v - lo) % 500 === 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${C.grid})" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(${C.ink2})">${usd(v)}</text>`;
+  cols.forEach((c, i) => {
+    svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(${C.ink2})">${short[c]}</text>`;
+    const here = pts.filter(p => p.col === c);
+    here.forEach((p, k) => {
+      const dx = (k - (here.length - 1) / 2) * 9;
+      svg += `<circle cx="${x(i) + dx}" cy="${y(p.value)}" r="4.5" fill="var(${C.dot})" stroke="var(${C.bg})" stroke-width="1.5"><title>${esc(p.bank)}: ${p.kind === 'above' ? 'above ' : p.kind === 'approx' ? 'about ' : ''}${usd(p.value)} (${short[c]}, published ${day(p.published)})</title></circle>`;
+    });
+    const col = F.columns.find(z => z.col === c);
+    if (col?.n) svg += `<line x1="${x(i) - 15}" x2="${x(i) + 15}" y1="${y(col.median)}" y2="${y(col.median)}" stroke="var(${C.mid})" stroke-width="3" stroke-linecap="round"><title>Middle forecast ${short[c]}: ${usd(col.median)} (${col.n} bank${col.n > 1 ? 's' : ''})</title></line>`;
+    else svg += `<text x="${x(i)}" y="${y((lo + hi) / 2)}" text-anchor="middle" font-size="11" fill="var(${C.ink2})">none</text>`;
+  });
+  svg += `<line x1="${L}" x2="${W - R}" y1="${y(F.goldNow)}" y2="${y(F.goldNow)}" stroke="var(${C.now})" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${L + 4}" y="${y(F.goldNow) + 15}" font-size="11.5" font-weight="700" fill="var(${C.now})">Gold now ${usd(F.goldNow)}</text>`;
+  const chart = el('div', { class: C.chart });
+  chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bank gold forecasts by quarter against today's price">${svg}</svg>`;
+  const e27 = F.columns.find(c => c.col === '2027-Q4'), avg = F.columns.find(c => c.col === '2027-avg');
+  const kids = [
+    el('p', { class: C.lead, text: `Gold now ${usd(F.goldNow)}. ${e27?.n ? `Middle forecast for end-2027: ${usd(e27.median)} (${sgp(e27.vsNow)} from here), range ${usd(e27.low)} to ${usd(e27.high)} across ${e27.n} banks.` : ''}${avg?.n ? ` Average for 2027: ${usd(avg.median)} (${avg.n} banks).` : ''}` }),
+    el('div', { class: C.wrap }, [chart, el('div', { class: C.key, text: 'Dots = one bank each (hover for name and date) · solid bar = middle forecast · dashed = gold now.' })]),
+  ];
+  kids.push(el('div', { class: C.tbl }, F.banks.map(b => el('div', { class: C.row }, [
+    el('div', { class: C.top }, [el('span', { class: C.name, text: b.bank }), el('span', { class: C.date + (b.stale ? ' ' + C.stale : ''), text: `${day(b.published)}${b.stale ? ' · older' : ''}` })]),
+    el('div', { class: C.figs, text: b.points.map(p => `${short[p.col]} ${p.kind === 'above' ? '>' : p.kind === 'approx' ? '~' : ''}${usd(p.value)}${p.kind === 'avg' && p.col !== '2027-avg' ? ' avg' : ''}`).join(' · ') }),
+    el('div', { class: C.note }, [b.note + ' ', el('a', { href: b.source.url, target: '_blank', rel: 'noopener', text: 'Source' })]),
+  ]))));
+  if (F.track?.items?.length) kids.push(el('div', { class: C.track }, [
+    el('div', { class: C.name, text: 'Last year’s calls for end-2026' }),
+    ...F.track.items.map(t => el('div', { class: C.figs }, [`${t.bank} (${day(t.made)} ${t.made.slice(0, 4)}): ${usd(t.value)} ${t.label}, `, el('b', { text: `${Math.abs(t.errorPct).toFixed(0)}% ${t.errorPct >= 0 ? 'above' : 'below'} gold now` }), ' ', el('a', { href: t.source.url, target: '_blank', rel: 'noopener', text: 'Source' })])),
+    el('div', { class: C.note, text: 'All were well above where gold is. Forecasts follow the price and get cut after big moves, so treat them as the banks’ view of the story, not a timing signal.' })]));
+  kids.push(el('div', { class: C.key, text: `Opinions, not signals: the meter does not use them. Figures are kept by hand from dated reports (last checked ${day(F.updated)} ${F.updated.slice(0, 4)}); ones older than 60 days are marked.` }));
+  return kids;
+}
+
 // Live bot rules (what the EA uses) and, below them, the trial rules that are only logged.
 function bots(S) {
   const box = $('bots'), tr = $('trial');
@@ -685,6 +746,7 @@ function render({ latest: L, history: H, signal: S }) {
   $('flags').replaceChildren(...[...L.read.flags.filter(f => F[f] !== null).map(f => el('span', { class: 'chip ' + (F[f]?.[1] || ''), text: F[f]?.[0] || f })),
     L.gate?.score != null ? el('span', { class: 'chip', text: `Credit stress rank ${Math.round(L.gate.score)} (gate at ${L.gate.threshold})` }) : null].filter(Boolean));
   gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S); movePanel(L);
+  { const FC = L.forecasts, P = $('fcPanel'); if (!FC?.banks?.length) P.hidden = true; else { P.hidden = false; $('fcbody').replaceChildren(...forecastBlock(FC, { wrap: 'fcwrap', chart: 'fcchart', lead: 'fclead', key: 'fckey', tbl: 'fctbl', row: 'fcrow', top: 'fctop', name: 'fcname', date: 'fcdate', stale: 'fcstale', figs: 'fcfigs', note: 'fcnote', track: 'fctrack', grid: '--line', ink2: '--muted', dot: '--faint', mid: '--lift', now: '--fg', bg: '--surface' })); } }
   { const PS = L.positioning, P = $('whoPanel'); if (!PS || !(PS.cot || PS.gld || PS.centralBanks)) P.hidden = true; else { P.hidden = false; $('whobody').replaceChildren(...whoBlock(PS, { row: 'wrow', top: 'wtop', title: 'wtitle', label: 'wlabel', track: 'wtrack', fill: 'wfill', sub: 'wsub', past: 'wpast', chart: 'wchart', tbl: 'wtbl', th: 'wth', tr: 'wtr', pos: '--lift', neg: '--weigh', axis: '--line' })); } }
   history(H);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => history(H), 150); });

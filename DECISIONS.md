@@ -20,6 +20,36 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
 | Trial ("shadow") rules | Alternative bot rules, published and logged, not traded | Trial since 2 Dec 2026, **review early March 2027** |
 | Alerts | Telegram + ntfy: zones, Fed regime, war, oil, VIX, yields, dollar, recession, releases, gold moves, positioning, central banks, weekly COMEX digest | Live |
 | Dashboards | `index.html` (full), `card.html` (phone, dark), `backtest.html` (report) | Live on GitHub Pages |
+| Bank forecasts | Quarterly targets from major banks vs today's price, with a track record | Kept by hand in `config/forecasts.json` |
+
+---
+
+## 8 Dec 2026: bank and broker forecasts
+
+**Question:** show what major banks and brokers forecast for gold, by month or quarter.
+
+**Changes:**
+- `config/forecasts.json` (kept by hand) + `src/forecasts.mjs`; "What banks forecast" section on both dashboards:
+  a chart of each bank's targets by quarter (end-2026, Q1-Q4 2027) against today's price, the middle (median)
+  forecast per quarter, each bank's figures, date and source link, and a track-record box.
+  Telegram summary and `/meter` get a one-line version.
+- Quarters, not months: banks almost never publish monthly targets.
+- **Only figures confirmed in a dated report** (mostly Kitco write-ups of the bank notes, FXStreet, investingLive)
+  are used. Compilation sites disagreed (e.g. Commerzbank shown as both $4,100 and $5,200; "$5,400 by UBS and
+  J.P. Morgan" with no source; a Morgan Stanley quarterly path ending at $5,250 that no direct report confirms),
+  so those were left out. Forecasts older than 60 days are marked.
+- Banks in the first version (published 1 Oct-3 Dec 2026): Citi, Bank of America, UBS, J.P. Morgan, Commerzbank,
+  Morgan Stanley, Goldman Sachs, HSBC. Middle forecast for end-2027 about $4,625 (range $4,100-$5,000, 6 banks),
+  roughly +23% from a gold price of ~$3,770.
+- **Track record:** start-of-2026 calls for end-2026 were J.P. Morgan $6,300, Bank of America $5,000, Morgan Stanley
+  $4,800, HSBC $4,450; all 18-67% above where gold is in December 2026. Two banks still had end-2026 targets of
+  $4,150-4,250 in late November, ~13% above the price with three weeks left.
+
+**Why shown, and why not in the meter:** useful as the banks' view of the story and what would change it, but
+forecasts follow the price and are cut after big moves, so they are not a timing signal. The meter does not use them.
+
+**Maintenance (open):** update `config/forecasts.json` when banks publish (mostly Nov-Jan and after big moves) and
+bump `updated`. A monthly scheduled refresh was offered.
 
 ---
 
@@ -201,6 +231,7 @@ data is today's revised figures; shorting/financing costs not included; one year
 |---|---|
 | Review trial rules vs live (shadow log) | Early March 2027 (offer: a scheduled task to do it automatically) |
 | Refresh BLS CPI/jobs dates in `config/events.mjs` | Before Dec 2027 (list ends 2027-12-10) |
+| Update bank forecasts in `config/forecasts.json` | When banks publish; at least monthly |
 | Update the Telegram Worker with the new `worker.js` (adds move, positioning, COMEX lines) | You, if the bot is set up |
 | Merge pipeline PR; compile and test DollarDesk in MT5 | You |
 | Export 19-year daily readings so MT5's tester can run DollarDesk with the filter | Offered |

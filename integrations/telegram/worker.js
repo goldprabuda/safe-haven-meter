@@ -89,6 +89,7 @@ async function meterText() {
     j.move?.short ?? '',
     j.positioning?.short ?? '',
     j.positioning?.comex?.summary ?? '',
+    j.forecasts?.short ?? '',
     `Fear ${num(g.fear?.score)} | Headwind ${num(g.headwind?.score)} | Inflation ${num(g.inflation?.score)} | Flows ${num(g.flows?.score)}`,
     `Gold $${num(gold?.price, 2)} (trend ${gold?.trend?.state ?? '-'}) | Silver $${num(silver?.price, 2)} | G/S ${num(j.silver?.ratio, 1)}`,
     nextEvent(j.calendar),

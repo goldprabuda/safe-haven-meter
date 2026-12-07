@@ -9,6 +9,7 @@ import { explainMove, parseNewsRss } from '../src/move.mjs';
 import { summarize } from '../src/centralbanks.mjs';
 import { positioning } from '../src/positioning.mjs';
 import { readWeek, comexWeek, parseCot } from '../src/comex.mjs';
+import { bankForecasts } from '../src/forecasts.mjs';
 import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
 const S = pairs => pairs.map(([d, v]) => ({ d, v }));
@@ -299,4 +300,20 @@ test('COMEX week: price + open interest reading, group nets and weekly changes',
   assert.equal(c.reading.key, 'liquidation'); assert.equal(c.oiChg, -8.4); assert.equal(c.goldChg, -7.7);
   const mm = c.groups.find(g => g.key === 'mm'); assert.equal(mm.net, 101411); assert.equal(mm.change, 101411 - 102942);
   assert.match(c.reading.pastText, /\+1\.2% over the next month, higher 58%/);
+});
+
+test('bank forecasts: middle forecast per quarter, distance from gold now, stale flag, track record', () => {
+  const cfg = { updated: '2026-12-08', columns: ['2026-Q4', '2027-Q4', '2027-avg'], banks: [
+    { bank: 'A', published: '2026-12-01', points: [{ col: '2027-Q4', value: 5000, kind: 'end' }, { col: '2026-Q4', value: 4250, kind: 'end' }], source: {} },
+    { bank: 'B', published: '2026-11-16', points: [{ col: '2027-Q4', value: 4650, kind: 'end' }], source: {} },
+    { bank: 'C', published: '2026-09-01', points: [{ col: '2027-Q4', value: 4100, kind: 'end' }, { col: '2027-avg', value: 4825, kind: 'avg' }], source: {} }],
+    trackRecord: { target: '2026-Q4', items: [{ bank: 'A', made: '2026-02-25', value: 6300, source: {} }] } };
+  const r = bankForecasts(cfg, 3700, '2026-12-08');
+  const q4 = r.columns.find(c => c.col === '2027-Q4');
+  assert.deepEqual([q4.n, q4.median, q4.low, q4.high, q4.vsNow], [3, 4650, 4100, 5000, 25.7]);
+  assert.equal(r.banks[0].bank, 'A');                               // newest first
+  assert.equal(r.banks.find(b => b.bank === 'C').stale, true);      // older than 60 days
+  assert.equal(r.track.items[0].errorPct, 70.3);
+  assert.match(r.short, /middle forecast for end-2027: \$4,650 \(\+25\.7% from here; range \$4,100-\$5,000, 3 banks\)/);
+  assert.equal(bankForecasts(cfg, null), null);
 });

@@ -1,0 +1,53 @@
+{
+  "_about": "Bank and broker gold forecasts (USD/oz), kept by hand. Only figures confirmed in a dated report are listed; compilation sites that disagree are not used. Columns: 2026-Q4 = end of 2026, 2027-Q1..Q4 = that quarter (end of quarter unless kind says 'avg'), 2027-avg = full-year average. kind: end (end-of-period target), avg (average), approx (stated as 'about'), above (stated as 'above'). Update when banks publish (most do in Nov-Jan and after big moves) and bump 'updated'.",
+  "updated": "2026-12-08",
+  "columns": ["2026-Q4", "2027-Q1", "2027-Q2", "2027-Q3", "2027-Q4", "2027-avg"],
+  "banks": [
+    { "bank": "Citi", "published": "2026-12-03",
+      "points": [{ "col": "2027-Q1", "value": 4000, "kind": "approx" }, { "col": "2027-Q3", "value": 4500, "kind": "approx" }, { "col": "2027-Q4", "value": 4500, "kind": "approx" }, { "col": "2027-avg", "value": 4275, "kind": "avg" }],
+      "note": "Cut sharply: 0-3 month target $3,700 (was $4,500), 6-12 month $4,200 (was $5,000), 2027 average $4,275 (was $4,700). About $4,000 in Q1 2027, about $4,500 in H2 2027.",
+      "source": { "title": "Citi cuts gold targets, sees $3,700 near term (Foreks, Turkish)", "url": "https://www.foreks.com/haber/detay/6b1172ab17f2ed02528b8fe1/PICNEWS/tr/citi-altin-hedeflerini-sert-dusurdu-kisa-vadede-3-700-dolar-bekliyor-03-12-26/" } },
+    { "bank": "Bank of America", "published": "2026-12-03",
+      "points": [{ "col": "2027-avg", "value": 4438, "kind": "avg" }],
+      "note": "2027 average cut 7.8% from $4,813; 2028 average raised to $5,250. Sees a return to $5,000 possibly only by end-2027 or 2028.",
+      "source": { "title": "Gold faces a challenging road back to $5,000 - BofA (Kitco)", "url": "https://www.kitco.com/news/article/2026-12-03/gold-faces-challenging-road-back-5000-bofas-michael-widmer" } },
+    { "bank": "UBS", "published": "2026-12-01",
+      "points": [{ "col": "2026-Q4", "value": 4250, "kind": "end" }, { "col": "2027-Q4", "value": 5000, "kind": "end" }, { "col": "2027-avg", "value": 4600, "kind": "avg" }],
+      "note": "End-2026 cut to $4,250 (was $4,500); 2027 average trimmed to $4,600 (was $4,800); end-2027 kept at $5,000.",
+      "source": { "title": "Gold's 'disappointing year' prompts UBS to cut year-end forecast to $4,250 (Kitco)", "url": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz" } },
+    { "bank": "J.P. Morgan", "published": "2026-11-27",
+      "points": [{ "col": "2027-Q4", "value": 4600, "kind": "approx" }],
+      "note": "About $4,600 by Q4 2027 as the Fed turns neutral after Q2 2027 and the dollar weakens in H2 2027.",
+      "source": { "title": "Gold will reach $4,600/oz by Q4 2027 - J.P. Morgan (Kitco)", "url": "https://www.kitco.com/news/article/2026-11-27/gold-will-reach-4600oz-q4-2027-rates-fall-usd-gives-back-10-overvaluation" } },
+    { "bank": "Commerzbank", "published": "2026-11-24",
+      "points": [{ "col": "2027-Q4", "value": 4100, "kind": "end" }],
+      "note": "Revised down: $4,100 by end-2027 as the real-rate drag fades and 2028 rate-cut talk starts.",
+      "source": { "title": "Gold: Headwinds set to ease into 2027 - Commerzbank (FXStreet)", "url": "https://www.fxstreet.com/news/gold-headwinds-set-to-ease-into-2027-commerzbank-202611241324" } },
+    { "bank": "Morgan Stanley", "published": "2026-11-19",
+      "points": [{ "col": "2027-Q3", "value": 5000, "kind": "above" }, { "col": "2027-Q4", "value": 5000, "kind": "above" }],
+      "note": "Gold its top commodity pick for 2027; back above $5,000 in H2 2027. (A quarterly path ending at $5,250 in Q4 2027 appears only on compilation sites, so it is not used.)",
+      "source": { "title": "Gold the top commodity pick for 2027 - Morgan Stanley (Kitco)", "url": "https://www.kitco.com/news/article/2026-11-19/gold-top-commodity-pick-2027-even-broader-commodities-likely-underperform" } },
+    { "bank": "Goldman Sachs", "published": "2026-11-16",
+      "points": [{ "col": "2026-Q4", "value": 4150, "kind": "end" }, { "col": "2027-Q4", "value": 4650, "kind": "end" }],
+      "note": "Two cuts in November: end-2026 $4,650 -> $4,150; end-2027 $5,400 -> $4,800 -> $4,650. Expects another Fed hike in March 2027.",
+      "source": { "title": "Goldman's second gold forecast downgrade in a month (investingLive)", "url": "https://investinglive.com/commodities/goldman-s-second-gold-forecast-downgrade-in-a-month-turns-its-bear-case-into-the-base-case/" } },
+    { "bank": "HSBC", "published": "2026-10-01",
+      "points": [{ "col": "2027-avg", "value": 4825, "kind": "avg" }],
+      "note": "2027 average cut to $4,825 (was $4,925); 2026 average $4,490 (was $4,560).",
+      "source": { "title": "HSBC revises gold forecasts (ScrapMonster)", "url": "https://www.scrapmonster.com/news/gold/top-bank-revises-2026-gold-price-forecast-as-investors-reassess-rally-2026-10-5/100165" } }
+  ],
+  "trackRecord": {
+    "_about": "What banks forecast for the end of 2026 around the start of 2026, to compare with where gold actually is.",
+    "target": "2026-Q4",
+    "items": [
+      { "bank": "J.P. Morgan", "made": "2026-02-25", "value": 6300, "label": "end-2026 (raised from $5,055 Q4 2026 average, Dec 2025)",
+        "source": { "title": "Gold will reach $6,300 by year-end 2026 - J.P. Morgan (Kitco)", "url": "https://www.kitco.com/news/article/2026-02-25/gold-price-will-rise-22-above-current-level-reach-6300-year-end-2026-jp" } },
+      { "bank": "Bank of America", "made": "2025-10-14", "value": 5000, "label": "2026",
+        "source": { "title": "Bank of America calls for $5,000 gold in 2026 (Kitco)", "url": "https://www.kitco.com/news/article/2025-10-14/bank-america-calls-5000-gold-and-65-silver-2026" } },
+      { "bank": "Morgan Stanley", "made": "2026-01-06", "value": 4800, "label": "Q4 2026",
+        "source": { "title": "Morgan Stanley forecasts gold at $4,800 by Q4 2026 (Kitco)", "url": "https://www.kitco.com/news/off-the-wire/2026-01-06/morgan-stanley-forecasts-gold-4800-fourth-quarter-2026" } },
+      { "bank": "HSBC", "made": "2026-01-08", "value": 4450, "label": "end-2026",
+        "source": { "title": "Gold could hit $5,000 in H1 2026, says HSBC (Kitco)", "url": "https://www.kitco.com/news/off-the-wire/2026-01-08/gold-could-hit-5000-ounce-first-half-2026-says-hsbc" } }
+    ]
+  }
+}
