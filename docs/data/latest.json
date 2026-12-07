@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T07:53:50.434Z",
+ "generatedAt": "2026-12-07T13:44:20.594Z",
  "meter": 36,
  "coverage": 1,
  "zone": {
@@ -2293,38 +2293,38 @@
   ]
  },
  "silver": {
-  "ratio": 82.41042481811432,
-  "chg20": 4.134417198879817,
+  "ratio": 83.73433635181803,
+  "chg20": 5.458328732583524,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3771.02002,
-   "at": "2026-12-07T07:53:20Z",
+   "price": 3755.860107,
+   "at": "2026-12-07T13:43:50Z",
    "trend": {
-    "price": 3795,
+    "price": 3776,
     "asOf": "2026-12-07",
-    "sma50": 3961.685986328125,
-    "sma200": 4369.188497314453,
-    "ret20": -7.7652205614290875,
+    "sma50": 3961.305986328125,
+    "sma200": 4369.093497314453,
+    "ret20": -8.22700206586463,
     "state": "down",
     "points": 531
    }
   },
   "silver": {
-   "price": 45.883999,
-   "at": "2026-12-07T07:53:19Z",
+   "price": 45.253502,
+   "at": "2026-12-07T13:43:49Z",
    "trend": {
-    "price": 46.04999923706055,
+    "price": 45.095001220703125,
     "asOf": "2026-12-07",
-    "sma50": 51.74939979553223,
-    "sma200": 65.52479978561401,
-    "ret20": -12.392512063533967,
+    "sma50": 51.73029983520508,
+    "sma200": 65.52002479553222,
+    "ret20": -14.209341131579844,
     "state": "down",
     "points": 531
    }
   },
-  "goldInr10g": 112645,
+  "goldInr10g": 112192,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2341,7 +2341,7 @@
   },
   "fedUpper": {
    "value": 4,
-   "asOf": "2026-12-06",
+   "asOf": "2026-12-07",
    "label": "Fed funds ceiling"
   },
   "y2": {
@@ -2514,7 +2514,7 @@
   3679.5,
   3770.89990234375,
   3783.300048828125,
-  3795
+  3776
  ],
  "events": [],
  "calendar": {
@@ -2526,7 +2526,7 @@
     "time": "14:00",
     "id": "fomc-2026-12-09",
     "at": "2026-12-09T19:00:00.000Z",
-    "hoursAway": 59.1
+    "hoursAway": 53.3
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2026-12-10",
     "at": "2026-12-10T13:30:00.000Z",
-    "hoursAway": 77.6
+    "hoursAway": 71.8
    },
    {
     "kind": "gdp",
@@ -2545,7 +2545,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 389.6
+    "hoursAway": 383.8
    },
    {
     "kind": "pce",
@@ -2555,7 +2555,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 389.6
+    "hoursAway": 383.8
    },
    {
     "kind": "jobs",
@@ -2564,7 +2564,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 773.6
+    "hoursAway": 767.8
    },
    {
     "kind": "cpi",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 893.6
+    "hoursAway": 887.8
    }
   ],
   "refreshSoon": false
@@ -2583,15 +2583,15 @@
   "gold": {
    "d": "2026-12-07",
    "prev": 3783.300048828125,
-   "now": 3795,
-   "chg": 0.31,
+   "now": 3776,
+   "chg": -0.19,
    "kind": "pct"
   },
   "silver": {
    "d": "2026-12-07",
    "prev": 45.68299865722656,
-   "now": 46.04999923706055,
-   "chg": 0.8
+   "now": 45.095001220703125,
+   "chg": -1.29
   },
   "drivers": [
    {
@@ -2600,24 +2600,28 @@
     "kind": "pct",
     "d": "2026-12-07",
     "prev": 104.9000015258789,
-    "now": 104.93900299072266,
-    "chg": 0.04,
+    "now": 104.64199829101562,
+    "chg": -0.25,
     "effect": null
    },
    {
     "key": "y10",
     "label": "US 10y yield",
     "kind": "bp",
-    "chg": null,
-    "note": "not open yet",
+    "d": "2026-12-07",
+    "prev": 5.021999835968018,
+    "now": 5.008000373840332,
+    "chg": -1.4,
     "effect": null
    },
    {
     "key": "vix",
     "label": "VIX (fear)",
     "kind": "pts",
-    "chg": null,
-    "note": "not open yet",
+    "d": "2026-12-07",
+    "prev": 21.670000076293945,
+    "now": 22.700000762939453,
+    "chg": 1,
     "effect": null
    },
    {
@@ -2626,8 +2630,8 @@
     "kind": "pct",
     "d": "2026-12-07",
     "prev": 91.62999725341797,
-    "now": 92.87000274658203,
-    "chg": 1.35,
+    "now": 92.41999816894531,
+    "chg": 0.86,
     "effect": null
    },
    {
@@ -2641,15 +2645,12 @@
   ],
   "big": false,
   "tier": 0,
-  "dir": "up",
+  "dir": "down",
   "withIt": [],
   "against": [],
-  "notes": [
-   "Bounce inside a downtrend (still below its 50-day average)",
-   "The Fed is still tightening, which caps rallies"
-  ],
-  "summary": "Quiet session: gold +0.3%.",
-  "short": "Gold +0.3% this session",
+  "notes": [],
+  "summary": "Quiet session: gold −0.2%.",
+  "short": "Gold −0.2% this session",
   "headlines": []
  },
  "positioning": {
