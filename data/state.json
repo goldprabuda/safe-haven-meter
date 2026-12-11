@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[36.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",0,0,[],\"neutral\",\"out\",\"2026-11\",7,\"2026-12-01\",\"2026-12-08\",[\"down\",\"-\",\"-\",\"-\",\"-\"],53,44,92,33,\"2026-12-10\",[\"2026-12-07\",\"2026-12-07\",\"2026-12-08\",\"2026-12-08\",\"2026-12-08\",\"2026-12-08\",\"2026-12-08\",\"2026-12-08\",\"2026-12-09\",\"2026-11-01\",\"2026-11-01\",\"2026-12-08\",\"2026-12-08\",\"2026-12-08\",\"2026-12-09\",\"2026-12-01\",\"2026-12-09\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[37.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",2,-3.5,[\"2024 Gold Price Drop: Why Shoppers Still Queue at China's Time-Honored Traditional Gold Stores This Year\",\"Bitcoin and Gold Jump on US Inflation Data, But Give It All Back in Minutes\"],\"neutral\",\"out\",\"2026-11\",8,\"2026-12-01\",\"2026-12-08\",[\"down\",\"x\",\"x\",\"-\",\"x\"],52,48,86,33,\"2026-12-11\",[\"2026-12-07\",\"2026-12-07\",\"2026-12-08\",\"2026-12-09\",\"2026-12-09\",\"2026-12-09\",\"2026-12-09\",\"2026-12-09\",\"2026-12-10\",\"2026-11-01\",\"2026-11-01\",\"2026-12-09\",\"2026-12-09\",\"2026-12-09\",\"2026-12-10\",\"2026-12-01\",\"2026-12-09\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -19,12 +19,20 @@
   "cb:2026-11": "2026-12-04T16:22:45.092Z",
   "cot:2026-12-01": "2026-12-05T04:42:24.188Z",
   "event:fomc-2026-12-09": "2026-12-08T20:19:00.864Z",
-  "event:cpi-2026-12-10": "2026-12-09T13:46:52.380Z"
+  "event:cpi-2026-12-10": "2026-12-09T13:46:52.380Z",
+  "move:2026-12-11:down:2": "2026-12-11T01:58:57.729Z"
  },
  "active": [
   "liquidity"
  ],
  "log": [
+  {
+   "at": "2026-12-11T01:58:58.401Z",
+   "key": "move:2026-12-11:down:2",
+   "title": "Gold −3.3% this session ($3,680), big move",
+   "body": "Gold down 3.3%, moving with: stronger dollar (+0.9%), silver −5.7%: broad metals selling (flows, short covering).\n• After the US CPI (13 h ago)\nSame session: Dollar index +0.9% | Brent oil −0.6% | Silver −5.7%\nNews: 2024 Gold Price Drop: Why Shoppers Still Queue at China's Time-Honored Traditional Gold Stores This Year (eu.36kr.com)\nNews: Bitcoin and Gold Jump on US Inflation Data, But Give It All Back in Minutes (BeInCrypto)\nMeter read: Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
+   "level": "high"
+  },
   {
    "at": "2026-12-09T13:46:53.062Z",
    "key": "event:cpi-2026-12-10",
@@ -215,5 +223,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-10T14:37:31.444Z"
+ "updatedAt": "2026-12-11T01:58:58.406Z"
 }
