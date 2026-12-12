@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[38,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",0,0,[],\"neutral\",\"steady\",\"2026-11\",8,\"2026-12-01\",\"2026-12-08\",[\"-\",\"up\",\"down\",\"down\",\"-\"],53,48,86,34,\"2026-12-11\",[\"2026-12-07\",\"2026-12-07\",\"2026-12-08\",\"2026-12-10\",\"2026-12-10\",\"2026-12-10\",\"2026-12-10\",\"2026-12-09\",\"2026-12-10\",\"2026-11-01\",\"2026-11-01\",\"2026-12-09\",\"2026-12-09\",\"2026-12-09\",\"2026-12-11\",\"2026-12-01\",\"2026-12-10\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[43.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",0,0,[],\"neutral\",\"steady\",\"2026-11\",15,\"2026-12-08\",\"2026-12-08\",[\"-\",\"up\",\"down\",\"down\",\"-\"],53,42,69,30,\"2026-12-11\",[\"2026-12-07\",\"2026-12-07\",\"2026-12-08\",\"2026-12-10\",\"2026-12-10\",\"2026-12-10\",\"2026-12-10\",\"2026-12-10\",\"2026-12-11\",\"2026-11-01\",\"2026-11-01\",\"2026-12-10\",\"2026-12-10\",\"2026-12-10\",\"2026-12-11\",\"2026-12-08\",\"2026-12-10\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -18,12 +18,20 @@
   "cot:2026-12-01": "2026-12-05T04:42:24.188Z",
   "event:fomc-2026-12-09": "2026-12-08T20:19:00.864Z",
   "event:cpi-2026-12-10": "2026-12-09T13:46:52.380Z",
-  "move:2026-12-11:down:2": "2026-12-11T01:58:57.729Z"
+  "move:2026-12-11:down:2": "2026-12-11T01:58:57.729Z",
+  "cot:2026-12-08": "2026-12-12T09:27:09.652Z"
  },
  "active": [
   "liquidity"
  ],
  "log": [
+  {
+   "at": "2026-12-12T09:27:10.526Z",
+   "key": "cot:2026-12-08",
+   "title": "COMEX week to 2026-12-08: little change",
+   "body": "Little change: neither gold nor open interest moved much. Open interest +0.8% to 353k contracts; gold +4.7% (2026-12-01 to 2026-12-08).\nAfter weeks like this since 2008: gold +0.7% over the next month, higher 55% of the time (any week: +0.7%, 55%).\nHedge funds (managed money): net +98.9k (week +6.6k)\nOther large traders: net +61.4k (week +2.5k)\nSmall traders: net +21.0k (week +0.7k)\nBanks / swap dealers: net −181.8k (week −10.7k)\nMiners and refiners: net +0.5k (week +1.1k)\nLargest 4 traders hold 21.3% of longs and 38.4% of shorts.\nPositions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.",
+   "level": "info"
+  },
   {
    "at": "2026-12-11T01:58:58.401Z",
    "key": "move:2026-12-11:down:2",
@@ -221,5 +229,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-11T18:01:40.567Z"
+ "updatedAt": "2026-12-12T09:27:10.536Z"
 }
