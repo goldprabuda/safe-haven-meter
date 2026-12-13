@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T14:51:07.354Z",
+ "generatedAt": "2026-12-13T07:35:29.367Z",
  "meter": 43.4,
  "coverage": 1,
  "zone": {
@@ -2293,14 +2293,14 @@
   ]
  },
  "silver": {
-  "ratio": 86.4755605425026,
-  "chg20": 7.213457197198693,
+  "ratio": 85.70349386873117,
+  "chg20": 6.441390523427259,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
    "price": 3731.419922,
-   "at": "2026-12-12T14:50:26Z",
+   "at": "2026-12-13T07:34:58Z",
    "trend": {
     "price": 3743.699951171875,
     "asOf": "2026-12-11",
@@ -2313,13 +2313,13 @@
   },
   "silver": {
    "price": 43.845501,
-   "at": "2026-12-12T14:50:26Z",
+   "at": "2026-12-13T07:34:57Z",
    "trend": {
-    "price": 43.29199981689453,
+    "price": 43.68199920654297,
     "asOf": "2026-12-11",
-    "sma50": 50.44343978881836,
-    "sma200": 64.61526975631713,
-    "ret20": -11.7048369812238,
+    "sma50": 50.45123977661133,
+    "sma200": 64.61721975326537,
+    "ret20": -10.909423051817047,
     "state": "down",
     "points": 535
    }
@@ -2527,7 +2527,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 262.6
+    "hoursAway": 245.9
    },
    {
     "kind": "pce",
@@ -2537,7 +2537,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 262.6
+    "hoursAway": 245.9
    },
    {
     "kind": "jobs",
@@ -2546,7 +2546,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 646.6
+    "hoursAway": 629.9
    },
    {
     "kind": "cpi",
@@ -2555,7 +2555,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 766.6
+    "hoursAway": 749.9
    }
   ],
   "refreshSoon": false
@@ -2572,8 +2572,8 @@
   "silver": {
    "d": "2026-12-11",
    "prev": 43.90299987792969,
-   "now": 43.29199981689453,
-   "chg": -1.39
+   "now": 43.68199920654297,
+   "chg": -0.5
   },
   "drivers": [
    {
@@ -2612,8 +2612,8 @@
     "kind": "pct",
     "d": "2026-12-11",
     "prev": 90.18000030517578,
-    "now": 84.7699966430664,
-    "chg": -6,
+    "now": 83.04000091552734,
+    "chg": -7.92,
     "effect": "down"
    },
    {
@@ -2632,7 +2632,7 @@
   "dir": "down",
   "withIt": [
    "Fear easing (VIX −3.0)",
-   "Oil drop (−6.0%)"
+   "Oil drop (−7.9%)"
   ],
   "against": [
    "Lower US yields (−5bp)"
@@ -2796,7 +2796,7 @@
      "v": -64.8
     }
    ],
-   "fetchedAt": "2026-12-12T09:26:56.831Z"
+   "fetchedAt": "2026-12-13T07:35:17.553Z"
   },
   "lines": [
    "COMEX speculators: neutral (rank 44/100, net long 28% of open interest, 2026-12-08). After this level since 2008: gold +1.9% over the next 3 months, higher 56% of the time (any time: +2.3%, 59%).",
@@ -2997,7 +2997,7 @@
    {
     "bank": "Bank of America",
     "published": "2026-12-03",
-    "ageDays": 9,
+    "ageDays": 10,
     "stale": false,
     "points": [
      {
@@ -3016,7 +3016,7 @@
    {
     "bank": "Citi",
     "published": "2026-12-03",
-    "ageDays": 9,
+    "ageDays": 10,
     "stale": false,
     "points": [
      {
@@ -3053,7 +3053,7 @@
    {
     "bank": "UBS",
     "published": "2026-12-01",
-    "ageDays": 11,
+    "ageDays": 12,
     "stale": false,
     "points": [
      {
@@ -3084,7 +3084,7 @@
    {
     "bank": "J.P. Morgan",
     "published": "2026-11-27",
-    "ageDays": 15,
+    "ageDays": 16,
     "stale": false,
     "points": [
      {
@@ -3103,7 +3103,7 @@
    {
     "bank": "Commerzbank",
     "published": "2026-11-24",
-    "ageDays": 18,
+    "ageDays": 19,
     "stale": false,
     "points": [
      {
@@ -3122,7 +3122,7 @@
    {
     "bank": "Morgan Stanley",
     "published": "2026-11-19",
-    "ageDays": 23,
+    "ageDays": 24,
     "stale": false,
     "points": [
      {
@@ -3147,7 +3147,7 @@
    {
     "bank": "Goldman Sachs",
     "published": "2026-11-16",
-    "ageDays": 26,
+    "ageDays": 27,
     "stale": false,
     "points": [
      {
@@ -3172,7 +3172,7 @@
    {
     "bank": "HSBC",
     "published": "2026-10-01",
-    "ageDays": 72,
+    "ageDays": 73,
     "stale": true,
     "points": [
      {
