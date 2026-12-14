@@ -319,3 +319,80 @@ test('bank forecasts: middle forecast per quarter, distance from gold now, stale
   assert.match(r.short, /middle forecast for end-2027: \$4,650 \(\+25\.7% from here; range \$4,100-\$5,000, 3 banks\)/);
   assert.equal(bankForecasts(cfg, null), null);
 });
+
+// ---- 15 Dec 2026 changes ----
+import { contributions, meterMoves, snapshot, isProvisional, dataDateOf } from '../src/engine.mjs';
+import { changeVsSettled } from '../src/move.mjs';
+import { buildApi, pitRow, API_VERSION } from '../src/api.mjs';
+
+test('smoothed 20-day change = 5-day average now minus 5-day average 20 rows earlier', () => {
+  const s = Array.from({ length: 40 }, (_, i) => ({ d: new Date(Date.UTC(2026, 0, 1) + i * 864e5).toISOString().slice(0, 10), v: i === 20 ? 10 : i * 0.01 }));
+  const plain = transform(s, { kind: 'chg', n: 20 }), sm = transform(s, { kind: 'chg', n: 20, smooth: 5 });
+  const avg = (a, b) => s.slice(a, b + 1).reduce((x, p) => x + p.v, 0) / (b - a + 1);
+  const last = sm.at(-1);
+  assert.ok(Math.abs(last.v - (avg(35, 39) - avg(15, 19))) < 1e-9);
+  // one big day (row 20) leaves the plain window in one step; smoothed, it fades over 5 rows
+  const step = t => Math.max(...t.slice(1).map((p, i) => Math.abs(p.v - t[i].v)));
+  assert.ok(step(sm) < step(plain) / 3, `smoothed max step ${step(sm).toFixed(2)} vs plain ${step(plain).toFixed(2)}`);
+});
+
+test('input contributions add up to meter - 50, gates included', () => {
+  for (const o of [{ fed_path: flat(0), y2_60: flat(0) }, { hy: calmCredit, fed_path: flat(0.6), y2_60: flat(0.4) }, { fed_path: flat(0.6), y2_60: flat(0.4) }]) {
+    const { data, date } = hotData(o);
+    const r = scoreAt(data, date, { live: true });
+    const sum = Object.values(contributions(r)).reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(sum - (r.meter - 50)) < 1e-9, `sum ${sum} vs ${r.meter - 50} (${r.regime})`);
+  }
+});
+
+test('meterMoves: top movers explain the change, echo flagged when the score jumps on a quiet day', () => {
+  const days = Array.from({ length: 300 }, (_, i) => new Date(Date.UTC(2025, 0, 1) + i * 864e5).toISOString().slice(0, 10));
+  const mk = rs => { const { data } = hotData({ fed_path: flat(0), y2_60: flat(0), real_yield: () => rs }); return data; };
+  const base = days.map((d, i) => ({ d, v: i / 300 }));   // prev day: the window's high (score ~100)
+  const prevData = mk(base.slice(0, -1)), curData = mk(base.map((p, i) => i === 299 ? { ...p, v: -5 } : p));
+  for (const D of [prevData, curData]) D.real_yield.raw = days.map((d, i) => ({ d, v: 1 + (i === 299 ? 0.001 : 0) }));   // raw barely moved
+  const prev = snapshot(scoreAt(prevData, days[298], { live: true })), cur = snapshot(scoreAt(curData, days[299], { live: true }));
+  const m = meterMoves(cur, prev, curData);
+  assert.equal(m.top[0].id, 'real_yield');
+  assert.ok(Math.abs(m.all.reduce((a, r) => a + r.pts, 0) - (cur.meter - prev.meter)) < 0.05, 'shares add up to the change');
+  assert.equal(m.top[0].echo, true);
+  assert.deepEqual(m.echoInputs, ['real_yield']);
+});
+
+test('data date and provisional: core daily inputs behind the 2y date mark a reading provisional', () => {
+  const r = { factors: { y2_chg: { asOf: '2026-12-11' }, real_yield: { asOf: '2026-12-11' }, dollar: { asOf: '2026-12-14' } } };
+  assert.equal(dataDateOf(r), '2026-12-11');
+  assert.equal(isProvisional(r), false, 'dollar ahead is fine');
+  r.factors.real_yield.asOf = '2026-12-10';
+  assert.equal(isProvisional(r), true, 'real yield behind = provisional');
+});
+
+test('gold move is measured against the last settled close, never a mid-session bar', () => {
+  const s = S([['2026-12-09', 3801.8], ['2026-12-10', 3805.6], ['2026-12-11', 3680]]);
+  // 10 Dec bar was captured mid-session and never refreshed after the close: skip it
+  const a = changeVsSettled(s, '2026-12-09');
+  assert.equal(a.prevD, '2026-12-09'); assert.equal(a.sessions, 2); assert.equal(a.refSettled, true);
+  const b = changeVsSettled(s, '2026-12-10');
+  assert.equal(b.prevD, '2026-12-10'); assert.equal(b.sessions, 1);
+  const c = changeVsSettled(s, null);
+  assert.equal(c.refSettled, false, 'unknown settlement: no alert');
+  const x = explainMove({ gold: { ...c, kind: 'pct' }, silver: null, drivers: [] }, { regime: 'neutral', calendar: { upcoming: [] }, factors: {}, goldTrend: null, headlines: [] });
+  assert.equal(x.tier, 0, 'a move against an unsettled reference never alerts');
+});
+
+test('meter-api.json carries a schema version and the point-in-time row is compact', () => {
+  const { data, date } = hotData({ fed_path: flat(0), y2_60: flat(0) });
+  const live = scoreAt(data, date, { live: true });
+  const latest = { generatedAt: '2026-12-15T00:00:00Z', meter: 61.2, coverage: 1, zone: { key: 'elevated', label: 'Elevated' },
+    gauges: Object.fromEntries(['fear', 'headwind', 'inflation', 'flows'].map(k => [k, { score: 50, weight: 0.25, effect: 1, baseEffect: 1, coverage: 1 }])),
+    regime: { fedPath: 0, y2Trend60: 0 }, gate: { score: 95, stressed: true, threshold: 90 }, market: {} };
+  const api = buildApi({ latest, live, read: { bias: 'caution', text: 't', flags: ['liquidity_stress'] }, policy: { allowLong: 1, allowShort: 0, pyramid: 0, lotFactor: 0.5 },
+    moves: null, days: [], contrib: contributions(live), tilt: null, goldTrend: null, nextEvent: null, shadowRead: { bias: 'caution' }, shadowPol: {} });
+  assert.equal(api.schemaVersion, API_VERSION);
+  for (const k of ['meter', 'forces', 'contributions', 'regime', 'gates', 'bias', 'flags', 'dataDate', 'provisional', 'inputs']) assert.ok(k in api, k);
+  assert.ok(!JSON.stringify(api).match(/NaN/));
+  const row = pitRow(api);
+  assert.equal(row.dd, api.dataDate);
+  assert.ok(JSON.stringify(row).length < 2500, 'one short line per day');
+  assert.equal(api.inputs.find(i => i.id === 'gld_flow').value, null, 'licensed input: rank only');
+});

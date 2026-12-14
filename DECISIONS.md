@@ -10,7 +10,7 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
 
 ---
 
-## At a glance (as of 4 Dec 2026)
+## At a glance (as of 15 Dec 2026)
 
 | Part | What it does | Status |
 |---|---|---|
@@ -21,6 +21,50 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
 | Alerts | Telegram + ntfy: zones, Fed regime, war, oil, VIX, yields, dollar, recession, releases, gold moves, positioning, central banks, weekly COMEX digest | Live |
 | Dashboards | `index.html` (full), `card.html` (phone, dark), `backtest.html` (report) | Live on GitHub Pages |
 | Bank forecasts | Quarterly targets from major banks vs today's price, with a track record | Kept by hand in `config/forecasts.json` |
+| Machine feed | `meter-api.json` (schema 1.0) + append-only `pit-log.jsonl`, documented in `docs/API.md` | Live since 15 Dec 2026 |
+
+---
+
+## 15 Dec 2026 (later): divergence fixes shipped
+
+**Model change (passed the artefact rule fixed earlier the same day, before running):** 20-day changes for the 2y,
+real yield, dollar, breakeven and GLD are now 5-day smoothed; fed_path = 2y minus the 3-month T-bill (DGS3MO), with
+the "tightening" entry level raised from 0.25 to 0.35. `modelVersion` 2026-12-15.
+
+| Candidate | 2008-19 Sharpe / worst dip | 2020-26 Sharpe / worst dip | Echo days (107 before) | Verdict |
+|---|---|---|---|---|
+| Smoothing only | -0.025 / -0.6 | +0.035 / +0.2 | 53 | Fail (Sharpe) |
+| Bill only (0.25) | +0.014 / +0.2 | -0.034 / 0.0 | 91 | Fail |
+| Both (0.25) | +0.006 / +1.3 | -0.001 / +0.2 | 40 | Pass |
+| **Both, entry 0.35 (live)** | -0.008 / +1.3 | -0.001 / +0.2 | 47 | **Pass** |
+| Both, levels matched by percentile | -0.043 / -0.5 | -0.001 / +0.2 | 57 | Fail |
+
+Why 0.35 over 0.25, although both pass: against the bill the 2y sits above zero for most of history (the curve's
+normal slope), so with 0.25 "tightening" covered 83% of 2008-19 and 84% of the zero-rate years 2010-14. With 0.35
+it is 75% and 65%. The link to gold's next 20 days is a little better (0.056 vs 0.051 on 2008-19, 0.161 vs 0.156
+on 2020-26). The Sharpe gap (0.014 on 2008-19) is within noise. **Caveat:** "tightening" still reads more often in
+calm years than before (57% of 2008-19 days before). It costs little in the backtest because the gate only
+halves fear, but tools reading `regime.key` should know it means "2y well above bills or rising fast", not "the
+Fed is hiking now". Hike days no longer move fed_path (steps of -0.16 to -0.86 pp before, -0.14 to +0.11 after).
+
+Other numbers from the re-run: meter's average daily move 1.94 -> 1.35 points; days with a 3-point move 993 -> 432;
+echo days in 2026 1 -> 0. Central-bank buying (C5) is still confirmed on the new model (2020-26 Sharpe +0.000,
+link 0.159 -> 0.161). The old model is kept as backtest variant `nosmooth_oldpath_old25` and the full run is saved
+in `backtest/split-2026-12-15.json`.
+
+**Display and output (shipped directly):**
+- "What moved the meter": the change since the previous data day split by input (shares add up to the change),
+  with an echo tag and regime/gate changes. Echo = score moves 15+ points while the input moved < 3 bp (< 0.2%).
+- Day by day keyed by data date, gold's move on that same day from settled COMEX closes, "provisional" and
+  "first published" marks. Past rows use the live rule (each input's newest observation dated on or before the
+  day), so the table's last change always equals "what moved". The history chart keeps the publication-lag rule.
+- Gold-move alerts measured against the last settled close (a bar counts as settled once fetched after 22:00 UTC
+  on its date); no alert when the reference is not known to be settled.
+- Phone card and full dashboard reordered: meter and bot read, what moved, why gold is moving, day by day, key
+  numbers, who is buying, bots, coming up, every input; bank forecasts last. Headline numbers plus one line; tap
+  for details. Phone card: no collapsed text under 15px.
+- `docs/data/meter-api.json` (schema 1.0), `docs/data/pit-log.jsonl` (append-only, first-published per data day),
+  `docs/API.md`.
 
 ---
 
@@ -268,6 +312,8 @@ data is today's revised figures; shorting/financing costs not included; one year
 | Update the Telegram Worker with the new `worker.js` (adds move, positioning, COMEX lines) | You, if the bot is set up |
 | Merge pipeline PR; compile and test DollarDesk in MT5 | You |
 | Export 19-year daily readings so MT5's tester can run DollarDesk with the filter | Offered |
+| Watch how often "tightening" shows under the new fed_path (65-75% of calm years in the backtest) | Next review, March 2027 |
+| Dashboard charts' axis labels are below 15px on phones (text elsewhere is 15px+) | Minor, if it bothers you |
 
 ## Parked ideas and scope
 
@@ -276,7 +322,7 @@ data is today's revised figures; shorting/financing costs not included; one year
 - **Separate future project (Indian market):** MCX gold options (e.g. via Dhan Data API), MCX vs international
   price premium/discount, Indian gold ETF flows (AMFI). Ideas from this project (meter design, split test, alerts
   with history, "why it's moving") can be reused there.
-- Earlier offers not taken up: append-only daily meter log, GDELT war-news nowcast, private repo for the EA,
+- Earlier offers not taken up: GDELT war-news nowcast, private repo for the EA,
   Telegram `/meter` sending the card image.
 
 ## How to re-run the backtest

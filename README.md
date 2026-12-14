@@ -24,7 +24,7 @@ Runs free: **GitHub Actions** fetches and scores every 30 minutes, **GitHub Page
 | Gauge (share of meter) | Inputs | Effect on gold |
 |---|---|---|
 | **Fear bid** (40%) | War threats & war acts (Caldara-Iacoviello GPR, daily), Brent 10-day change, oil vol (OVX), VIX, gold vol (GVZ) | Lifts |
-| **Rate & dollar headwind** (30%, inverted) | 2y yield minus Fed ceiling (hikes or cuts priced), 2y 20-day change, 10y real yield (TIPS) 20-day change, broad dollar 20-day change | Weighs |
+| **Rate & dollar headwind** (30%, inverted) | 2y yield minus 3-month T-bill (hikes or cuts priced), 2y 20-day change, 10y real yield (TIPS) 20-day change, dollar 20-day change (20-day changes are 5-day smoothed) | Weighs |
 | **Inflation impulse** (15%) | 10y breakeven 20-day change, CPI y/y, core CPI y/y | Lifts |
 | **Flows & positioning** (15%) | CFTC managed-money net long (% of OI), GLD ETF holdings 20-day change | Lifts |
 
@@ -34,7 +34,7 @@ real index within about 0.5). If the ECB can't be reached, it falls back to the 
 Shown but not scored, because their effect already reaches gold through yields and the dollar: nominal 10y,
 WTI, core PCE, unemployment and the **Sahm rule** recession indicator (it raises an alert at 0.50).
 | **Liquidity gate** | Junk-bond credit spread. Above its 90th percentile the fear bid counts half (dash-for-cash risk, as in March 2020) | Gate |
-| **Fed-cycle gate** | 2y yield vs Fed ceiling, and 2y 60-day change. See below | Gate |
+| **Fed-cycle gate** | 2y yield vs 3-month T-bill, and 2y 60-day change. See below | Gate |
 
 ### Fed-cycle gate
 
@@ -43,8 +43,8 @@ then means more hikes, higher real yields and a firmer dollar. So the meter read
 
 | Regime | Switches on when | While on |
 |---|---|---|
-| **Tightening** | 2y yield > Fed ceiling + 0.25 pp, **or** 2y up > 0.25 pp in 60 sessions (off below 0.15 on both) | Fear counts **half** (a quarter if credit is also stressed). Inflation **flips**: hot inflation means more hikes, so it weighs on gold |
-| **Easing** | 2y yield < Fed ceiling − 0.25 pp and the 2y not rising | Everything counts normally |
+| **Tightening** | 2y yield > 3-month bill + 0.35 pp, **or** 2y up > 0.25 pp in 60 sessions (off below 0.15 on both) | Fear counts **half** (a quarter if credit is also stressed). Inflation **flips**: hot inflation means more hikes, so it weighs on gold |
+| **Easing** | 2y yield < 3-month bill − 0.25 pp and the 2y not rising | Everything counts normally |
 | **On hold** | Otherwise | Everything counts normally |
 
 Back-filled, it switched to tightening on 19 Mar 2026 as markets repriced from cuts to hikes, eased for three
@@ -178,3 +178,7 @@ DECISIONS.md         what changed, why, the evidence, and open items (read this 
 - Weights are fixed expert weights, not fitted to past returns (fitted weights overfit as the gold/real-yield
   link keeps breaking). Back-test before trusting changes.
 - Educational tool, not investment advice.
+
+## Machine feed
+
+Other tools should read `docs/data/meter-api.json` (versioned) and `docs/data/pit-log.jsonl` (first-published readings, append-only). Every field, update time and lag is in [docs/API.md](docs/API.md).
