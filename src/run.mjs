@@ -2,7 +2,9 @@
 // Fetches every factor, scores them, writes docs/data/*.json for the dashboard and sends alerts.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { GAUGES, FACTORS, DISPLAY, ALERTS, GATES, EA_POLICY, SHADOW } from '../config/factors.mjs';
-import { loadFactors, loadDisplay, scoreAt, zoneOf, trend, tradeRead, botPolicy, silverTilt, backfill, REGIME_TEXT } from './engine.mjs';
+import { loadFactors, loadDisplay, scoreAt, zoneOf, trend, tradeRead, botPolicy, silverTilt, backfill, REGIME_TEXT,
+  contributions, meterMoves, dataDateOf, snapshot } from './engine.mjs';
+import { buildApi, pitRow, API_VERSION } from './api.mjs';
 import { evaluate, applyTransitions, deliver } from './alerts.mjs';
 import { spot, yahoo, gprEvents } from './sources.mjs';
 import { upcomingEvents } from './calendar.mjs';
@@ -36,6 +38,12 @@ for (const [sym, yh] of [['XAU', 'GC=F'], ['XAG', 'SI=F']]) {
   try {
     const hist = await yahoo(yh, (prices[key]?.length ?? 0) < 200 ? '2y' : '1mo');
     prices[key] = clean([...(prices[key] ?? []), ...hist]).slice(-800);
+    // A session's bar is final once COMEX closes (17:00 New York = 22:00 UTC in winter; 22:00 is safe
+    // all year). Every bar up to that date in this fetch is a settled close (see changeVsSettled).
+    const fetchedAt = Date.now();
+    const done = hist.filter(p => Date.parse(`${p.d}T22:00:00Z`) <= fetchedAt).at(-1)?.d;
+    prices.settled = prices.settled ?? {};
+    if (done && !(prices.settled[key] > done)) prices.settled[key] = done;
   } catch (e) { log(`futures history ${yh} not refreshed: ${e.message}`); }
   try { spotNow[sym] = await spot(sym); } catch (e) { log(`spot ${sym} failed: ${e.message}`); }
 }
@@ -51,7 +59,7 @@ for (const f of FACTORS) if (data[f.id].error) log(`factor ${f.id} unavailable: 
 
 // History first: it walks the Fed regime forward day by day (with hysteresis), so its
 // last row gives the live score a sensible starting regime even on the very first run.
-const history = backfill(data, 400, prices.XAU_F ?? []);
+const history = backfill(data, 400, prices.XAU_F ?? [], { keepReadings: true });
 const histRegime = ({ t: 'tightening', e: 'easing', n: 'neutral' })[history.at(-1)?.regime] ?? 'neutral';
 const live = scoreAt(data, today, { live: true, prevRegime: state.fedRegime ?? histRegime });
 if (live.meter === null) { console.error('No factor data at all; aborting without overwriting outputs.'); process.exit(1); }
@@ -84,6 +92,45 @@ try {
   move = explainMove(m, { regime: live.regime, calendar, factors: live.factors, goldTrend, headlines });
 } catch (e) { log(`move explainer failed: ${e.message}`); }
 const tilt = silverTilt(prices.XAU_F, prices.XAG_F, live.meter);
+// Day by day and "what moved the meter", keyed by DATA date (the date of the 2y yield a reading uses).
+// Past rows are rebuilt the way a live run sees data: each input's newest observation dated on or
+// before that day. The newest row is this live reading. One rule for both, so the table's last change
+// and the "what moved" list always agree, and both match the headline number.
+const pitPath = 'docs/data/pit-log.jsonl';
+const pitText = await readFile(pitPath, 'utf8').catch(() => '');
+const pitRows = pitText.split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+const firstPublished = Object.fromEntries(pitRows.map(r => [r.dd, r]));
+const liveSnap = snapshot(live);
+const asSeenOn = (dd, prevRegime) => {
+  const cut = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, { ...v, tx: (v.tx ?? []).filter(p => p.d <= dd) }]));
+  return scoreAt(cut, dd, { live: true, prevRegime });
+};
+const days = [];
+let moves = null;
+{
+  const R = (history.readings ?? []).filter(r => r.meter != null && dataDateOf(r) && dataDateOf(r) < liveSnap.dd);
+  const byDd = new Map(); R.forEach(r => byDd.set(dataDateOf(r), r));
+  const dds = [...byDd.keys()].slice(-29);
+  let regime = byDd.get(dds[0])?.regime ?? 'neutral';
+  const readings = [];
+  for (const dd of dds) { const r = asSeenOn(dd, regime); regime = r.regime; if (r.meter != null) readings.push(r); }
+  readings.push(live);
+  const X = prices.XAU_F ?? [], st = prices.settled?.XAU_F;
+  readings.forEach((r, k) => {
+    const dd = dataDateOf(r), gi = X.findIndex(p => p.d === dd);
+    const g = gi > 0 ? X[gi] : null, gp = gi > 0 ? X[gi - 1] : null;
+    days.push({ dd, meter: round(r.meter, 1), chg: k ? round(r.meter - readings[k - 1].meter, 1) : null, regime: r.regime[0],
+      fear: round(r.gauges.fear.score, 1), headwind: round(r.gauges.headwind.score, 1), inflation: round(r.gauges.inflation.score, 1), flows: round(r.gauges.flows.score, 1),
+      gold: g ? g.v : null, goldChg: g && gp ? round((g.v / gp.v - 1) * 100, 2) : null, goldSettled: g ? !!st && g.d <= st : null,
+      prov: snapshot(r).prov ? 1 : 0, first: firstPublished[dd]?.meter ?? null, ...(r === live ? { live: 1 } : {}) });
+  });
+  if (readings.length >= 2) moves = meterMoves(liveSnap, snapshot(readings.at(-2)), data);
+  if (moves) {
+    const hidden = new Set(FACTORS.filter(f => f.publishRaw === false).map(f => f.id));
+    for (const r of moves.all) if (hidden.has(r.id)) r.rawChg = null;      // licensed input: ranks only
+    moves.provisional = liveSnap.prov;
+  }
+}
 
 // ---- 3. Alerts ----
 const { zone, hits, unknown } = evaluate({ live, data, display, read, shadowRead, prevState: state, calendar, history: backtest, move, positioning: pos });
@@ -180,6 +227,8 @@ const latest = {
   events,
   calendar: { upcoming: calendar.upcoming.slice(0, 8), refreshSoon: calendar.refreshSoon },
   move,
+  moves: moves && { ...moves, all: undefined },
+  days: days.slice(-30),
   positioning: pos,
   forecasts,
   shadow: { label: SHADOW.label, since: SHADOW.since, bias: shadowRead.bias, text: shadowRead.text, flags: shadowRead.flags, ...shadowPol },
@@ -240,6 +289,14 @@ await writeFile('docs/data/history.json', JSON.stringify(history));
   const i = logRows.findIndex(r => r.d === d);
   if (i >= 0) logRows[i] = row; else logRows.push(row);
   await writeFile('docs/data/shadow-log.json', JSON.stringify(logRows));
+}
+// Versioned feed for other tools (docs/API.md) + append-only log of first-published readings.
+const liveContrib = contributions(live);
+const api = buildApi({ latest, live, read, policy, moves, days, contrib: liveContrib, tilt, goldTrend, nextEvent, shadowRead, shadowPol });
+await writeFile('docs/data/meter-api.json', JSON.stringify(api, null, 1));
+{
+  const row = pitRow(api);
+  if (row.dd && !firstPublished[row.dd]) await writeFile(pitPath, pitText + (pitText && !pitText.endsWith('\n') ? '\n' : '') + JSON.stringify(row) + '\n');
 }
 await writeFile('data/prices.json', JSON.stringify(prices));
 await writeFile('data/state.json', JSON.stringify({ zone: zone.key, zoneLabel: zone.label, fedRegime: live.regime, fingerprint, sent, active: active ?? hits.filter(h => !h.key.includes(':')).map(h => h.key), log: sentLog, updatedAt: latest.generatedAt }, null, 1));

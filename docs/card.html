@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Phone edition: one dark column, big numbers, a hue per force.
-   Warm = lifts gold, cool = weighs on gold. Nothing below 14px. */
+   Warm = lifts gold, cool = weighs on gold. Collapsed view: nothing below 15px; details: nothing below 13px.
+   Main-cause sections first, bank forecasts last; tap a section's numbers to open its details. */
 :root {
   color-scheme: dark;
   --bg: #0A0E14; --card: #121923; --card2: #18212E; --line: #253042;
@@ -37,8 +38,8 @@ h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em;
 
 /* header */
 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 4px }
-.top .sub { font: 600 14px/1.3 var(--mono); color: var(--muted); text-align: right }
-.brandline { font: 700 14px/1 var(--mono); color: var(--gold); letter-spacing: .14em; margin-bottom: 6px }
+.top .sub { font: 600 15px/1.3 var(--mono); color: var(--muted); text-align: right }
+.brandline { font: 700 15px/1 var(--mono); color: var(--gold); letter-spacing: .14em; margin-bottom: 6px }
 
 /* hero */
 .hero { text-align: center; padding-top: 10px }
@@ -49,7 +50,7 @@ h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em;
 .readbox { margin-top: 16px; text-align: left; background: var(--card2); border-radius: 14px; padding: 14px; border-left: 0 }
 .readbox p { margin: 8px 0 0; font: 500 18px/1.45 var(--display) }
 .flags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
-.flag { font: 700 14px/1 var(--mono); padding: 7px 10px; border-radius: 8px }
+.flag { font: 700 15px/1 var(--mono); padding: 7px 10px; border-radius: 8px }
 
 /* gauges */
 .g { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line) }
@@ -134,7 +135,7 @@ h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em;
 
 /* day by day */
 #daybars { width: 100%; height: auto; display: block }
-.days { display: grid; grid-template-columns: 64px 82px 44px 54px minmax(0, 1fr); gap: 0; align-items: stretch }
+.days { display: grid; grid-template-columns: 58px 78px 40px 46px minmax(0, 1fr); gap: 0; align-items: stretch }
 .days > div { display: flex; flex-direction: column; justify-content: center }
 .days > div:nth-child(5n+2), .days > div:nth-child(5n+3), .days > div:nth-child(5n+4), .days > div:nth-child(5n) { padding-left: 6px }
 .days > div:nth-child(5n+2) { padding-left: 10px }
@@ -143,14 +144,39 @@ h2 { margin: 0 0 12px; font: 800 15px/1.2 var(--display); letter-spacing: .12em;
 .days > div:not(.h) { padding: 9px 0; border-top: 1px solid var(--line) }
 .days .dt { font: 800 16px/1.15 var(--display) }
 .days .dt small { display: block; font: 600 14px/1.2 var(--mono); color: var(--muted) }
-.days .m { flex-direction: row !important; justify-content: flex-start !important; align-items: baseline; font: 900 28px/1 var(--display); font-stretch: 78%; font-variant-numeric: tabular-nums }
+.days .m { flex-direction: row !important; flex-wrap: wrap; justify-content: flex-start !important; align-items: baseline; font: 900 28px/1 var(--display); font-stretch: 78%; font-variant-numeric: tabular-nums }
 .days .m small { font: 700 14px/1 var(--mono); margin-left: 2px }
 .days .v { font: 700 17px/1 var(--mono); text-align: right; align-items: flex-end }
 .days .gold { font: 800 17px/1.15 var(--display); text-align: right; align-items: flex-end; font-variant-numeric: tabular-nums }
 .days .gold small { display: block; font: 700 14px/1.2 var(--mono) }
 .note { font: 500 14px/1.4 var(--display); color: var(--faint); margin: 10px 0 0 }
 
-footer { color: var(--faint); font: 500 14px/1.5 var(--display); padding: 4px 6px }
+/* tap to expand: the summary holds the headline numbers, so tapping them opens the details */
+details.x { margin-top: 2px }
+details.x > summary { list-style: none; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent }
+details.x > summary::-webkit-details-marker { display: none }
+details.x > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 10px }
+.head { display: block }
+.chev { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; min-height: 40px;
+  border-top: 1px solid var(--line); font: 700 15px/1.2 var(--display); color: var(--gold) }
+.chev::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 6px 4px 0; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg); transition: transform .2s }
+details.x[open] > summary .chev::after { transform: rotate(-135deg); margin-bottom: -4px }
+.inner { padding-top: 12px }
+.head.grid2, .head.bots { display: grid }
+span.stat, .stat > span { display: block }
+.head .stat .k, .head .stat .t, .head .ev .w, .head .date .m { font-size: 15px }
+.hl { display: block; margin-top: 10px; font: 600 16px/1.45 var(--display); color: var(--fg) }
+.hl .dim { color: var(--muted) }
+.mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px }
+.mini > span { display: block; background: var(--card2); border-radius: 12px; padding: 10px 6px; text-align: center }
+.mini b { display: block; font: 900 28px/1 var(--display); font-stretch: 78%; font-variant-numeric: tabular-nums }
+.mini i { display: block; font: 700 15px/1.2 var(--display); font-style: normal; color: var(--muted); margin-top: 4px }
+.mmrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.mmrow .l { font: 700 16px/1.3 var(--display) } .mmrow .p { font: 900 22px/1 var(--display); font-stretch: 80%; text-align: right; font-variant-numeric: tabular-nums }
+.mmrow .s { grid-column: 1 / -1; font: 500 15px/1.4 var(--display); color: var(--muted) }
+.tag { display: inline-block; font: 700 15px/1 var(--mono); padding: 5px 8px; border-radius: 7px; margin-left: 6px; vertical-align: 2px }
+.days .tg { display: block; font: 600 14px/1.2 var(--mono); color: var(--warn) }
+footer { color: var(--faint); font: 500 15px/1.5 var(--display); padding: 4px 6px }
 footer a { color: var(--muted) }
 .err { color: var(--bad); font-size: 16px }
 </style>
@@ -165,29 +191,34 @@ footer a { color: var(--muted) }
     <div class="sub" id="updated">Loading…</div>
   </header>
 
-  <section class="card" aria-labelledby="h-d">
-    <h2 id="h-d">Day by day</h2>
-    <svg id="daybars" viewBox="0 0 330 150" role="img" aria-label="Meter, last 30 trading days"></svg>
-    <div class="days" id="days"></div>
-    <p class="note">Bars run from 25 to 75; dashed lines mark the zone edges (below 45 Calm, 45–60 Watchful, above 60 Elevated). Each day is scored with the data available that day; weekends are skipped.</p>
-  </section>
-
-  <section class="card hero" aria-label="Meter">
+  <section class="card hero" aria-label="Meter and bot read">
     <svg id="dial" viewBox="0 0 320 186" role="img" aria-label="Meter dial"></svg>
     <div class="big"><span id="meter">–</span><small> /100</small></div>
     <div class="pills" id="pills"></div>
     <div class="readbox" id="readbox"></div>
+    <details class="x"><summary><span class="head" id="g-head"></span><span class="chev">The four forces</span></summary><div class="inner" id="gauges"></div></details>
   </section>
-  <section class="card" aria-labelledby="h-mv" id="movecard" hidden><h2 id="h-mv">Why gold is moving</h2><div id="movebody"></div></section>
-  <section class="card" aria-labelledby="h-who" id="whocard" hidden><h2 id="h-who">Who is buying gold</h2><div id="whobody" class="who"></div></section>
-  <section class="card" aria-labelledby="h-fc" id="fccard" hidden><h2 id="h-fc">What banks forecast</h2><div id="fcbody" class="fc"></div></section>
-
-  <section class="card" aria-labelledby="h-g"><h2 id="h-g">What's moving the needle</h2><div id="gauges"></div></section>
-  <section class="card" aria-labelledby="h-c"><h2 id="h-c">War → gold chain</h2><div class="chain" id="chain"></div></section>
-  <section class="card" aria-labelledby="h-n"><h2 id="h-n">Key numbers</h2><div class="grid2" id="numbers"></div></section>
-  <section class="card" aria-labelledby="h-e"><h2 id="h-e">Coming up (IST)</h2><div id="events"></div></section>
-  <section class="card" aria-labelledby="h-b"><h2 id="h-b">What bots should do</h2><div class="bots" id="bots"></div></section>
-  <section class="card" aria-labelledby="h-f"><h2 id="h-f">Every input, scored 0–100</h2><div id="factors"></div></section>
+  <section class="card" aria-labelledby="h-mm" id="mmcard" hidden><h2 id="h-mm">What moved the meter</h2>
+    <details class="x"><summary><span class="head" id="mm-head"></span><span class="chev">Details</span></summary><div class="inner" id="mm-body"></div></details></section>
+  <section class="card" aria-labelledby="h-mv" id="movecard" hidden><h2 id="h-mv">Why gold is moving</h2>
+    <details class="x"><summary><span class="head" id="mv-head"></span><span class="chev">Drivers and news</span></summary><div class="inner" id="movebody"></div></details></section>
+  <section class="card" aria-labelledby="h-d"><h2 id="h-d">Day by day</h2>
+    <details class="x"><summary><span class="head" id="d-head"><svg id="daybars" viewBox="0 0 330 150" role="img" aria-label="Meter, last 30 data days"></svg><span class="hl" id="d-line"></span></span><span class="chev">Last 10 days</span></summary>
+      <div class="inner"><div class="days" id="days"></div>
+      <p class="note">Each row is one data day: the meter from that day's US rates and dollar data, next to gold's move on the same day (COMEX settle). "prov." = some of that day's data still to come. "1st" = the reading first published for that day, when it has changed since.</p></div></details></section>
+  <section class="card" aria-labelledby="h-n"><h2 id="h-n">Key numbers</h2>
+    <details class="x"><summary><span class="head grid2" id="numbers"></span><span class="chev">More numbers and the war → gold chain</span></summary>
+      <div class="inner"><div class="grid2" id="numbers2"></div><div class="chain" id="chain" style="margin-top:14px"></div></div></details></section>
+  <section class="card" aria-labelledby="h-who" id="whocard" hidden><h2 id="h-who">Who is buying gold</h2>
+    <details class="x"><summary><span class="head" id="who-head"></span><span class="chev">COMEX, ETF and central banks</span></summary><div class="inner who" id="whobody"></div></details></section>
+  <section class="card" aria-labelledby="h-b"><h2 id="h-b">What bots should do</h2>
+    <details class="x"><summary><span class="head bots" id="bots"></span><span class="chev">Trial rules</span></summary><div class="inner" id="bots2"></div></details></section>
+  <section class="card" aria-labelledby="h-e"><h2 id="h-e">Coming up (IST)</h2>
+    <details class="x"><summary><span class="head" id="ev-head"></span><span class="chev">Next five</span></summary><div class="inner" id="events"></div></details></section>
+  <section class="card" aria-labelledby="h-f"><h2 id="h-f">Every input, scored 0–100</h2>
+    <details class="x"><summary><span class="head" id="f-head"></span><span class="chev">All inputs</span></summary><div class="inner" id="factors"></div></details></section>
+  <section class="card" aria-labelledby="h-fc" id="fccard" hidden><h2 id="h-fc">What banks forecast</h2>
+    <details class="x"><summary><span class="head" id="fc-head"></span><span class="chev">Every bank</span></summary><div class="inner fc" id="fcbody"></div></details></section>
 
   <footer>
     Score 50 = normal for that input, 90 = hotter than 90% of its recent history.
@@ -209,12 +240,12 @@ function forecastBlock(F, C) {
   const pts = F.banks.flatMap(b => b.points.filter(p => cols.includes(p.col)).map(p => ({ ...p, bank: b.bank, published: b.published })));
   const vals = [F.goldNow, ...pts.map(p => p.value)];
   const lo = Math.floor((Math.min(...vals) - 150) / 250) * 250, hi = Math.ceil((Math.max(...vals) + 150) / 250) * 250;
-  const W = 360, H = 210, L = 46, R = 8, T = 10, B = 24, pw = W - L - R, ph = H - T - B;
+  const W = 360, H = 210, L = 52, R = 8, T = 10, B = 24, pw = W - L - R, ph = H - T - B;
   const x = i => L + pw * (i + 0.5) / cols.length, y = v => T + ph * (1 - (v - lo) / (hi - lo));
   let svg = '';
-  for (let v = lo; v <= hi; v += 250) if ((v - lo) % 500 === 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${C.grid})" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(${C.ink2})">${usd(v)}</text>`;
+  for (let v = lo; v <= hi; v += 250) if ((v - lo) % 500 === 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${C.grid})" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12.5" fill="var(${C.ink2})">${usd(v)}</text>`;
   cols.forEach((c, i) => {
-    svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(${C.ink2})">${short[c]}</text>`;
+    svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="12.5" fill="var(${C.ink2})">${short[c]}</text>`;
     const here = pts.filter(p => p.col === c);
     here.forEach((p, k) => {
       const dx = (k - (here.length - 1) / 2) * 9;
@@ -222,9 +253,9 @@ function forecastBlock(F, C) {
     });
     const col = F.columns.find(z => z.col === c);
     if (col?.n) svg += `<line x1="${x(i) - 15}" x2="${x(i) + 15}" y1="${y(col.median)}" y2="${y(col.median)}" stroke="var(${C.mid})" stroke-width="3" stroke-linecap="round"><title>Middle forecast ${short[c]}: ${usd(col.median)} (${col.n} bank${col.n > 1 ? 's' : ''})</title></line>`;
-    else svg += `<text x="${x(i)}" y="${y((lo + hi) / 2)}" text-anchor="middle" font-size="11" fill="var(${C.ink2})">none</text>`;
+    else svg += `<text x="${x(i)}" y="${y((lo + hi) / 2)}" text-anchor="middle" font-size="12.5" fill="var(${C.ink2})">none</text>`;
   });
-  svg += `<line x1="${L}" x2="${W - R}" y1="${y(F.goldNow)}" y2="${y(F.goldNow)}" stroke="var(${C.now})" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${L + 4}" y="${y(F.goldNow) + 15}" font-size="11.5" font-weight="700" fill="var(${C.now})">Gold now ${usd(F.goldNow)}</text>`;
+  svg += `<line x1="${L}" x2="${W - R}" y1="${y(F.goldNow)}" y2="${y(F.goldNow)}" stroke="var(${C.now})" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${L + 4}" y="${y(F.goldNow) + 15}" font-size="13" font-weight="700" fill="var(${C.now})">Gold now ${usd(F.goldNow)}</text>`;
   const chart = el('div', { class: C.chart });
   chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bank gold forecasts by quarter against today's price">${svg}</svg>`;
   const e27 = F.columns.find(c => c.col === '2027-Q4'), avg = F.columns.find(c => c.col === '2027-avg');
@@ -328,7 +359,7 @@ function dial(m) {
   }
   for (const v of [0, 25, 45, 60, 75, 100]) {
     const [tx, ty] = pt(v, r - w / 2 - 16);
-    svg.append(el('svg:text', { x: tx, y: ty + 5, 'text-anchor': 'middle', fill: C('--muted'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 14, 'font-weight': 600, text: v }));
+    svg.append(el('svg:text', { x: tx, y: ty + 5, 'text-anchor': 'middle', fill: C('--muted'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 16.5, 'font-weight': 600, text: v }));
   }
   const ang = (m ?? 50) * 1.8 - 90;
   const g = el('svg:g', { transform: `rotate(${ang} ${cx} ${cy})` });
@@ -338,8 +369,10 @@ function dial(m) {
 
 const zoneOf = m => m < 25 ? 'risk_on' : m < 45 ? 'calm' : m < 60 ? 'watch' : m < 75 ? 'elevated' : 'haven';
 
-function dayByDay(H) {
-  const rows = (H || []).filter(r => r.meter != null);
+const dlab = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+function dayByDay(L, H) {
+  const rows = (L.days?.length ? L.days : (H || []).map((r, i, a) => ({ dd: r.d, meter: r.meter, chg: i ? r.meter - a[i - 1].meter : null, fear: r.fear, headwind: r.headwind,
+    gold: r.gold, goldChg: i && r.gold && a[i - 1].gold ? (r.gold / a[i - 1].gold - 1) * 100 : null }))).filter(r => r.meter != null);
   if (!rows.length) return;
   // 30-day column chart, each bar coloured by its zone
   const last30 = rows.slice(-30), svg = $('daybars'); svg.replaceChildren();
@@ -347,37 +380,63 @@ function dayByDay(H) {
   const y = v => base - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (base - top);
   for (const [g, lab] of [[45, '45'], [60, '60']]) {
     svg.append(el('svg:line', { x1: L0, x2: W, y1: y(g), y2: y(g), stroke: C('--line'), 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
-    svg.append(el('svg:text', { x: 0, y: y(g) + 5, fill: C('--faint'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 14, text: lab }));
+    svg.append(el('svg:text', { x: 0, y: y(g) + 5, fill: C('--faint'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 17, text: lab }));
   }
   svg.append(el('svg:line', { x1: L0, x2: W, y1: base, y2: base, stroke: C('--line') }));
   last30.forEach((r, i) => svg.append(el('svg:rect', { x: L0 + i * bw + 1.5, y: y(r.meter), width: Math.max(2, bw - 3), height: Math.max(2, base - y(r.meter)), rx: 2,
     fill: C(ZCOL[zoneOf(r.meter)]), opacity: i === last30.length - 1 ? 1 : .8 })));
   const lastR = last30[last30.length - 1];
-  svg.append(el('svg:text', { x: W, y: Math.max(14, y(lastR.meter) - 6), 'text-anchor': 'end', fill: C('--fg'), 'font-family': 'Archivo, sans-serif', 'font-weight': 900, 'font-size': 16, text: Math.round(lastR.meter) }));
-  const dlab = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  svg.append(el('svg:text', { x: L0, y: 142, fill: C('--muted'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 14, text: dlab(last30[0].d) }));
-  svg.append(el('svg:text', { x: W, y: 142, 'text-anchor': 'end', fill: C('--muted'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 14, text: dlab(lastR.d) }));
+  svg.append(el('svg:text', { x: W, y: Math.max(14, y(lastR.meter) - 6), 'text-anchor': 'end', fill: C('--fg'), 'font-family': 'Archivo, sans-serif', 'font-weight': 900, 'font-size': 18, text: Math.round(lastR.meter) }));
+  svg.append(el('svg:text', { x: L0, y: 142, fill: C('--muted'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 17, text: dlab(last30[0].dd) }));
+  svg.append(el('svg:text', { x: W, y: 142, 'text-anchor': 'end', fill: C('--muted'), 'font-family': 'IBM Plex Mono, monospace', 'font-size': 17, text: dlab(lastR.dd) }));
+  const gtxt = lastR.goldChg == null ? 'not settled yet' : `${sgn(lastR.goldChg, 1, '%')}`;
+  $('d-line').replaceChildren(...[`Meter ${fx(lastR.meter, 1)} on ${dlab(lastR.dd)} data${lastR.chg != null ? ` (${sgn(lastR.chg, 1)})` : ''}; gold ${gtxt} that day.`,
+    lastR.prov ? el('span', { class: 'dim', text: ' Provisional.' }) : null].filter(Boolean));
 
-  // last 10 trading days, newest first
+  // last 10 data days, newest first
   const box = $('days');
   box.replaceChildren(...['Day', 'Meter', 'Fear', 'Rates', 'Gold'].map((t, i) => el('div', { class: 'h' + (i >= 2 ? ' r' : ''), text: t })));
-  const recent = rows.slice(-11);
-  for (let i = recent.length - 1; i >= 1; i--) {
-    const r = recent[i], prev = recent[i - 1];
-    const dd = new Date(r.d + 'T00:00:00Z');
-    const dm = r.meter - prev.meter, gp = (r.gold && prev.gold) ? (r.gold / prev.gold - 1) * 100 : null;
-    const zc = ZCOL[zoneOf(r.meter)];
+  for (const r of rows.slice(-10).reverse()) {
+    const dd = new Date(r.dd + 'T00:00:00Z'), dm = r.chg, zc = ZCOL[zoneOf(r.meter)];
+    const fp = r.first != null && Math.abs(r.first - r.meter) >= 0.5 ? r.first : null;
     box.append(
-      el('div', { class: 'dt' }, [dd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), el('small', { text: dd.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' }) })]),
-      el('div', { class: 'm', style: `color:var(${zc})` }, [String(Math.round(r.meter)), el('small', { style: `color:var(${dm > 0.05 ? '--gold' : dm < -0.05 ? '--headwind' : '--faint'})`, text: dm > 0.05 ? '▲' + fx(dm, 1) : dm < -0.05 ? '▼' + fx(-dm, 1) : '·' })]),
+      el('div', { class: 'dt' }, [dd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), el('small', { text: dd.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' }) }),
+        r.prov ? el('span', { class: 'tg', text: 'prov.' }) : null]),
+      el('div', { class: 'm', style: `color:var(${zc})` }, [String(Math.round(r.meter)), el('small', { style: `color:var(${dm > 0.05 ? '--gold' : dm < -0.05 ? '--headwind' : '--faint'})`, text: dm == null ? '' : dm > 0.05 ? '▲' + fx(dm, 1) : dm < -0.05 ? '▼' + fx(-dm, 1) : '·' }),
+        fp != null ? el('span', { class: 'tg', style: 'flex-basis:100%;color:var(--muted)', text: `1st ${fx(fp, 1)}` }) : null]),
       el('div', { class: 'v', style: 'color:var(--fear)', text: fx(r.fear) }),
       el('div', { class: 'v', style: 'color:var(--headwind)', text: fx(r.headwind) }),
-      el('div', { class: 'gold' }, [r.gold ? '$' + fx(r.gold, 0) : '–', el('small', { style: `color:var(${gp == null ? '--faint' : gp >= 0 ? '--good' : '--bad'})`, text: gp == null ? '' : sgn(gp, 1, '%') })]));
+      el('div', { class: 'gold' }, [r.gold ? '$' + fx(r.gold, 0) : '–', el('small', { style: `color:var(${r.goldChg == null ? '--faint' : r.goldChg >= 0 ? '--good' : '--bad'})`, text: r.goldChg == null ? '' : sgn(r.goldChg, 1, '%') + (r.goldSettled === false ? '~' : '') })]));
   }
 }
 
+// What moved the meter (latest.json -> moves): change since the previous data day, split by input.
+const SHORTN = { real_yield: 'Real yield', y2_chg: '2y yield', dollar: 'Dollar', fed_path: 'Fed path', breakeven: 'Breakeven', cpi: 'CPI', core_cpi: 'Core CPI',
+  gpr_threat: 'War threats', gpr_acts: 'War acts', vix: 'VIX', oil_shock: 'Oil', cot_gold: 'Speculators', gld_flow: 'Gold ETF', cb_buying: 'Central banks' };
+const shortName = t => SHORTN[t.id] || String(t.label || t.id).split(/[,(]/)[0].trim();
+function movedBlock(MM) {
+  const up = MM.change > 0.05, dn = MM.change < -0.05, col = up ? '--gold' : dn ? '--headwind' : '--muted';
+  const raw = t => t.rawChg == null ? null : t.rawUnit === 'pp' ? sgn(t.rawChg * 100, 1, ' bp') : sgn(t.rawChg, 2, '%');
+  const echo = MM.top.some(t => t.echo) || (MM.echoInputs || []).length;
+  const head = [
+    el('span', { class: 'mvhead' }, [el('span', { class: 'mvbig', style: `color:var(${col})`, text: sgn(MM.change, 1) }),
+      el('span', { class: 'mvsub', style: 'font-size:15px', text: `since ${dlab(MM.from.dataDate)} data · ${fx(MM.from.meter, 1)} → ${fx(MM.to.meter, 1)}` })]),
+    el('span', { class: 'hl' }, [MM.top.length ? MM.top.map(t => `${shortName(t)} ${sgn(t.pts, 1)}`).join(' · ') : 'No input moved it by more than 0.1.',
+      echo ? el('span', { class: 'tag', style: `background:${tint('--warn', 20)};color:var(--warn)`, text: 'echo' }) : null,
+      MM.regimeChanged ? el('span', { class: 'tag', style: `background:${tint('--violet', 20)};color:var(--violet)`, text: 'Fed regime changed' }) : null,
+      MM.provisional ? el('span', { class: 'tag', style: `background:${tint('--muted', 20)};color:var(--muted)`, text: 'provisional' }) : null])];
+  const body = MM.top.map(t => el('div', { class: 'mmrow' }, [
+    el('span', { class: 'l', text: t.label }), el('span', { class: 'p', style: `color:var(${t.pts > 0 ? '--gold' : '--headwind'})`, text: sgn(t.pts, 1) }),
+    el('span', { class: 's', text: `Score ${fx(t.score.from)} → ${fx(t.score.to)} out of 100${raw(t) ? `; the input itself moved ${raw(t)} that day` : ''}.${t.echo ? ' Echo: a big day 20 days back left the window, so the score jumped on a quiet day.' : ''}` })]));
+  body.push(el('p', { class: 'note', text: `Points add up to the meter's change. Plus = the input pushed the meter up (more support for gold), minus = down.${MM.regimeChanged ? ` The Fed regime changed from ${MM.regimeChanged.from} to ${MM.regimeChanged.to}, which changes how fear and inflation count.` : ''}${MM.provisional ? ' Some of today\'s data is still to come, so this can change.' : ''}` }));
+  return { head, body };
+}
+
 function render(L, S, H) {
-  dayByDay(H);
+  dayByDay(L, H);
+  const MM = L.moves, mmc = $('mmcard');
+  if (!MM) mmc.hidden = true;
+  else { mmc.hidden = false; const b = movedBlock(MM); $('mm-head').replaceChildren(...b.head); $('mm-body').replaceChildren(...b.body); }
   $('updated').innerHTML = '';
   $('updated').append(IST(L.generatedAt, { day: 'numeric', month: 'short' }), el('br'), IST(L.generatedAt, { hour: '2-digit', minute: '2-digit', hour12: false }) + ' IST');
   dial(L.meter);
@@ -395,7 +454,10 @@ function render(L, S, H) {
     el('p', { text: L.read.text }),
     el('div', { class: 'flags' }, L.read.flags.filter(f => FL[f]).map(f => el('span', { class: 'flag', style: `background:${tint(FL[f][1], 20)};color:var(${FL[f][1]})`, text: FL[f][0] }))));
 
-  // gauges
+  // the four forces: big numbers in the headline, bars in the details
+  const GN = { fear: 'Fear', headwind: 'Rates/$', inflation: 'Inflation', flows: 'Flows' };
+  $('g-head').replaceChildren(el('span', { class: 'mini' }, ['fear', 'headwind', 'inflation', 'flows'].map(k => el('span', {}, [
+    el('b', { style: `color:var(${GCOL[k]})`, text: fx(L.gauges[k].score) }), el('i', { text: GN[k] })]))));
   $('gauges').replaceChildren(...['fear', 'headwind', 'inflation', 'flows'].map(k => {
     const g = L.gauges[k], col = GCOL[k];
     const eff = (g.effect > 0 ? '▲ lifts gold' : '▼ weighs on gold') + ` · ${Math.round(g.weight * 100)}% of meter`;
@@ -425,6 +487,9 @@ function render(L, S, H) {
   // numbers
   const mon = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
   const nums = [
+    ['Gold (USD/oz)', usd(M.gold?.price, 0), `trend ${M.gold?.trend?.state ?? '–'} · ${sgn(M.gold?.trend?.ret20, 1, '%')} in 20 d`, '--gold'],
+    ['Dollar (DXY)', fx(M.dxy?.value, 1), `${sgn(F.dollar?.value, 1, '%')} in 20 d`, '--headwind'],
+    ['10y real yield', pct(M.real10?.value), `${sgn(F.real_yield?.value * 100, 0, ' bp')} in 20 d`, '--headwind'],
     ['Gold ₹ / 10 g', '₹' + (M.goldInr10g ? Math.round(M.goldInr10g).toLocaleString('en-IN') : '–'), 'before duty & GST', '--gold'],
     ['Silver', usd(M.silver?.price), `gold/silver ${fx(L.silver?.ratio, 1)}`, '--fg'],
     ['10y Treasury', pct(M.y10?.value), `real ${pct(M.real10?.value)}`, '--headwind'],
@@ -444,10 +509,12 @@ function render(L, S, H) {
     const col = e => (e === 'up' ? '--good' : e === 'down' ? '--bad' : '--muted');
     const day = new Date(MV.session + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     const rows = [...MV.drivers, ...(MV.silver ? [{ label: 'Silver', kind: 'pct', chg: MV.silver.chg, effect: null }] : [])];
+    const refTxt = MV.ref?.d ? `vs ${dlab(MV.ref.d)} settled close` : `${day} session`;
+    $('mv-head').replaceChildren(
+      el('span', { class: 'mvhead' }, [el('span', { class: 'mvbig', style: `color:var(${MV.dir === 'up' ? '--good' : '--bad'})`, text: `${sg(MV.gold.chg)}%` }),
+        el('span', { class: 'mvsub', style: 'font-size:15px', text: `gold ${refTxt} · $${Math.round(MV.gold.now).toLocaleString('en-US')}` })]),
+      el('span', { class: 'hl', text: MV.summary }));
     $('movebody').replaceChildren(
-      el('div', { class: 'mvhead' }, [el('span', { class: 'mvbig', style: `color:var(${MV.dir === 'up' ? '--good' : '--bad'})`, text: `${sg(MV.gold.chg)}%` }),
-        el('span', { class: 'mvsub', text: `gold, ${day} session · $${Math.round(MV.gold.now).toLocaleString('en-US')}` })]),
-      el('p', { class: 'mvsum', text: MV.summary }),
       el('ul', { class: 'mvnotes', hidden: MV.notes.length ? null : '' }, MV.notes.map(n => el('li', { text: n }))),
       el('div', { class: 'mvtbl' }, rows.map(d => el('div', { class: 'mvrow' }, [el('span', { text: d.label }),
         el('span', { class: 'mvv', style: `color:var(${col(d.effect)})`, text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) + (d.stale ? '*' : '') })]))),
@@ -456,22 +523,39 @@ function render(L, S, H) {
   }
   const FC = L.forecasts, fcc = $('fccard');
   if (!FC?.banks?.length) fcc.hidden = true;
-  else { fcc.hidden = false; $('fcbody').replaceChildren(...forecastBlock(FC, { wrap: 'fcwrap', chart: 'fcchart', lead: 'fclead', key: 'fckey', tbl: 'fctbl', row: 'fcrow', top: 'fctop', name: 'fcname', date: 'fcdate', stale: 'fcstale', figs: 'fcfigs', note: 'fcnote', track: 'fctrack', grid: '--line', ink2: '--muted', dot: '--muted', mid: '--gold', now: '--fg', bg: '--card' })); }
+  else {
+    fcc.hidden = false;
+    const e27 = FC.columns.find(c => c.col === '2027-Q4');
+    $('fc-head').replaceChildren(el('span', { class: 'mvhead' }, [el('span', { class: 'mvbig', style: 'color:var(--gold)', text: e27?.n ? '$' + fx(e27.median, 0) : '–' }),
+      el('span', { class: 'mvsub', style: 'font-size:15px', text: e27?.n ? `middle end-2027 forecast, ${e27.n} banks` : 'no end-2027 forecasts' })]),
+      el('span', { class: 'hl', text: e27?.n ? `${sgn(e27.vsNow, 0, '%')} from gold now ($${fx(FC.goldNow, 0)}). Opinions, not used by the meter.` : 'Opinions, not used by the meter.' }));
+    $('fcbody').replaceChildren(...forecastBlock(FC, { wrap: 'fcwrap', chart: 'fcchart', lead: 'fclead', key: 'fckey', tbl: 'fctbl', row: 'fcrow', top: 'fctop', name: 'fcname', date: 'fcdate', stale: 'fcstale', figs: 'fcfigs', note: 'fcnote', track: 'fctrack', grid: '--line', ink2: '--muted', dot: '--muted', mid: '--gold', now: '--fg', bg: '--card' }).slice(1));
+  }
   const PS = L.positioning, wc = $('whocard');
   if (!PS || !(PS.cot || PS.gld || PS.centralBanks)) wc.hidden = true;
-  else { wc.hidden = false; $('whobody').replaceChildren(...whoBlock(PS, { row: 'wrow', top: 'wtop', title: 'wtitle', label: 'wlabel', track: 'wtrack', fill: 'wfill', sub: 'wsub', past: 'wpast', chart: 'wchart', tbl: 'wtbl', th: 'wth', tr: 'wtr', pos: '--good', neg: '--bad', axis: '--line' })); }
-  $('numbers').replaceChildren(...nums.map(([k, v, t, c]) => el('div', { class: 'stat', style: `--c:var(${c})` }, [el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }), t ? el('div', { class: 't', text: t }) : null])));
+  else {
+    wc.hidden = false;
+    const chips = [PS.cot && [PS.cot.rank, 'Speculators'], PS.gld && [PS.gld.rank, 'Gold ETF'], PS.centralBanks && [sgn(PS.centralBanks.net, 0, ' t'), 'Central banks']].filter(Boolean);
+    $('who-head').replaceChildren(el('span', { class: 'mini', style: `grid-template-columns:repeat(${chips.length}, minmax(0, 1fr))` }, chips.map(([v, k]) => el('span', {}, [el('b', { style: 'color:var(--gold)', text: String(v) }), el('i', { text: k })]))),
+      ...(PS.short ? [el('span', { class: 'hl', text: PS.short })] : []));
+    $('whobody').replaceChildren(...whoBlock(PS, { row: 'wrow', top: 'wtop', title: 'wtitle', label: 'wlabel', track: 'wtrack', fill: 'wfill', sub: 'wsub', past: 'wpast', chart: 'wchart', tbl: 'wtbl', th: 'wth', tr: 'wtr', pos: '--good', neg: '--bad', axis: '--line' }));
+  }
+  const stat = ([k, v, t, c]) => el('span', { class: 'stat', style: `--c:var(${c})` }, [el('span', { class: 'k', text: k }), el('span', { class: 'v', text: v }), t ? el('span', { class: 't', text: t }) : null]);
+  $('numbers').replaceChildren(...nums.slice(0, 4).map(stat));
+  $('numbers2').replaceChildren(...nums.slice(4).map(stat));
 
   // events
   const ECOL = { fomc: '--headwind', cpi: '--infl', pce: '--infl', jobs: '--flows', gdp: '--violet' };
   const evs = (L.calendar?.upcoming || []).filter(e => new Date(e.at) > Date.now() - 3 * 36e5).slice(0, 5);
-  $('events').replaceChildren(...(evs.length ? evs.map(e => {
+  const evRow = e => {
     const h = (new Date(e.at) - Date.now()) / 36e5;
-    return el('div', { class: 'ev' }, [
+    return el('span', { class: 'ev' }, [
       el('div', { class: 'date', style: `--c:var(${ECOL[e.kind] || '--muted'})` }, [el('div', { class: 'd', text: IST(e.at, { day: 'numeric' }) }), el('div', { class: 'm', text: IST(e.at, { month: 'short' }) })]),
       el('div', {}, [el('div', { class: 'n', text: e.name }), el('div', { class: 'w', text: IST(e.at, { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) })]),
       el('span', { class: 'away' + (h >= 0 && h < 24 ? ' soon' : ''), text: h < 0 ? 'out' : h < 24 ? `${Math.round(h)} h` : `${Math.round(h / 24)} d` })]);
-  }) : [el('div', { class: 'muted', text: 'No big US releases in the next 45 days.' })]));
+  };
+  $('ev-head').replaceChildren(...(evs.length ? [evRow(evs[0])] : [el('span', { class: 'hl', text: 'No big US releases in the next 45 days.' })]));
+  $('events').replaceChildren(...(evs.length > 1 ? evs.slice(1).map(evRow) : [el('div', { class: 'muted', text: 'Nothing else in the next 45 days.' })]));
 
   // bots
   const yes = (v, a = 'YES', b = 'NO') => +v === 1 ? [a, '--good'] : [b, '--bad'];
@@ -482,7 +566,7 @@ function render(L, S, H) {
   if (S.shadowBias) {
     const size = (ok, lot) => +ok === 1 ? [`×${lot}`, +lot < 1 ? '--warn' : '--good'] : ['NO', '--bad'];
     const trialRows = [['Trial longs', ...size(S.shadowLong, S.shadowLotLong)], ['Trial shorts', ...size(S.shadowShort, S.shadowLotShort)]];
-    $('bots').append(el('div', { class: 'trial' }, [
+    $('bots2').replaceChildren(el('div', { class: 'trial' }, [
       el('div', { class: 'tt', text: `Trial rules since ${S.shadowSince}: not traded, logged daily` }),
       el('div', { class: 'bots' }, trialRows.map(([k, v, c]) => el('div', { class: 'bot' }, [el('span', { class: 'k', text: k }), el('span', { class: 'v', style: `color:var(${c})`, text: v })]))),
       el('div', { class: 'tn', text: 'Half-size longs while the Fed tightens, half-size shorts on a bearish read. They beat the live rules in 2020–2026 but not in 2008–2019, so they are on trial until March.' }),
@@ -492,6 +576,10 @@ function render(L, S, H) {
   // factors
   const groups = [['fear', 'Fear bid'], ['gate', 'Gates'], ['inflation', 'Inflation'], ['headwind', 'Rates & dollar'], ['flows', 'Flows']];
   const box = $('factors'); box.replaceChildren();
+  const scored = L.factors.filter(f => f.score != null && f.gauge !== 'gate').sort((a, b) => b.score - a.score);
+  const nStale = L.factors.filter(f => f.stale).length;
+  $('f-head').replaceChildren(el('span', { class: 'hl' }, [`${L.factors.length} inputs${nStale ? `, ${nStale} stale` : ', all fresh'}. `,
+    scored.length ? `Hottest: ${shortName(scored[0])} ${fx(scored[0].score)}. Coolest: ${shortName(scored.at(-1))} ${fx(scored.at(-1).score)}.` : '']));
   for (const [gk, gname] of groups) {
     const fs = L.factors.filter(f => f.gauge === gk); if (!fs.length) continue;
     const col = gk === 'inflation' && L.gauges.inflation.effect < 0 ? '--infl' : GCOL[gk];

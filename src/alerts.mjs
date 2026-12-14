@@ -109,7 +109,7 @@ export function evaluate({ live, data, display, read, shadowRead, prevState, cal
   // 5d) Big gold move in this session, with the likely reasons (fires once per session and
   // direction at 1.5%, again if it reaches 3%)
   if (move?.tier) add(`move:${move.session}:${move.dir}:${move.tier}`,
-    `Gold ${fmtChg(move.gold.chg, 'pct')} this session ($${Math.round(move.gold.now).toLocaleString('en-US')})${move.tier === 2 ? ', big move' : ''}`,
+    `Gold ${fmtChg(move.gold.chg, 'pct')} ${move.ref?.sessions > 1 ? `since the ${move.ref.d} close` : 'vs the last settled close'} ($${Math.round(move.gold.now).toLocaleString('en-US')})${move.tier === 2 ? ', big move' : ''}`,
     moveAlert(move, { readText: read.text }), move.tier === 2 ? 'high' : 'info');
 
   // 5e) Positioning extremes (COMEX speculators) and each newly reported month of central-bank buying

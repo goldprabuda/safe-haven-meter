@@ -229,10 +229,88 @@ export function silverTilt(gold, silver, meter) {
   return { ratio: now, chg20: chg, text };
 }
 
+// ---------- what moved the meter ----------
+// Each input's share of (meter - 50), in meter points. Gauge weights, coverage, stale halving, the
+// fear gate and the inflation flip are all applied, so the shares add up to meter - 50 exactly and
+// the difference between two readings says which inputs moved the meter.
+export function contributions(r, factors = FACTORS) {
+  const out = {};
+  let mW = 0;
+  for (const [g, G] of Object.entries(GAUGES)) if (r.gauges[g]?.score != null) mW += G.weight * r.gauges[g].coverage;
+  if (!mW) return out;
+  for (const [g, G] of Object.entries(GAUGES)) {
+    const gs = r.gauges[g];
+    if (gs?.score == null) continue;
+    const members = factors.filter(f => f.gauge === g && r.factors[f.id]?.score != null);
+    const wSum = members.reduce((a, f) => a + f.weight * (r.factors[f.id].stale ? 0.5 : 1), 0);
+    const k = (G.weight * gs.coverage / mW) * (gs.effect > 0 ? 1 : -1) * (g === 'fear' ? (gs.mult ?? 1) : 1);
+    for (const f of members) out[f.id] = k * f.weight * (r.factors[f.id].stale ? 0.5 : 1) / wSum * (r.factors[f.id].score - 50);
+  }
+  return out;
+}
+
+// Data date of a reading: the date of the 2y yield it used (the core daily input). Provisional
+// while the other core daily inputs (real yield, dollar) have not caught up to that date.
+export const CORE_DAILY = ['y2_chg', 'real_yield', 'dollar'];
+export const dataDateOf = r => r.factors?.y2_chg?.asOf ?? null;
+export const isProvisional = r => { const dd = dataDateOf(r); return !dd || CORE_DAILY.some(id => !(r.factors?.[id]?.asOf >= dd)); };
+
+// An "echo": an input's 20-day score jumps while the input itself barely moved on the data date,
+// i.e. an old big day dropping out of (or into) the window, not news. Thresholds from DECISIONS.md.
+export const ECHO = { scorePts: 15, bp: 0.03, pct: 0.2 };
+function rawMoveAt(raw, d, kind) {
+  const i = asOfIndex(raw ?? [], d);
+  if (i < 1 || raw[i].d !== d) return null;
+  return kind === 'pct' ? (raw[i].v / raw[i - 1].v - 1) * 100 : raw[i].v - raw[i - 1].v;
+}
+
+// A reading reduced to what meterMoves needs; small enough to keep in data/state.json, and the
+// same shape can be rebuilt from a point-in-time log row.
+export function snapshot(r, factors = FACTORS) {
+  if (!r || r.meter == null) return null;
+  const contrib = contributions(r, factors);
+  const scores = {}, asOf = {};
+  for (const f of factors) { scores[f.id] = r.factors[f.id]?.score ?? null; asOf[f.id] = r.factors[f.id]?.asOf ?? null; }
+  return { dd: dataDateOf(r), meter: r.meter, regime: r.regime, stressed: !!r.gate?.stressed, prov: isProvisional(r),
+    contrib: Object.fromEntries(Object.entries(contrib).map(([k, v]) => [k, round(v, 3)])),
+    scores: Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, round(v, 1)])), asOf };
+}
+
+// Compare two snapshots: total change, top inputs by change in contribution, echo tags, regime change.
+export function meterMoves(cur, prev, data, factors = FACTORS, n = 3) {
+  if (!cur || !prev || cur.meter == null || prev.meter == null) return null;
+  const rows = factors.filter(f => f.gauge !== 'gate').map(f => {
+    const pts = (cur.contrib[f.id] ?? 0) - (prev.contrib[f.id] ?? 0);
+    const s1 = cur.scores[f.id], s0 = prev.scores[f.id];
+    const kind = f.transform?.kind;
+    let echo = false, rawChg = null;
+    if ((kind === 'chg' || kind === 'pct') && s1 != null && s0 != null && cur.asOf[f.id]) {
+      rawChg = rawMoveAt(data[f.id]?.raw, cur.asOf[f.id], kind);
+      const small = rawChg != null && Math.abs(rawChg) < (kind === 'pct' ? ECHO.pct : ECHO.bp);
+      echo = Math.abs(s1 - s0) >= ECHO.scorePts && small;
+    }
+    return { id: f.id, label: f.label, gauge: f.gauge, pts: round(pts, 2), score: { from: s0 ?? null, to: s1 ?? null },
+      rawChg: rawChg == null ? null : round(rawChg, kind === 'pct' ? 2 : 3), rawUnit: kind === 'pct' ? '%' : kind === 'chg' ? 'pp' : null, echo };
+  });
+  const top = rows.filter(r => Math.abs(r.pts) >= 0.05).sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
+  return {
+    from: { dataDate: prev.dd, meter: round(prev.meter, 1) }, to: { dataDate: cur.dd, meter: round(cur.meter, 1) },
+    change: round(cur.meter - prev.meter, 1),
+    top: top.slice(0, n), all: rows,
+    echoPts: round(rows.filter(r => r.echo).reduce((a, r) => a + r.pts, 0), 1), echoInputs: rows.filter(r => r.echo).map(r => r.id),
+    regimeChanged: cur.regime !== prev.regime ? { from: prev.regime, to: cur.regime } : null,
+    gateChanged: cur.stressed !== prev.stressed,
+  };
+}
+
 // ---------- history back-fill ----------
-export function backfill(data, days = 400, goldSeries = []) {
+// Rows are recomputed every run from the data as it stands now (revisions included); dd = the data
+// date the row's inputs come from, prov = core daily inputs not all on that date yet. With
+// keepReadings, the full scoreAt result of each row is returned too (for meterMoves).
+export function backfill(data, days = 400, goldSeries = [], { keepReadings = false } = {}) {
   const end = iso(Date.now());
   const out = [];
+  const readings = [];
   let regime = 'neutral';
   for (let k = days; k >= 0; k--) {
     const d = addDays(end, -k);
@@ -242,13 +320,15 @@ export function backfill(data, days = 400, goldSeries = []) {
     regime = r.regime;
     if (r.meter === null) continue;
     const gi = asOfIndex(goldSeries, d);
+    if (keepReadings) readings.push(r);
     out.push({
-      d, meter: round(r.meter, 1),
+      d, dd: dataDateOf(r), prov: isProvisional(r) ? 1 : 0, meter: round(r.meter, 1),
       fear: round(r.gauges.fear.score, 1), inflation: round(r.gauges.inflation.score, 1),
       headwind: round(r.gauges.headwind.score, 1), flows: round(r.gauges.flows.score, 1),
       regime: r.regime[0],                       // t / e / n
       gold: gi >= 0 ? goldSeries[gi].v : null,
     });
   }
+  if (keepReadings) Object.defineProperty(out, 'readings', { value: readings, enumerable: false });
   return out;
 }

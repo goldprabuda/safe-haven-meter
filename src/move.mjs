@@ -23,13 +23,27 @@ function change(series, kind) {
   return { d: b.d, prev: a.v, now: b.v, chg: round(chg, kind === 'pct' ? 2 : 1) };
 }
 
+// Gold and silver move vs the last SETTLED close. settledThrough = the latest session date whose bar
+// had closed when prices were last fetched (run.mjs). A bar captured mid-session and never refreshed
+// is skipped as a reference; that is what made the 11 Dec 2026 "-3.3%" alert re-report 10 Dec's fall.
+export function changeVsSettled(series, settledThrough, kind = 'pct') {
+  if (!Array.isArray(series) || series.length < 2) return null;
+  const b = series[series.length - 1];
+  let i = series.length - 2;
+  if (settledThrough) while (i >= 0 && series[i].d > settledThrough) i--;
+  if (i < 0) return null;
+  const a = series[i];
+  const chg = kind === 'pct' ? (b.v / a.v - 1) * 100 : b.v - a.v;
+  return { d: b.d, prev: a.v, prevD: a.d, now: b.v, chg: round(chg, 2), sessions: series.length - 1 - i, refSettled: !!settledThrough && a.d <= settledThrough };
+}
+
 // Market moves for the latest session. gold/silver come from the stored COMEX closes.
 // prevMove: the last saved explanation; when Yahoo throttles a run, a driver keeps the value
 // it had earlier in the same session (marked stale) instead of going blank.
 export async function sessionMoves(prices, log = () => {}, prevMove = null) {
-  const gold = change(prices.XAU_F, 'pct');
+  const gold = changeVsSettled(prices.XAU_F, prices.settled?.XAU_F);
   if (!gold) return null;
-  const silver = change(prices.XAG_F, 'pct');
+  const silver = changeVsSettled(prices.XAG_F, prices.settled?.XAG_F);
   const drivers = [];
   for (const dr of DRIVERS) {
     let series = null;
@@ -123,7 +137,9 @@ export function explainMove(m, { regime, calendar = {}, factors = {}, goldTrend 
   const drivers = m.drivers.map(d => ({ ...d, effect: d.chg == null ? null : EFF[d.key]?.(d.chg) ?? null }));
   return {
     session: m.gold.d, gold: { ...m.gold, kind: 'pct' }, silver: m.silver, drivers,
-    big: Math.abs(g) >= ALERTS.goldMovePct, tier: Math.abs(g) >= 3 ? 2 : Math.abs(g) >= ALERTS.goldMovePct ? 1 : 0,
+    // no alert unless the reference is a settled close (refSettled false = first run, or no fetch since the close)
+    big: Math.abs(g) >= ALERTS.goldMovePct, tier: m.gold.refSettled === false ? 0 : Math.abs(g) >= 3 ? 2 : Math.abs(g) >= ALERTS.goldMovePct ? 1 : 0,
+    ref: { d: m.gold.prevD ?? null, settled: m.gold.refSettled ?? null, sessions: m.gold.sessions ?? 1 },
     dir, withIt, against, notes, summary, short, headlines,
   };
 }

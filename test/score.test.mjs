@@ -84,7 +84,9 @@ test('liquidity gate halves the fear bid when credit spreads are extreme', () =>
 });
 
 test('Fed regime: enter, hold with hysteresis, exit, easing', () => {
-  assert.equal(fedRegime(0.30, 0.0, 'neutral'), 'tightening', 'hikes priced');
+  // Since 15 Dec 2026 fed_path is 2y minus the 3-month bill and the entry level is 0.35.
+  assert.equal(fedRegime(0.40, 0.0, 'neutral'), 'tightening', 'hikes priced');
+  assert.equal(fedRegime(0.30, 0.0, 'neutral'), 'neutral', '0.30 over the bill is below the 0.35 entry');
   assert.equal(fedRegime(0.0, 0.30, 'neutral'), 'tightening', '2y up 30bp in 60 days');
   assert.equal(fedRegime(0.20, 0.0, 'tightening'), 'tightening', 'between exit and enter: hold');
   assert.equal(fedRegime(0.20, 0.0, 'neutral'), 'neutral', 'between exit and enter: no entry');
