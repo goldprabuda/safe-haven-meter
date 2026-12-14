@@ -24,6 +24,39 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
 
 ---
 
+## 15 Dec 2026: meter vs gold divergence (findings; fixes scheduled)
+
+**Question:** the meter fell while gold rose (1-9 Dec) and rose while gold fell (10-14 Dec). What are we missing?
+Full report: `research/2026-12-meter-vs-gold-divergence.md`.
+
+**Findings:**
+- Early Dec = coverage gap: the rate/dollar inputs really were hostile (2y 4.86%, real yield 2.95%, dollar at a
+  20-month high); with both gates on, the meter was ~"100 minus headwind". Gold rallied on short covering, a crypto
+  crash and weak jobs data, which the meter does not measure.
+- 11 Dec +6.0 jump = measurement fault: ~4.4 points were a 20-day window echo (the big 10 Nov yield move dropping out
+  of row-counted 20-day changes on a day yields barely moved); ~0.6 from fed_path stepping down 25 bp when the
+  expected hike took effect (2y minus Fed ceiling). Regime and gates did not change; bots stayed "caution".
+- Display issues: rows pair lagged inputs with same-day gold; rows are silently rebuilt (38.8 -> 44.3); one move
+  alert compared against a stale mid-session price.
+- Risk: two more expected hikes (Jan, Mar 2027) could push fed_path near 0 and flip the regime to "neutral"
+  mid-cycle on a hike's effective date.
+
+**Planned fixes (scheduled):**
+1. Display (ship directly): "what moved the meter today" with an echo tag; table aligned by data date with a
+   provisional flag and first-published value; move alerts vs the last settled close.
+2. Model (split test): smoothed 20-day changes (5-day average vs 5-day average 20 days earlier) for 2y, real yield,
+   dollar, breakeven, GLD; fed_path = 2y minus 3-month T-bill (DGS3MO) instead of 2y minus the Fed ceiling.
+3. Downstream-ready output for future tools (e.g. prediction models): versioned API file + docs, and an append-only
+   point-in-time log of first-published readings (prediction models must not train on rebuilt history).
+
+**Test rule for artefact fixes, fixed before running:** a fix that removes a measurement artefact passes if (a) on
+2008-2019 Sharpe falls by no more than 0.01 and the worst dip is no more than 1 point deeper, (b) the same holds on
+2020-2026, and (c) it cuts "echo days" (meter moves >= 3 points while the 2y, real yield and dollar moved < 3 bp /
+< 0.2% on the data date) by at least half. Feature changes (new inputs, reweighting) still need the original
++0.02 Sharpe rule.
+
+---
+
 ## 8 Dec 2026: bank and broker forecasts
 
 **Question:** show what major banks and brokers forecast for gold, by month or quarter.
