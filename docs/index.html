@@ -180,11 +180,39 @@ td .lab small { color: var(--faint); font: 400 11px var(--mono) }
 .side ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px }
 .side li { font-size: 13.5px; line-height: 1.4 }
 .side li time { display: block; font: 400 11px var(--mono); color: var(--faint) }
-details summary { cursor: pointer; font-weight: 600 }
-details p, details li { color: var(--muted); font-size: 14px; max-width: 75ch }
+details:not(.x) summary { cursor: pointer; font-weight: 600 }
+details:not(.x) p, details:not(.x) li { color: var(--muted); font-size: 14px; max-width: 75ch }
 footer { color: var(--faint); font-size: 12px; line-height: 1.6 }
 footer p { margin: 4px 0; max-width: 110ch }
 .err { color: var(--crit); font-size: 14px }
+/* tap to expand: headline numbers sit in the summary, so clicking them opens the details */
+details.x > summary { list-style: none; cursor: pointer; display: block }
+details.x > summary::-webkit-details-marker { display: none }
+details.x > summary:focus-visible { outline: 2px solid var(--lift); outline-offset: 4px; border-radius: 6px }
+details.x .head, details.x .hl { display: block }
+.chev { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; min-height: 36px; border-top: 1px solid var(--line);
+  font: 650 15px/1.2 var(--body); color: var(--lift-ink) }
+.chev::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 6px 4px 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s }
+details.x[open] > summary .chev::after { transform: rotate(-135deg); margin-bottom: -4px }
+.inner { padding-top: 12px }
+.hl { margin-top: 8px; font-size: 15px; line-height: 1.5 }
+.hbig { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap } .hbig .sub { font-size: 15px }
+.hnums { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 4px }
+.hnums > span { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px }
+.hnums b { display: block; font: 800 28px/1 var(--display); font-variant-numeric: tabular-nums } .hnums i { display: block; font-style: normal; font-size: 15px; color: var(--muted); margin-top: 4px }
+.mmrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--line) }
+.mmrow .p { font: 800 20px/1 var(--display); text-align: right; font-variant-numeric: tabular-nums } .mmrow .s { grid-column: 1 / -1; color: var(--muted); font-size: 14px }
+.tagx { display: inline-block; font: 600 13px/1 var(--mono); padding: 4px 7px; border-radius: 6px; margin-left: 6px; border: 1px solid currentColor }
+table.days th.r, table.days td.r { text-align: right } table.days td { font-variant-numeric: tabular-nums; white-space: nowrap }
+.charthead .h2 { font: 650 13px/1.2 var(--body); letter-spacing: .08em; font-stretch: 112%; text-transform: uppercase; color: var(--muted) }
+@media (max-width: 980px) { .cols .side { order: -1 } }
+/* phones: the full dashboard keeps its layout but no collapsed text under 15px (chart axes excepted) */
+@media (max-width: 560px) {
+  h2, .charthead .h2, .sub, .hallmark, .zone, .bias, .chip, .legend, .stat .k, .stat .t, .g .name, .g .name small, .reading .of,
+  .side li, .side li time, .bot, .trial .tt, .trial p, details.older summary, footer, .hbig .sub, .tagx { font-size: 15px }
+  table.days th:nth-child(4), table.days td:nth-child(4), table.days th:nth-child(5), table.days td:nth-child(5), table.days th:nth-child(6), table.days td:nth-child(6) { display: none }
+  table.days td:last-child { white-space: normal }
+}
 
 @media (max-width: 980px) {
   .hero, .cols { grid-template-columns: 1fr }
@@ -235,29 +263,20 @@ footer p { margin: 4px 0; max-width: 110ch }
     </div>
   </section>
 
+  <section class="panel" aria-labelledby="h-mm" id="mmPanel" hidden>
+    <h2 id="h-mm">What moved the meter</h2>
+    <details class="x"><summary><span class="head" id="mmHead"></span><span class="chev">Input by input</span></summary><div class="inner" id="mmBody"></div></details>
+  </section>
+
   <section class="panel" aria-labelledby="h-move" id="movePanel" hidden>
-    <div class="charthead"><h2 id="h-move">Why gold is moving</h2><span class="sub" id="moveSession"></span></div>
-    <div class="movegrid"><div id="moveMain"></div><div id="moveTbl"></div></div>
+    <h2 id="h-move">Why gold is moving</h2>
+    <details class="x"><summary><span class="head" id="moveHead"></span><span class="chev">Drivers and news</span></summary>
+      <div class="inner movegrid"><div id="moveMain"></div><div id="moveTbl"></div></div></details>
   </section>
-
-  <section class="panel" aria-labelledby="h-fc" id="fcPanel" hidden>
-    <h2 id="h-fc">What banks forecast</h2>
-    <div class="fc" id="fcbody"></div>
-  </section>
-
-  <section class="panel" aria-labelledby="h-chain">
-    <div class="charthead">
-      <h2 id="h-chain">War-to-gold transmission</h2>
-      <div class="legend"><span><i style="background:var(--lift)"></i>Lifts gold</span><span><i style="background:var(--weigh)"></i>Weighs on gold</span></div>
-    </div>
-    <div class="chain" id="chain"></div>
-  </section>
-
-  <section class="market" id="market" aria-label="Market levels"></section>
 
   <section class="panel" aria-labelledby="h-hist">
     <div class="charthead">
-      <h2 id="h-hist">Meter history, fear vs headwind</h2>
+      <h2 id="h-hist">Day by day: meter, fear and headwind</h2>
       <div class="legend" id="histLegend">
         <span><i style="background:var(--fg)"></i>Meter</span>
         <span><i style="background:var(--lift)"></i>Fear bid</span>
@@ -269,15 +288,31 @@ footer p { margin: 4px 0; max-width: 110ch }
     <div class="chart" id="histChart"></div>
     <div class="charthead" style="margin:14px 0 4px"><h2>Gold, COMEX front-month close ($/oz)</h2></div>
     <div class="chart" id="goldChart"></div>
+    <details class="x"><summary><span class="hl" id="dLine"></span><span class="chev">Last 10 data days</span></summary>
+      <div class="inner"><div style="overflow-x:auto"><table class="days"><thead><tr><th>Data day</th><th class="r">Meter</th><th class="r">Change</th><th class="r">Fear</th><th class="r">Headwind</th><th class="r">Gold</th><th class="r">Gold that day</th><th>Note</th></tr></thead><tbody id="daysTbl"></tbody></table></div>
+      <p class="sub" style="margin-top:8px">Each row is one data day: the meter from that day's US rates and dollar data, next to gold's move on the same day (COMEX settle). The charts above use the slower history rules (each input only once it would have been published). "provisional" = some of that day's data still to come; "first" = the reading first published for that day, when it has changed since.</p></div></details>
+  </section>
+
+  <section class="market" id="market" aria-label="Key numbers"></section>
+  <section class="panel" aria-labelledby="h-chain">
+    <details class="x"><summary><span class="charthead"><span class="h2" id="h-chain">War-to-gold transmission</span>
+      <span class="legend"><span><i style="background:var(--lift)"></i>Lifts gold</span><span><i style="background:var(--weigh)"></i>Weighs on gold</span></span></span>
+      <span class="chev">Show the chain</span></summary><div class="inner"><div class="chain" id="chain"></div></div></details>
+  </section>
+
+  <section class="panel" aria-labelledby="h-who" id="whoPanel" hidden>
+    <h2 id="h-who">Who is buying gold</h2>
+    <details class="x"><summary><span class="head" id="whoHead"></span><span class="chev">COMEX, ETF and central banks</span></summary><div class="inner who" id="whobody"></div></details>
   </section>
 
   <div class="cols">
     <section class="panel ledger" aria-labelledby="h-factors">
-      <h2 id="h-factors" style="margin-bottom:8px">Factor ledger</h2>
-      <table>
+      <h2 id="h-factors" style="margin-bottom:8px">Every input (factor ledger)</h2>
+      <details class="x"><summary><span class="hl" id="fHead"></span><span class="chev">All inputs</span></summary>
+      <div class="inner"><table>
         <thead><tr><th>Factor</th><th style="text-align:right">Reading</th><th>Last 120 obs</th><th style="text-align:right">Score vs history</th></tr></thead>
         <tbody id="factors"></tbody>
-      </table>
+      </table></div></details>
     </section>
     <aside class="side">
       <section class="panel" aria-labelledby="h-bots">
@@ -286,17 +321,13 @@ footer p { margin: 4px 0; max-width: 110ch }
         <div class="botgrid" id="bots"></div>
         <div class="trial" id="trial" hidden></div>
       </section>
-      <section class="panel" aria-labelledby="h-who" id="whoPanel" hidden>
-        <h2 id="h-who">Who is buying gold</h2>
-        <div class="who" id="whobody"></div>
+      <section class="panel" aria-labelledby="h-coming">
+        <h2 id="h-coming">Coming up</h2>
+        <ul id="coming"></ul>
       </section>
       <section class="panel" aria-labelledby="h-silver">
         <h2 id="h-silver">Silver tilt</h2>
         <div id="silver" style="margin-top:8px"></div>
-      </section>
-      <section class="panel" aria-labelledby="h-coming">
-        <h2 id="h-coming">Coming up</h2>
-        <ul id="coming"></ul>
       </section>
       <section class="panel" aria-labelledby="h-alerts">
         <h2 id="h-alerts">Alerts</h2>
@@ -316,11 +347,17 @@ footer p { margin: 4px 0; max-width: 110ch }
         <li>Each factor is ranked against its own trailing history (about two years for daily data, ten for CPI). 50 means typical; 90 means hotter than 90% of that history. Gold's own price is never an input.</li>
         <li>Factor ranks average into four gauges. The meter blends them: fear bid 40%, rate &amp; dollar headwind 30% (inverted, because a strong headwind pushes gold down), inflation impulse 15%, flows &amp; positioning 15%.</li>
         <li>Liquidity gate: when the junk-bond spread ranks above 90, the fear bid counts half. In a dash for cash, gold is sold with everything else (March 2020).</li>
-        <li>Fed-cycle gate: when the 2-year yield sits more than 0.25 pp above the Fed's ceiling, or has risen more than 0.25 pp in 60 sessions, the Fed is treated as tightening. War fear then counts half (a quarter if credit is also stressed), and the inflation gauge flips: hot inflation means more hikes, which weighs on gold. It switches off below 0.15 pp on both, so it doesn't flicker. The strip under the history chart shows when it was on.</li>
+        <li>Fed-cycle gate: when the 2-year yield sits more than 0.35 pp above the 3-month Treasury bill (markets pricing hikes), or has risen more than 0.25 pp in 60 sessions, the Fed is treated as tightening. War fear then counts half (a quarter if credit is also stressed), and the inflation gauge flips: hot inflation means more hikes, which weighs on gold. It switches off below 0.15 pp on both, so it doesn't flicker. (Until 15 Dec 2026 the reference was the Fed's ceiling, which jumped on hike days.) The strip under the history chart shows when it was on.</li>
         <li>The trade read combines the meter with gold's trend against its 50- and 200-day averages. A high meter with a falling price is a divergence, not a buy signal.</li>
+        <li>20-day changes compare 5-day averages (now vs 20 days earlier), so one big day doesn't jump in and out of the window a month later. Since 15 Dec 2026, after a split test.</li>
         <li>Stale inputs count at half weight. Missing inputs drop out and the coverage figure under the dial falls.</li>
       </ul>
     </details>
+  </section>
+
+  <section class="panel" aria-labelledby="h-fc" id="fcPanel" hidden>
+    <h2 id="h-fc">What banks forecast</h2>
+    <details class="x"><summary><span class="head" id="fcHead"></span><span class="chev">Every bank</span></summary><div class="inner fc" id="fcbody"></div></details>
   </section>
 
   <footer>
@@ -415,7 +452,7 @@ function chain(L) {
     ['War risk', F.gpr_acts?.value?.toFixed(0) ?? '–', `Acts ${F.gpr_acts?.value?.toFixed(0) ?? '–'} · threats ${F.gpr_threat?.value?.toFixed(0) ?? '–'} (GPR, 100 = 1985–2019 avg)`, heat('gpr_threat', 'gpr_acts'), 'lift'],
     ['Oil', usd(M.brent?.value), `Dated Brent · ${sgn(F.oil_shock?.value, 1, '%')} in 10 days · OVX ${F.ovx?.value?.toFixed(0) ?? '–'}`, heat('oil_shock', 'ovx'), 'lift'],
     ['Inflation', pct(F.cpi?.value, 1), `CPI y/y · core ${pct(F.core_cpi?.value, 1)} · 10y breakeven ${pct(M.be10?.value)}` + (L.gauges.inflation.effect < 0 ? ' · now counts against gold' : ''), heat('breakeven', 'cpi', 'core_cpi'), L.gauges.inflation.effect < 0 ? 'weigh' : 'lift'],
-    ['Fed path', pct(M.fedUpper?.value), `${L.regime?.label ?? fedWord}: 2y at ${pct(M.y2?.value)}, ${sgn(fp, 2, ' pp')} vs ceiling`, heat('fed_path', 'y2_chg'), 'weigh'],
+    ['Fed path', pct(M.fedUpper?.value), `${L.regime?.label ?? fedWord}: 2y at ${pct(M.y2?.value)}, ${sgn(fp, 2, ' pp')} vs 3-month bill`, heat('fed_path', 'y2_chg'), 'weigh'],
     ['Real yield & USD', pct(M.real10?.value), `10y TIPS, ${sgn(F.real_yield?.value * 100, 0, ' bp')} in 20 days · DXY ${M.dxy?.value?.toFixed(1) ?? '–'} (${sgn(F.dollar?.value, 1, '%')})`, heat('real_yield', 'dollar'), 'weigh'],
     ['Gold', usd(M.gold?.price, 0), gt ? `Trend ${gt.state} · ${sgn(gt.ret20, 1, '%')} in 20 days · 50-day ${usd(gt.sma50, 0)}` : 'Trend needs price history', null, 'mid'],
   ];
@@ -533,6 +570,9 @@ function spark(vals, color) {
 
 function ledger(L) {
   const tb = $('factors'); tb.replaceChildren();
+  const scored = L.factors.filter(f => f.score != null && f.gauge !== 'gate').sort((a, b) => b.score - a.score);
+  const nStale = L.factors.filter(f => f.stale).length;
+  $('fHead').textContent = `${L.factors.length} inputs${nStale ? `, ${nStale} stale` : ', all fresh'}.` + (scored.length ? ` Hottest: ${shortName(scored[0])} ${Math.round(scored[0].score)}. Coolest: ${shortName(scored.at(-1))} ${Math.round(scored.at(-1).score)}.` : '');
   const groups = [['fear', 'Fear bid'], ['gate', 'Gates (change how fear and inflation count)'], ['inflation', 'Inflation impulse'], ['headwind', 'Rate & dollar headwind'], ['flows', 'Flows & positioning']];
   for (const [g, name] of groups) {
     const fs = L.factors.filter(f => f.gauge === g); if (!fs.length) continue;
@@ -580,16 +620,58 @@ function movePanel(L) {
   const sg = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
   const fc = (c, k) => (c == null ? '–' : k === 'pct' ? `${sg(c)}%` : k === 'bp' ? `${sg(c, 0)}bp` : sg(c));
   const cls = e => (e === 'up' ? 'lift' : e === 'down' ? 'weigh' : '');
-  $('moveSession').textContent = `${fmtDate(MV.session)} session · gold $${Math.round(MV.gold.now).toLocaleString('en-US')}`;
+  const refTxt = MV.ref?.d ? `vs ${fmtDate(MV.ref.d)} settled close` : `${fmtDate(MV.session)} session`;
+  $('moveHead').replaceChildren(
+    el('span', { class: 'hbig' }, [el('span', { class: 'movebig ' + (MV.dir === 'up' ? 'lift' : 'weigh'), text: `${sg(MV.gold.chg)}%` }),
+      el('span', { class: 'sub', text: `gold ${refTxt} · $${Math.round(MV.gold.now).toLocaleString('en-US')}` })]),
+    el('span', { class: 'hl', text: MV.summary }));
   $('moveMain').replaceChildren(
-    el('div', { class: 'movebig ' + (MV.dir === 'up' ? 'lift' : 'weigh'), text: `${sg(MV.gold.chg)}%` }),
-    el('p', { style: 'margin:6px 0 0', text: MV.summary }),
     el('ul', { class: 'movenotes', hidden: MV.notes.length ? null : '' }, MV.notes.map(n => el('li', { text: n }))),
     ...(MV.headlines ?? []).map(h => el('a', { class: 'movenews', href: h.url, target: '_blank', rel: 'noopener', text: `${h.title} (${h.source})` })));
   const rows = [...MV.drivers, ...(MV.silver ? [{ label: 'Silver', kind: 'pct', chg: MV.silver.chg, effect: null }] : [])];
   $('moveTbl').replaceChildren(...rows.map(d => el('div', { class: 'moverow' }, [el('span', { text: d.label }),
     el('span', { class: 'mono moveval ' + cls(d.effect), text: d.chg == null ? (d.note ?? '–') : fc(d.chg, d.kind) + (d.stale ? '*' : '') })])),
     el('div', { class: 'sub', style: 'margin-top:6px', text: 'Brass = helps gold today, indigo = weighs on it, plain = too small to matter.' + (MV.drivers.some(d => d.stale) ? ' * = from an earlier run this session.' : '') }));
+}
+
+// What moved the meter (latest.json -> moves): change since the previous data day, input by input.
+const SHORTN = { real_yield: 'Real yield', y2_chg: '2y yield', dollar: 'Dollar', fed_path: 'Fed path', breakeven: 'Breakeven', cpi: 'CPI', core_cpi: 'Core CPI',
+  gpr_threat: 'War threats', gpr_acts: 'War acts', vix: 'VIX', oil_shock: 'Oil', cot_gold: 'Speculators', gld_flow: 'Gold ETF', cb_buying: 'Central banks' };
+const shortName = t => SHORTN[t.id] || String(t.label || t.id).split(/[,(]/)[0].trim();
+function movedPanel(L) {
+  const MM = L.moves, P = $('mmPanel');
+  if (!MM) { P.hidden = true; return; }
+  P.hidden = false;
+  const cls = MM.change > 0.05 ? 'lift' : MM.change < -0.05 ? 'weigh' : '';
+  const raw = t => t.rawChg == null ? null : t.rawUnit === 'pp' ? sgn(t.rawChg * 100, 1, ' bp') : sgn(t.rawChg, 2, '%');
+  const echo = (MM.echoInputs || []).length > 0;
+  $('mmHead').replaceChildren(
+    el('span', { class: 'hbig' }, [el('span', { class: 'movebig ' + cls, text: sgn(MM.change, 1) }),
+      el('span', { class: 'sub', text: `since ${fmtDate(MM.from.dataDate)} data · ${MM.from.meter.toFixed(1)} → ${MM.to.meter.toFixed(1)}` })]),
+    el('span', { class: 'hl' }, [MM.top.length ? MM.top.map(t => `${shortName(t)} ${sgn(t.pts, 1)}`).join(' · ') : 'No input moved it by more than 0.1.',
+      echo ? el('span', { class: 'tagx', style: 'color:var(--warn)', text: 'echo' }) : null,
+      MM.regimeChanged ? el('span', { class: 'tagx', style: 'color:var(--weigh-ink)', text: 'Fed regime changed' }) : null,
+      MM.provisional ? el('span', { class: 'tagx', style: 'color:var(--muted)', text: 'provisional' }) : null]));
+  $('mmBody').replaceChildren(...MM.top.map(t => el('div', { class: 'mmrow' }, [
+    el('span', { text: t.label }), el('span', { class: 'p ' + (t.pts > 0 ? 'lift' : 'weigh'), style: `color:var(--${t.pts > 0 ? 'lift' : 'weigh'}-ink)`, text: sgn(t.pts, 1) }),
+    el('span', { class: 's', text: `Score ${Math.round(t.score.from ?? 0)} → ${Math.round(t.score.to ?? 0)} out of 100${raw(t) ? `; the input itself moved ${raw(t)} that day` : ''}.${t.echo ? ' Echo: a big day 20 days back left the window, so the score jumped on a quiet day.' : ''}` })])),
+    el('p', { class: 'sub', style: 'margin-top:8px', text: `Points add up to the meter's change. Plus = the input pushed the meter up (more support for gold), minus = down.${MM.regimeChanged ? ` The Fed regime changed from ${MM.regimeChanged.from} to ${MM.regimeChanged.to}.` : ''}${MM.provisional ? " Some of today's data is still to come, so this can change." : ''}` }));
+}
+
+// Day by day, keyed by data date (latest.json -> days)
+function daysTable(L) {
+  const rows = (L.days || []).filter(r => r.meter != null);
+  const lastR = rows.at(-1);
+  if (!lastR) { $('dLine').textContent = 'Day-by-day rows appear after the next run.'; return; }
+  $('dLine').textContent = `Meter ${lastR.meter.toFixed(1)} on ${fmtDate(lastR.dd)} data${lastR.chg != null ? ` (${sgn(lastR.chg, 1)})` : ''}; gold ${lastR.goldChg == null ? 'not settled yet' : sgn(lastR.goldChg, 1, '%')} that day.${lastR.prov ? ' Provisional.' : ''}`;
+  $('daysTbl').replaceChildren(...rows.slice(-10).reverse().map(r => {
+    const fp = r.first != null && Math.abs(r.first - r.meter) >= 0.5 ? `first ${r.first.toFixed(1)}` : '';
+    const wd = new Date(r.dd + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+    return el('tr', {}, [el('td', { text: `${wd} ${fmtDate(r.dd)}` }), el('td', { class: 'r', text: r.meter.toFixed(1) }), el('td', { class: 'r', text: r.chg == null ? '–' : sgn(r.chg, 1) }),
+      el('td', { class: 'r', text: r.fear == null ? '–' : Math.round(r.fear) }), el('td', { class: 'r', text: r.headwind == null ? '–' : Math.round(r.headwind) }),
+      el('td', { class: 'r', text: r.gold ? usd(r.gold, 0) : '–' }), el('td', { class: 'r', style: r.goldChg == null ? '' : `color:var(--${r.goldChg >= 0 ? 'lift' : 'weigh'}-ink)`, text: r.goldChg == null ? '–' : sgn(r.goldChg, 1, '%') + (r.goldSettled === false ? '~' : '') }),
+      el('td', { class: 'sub', text: [r.prov ? 'provisional' : '', fp, r.live ? 'live' : ''].filter(Boolean).join(' · ') })]);
+  }));
 }
 
 // Who is buying gold: COMEX speculators, GLD holders, central banks (latest.json -> positioning)
@@ -745,9 +827,18 @@ function render({ latest: L, history: H, signal: S }) {
   $('regimeLine').replaceChildren(R ? el('span', {}, [el('span', { class: 'chip ' + (R.key === 'tightening' ? 'weigh' : R.key === 'easing' ? 'lift' : ''), text: R.label }), ' ', R.text]) : '');
   $('flags').replaceChildren(...[...L.read.flags.filter(f => F[f] !== null).map(f => el('span', { class: 'chip ' + (F[f]?.[1] || ''), text: F[f]?.[0] || f })),
     L.gate?.score != null ? el('span', { class: 'chip', text: `Credit stress rank ${Math.round(L.gate.score)} (gate at ${L.gate.threshold})` }) : null].filter(Boolean));
-  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S); movePanel(L);
-  { const FC = L.forecasts, P = $('fcPanel'); if (!FC?.banks?.length) P.hidden = true; else { P.hidden = false; $('fcbody').replaceChildren(...forecastBlock(FC, { wrap: 'fcwrap', chart: 'fcchart', lead: 'fclead', key: 'fckey', tbl: 'fctbl', row: 'fcrow', top: 'fctop', name: 'fcname', date: 'fcdate', stale: 'fcstale', figs: 'fcfigs', note: 'fcnote', track: 'fctrack', grid: '--line', ink2: '--muted', dot: '--faint', mid: '--lift', now: '--fg', bg: '--surface' })); } }
-  { const PS = L.positioning, P = $('whoPanel'); if (!PS || !(PS.cot || PS.gld || PS.centralBanks)) P.hidden = true; else { P.hidden = false; $('whobody').replaceChildren(...whoBlock(PS, { row: 'wrow', top: 'wtop', title: 'wtitle', label: 'wlabel', track: 'wtrack', fill: 'wfill', sub: 'wsub', past: 'wpast', chart: 'wchart', tbl: 'wtbl', th: 'wth', tr: 'wtr', pos: '--lift', neg: '--weigh', axis: '--line' })); } }
+  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S); movePanel(L); movedPanel(L); daysTable(L);
+  { const FC = L.forecasts, P = $('fcPanel'); if (!FC?.banks?.length) P.hidden = true; else { P.hidden = false;
+    const e27 = FC.columns.find(c => c.col === '2027-Q4');
+    $('fcHead').replaceChildren(el('span', { class: 'hbig' }, [el('span', { class: 'movebig lift', text: e27?.n ? usd(e27.median, 0) : '–' }),
+      el('span', { class: 'sub', text: e27?.n ? `middle end-2027 forecast, ${e27.n} banks · ${sgn(e27.vsNow, 0, '%')} from gold now (${usd(FC.goldNow, 0)})` : 'no end-2027 forecasts' })]),
+      el('span', { class: 'hl', text: 'Opinions, not signals: the meter does not use them.' }));
+    $('fcbody').replaceChildren(...forecastBlock(FC, { wrap: 'fcwrap', chart: 'fcchart', lead: 'fclead', key: 'fckey', tbl: 'fctbl', row: 'fcrow', top: 'fctop', name: 'fcname', date: 'fcdate', stale: 'fcstale', figs: 'fcfigs', note: 'fcnote', track: 'fctrack', grid: '--line', ink2: '--muted', dot: '--faint', mid: '--lift', now: '--fg', bg: '--surface' }).slice(1)); } }
+  { const PS = L.positioning, P = $('whoPanel'); if (!PS || !(PS.cot || PS.gld || PS.centralBanks)) P.hidden = true; else { P.hidden = false;
+    const chips = [PS.cot && [PS.cot.rank, 'Speculators (rank)'], PS.gld && [PS.gld.rank, 'Gold ETF (rank)'], PS.centralBanks && [sgn(PS.centralBanks.net, 0, ' t'), 'Central banks']].filter(Boolean);
+    $('whoHead').replaceChildren(el('span', { class: 'hnums' }, chips.map(([v, k]) => el('span', {}, [el('b', { text: String(v) }), el('i', { text: k })]))),
+      ...(PS.short ? [el('span', { class: 'hl', text: PS.short })] : []));
+    $('whobody').replaceChildren(...whoBlock(PS, { row: 'wrow', top: 'wtop', title: 'wtitle', label: 'wlabel', track: 'wtrack', fill: 'wfill', sub: 'wsub', past: 'wpast', chart: 'wchart', tbl: 'wtbl', th: 'wth', tr: 'wtr', pos: '--lift', neg: '--weigh', axis: '--line' })); } }
   history(H);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => history(H), 150); });
 }
