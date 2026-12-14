@@ -1,0 +1,930 @@
+{
+ "schemaVersion": "1.0",
+ "modelVersion": "2026-12-15",
+ "generatedAt": "2026-12-14T23:38:31.908Z",
+ "generatedUnix": 1797291511,
+ "dataDate": "2026-12-11",
+ "provisional": false,
+ "meter": {
+  "value": 38.7,
+  "zone": "calm",
+  "zoneLabel": "Calm",
+  "coverage": 1
+ },
+ "forces": {
+  "fear": {
+   "score": 51.9,
+   "weight": 0.4,
+   "effect": 1,
+   "baseEffect": 1,
+   "coverage": 1,
+   "beforeGate": 57.5,
+   "gateMult": 0.25
+  },
+  "inflation": {
+   "score": 43.4,
+   "weight": 0.15,
+   "effect": -1,
+   "baseEffect": 1,
+   "coverage": 1,
+   "beforeGate": 43.4,
+   "gateMult": 1
+  },
+  "headwind": {
+   "score": 83,
+   "weight": 0.3,
+   "effect": -1,
+   "baseEffect": -1,
+   "coverage": 1,
+   "beforeGate": 83,
+   "gateMult": 1
+  },
+  "flows": {
+   "score": 28.9,
+   "weight": 0.15,
+   "effect": 1,
+   "baseEffect": 1,
+   "coverage": 1,
+   "beforeGate": 28.9,
+   "gateMult": 1
+  }
+ },
+ "contributions": {
+  "total": -11.3,
+  "byForce": {
+   "fear": 0.75,
+   "inflation": 0.99,
+   "headwind": -9.91,
+   "flows": -3.17
+  },
+  "byInput": {
+   "gpr_threat": -0.79,
+   "gpr_acts": -0.22,
+   "oil_shock": 0.75,
+   "ovx": -0.06,
+   "vix": 0.54,
+   "gvz": 0.54,
+   "breakeven": 2.49,
+   "cpi": -1.14,
+   "core_cpi": -0.36,
+   "fed_path": -2.58,
+   "y2_chg": -1.92,
+   "real_yield": -2.26,
+   "dollar": -3.15,
+   "cot_gold": -0.3,
+   "gld_flow": -1.1,
+   "cb_buying": -1.77
+  }
+ },
+ "regime": {
+  "key": "tightening",
+  "fedPath": 0.37,
+  "y2Trend60": 0.07,
+  "fedPathDefinition": "2y Treasury yield minus 3-month T-bill (FRED DGS2 - DGS3MO), percentage points",
+  "thresholds": {
+   "tighten": {
+    "enterPath": 0.35,
+    "enterTrend": 0.25,
+    "exitPath": 0.15,
+    "exitTrend": 0.15
+   },
+   "ease": {
+    "enterPath": -0.25,
+    "exitPath": -0.15,
+    "exitTrend": 0.15
+   },
+   "fearMult": 0.5,
+   "inflationEffect": -1
+  }
+ },
+ "gates": {
+  "credit": {
+   "score": 97.1,
+   "stressed": true,
+   "threshold": 90,
+   "fearMult": 0.5
+  },
+  "fed": {
+   "active": true,
+   "fearMult": 0.5,
+   "inflationEffect": -1
+  }
+ },
+ "bias": {
+  "value": "caution",
+  "text": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
+  "flags": [
+   "fed_tightening",
+   "liquidity_stress"
+  ],
+  "policy": {
+   "allowLong": 1,
+   "allowShort": 1,
+   "pyramid": 0,
+   "lotFactor": 0.5
+  },
+  "trial": {
+   "value": "caution",
+   "allowLong": 1,
+   "allowShort": 1,
+   "lotLong": 0.25,
+   "lotShort": 0.5,
+   "pyramid": 0
+  }
+ },
+ "flags": [
+  "fed_tightening",
+  "liquidity_stress"
+ ],
+ "moves": {
+  "from": {
+   "dataDate": "2026-12-10",
+   "meter": 37.1
+  },
+  "to": {
+   "dataDate": "2026-12-11",
+   "meter": 38.7
+  },
+  "change": 1.5,
+  "provisional": false,
+  "top": [
+   {
+    "id": "real_yield",
+    "label": "10y real yield (TIPS), 20-day change (5-day smoothed)",
+    "force": "headwind",
+    "pts": 1.05,
+    "score": {
+     "from": 86.8,
+     "to": 75.1
+    },
+    "rawChg": -0.01,
+    "rawUnit": "pp",
+    "echo": false
+   },
+   {
+    "id": "gpr_threat",
+    "label": "War threats (GPR, 7-day avg)",
+    "force": "fear",
+    "pts": -0.44,
+    "score": {
+     "from": 32.7,
+     "to": 10.5
+    },
+    "rawChg": null,
+    "rawUnit": null,
+    "echo": false
+   },
+   {
+    "id": "y2_chg",
+    "label": "2y Treasury yield, 20-day change (5-day smoothed)",
+    "force": "headwind",
+    "pts": 0.4,
+    "score": {
+     "from": 88.8,
+     "to": 82
+    },
+    "rawChg": -0.04,
+    "rawUnit": "pp",
+    "echo": false
+   }
+  ],
+  "echoInputs": [],
+  "echoPts": 0,
+  "regimeChanged": null,
+  "gateChanged": false
+ },
+ "inputs": [
+  {
+   "id": "gpr_threat",
+   "label": "War threats (GPR, 7-day avg)",
+   "force": "fear",
+   "weight": 0.2,
+   "score": 10.5,
+   "asOf": "2026-12-14",
+   "stale": false,
+   "value": 121.0869,
+   "unit": "index",
+   "transform": {
+    "kind": "ma",
+    "n": 7
+   }
+  },
+  {
+   "id": "gpr_acts",
+   "label": "War acts (GPR, 7-day avg)",
+   "force": "fear",
+   "weight": 0.15,
+   "score": 35,
+   "asOf": "2026-12-14",
+   "stale": false,
+   "value": 122.4759,
+   "unit": "index",
+   "transform": {
+    "kind": "ma",
+    "n": 7
+   }
+  },
+  {
+   "id": "oil_shock",
+   "label": "Brent crude, 10-day change",
+   "force": "fear",
+   "weight": 0.2,
+   "score": 87.6,
+   "asOf": "2026-12-08",
+   "stale": false,
+   "value": 10.4139,
+   "unit": "%",
+   "transform": {
+    "kind": "pct",
+    "n": 10
+   }
+  },
+  {
+   "id": "ovx",
+   "label": "Oil volatility (OVX)",
+   "force": "fear",
+   "weight": 0.15,
+   "score": 45.9,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": 40.02,
+   "unit": "",
+   "transform": {
+    "kind": "level"
+   }
+  },
+  {
+   "id": "vix",
+   "label": "Equity fear (VIX)",
+   "force": "fear",
+   "weight": 0.15,
+   "score": 85.8,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": 23.25,
+   "unit": "",
+   "transform": {
+    "kind": "level"
+   }
+  },
+  {
+   "id": "gvz",
+   "label": "Gold volatility (GVZ)",
+   "force": "fear",
+   "weight": 0.15,
+   "score": 85.8,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": 29.47,
+   "unit": "",
+   "transform": {
+    "kind": "level"
+   }
+  },
+  {
+   "id": "hy",
+   "label": "Junk-bond credit spread",
+   "force": "gate",
+   "weight": 1,
+   "score": 97.1,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": null,
+   "unit": "%",
+   "transform": {
+    "kind": "level"
+   }
+  },
+  {
+   "id": "y2_60",
+   "label": "2y Treasury yield, 60-day change",
+   "force": "gate",
+   "weight": 1,
+   "score": 51.1,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": 0.07,
+   "unit": "pp",
+   "transform": {
+    "kind": "chg",
+    "n": 60
+   }
+  },
+  {
+   "id": "breakeven",
+   "label": "10y breakeven inflation, 20-day change (5-day smoothed)",
+   "force": "inflation",
+   "weight": 0.4,
+   "score": 8.4,
+   "asOf": "2026-12-14",
+   "stale": false,
+   "value": -0.118,
+   "unit": "pp",
+   "transform": {
+    "kind": "chg",
+    "n": 20,
+    "smooth": 5
+   }
+  },
+  {
+   "id": "cpi",
+   "label": "CPI inflation, year on year",
+   "force": "inflation",
+   "weight": 0.3,
+   "score": 75.4,
+   "asOf": "2026-11-01",
+   "stale": false,
+   "value": 3.7325,
+   "unit": "%",
+   "transform": {
+    "kind": "yoy",
+    "n": 12
+   }
+  },
+  {
+   "id": "core_cpi",
+   "label": "Core CPI, year on year",
+   "force": "inflation",
+   "weight": 0.3,
+   "score": 57.9,
+   "asOf": "2026-11-01",
+   "stale": false,
+   "value": 2.9268,
+   "unit": "%",
+   "transform": {
+    "kind": "yoy",
+    "n": 12
+   }
+  },
+  {
+   "id": "fed_path",
+   "label": "2y yield minus 3-month T-bill (hikes priced if well above 0)",
+   "force": "headwind",
+   "weight": 0.25,
+   "score": 84.4,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": 0.37,
+   "unit": "pp",
+   "transform": {
+    "kind": "level"
+   }
+  },
+  {
+   "id": "y2_chg",
+   "label": "2y Treasury yield, 20-day change (5-day smoothed)",
+   "force": "headwind",
+   "weight": 0.2,
+   "score": 82,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": 0.16,
+   "unit": "pp",
+   "transform": {
+    "kind": "chg",
+    "n": 20,
+    "smooth": 5
+   }
+  },
+  {
+   "id": "real_yield",
+   "label": "10y real yield (TIPS), 20-day change (5-day smoothed)",
+   "force": "headwind",
+   "weight": 0.3,
+   "score": 75.1,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": 0.128,
+   "unit": "pp",
+   "transform": {
+    "kind": "chg",
+    "n": 20,
+    "smooth": 5
+   }
+  },
+  {
+   "id": "dollar",
+   "label": "US dollar index (DXY), 20-day change (5-day smoothed)",
+   "force": "headwind",
+   "weight": 0.25,
+   "score": 92,
+   "asOf": "2026-12-14",
+   "stale": false,
+   "value": 2.2036,
+   "unit": "%",
+   "transform": {
+    "kind": "pct",
+    "n": 20,
+    "smooth": 5
+   }
+  },
+  {
+   "id": "cot_gold",
+   "label": "Managed money net long, gold (% of OI)",
+   "force": "flows",
+   "weight": 0.5,
+   "score": 43.9,
+   "asOf": "2026-12-08",
+   "stale": false,
+   "value": 28.0408,
+   "unit": "%",
+   "transform": {
+    "kind": "level"
+   }
+  },
+  {
+   "id": "gld_flow",
+   "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
+   "force": "flows",
+   "weight": 0.5,
+   "score": 28.1,
+   "asOf": "2026-12-11",
+   "stale": false,
+   "value": null,
+   "unit": "%",
+   "transform": {
+    "kind": "pct",
+    "n": 20,
+    "smooth": 5
+   }
+  },
+  {
+   "id": "cb_buying",
+   "label": "Central-bank gold buying, 12-month total (t)",
+   "force": "flows",
+   "weight": 0.5,
+   "score": 14.6,
+   "asOf": "2026-11-30",
+   "stale": false,
+   "value": 215.3,
+   "unit": "t",
+   "transform": {
+    "kind": "level"
+   }
+  }
+ ],
+ "days": [
+  {
+   "dd": "2026-10-29",
+   "meter": 47.8,
+   "chg": null,
+   "regime": "t",
+   "fear": 47.5,
+   "headwind": 41.6,
+   "inflation": 60.1,
+   "flows": 35.3,
+   "gold": 4031.39990234375,
+   "goldChg": -0.5,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-10-30",
+   "meter": 50.6,
+   "chg": 2.8,
+   "regime": "t",
+   "fear": 52.1,
+   "headwind": 39,
+   "inflation": 58.5,
+   "flows": 35.3,
+   "gold": 3898.89990234375,
+   "goldChg": -3.29,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-02",
+   "meter": 50.3,
+   "chg": -0.3,
+   "regime": "t",
+   "fear": 48.6,
+   "headwind": 36.8,
+   "inflation": 56.4,
+   "flows": 36.1,
+   "gold": 3969.60009765625,
+   "goldChg": 1.81,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-03",
+   "meter": 50.5,
+   "chg": 0.1,
+   "regime": "t",
+   "fear": 48.9,
+   "headwind": 36.7,
+   "inflation": 54.2,
+   "flows": 33.6,
+   "gold": 3940.39990234375,
+   "goldChg": -0.74,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-04",
+   "meter": 51.2,
+   "chg": 0.7,
+   "regime": "t",
+   "fear": 46.6,
+   "headwind": 34.1,
+   "inflation": 47.9,
+   "flows": 33.1,
+   "gold": 4073,
+   "goldChg": 3.37,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-05",
+   "meter": 53.7,
+   "chg": 2.5,
+   "regime": "t",
+   "fear": 48.9,
+   "headwind": 30,
+   "inflation": 45.9,
+   "flows": 33.2,
+   "gold": 4113.5,
+   "goldChg": 0.99,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-06",
+   "meter": 53.7,
+   "chg": 0.1,
+   "regime": "t",
+   "fear": 48.8,
+   "headwind": 30.7,
+   "inflation": 43.9,
+   "flows": 33.3,
+   "gold": 4074.89990234375,
+   "goldChg": -0.94,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-09",
+   "meter": 53.4,
+   "chg": -0.3,
+   "regime": "t",
+   "fear": 47.8,
+   "headwind": 31,
+   "inflation": 43.1,
+   "flows": 33.4,
+   "gold": 4114.5,
+   "goldChg": 0.97,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-10",
+   "meter": 53.2,
+   "chg": -0.2,
+   "regime": "t",
+   "fear": 47.5,
+   "headwind": 34.3,
+   "inflation": 42.1,
+   "flows": 38.5,
+   "gold": 4030.199951171875,
+   "goldChg": -2.05,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-12",
+   "meter": 50.1,
+   "chg": -3,
+   "regime": "t",
+   "fear": 45.3,
+   "headwind": 42.2,
+   "inflation": 42,
+   "flows": 39.7,
+   "gold": 3885.300048828125,
+   "goldChg": -2.88,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-13",
+   "meter": 47.1,
+   "chg": -3,
+   "regime": "t",
+   "fear": 45.3,
+   "headwind": 51.8,
+   "inflation": 42.5,
+   "flows": 39.2,
+   "gold": 3886.300048828125,
+   "goldChg": 0.03,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-16",
+   "meter": 45.7,
+   "chg": -1.4,
+   "regime": "t",
+   "fear": 50,
+   "headwind": 62.9,
+   "inflation": 42.2,
+   "flows": 39.4,
+   "gold": 3853,
+   "goldChg": -0.86,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-17",
+   "meter": 42.2,
+   "chg": -3.4,
+   "regime": "t",
+   "fear": 50.2,
+   "headwind": 71.9,
+   "inflation": 42,
+   "flows": 33.6,
+   "gold": 3864.199951171875,
+   "goldChg": 0.29,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-18",
+   "meter": 42.3,
+   "chg": 0,
+   "regime": "t",
+   "fear": 54.1,
+   "headwind": 77.1,
+   "inflation": 41.9,
+   "flows": 33.5,
+   "gold": 3741.89990234375,
+   "goldChg": -3.16,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-19",
+   "meter": 41.9,
+   "chg": -0.4,
+   "regime": "t",
+   "fear": 53.5,
+   "headwind": 78.1,
+   "inflation": 41.2,
+   "flows": 34.2,
+   "gold": 3685.5,
+   "goldChg": -1.51,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-20",
+   "meter": 43.3,
+   "chg": 1.3,
+   "regime": "t",
+   "fear": 53.8,
+   "headwind": 74.6,
+   "inflation": 40.8,
+   "flows": 34.7,
+   "gold": 3515.39990234375,
+   "goldChg": -4.62,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-23",
+   "meter": 44.4,
+   "chg": 1.2,
+   "regime": "t",
+   "fear": 54.7,
+   "headwind": 72,
+   "inflation": 40.8,
+   "flows": 35,
+   "gold": 3651.39990234375,
+   "goldChg": 3.87,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-24",
+   "meter": 45.2,
+   "chg": 0.8,
+   "regime": "t",
+   "fear": 54.9,
+   "headwind": 72,
+   "inflation": 40.1,
+   "flows": 39.3,
+   "gold": 3561.89990234375,
+   "goldChg": -2.45,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-25",
+   "meter": 45.5,
+   "chg": 0.2,
+   "regime": "t",
+   "fear": 54.4,
+   "headwind": 70.5,
+   "inflation": 40,
+   "flows": 39.1,
+   "gold": 3535.800048828125,
+   "goldChg": -0.73,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-27",
+   "meter": 44.2,
+   "chg": -1.3,
+   "regime": "t",
+   "fear": 53.2,
+   "headwind": 72.9,
+   "inflation": 40,
+   "flows": 38.6,
+   "gold": 3639.60009765625,
+   "goldChg": 1.29,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-11-30",
+   "meter": 40.3,
+   "chg": -3.9,
+   "regime": "t",
+   "fear": 51.6,
+   "headwind": 77,
+   "inflation": 40,
+   "flows": 24.8,
+   "gold": 3665.800048828125,
+   "goldChg": 0.72,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-01",
+   "meter": 37.8,
+   "chg": -2.4,
+   "regime": "t",
+   "fear": 51.2,
+   "headwind": 84,
+   "inflation": 40.2,
+   "flows": 23.6,
+   "gold": 3627.699951171875,
+   "goldChg": -1.04,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-02",
+   "meter": 36.5,
+   "chg": -1.3,
+   "regime": "t",
+   "fear": 51.8,
+   "headwind": 89.1,
+   "inflation": 40.6,
+   "flows": 24,
+   "gold": 3679.5,
+   "goldChg": 1.43,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-03",
+   "meter": 35,
+   "chg": -1.5,
+   "regime": "t",
+   "fear": 50.5,
+   "headwind": 92.7,
+   "inflation": 41.3,
+   "flows": 25,
+   "gold": 3770.89990234375,
+   "goldChg": 2.48,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-04",
+   "meter": 34.7,
+   "chg": -0.2,
+   "regime": "t",
+   "fear": 50.3,
+   "headwind": 93.3,
+   "inflation": 41.7,
+   "flows": 25.7,
+   "gold": 3783.300048828125,
+   "goldChg": 0.33,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-07",
+   "meter": 35.2,
+   "chg": 0.5,
+   "regime": "t",
+   "fear": 51.8,
+   "headwind": 93.5,
+   "inflation": 42.1,
+   "flows": 26,
+   "gold": 3784.800048828125,
+   "goldChg": 0.04,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-08",
+   "meter": 35.7,
+   "chg": 0.5,
+   "regime": "t",
+   "fear": 52.6,
+   "headwind": 94.1,
+   "inflation": 42.7,
+   "flows": 28.9,
+   "gold": 3797.10009765625,
+   "goldChg": 0.32,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-09",
+   "meter": 35.9,
+   "chg": 0.2,
+   "regime": "t",
+   "fear": 51.7,
+   "headwind": 92.2,
+   "inflation": 42.8,
+   "flows": 28.9,
+   "gold": 3801.800048828125,
+   "goldChg": 0.12,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-10",
+   "meter": 37.1,
+   "chg": 1.2,
+   "regime": "t",
+   "fear": 53.2,
+   "headwind": 89.8,
+   "inflation": 43.8,
+   "flows": 29.1,
+   "gold": 3745.800048828125,
+   "goldChg": -1.47,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null
+  },
+  {
+   "dd": "2026-12-11",
+   "meter": 38.7,
+   "chg": 1.5,
+   "regime": "t",
+   "fear": 51.9,
+   "headwind": 83,
+   "inflation": 43.4,
+   "flows": 28.9,
+   "gold": 3743.699951171875,
+   "goldChg": -0.06,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null,
+   "live": 1
+  }
+ ],
+ "market": {
+  "gold": 3655.560059,
+  "goldAt": "2026-12-14T23:38:01Z",
+  "goldTrend": "down",
+  "silverRatio": 87.63
+ },
+ "nextEvent": {
+  "name": "US GDP",
+  "at": "2026-12-23T13:30:00.000Z",
+  "hoursAway": 205.9
+ }
+}
