@@ -11,85 +11,85 @@
  },
  "test": {
   "start": "2020-01-02",
-  "end": "2026-12-02"
+  "end": "2026-12-11"
  },
  "candidates": {
   "C1a": {
    "label": "Bearish: no shorts",
    "design": {
-    "sharpe": 0.121,
-    "maxdd": -29.3,
-    "cagr": 0.74,
-    "total": 9.2
+    "sharpe": 0.22,
+    "maxdd": -26.6,
+    "cagr": 1.9,
+    "total": 25.3
    },
    "test": {
-    "sharpe": 0.583,
-    "maxdd": -30.5,
-    "cagr": 7.19,
-    "total": 61.4
+    "sharpe": 0.496,
+    "maxdd": -35.2,
+    "cagr": 5.9,
+    "total": 48.7
    },
-   "designDeltaSharpe": -0.008,
-   "designDeltaDd": 0.3,
-   "testDeltaSharpe": -0.034,
-   "testDeltaDd": 3.3,
-   "passedDesign": false
+   "designDeltaSharpe": 0.099,
+   "designDeltaDd": 1.7,
+   "testDeltaSharpe": -0.095,
+   "testDeltaDd": -1.6,
+   "passedDesign": true
   },
   "C1b": {
    "label": "Bearish: shorts at half size",
    "design": {
-    "sharpe": 0.128,
-    "maxdd": -29.0,
-    "cagr": 0.81,
-    "total": 10.2
+    "sharpe": 0.172,
+    "maxdd": -26.6,
+    "cagr": 1.34,
+    "total": 17.3
    },
    "test": {
-    "sharpe": 0.611,
-    "maxdd": -32.0,
-    "cagr": 7.69,
-    "total": 66.7
+    "sharpe": 0.554,
+    "maxdd": -34.3,
+    "cagr": 6.82,
+    "total": 58.0
    },
-   "designDeltaSharpe": -0.001,
-   "designDeltaDd": 0.6,
-   "testDeltaSharpe": -0.006,
-   "testDeltaDd": 1.8,
-   "passedDesign": false
+   "designDeltaSharpe": 0.051,
+   "designDeltaDd": 1.7,
+   "testDeltaSharpe": -0.037,
+   "testDeltaDd": -0.7,
+   "passedDesign": true
   },
   "C2": {
    "label": "Fed tightening: longs at half size",
    "design": {
-    "sharpe": 0.049,
-    "maxdd": -27.4,
-    "cagr": -0.04,
-    "total": -0.5
+    "sharpe": -0.002,
+    "maxdd": -25.7,
+    "cagr": -0.52,
+    "total": -6.0
    },
    "test": {
-    "sharpe": 0.643,
-    "maxdd": -32.1,
-    "cagr": 8.28,
-    "total": 73.1
+    "sharpe": 0.625,
+    "maxdd": -31.9,
+    "cagr": 7.97,
+    "total": 70.0
    },
-   "designDeltaSharpe": -0.08,
-   "designDeltaDd": 2.2,
-   "testDeltaSharpe": 0.026,
+   "designDeltaSharpe": -0.123,
+   "designDeltaDd": 2.6,
+   "testDeltaSharpe": 0.034,
    "testDeltaDd": 1.7,
    "passedDesign": false
   },
   "C3": {
    "label": "Divergence from the fear gauge",
    "design": {
-    "sharpe": 0.131,
-    "maxdd": -29.3,
-    "cagr": 0.86,
-    "total": 10.9
+    "sharpe": 0.108,
+    "maxdd": -29.7,
+    "cagr": 0.57,
+    "total": 7.1
    },
    "test": {
-    "sharpe": 0.617,
-    "maxdd": -33.8,
-    "cagr": 8.1,
-    "total": 71.1
+    "sharpe": 0.591,
+    "maxdd": -33.6,
+    "cagr": 7.67,
+    "total": 66.8
    },
-   "designDeltaSharpe": 0.002,
-   "designDeltaDd": 0.3,
+   "designDeltaSharpe": -0.013,
+   "designDeltaDd": -1.4,
    "testDeltaSharpe": 0.0,
    "testDeltaDd": 0.0,
    "passedDesign": false
@@ -97,36 +97,46 @@
  },
  "current": {
   "design": {
-   "sharpe": 0.129,
-   "maxdd": -29.6,
-   "cagr": 0.83,
-   "total": 10.4
+   "sharpe": 0.121,
+   "maxdd": -28.3,
+   "cagr": 0.74,
+   "total": 9.3
   },
   "test": {
-   "sharpe": 0.617,
-   "maxdd": -33.8,
-   "cagr": 8.1,
-   "total": 71.1
+   "sharpe": 0.591,
+   "maxdd": -33.6,
+   "cagr": 7.67,
+   "total": 66.8
   }
  },
- "adopted": [],
+ "adopted": [
+  "C1a"
+ ],
  "combined": {
   "design": {
-   "sharpe": 0.129,
-   "maxdd": -29.6,
-   "cagr": 0.83,
-   "total": 10.4
+   "sharpe": 0.22,
+   "maxdd": -26.6,
+   "cagr": 1.9,
+   "total": 25.3
   },
   "test": {
-   "sharpe": 0.617,
-   "maxdd": -33.8,
-   "cagr": 8.1,
-   "total": 71.1
+   "sharpe": 0.496,
+   "maxdd": -35.2,
+   "cagr": 5.9,
+   "total": 48.7
   },
-  "confirmed": false,
-  "spec": {},
-  "testDeltaSharpe": 0.0,
-  "testDeltaDd": 0.0
+  "confirmed": 0.0,
+  "spec": {
+   "table": {
+    "bearish": {
+     "long": 0,
+     "short": 0,
+     "lot": 1.0
+    }
+   }
+  },
+  "testDeltaSharpe": -0.095,
+  "testDeltaDd": -1.6
  },
  "divergenceAlert": {
   "design": {
@@ -139,13 +149,13 @@
    "starts": 8,
    "fwd20": 2.67,
    "up20": 71,
-   "base20": 1.16
+   "base20": 1.12
   },
   "all": {
    "starts": 22,
    "fwd20": 2.1,
    "up20": 67,
-   "base20": 0.73
+   "base20": 0.72
   }
  },
  "trial": {
@@ -163,72 +173,306 @@
    "fearDivergence": true
   },
   "design": {
-   "sharpe": 0.047,
-   "maxdd": -26.6,
-   "cagr": -0.02,
-   "total": -0.3
+   "sharpe": 0.038,
+   "maxdd": -20.9,
+   "cagr": -0.09,
+   "total": -1.1
   },
   "test": {
-   "sharpe": 0.639,
-   "maxdd": -30.2,
-   "cagr": 7.87,
-   "total": 68.7
+   "sharpe": 0.589,
+   "maxdd": -32.7,
+   "cagr": 7.12,
+   "total": 61.0
   },
   "all": {
-   "sharpe": 0.302,
-   "maxdd": -30.2,
-   "cagr": 2.79,
-   "total": 68.3
+   "sharpe": 0.279,
+   "maxdd": -32.7,
+   "cagr": 2.49,
+   "total": 59.3
   },
   "currentAll": {
-   "sharpe": 0.325,
-   "maxdd": -35.9,
-   "cagr": 3.43,
-   "total": 89.0
+   "sharpe": 0.31,
+   "maxdd": -35.6,
+   "cagr": 3.23,
+   "total": 82.3
   }
  },
  "cb": {
   "label": "Central-bank buying in the Flows force",
   "without": {
    "design": {
-    "sharpe": 0.101,
-    "maxdd": -29.7,
-    "cagr": 0.49,
-    "total": 6.0
+    "sharpe": 0.095,
+    "maxdd": -30.1,
+    "cagr": 0.41,
+    "total": 5.0
    },
    "test": {
-    "sharpe": 0.611,
-    "maxdd": -33.7,
-    "cagr": 8.0,
-    "total": 70.0
+    "sharpe": 0.591,
+    "maxdd": -33.6,
+    "cagr": 7.66,
+    "total": 66.7
    }
   },
   "design": {
-   "sharpe": 0.129,
-   "maxdd": -29.6,
-   "cagr": 0.83,
-   "total": 10.4
+   "sharpe": 0.121,
+   "maxdd": -28.3,
+   "cagr": 0.74,
+   "total": 9.3
   },
   "test": {
-   "sharpe": 0.617,
-   "maxdd": -33.8,
-   "cagr": 8.1,
-   "total": 71.1
+   "sharpe": 0.591,
+   "maxdd": -33.6,
+   "cagr": 7.67,
+   "total": 66.8
   },
-  "designDeltaSharpe": 0.028,
-  "designDeltaDd": 0.1,
-  "testDeltaSharpe": 0.006,
-  "testDeltaDd": -0.1,
+  "designDeltaSharpe": 0.026,
+  "designDeltaDd": 1.8,
+  "testDeltaSharpe": 0.0,
+  "testDeltaDd": 0.0,
   "passedDesign": true,
   "confirmed": true,
   "icDesign": {
    "without": 0.034,
-   "with_": 0.053
+   "with_": 0.056
   },
   "icTest": {
-   "without": 0.156,
+   "without": 0.159,
    "with_": 0.161
   },
-  "meterChangeNow": 1.0
- }
+  "meterChangeNow": 0.9
+ },
+ "artefactFixes": {
+  "smooth": {
+   "design": {
+    "sharpe": 0.104,
+    "maxdd": -30.2,
+    "dSharpe": -0.025,
+    "dDd": -0.6,
+    "ic": 0.05,
+    "icBase": 0.053,
+    "tightShare": 56.8,
+    "tightShareBase": 56.8
+   },
+   "test": {
+    "sharpe": 0.627,
+    "maxdd": -33.6,
+    "dSharpe": 0.035,
+    "dDd": 0.2,
+    "ic": 0.153,
+    "icBase": 0.158,
+    "tightShare": 40.1,
+    "tightShareBase": 40.1
+   },
+   "echo": {
+    "base": {
+     "echo": 107,
+     "bigMoves": 992
+    },
+    "fix": {
+     "echo": 53,
+     "bigMoves": 486
+    },
+    "cutPct": 50.0
+   },
+   "passes": false
+  },
+  "bill": {
+   "design": {
+    "sharpe": 0.143,
+    "maxdd": -29.4,
+    "dSharpe": 0.014,
+    "dDd": 0.2,
+    "ic": 0.052,
+    "icBase": 0.053,
+    "tightShare": 83.4,
+    "tightShareBase": 56.8
+   },
+   "test": {
+    "sharpe": 0.558,
+    "maxdd": -33.8,
+    "dSharpe": -0.034,
+    "dDd": 0.0,
+    "ic": 0.159,
+    "icBase": 0.158,
+    "tightShare": 41.6,
+    "tightShareBase": 40.1
+   },
+   "echo": {
+    "base": {
+     "echo": 107,
+     "bigMoves": 992
+    },
+    "fix": {
+     "echo": 91,
+     "bigMoves": 945
+    },
+    "cutPct": 15.0
+   },
+   "passes": false
+  },
+  "smoothbill": {
+   "design": {
+    "sharpe": 0.135,
+    "maxdd": -28.3,
+    "dSharpe": 0.006,
+    "dDd": 1.3,
+    "ic": 0.051,
+    "icBase": 0.053,
+    "tightShare": 83.4,
+    "tightShareBase": 56.8
+   },
+   "test": {
+    "sharpe": 0.591,
+    "maxdd": -33.6,
+    "dSharpe": -0.001,
+    "dDd": 0.2,
+    "ic": 0.156,
+    "icBase": 0.158,
+    "tightShare": 41.6,
+    "tightShareBase": 40.1
+   },
+   "echo": {
+    "base": {
+     "echo": 107,
+     "bigMoves": 992
+    },
+    "fix": {
+     "echo": 40,
+     "bigMoves": 402
+    },
+    "cutPct": 63.0
+   },
+   "passes": true
+  },
+  "smoothbill35": {
+   "design": {
+    "sharpe": 0.121,
+    "maxdd": -28.3,
+    "dSharpe": -0.008,
+    "dDd": 1.3,
+    "ic": 0.056,
+    "icBase": 0.053,
+    "tightShare": 75.1,
+    "tightShareBase": 56.8
+   },
+   "test": {
+    "sharpe": 0.591,
+    "maxdd": -33.6,
+    "dSharpe": -0.001,
+    "dDd": 0.2,
+    "ic": 0.161,
+    "icBase": 0.158,
+    "tightShare": 40.7,
+    "tightShareBase": 40.1
+   },
+   "echo": {
+    "base": {
+     "echo": 107,
+     "bigMoves": 992
+    },
+    "fix": {
+     "echo": 47,
+     "bigMoves": 431
+    },
+    "cutPct": 56.0
+   },
+   "passes": true
+  },
+  "smoothbillq": {
+   "design": {
+    "sharpe": 0.086,
+    "maxdd": -30.1,
+    "dSharpe": -0.043,
+    "dDd": -0.5,
+    "ic": 0.04,
+    "icBase": 0.053,
+    "tightShare": 56.9,
+    "tightShareBase": 56.8
+   },
+   "test": {
+    "sharpe": 0.591,
+    "maxdd": -33.6,
+    "dSharpe": -0.001,
+    "dDd": 0.2,
+    "ic": 0.161,
+    "icBase": 0.158,
+    "tightShare": 39.4,
+    "tightShareBase": 40.1
+   },
+   "echo": {
+    "base": {
+     "echo": 107,
+     "bigMoves": 992
+    },
+    "fix": {
+     "echo": 57,
+     "bigMoves": 498
+    },
+    "cutPct": 47.0
+   },
+   "passes": false
+  }
+ },
+ "hikeDayCheck": [
+  {
+   "date": "2022-03-17",
+   "oldStep": -0.26,
+   "newStep": 0.03
+  },
+  {
+   "date": "2022-05-05",
+   "oldStep": -0.45,
+   "newStep": 0.09
+  },
+  {
+   "date": "2022-06-16",
+   "oldStep": -0.81,
+   "newStep": 0.09
+  },
+  {
+   "date": "2022-07-28",
+   "oldStep": -0.86,
+   "newStep": -0.09
+  },
+  {
+   "date": "2022-09-22",
+   "oldStep": -0.66,
+   "newStep": 0.11
+  },
+  {
+   "date": "2022-11-03",
+   "oldStep": -0.65,
+   "newStep": 0.07
+  },
+  {
+   "date": "2022-12-15",
+   "oldStep": -0.5,
+   "newStep": -0.01
+  },
+  {
+   "date": "2023-02-02",
+   "oldStep": -0.25,
+   "newStep": 0.0
+  },
+  {
+   "date": "2023-03-23",
+   "oldStep": -0.45,
+   "newStep": -0.14
+  },
+  {
+   "date": "2023-05-04",
+   "oldStep": -0.39,
+   "newStep": -0.14
+  },
+  {
+   "date": "2023-07-27",
+   "oldStep": -0.16,
+   "newStep": 0.09
+  },
+  {
+   "date": "2026-09-17",
+   "oldStep": -0.32,
+   "newStep": -0.05
+  }
+ ]
 }

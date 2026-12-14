@@ -169,3 +169,56 @@ if with_ is not None:
     c = res['cb']
     print(f"C5 central banks: design dSharpe {dS:+.3f} dDd {dD:+.1f} -> {'ADOPT' if passed else 'reject'} | test dSharpe {tS:+.3f} dDd {tD:+.1f}"
           f" -> {'CONFIRMED' if c['confirmed'] else 'not confirmed'} | link design {c['icDesign']} test {c['icTest']} | meter now {c['meterChangeNow']:+.1f}")
+
+# ---- Dec 2026 artefact fixes (rule fixed in DECISIONS.md, 15 Dec 2026, before running) ----
+# smooth      = 20-day changes on 5-row averages (2y, real yield, dollar, breakeven, GLD)
+# bill        = fed_path vs the 3-month T-bill instead of the Fed ceiling (no step on hike days)
+# smoothbill  = both;  smoothbill35 = both, 'tightening' entry at 0.35 instead of 0.25
+# Pass: Sharpe falls by <= 0.01 and worst dip <= 1 point deeper on BOTH halves, and echo days
+# (meter moves >= 3 points while 2y, real yield < 3 bp and dollar < 0.2% on the data date) at least halve.
+def _ser(name):
+    x = pd.Series({r['d']: r['v'] for r in json.load(open(os.path.join(HERE, '.cache', f'{name}.json')))}); x.index = pd.to_datetime(x.index)
+    return x.sort_index()
+_y2, _ry, _dx = _ser('fred-DGS2'), _ser('fred-DFII10'), _ser('dxy')
+def _move_on_data_date(s, idx, pct=False):
+    ch = (s.pct_change() * 100) if pct else s.diff()
+    return pd.Series(ch.asof(idx - pd.Timedelta(days=1)).values, index=idx)
+def echo_days(d):
+    idx = d.index
+    quiet = (_move_on_data_date(_y2, idx).abs() < 0.03) & (_move_on_data_date(_ry, idx).abs() < 0.03) & (_move_on_data_date(_dx, idx, True).abs() < 0.2)
+    jump = d['meter'].diff().abs() >= 3
+    return dict(echo=int((jump & quiet).sum()), bigMoves=int(jump.sum()))
+fixes = {}
+# Since 15 Dec the live list ('full') IS smoothbill35, so each candidate is rebuilt from explicit tags.
+ART = {'smooth': 'smooth_oldpath_old25', 'bill': 'nosmooth_bill_old25', 'smoothbill': 'smoothbill_old25',
+       'smoothbill35': 'full', 'smoothbillq': 'smoothbillq'}
+base = load_daily('nosmooth_oldpath_old25')
+for v, vfile in ART.items():
+    x = load_daily(vfile)
+    if x is None:
+        continue
+    r = {}
+    for per, (a, b) in (('design', DESIGN), ('test', TEST)):
+        bb, xx = cut(base, a, b), cut(x, a, b)
+        sb, sx = stats(bb, positions(bb, {})), stats(xx, positions(xx, {}))
+        r[per] = dict(sharpe=sx['sharpe'], maxdd=sx['maxdd'], dSharpe=round(sx['sharpe'] - sb['sharpe'], 3), dDd=round(sx['maxdd'] - sb['maxdd'], 1),
+                      ic=ic(xx), icBase=ic(bb), tightShare=round(100 * (xx['regime'] == 'tightening').mean(), 1), tightShareBase=round(100 * (bb['regime'] == 'tightening').mean(), 1))
+    eb, ex = echo_days(base), echo_days(x)
+    r['echo'] = dict(base=eb, fix=ex, cutPct=round(100 * (1 - ex['echo'] / eb['echo']), 0) if eb['echo'] else None)
+    r['passes'] = bool(all(r[p]['dSharpe'] >= -0.01 and r[p]['dDd'] >= -1.0 for p in ('design', 'test')) and (r['echo']['cutPct'] or 0) >= 50)
+    fixes[v] = r
+    print(f"{v:<13} design dS {r['design']['dSharpe']:+.3f} dDd {r['design']['dDd']:+.1f} ic {r['design']['icBase']}->{r['design']['ic']} tight {r['design']['tightShareBase']}->{r['design']['tightShare']}% | "
+          f"test dS {r['test']['dSharpe']:+.3f} dDd {r['test']['dDd']:+.1f} ic {r['test']['icBase']}->{r['test']['ic']} | echo {eb['echo']}->{ex['echo']} (big moves {eb['bigMoves']}->{ex['bigMoves']}) -> {'PASS' if r['passes'] else 'fail'}")
+res['artefactFixes'] = fixes
+# hike-day check: fed_path old (2y - Fed ceiling) vs new (2y - 3m bill) around each hike since 2022
+tgt = _ser('fred-DFEDTARU'); bill = _ser('fred-DGS3MO')
+steps = tgt.diff(); hikes = steps[(steps > 0) & (steps.index >= '2022-01-01')].index
+chk = []
+for h in hikes:
+    before, on = h - pd.Timedelta(days=1), h
+    old_b, old_o = _y2.asof(before) - tgt.asof(before), _y2.asof(on) - tgt.asof(on)
+    new_b, new_o = _y2.asof(before) - bill.asof(before), _y2.asof(on) - bill.asof(on)
+    chk.append(dict(date=str(h.date()), oldStep=round(old_o - old_b, 2), newStep=round(new_o - new_b, 2)))
+res['hikeDayCheck'] = chk
+print('hike-day step in fed_path (old vs new):', [(c['date'], c['oldStep'], c['newStep']) for c in chk])
+json.dump(res, open(os.path.join(HERE, 'split.json'), 'w'), indent=1, default=float)

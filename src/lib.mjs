@@ -32,6 +32,12 @@ export function clean(series) {
 
 // Transforms turn a raw series into the quantity the meter actually scores.
 export function transform(series, t = { kind: 'level' }) {
+  // smooth: k averages the last k rows before differencing, so a 20-day change becomes
+  // "5-day average now vs 5-day average 20 rows earlier". This stops one big day from
+  // jumping in and out of the window (the Dec 2026 "echo").
+  if (t.smooth > 1 && (t.kind === 'chg' || t.kind === 'pct')) {
+    return transform(transform(series, { kind: 'ma', n: t.smooth }), { ...t, smooth: 0 });
+  }
   const s = clean(series);
   const n = t.n ?? 1;
   switch (t.kind) {

@@ -62,8 +62,8 @@ export const FACTORS = [
     ...DAILY, weight: 1, dir: +1, unit: 'pp' },
 
   // ---- Inflation impulse ----------------------------------------------------
-  { id: 'breakeven', gauge: 'inflation', label: '10y breakeven inflation, 20-day change', chain: 'inflation',
-    source: { type: 'fred', id: 'T10YIE' }, transform: { kind: 'chg', n: 20 },
+  { id: 'breakeven', gauge: 'inflation', label: '10y breakeven inflation, 20-day change (5-day smoothed)', chain: 'inflation',
+    source: { type: 'fred', id: 'T10YIE' }, transform: { kind: 'chg', n: 20, smooth: 5 },
     ...DAILY, weight: 0.40, dir: +1, unit: 'pp' },
   { id: 'cpi', gauge: 'inflation', label: 'CPI inflation, year on year',
     source: { type: 'fred', id: 'CPIAUCSL', years: 12 }, transform: { kind: 'yoy', n: 12 },
@@ -73,26 +73,28 @@ export const FACTORS = [
     window: 120, lagDays: 45, maxAgeDays: 80, weight: 0.30, dir: +1, unit: '%' },
 
   // ---- Rate & dollar headwind ----------------------------------------------
-  { id: 'fed_path', gauge: 'headwind', label: '2y yield minus Fed ceiling (hikes priced if > 0)', chain: 'fed',
-    source: { type: 'spread', a: 'DGS2', b: 'DFEDTARU' }, transform: { kind: 'level' },
+  { id: 'fed_path', gauge: 'headwind', label: '2y yield minus 3-month T-bill (hikes priced if well above 0)', chain: 'fed',
+    // Dec 2026: was 2y minus the Fed ceiling (DFEDTARU), which jumped on hike days. The bill moves
+    // smoothly with expectations. Passed the split test with the 0.35 enter level (DECISIONS.md, 15 Dec 2026).
+    source: { type: 'spread', a: 'DGS2', b: 'DGS3MO' }, transform: { kind: 'level' },
     ...DAILY, weight: 0.25, dir: +1, unit: 'pp' },
-  { id: 'y2_chg', gauge: 'headwind', label: '2y Treasury yield, 20-day change',
-    source: { type: 'fred', id: 'DGS2' }, transform: { kind: 'chg', n: 20 },
+  { id: 'y2_chg', gauge: 'headwind', label: '2y Treasury yield, 20-day change (5-day smoothed)',
+    source: { type: 'fred', id: 'DGS2' }, transform: { kind: 'chg', n: 20, smooth: 5 },
     ...DAILY, weight: 0.20, dir: +1, unit: 'pp' },
-  { id: 'real_yield', gauge: 'headwind', label: '10y real yield (TIPS), 20-day change', chain: 'real',
-    source: { type: 'fred', id: 'DFII10' }, transform: { kind: 'chg', n: 20 },
+  { id: 'real_yield', gauge: 'headwind', label: '10y real yield (TIPS), 20-day change (5-day smoothed)', chain: 'real',
+    source: { type: 'fred', id: 'DFII10' }, transform: { kind: 'chg', n: 20, smooth: 5 },
     ...DAILY, weight: 0.30, dir: +1, unit: 'pp' },
-  { id: 'dollar', gauge: 'headwind', label: 'US dollar index (DXY), 20-day change', chain: 'usd',
+  { id: 'dollar', gauge: 'headwind', label: 'US dollar index (DXY), 20-day change (5-day smoothed)', chain: 'usd',
     // Daily DXY rebuilt from ECB reference rates; falls back to the Fed's weekly broad dollar index.
-    source: { type: 'ecbdxy', fallback: { type: 'fred', id: 'DTWEXBGS' } }, transform: { kind: 'pct', n: 20 },
+    source: { type: 'ecbdxy', fallback: { type: 'fred', id: 'DTWEXBGS' } }, transform: { kind: 'pct', n: 20, smooth: 5 },
     ...DAILY, lagDays: 1, maxAgeDays: 7, weight: 0.25, dir: +1, unit: '%' },
 
   // ---- Positioning ----------------------------------------------------------
   { id: 'cot_gold', gauge: 'flows', label: 'Managed money net long, gold (% of OI)',
     source: { type: 'cot', code: '088691' }, transform: { kind: 'level' },
     window: 156, lagDays: 3, maxAgeDays: 12, weight: 0.5, dir: +1, unit: '%' },
-  { id: 'gld_flow', gauge: 'flows', label: 'Gold ETF holdings (GLD), 20-day change',
-    source: { type: 'gld' }, transform: { kind: 'pct', n: 20 },
+  { id: 'gld_flow', gauge: 'flows', label: 'Gold ETF holdings (GLD), 20-day change (5-day smoothed)',
+    source: { type: 'gld' }, transform: { kind: 'pct', n: 20, smooth: 5 },
     ...DAILY, weight: 0.5, dir: +1, unit: '%', publishRaw: false },
   // Added Dec 2026 after passing the split test (backtest/split.py, C5). IMF data, reported buying
   // only; month-end dates, published ~4-8 weeks later, hence 60 days of lag.
@@ -135,7 +137,7 @@ export const DISPLAY = {
 export const GATES = {
   liquidity: { rank: 90, fearMult: 0.5 },
   fed: {
-    tighten: { enterPath: 0.25, enterTrend: 0.25, exitPath: 0.15, exitTrend: 0.15 }, // either input above enter = tightening
+    tighten: { enterPath: 0.35, enterTrend: 0.25, exitPath: 0.15, exitTrend: 0.15 }, // either input above enter = tightening
     ease:    { enterPath: -0.25, exitPath: -0.15, exitTrend: 0.15 },                  // cuts priced and 2y not rising
     fearMult: 0.5,
     inflationEffect: -1,

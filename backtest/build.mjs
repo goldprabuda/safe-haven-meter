@@ -26,7 +26,7 @@ const START = process.env.BT_START ?? '2007-01-02';
 // Fed target: single target until 15 Dec 2008, then the range's upper bound.
 const fedTarget = clean([...(await L('fred-DFEDTAR')).filter(p => p.d < '2008-12-16'), ...await L('fred-DFEDTARU')]);
 const S = {};
-for (const id of ['DCOILBRENTEU', 'OVXCLS', 'VIXCLS', 'GVZCLS', 'BAMLH0A0HYM2', 'BAA10Y', 'DGS2', 'T10YIE', 'CPIAUCSL', 'CPILFESL', 'DFII10', 'DTWEXBGS', 'SAHMREALTIME'])
+for (const id of ['DGS3MO', 'DCOILBRENTEU', 'OVXCLS', 'VIXCLS', 'GVZCLS', 'BAMLH0A0HYM2', 'BAA10Y', 'DGS2', 'T10YIE', 'CPIAUCSL', 'CPILFESL', 'DFII10', 'DTWEXBGS', 'SAHMREALTIME'])
   S[id] = await L(`fred-${id}`);
 const gprT = await L('gpr-GPRD_THREAT'), gprA = await L('gpr-GPRD_ACT');
 const dxy = await L('dxy'), cotGold = await L('cot-gold'), gldT = await L('gld-tonnes'), gold = await L('gold');
@@ -42,7 +42,7 @@ function rawFor(f, credit) {
   if (f.id === 'hy') return S[credit];
   if (s.type === 'fred') return S[s.id];
   if (s.type === 'gpr') return s.column === 'GPRD_THREAT' ? gprT : gprA;
-  if (s.type === 'spread') return combine(S[s.a], fedTarget, (x, y) => x - y);
+  if (s.type === 'spread') return combine(S[s.a], s.b === 'DFEDTARU' ? fedTarget : S[s.b], (x, y) => x - y);
   if (s.type === 'ecbdxy') return dxy;
   if (s.type === 'cot') return cotGold;
   if (s.type === 'gld') return gldT;
@@ -73,6 +73,19 @@ function priceAlerts(d) {
 }
 
 const GATES0 = JSON.parse(JSON.stringify(GATES));
+// Dec 2026 candidates (see DECISIONS.md, 15 Dec): smooth = 5-row averages inside the 20-day changes;
+// bill = fed_path measured against the 3-month T-bill instead of the Fed ceiling; bill35 = bill with a
+// higher entry level for 'tightening'. Applied on top of the live factor list and restored afterwards.
+const SMOOTH_IDS = ['y2_chg', 'real_yield', 'dollar', 'breakeven', 'gld_flow'];
+const FACTORS0 = JSON.parse(JSON.stringify(FACTORS.map(f => ({ id: f.id, transform: f.transform, source: f.source }))));
+function setFactors(variant) {
+  for (const f of FACTORS) { const o = FACTORS0.find(x => x.id === f.id); if (o) { f.transform = JSON.parse(JSON.stringify(o.transform)); f.source = JSON.parse(JSON.stringify(o.source)); } }
+  if (/smooth/.test(variant)) for (const f of FACTORS) if (SMOOTH_IDS.includes(f.id)) f.transform = { ...f.transform, smooth: 5 };
+  if (/bill/.test(variant)) { const f = FACTORS.find(x => x.id === 'fed_path'); f.source = { ...f.source, b: 'DGS3MO' }; }
+  if (/nosmooth/.test(variant)) for (const f of FACTORS) if (SMOOTH_IDS.includes(f.id)) { const { smooth, ...t } = f.transform; f.transform = t; }
+  if (/oldpath/.test(variant)) { const f = FACTORS.find(x => x.id === 'fed_path'); f.source = { ...f.source, b: 'DFEDTARU' }; }
+}
+
 function setGates(variant) {
   Object.assign(GATES.liquidity, GATES0.liquidity);
   Object.assign(GATES.fed, JSON.parse(JSON.stringify(GATES0.fed)));
@@ -82,6 +95,13 @@ function setGates(variant) {
 
 function run(variant) {
   setGates(variant);
+  setFactors(variant);
+  if (/bill35/.test(variant)) GATES.fed.tighten.enterPath = 0.35;
+  // old25 = the pre-15-Dec entry level (0.25). Since 15 Dec the live list already has smoothing, the bill
+  // and 0.35, so the old model is rebuilt as 'nosmooth_oldpath_old25' for the split-test record.
+  if (/old25/.test(variant)) GATES.fed.tighten.enterPath = 0.25;
+  // billq: thresholds matched by percentile to the old ones on 2008-2019 (so 'tightening' is as common as before)
+  if (/billq/.test(variant)) Object.assign(GATES.fed.tighten, { enterPath: 0.45, exitPath: 0.36 }), Object.assign(GATES.fed.ease, { enterPath: -0.01, exitPath: 0.05 });
   // 'cb' forces central-bank buying in, 'nocb' takes it out; every other variant uses the live list
   const cbAt = FACTORS.findIndex(f => f.id === 'cb_buying');
   const wantCb = variant === 'cb' ? true : variant === 'nocb' ? false : LIVE_HAS_CB;

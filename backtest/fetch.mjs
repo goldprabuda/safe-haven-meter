@@ -20,7 +20,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 //            which FRED now keeps for 3 years only (the liquidity gate needs 2008 and 2020).
 //   DFEDTAR  the single Fed target used before ranges began on 16 Dec 2008.
 const FRED = ['DCOILBRENTEU', 'OVXCLS', 'VIXCLS', 'GVZCLS', 'BAMLH0A0HYM2', 'BAA10Y', 'DGS2', 'T10YIE',
-  'CPIAUCSL', 'CPILFESL', 'DFEDTARU', 'DFEDTAR', 'DFII10', 'DTWEXBGS', 'SAHMREALTIME'];
+  'CPIAUCSL', 'CPILFESL', 'DFEDTARU', 'DFEDTAR', 'DFII10', 'DTWEXBGS', 'SAHMREALTIME', 'DGS3MO'];
 
 async function fredCsv(id) {
   const key = process.env.FRED_API_KEY;
