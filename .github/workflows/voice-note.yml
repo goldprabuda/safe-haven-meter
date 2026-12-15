@@ -1,0 +1,46 @@
+# Sends a voice note (an .ogg/Opus file on the voice-notes branch) to the meter's Telegram chat.
+# Run by hand: gh workflow run voice-note.yml -f file=<name>.ogg -f caption="..."
+# Uses the same secrets as the meter alerts. The audio is made elsewhere (open Tamil/English voice
+# models); this job only delivers it.
+name: Voice note to Telegram
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: File on the voice-notes branch
+        required: true
+        default: latest.ogg
+      caption:
+        description: Caption, plain text, up to 1024 characters
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency: { group: voice-note, cancel-in-progress: false }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: voice-notes }
+      - name: Send to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FILE: ${{ inputs.file }}
+          CAPTION: ${{ inputs.caption }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_TOKEN}" ] || [ -z "${TELEGRAM_CHAT_ID}" ]; then echo "Telegram secrets are not set"; exit 1; fi
+          case "$FILE" in *..*|/*) echo "bad file name"; exit 1;; esac
+          test -f "$FILE" || { echo "$FILE not found on voice-notes"; exit 1; }
+          for i in 1 2 3; do
+            if curl -sS --fail-with-body --max-time 60 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVoice" \
+                 --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "voice=@${FILE};type=audio/ogg" --form-string "caption=${CAPTION}" \
+                 -o resp.json; then
+              jq -c '{ok, message_id: .result.message_id, seconds: .result.voice.duration}' resp.json; exit 0
+            fi
+            echo "attempt $i failed: $(jq -c '{error_code, description}' resp.json 2>/dev/null || true)"; sleep $((i * 20))
+          done
+          exit 1
