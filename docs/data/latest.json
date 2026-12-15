@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-15T11:22:13.855Z",
- "meter": 38.5,
+ "generatedAt": "2026-12-15T18:26:32.017Z",
+ "meter": 38.6,
  "coverage": 1,
  "zone": {
   "key": "calm",
@@ -13,9 +13,9 @@
    "weight": 0.4,
    "effect": 1,
    "baseEffect": 1,
-   "score": 51.9,
+   "score": 52.1,
    "coverage": 1,
-   "beforeGate": 57.5,
+   "beforeGate": 58.5,
    "mult": 0.25
   },
   "inflation": {
@@ -33,7 +33,7 @@
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
-   "score": 83,
+   "score": 82.8,
    "coverage": 1
   },
   "flows": {
@@ -489,15 +489,14 @@
    "gauge": "fear",
    "chain": "oil",
    "unit": "",
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-14",
    "z": -0.4,
    "score": 45.9,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 40.02,
+   "value": 40.11,
    "spark": [
-    47.61,
     46.96,
     46.46,
     45.07,
@@ -616,7 +615,8 @@
     38.65,
     37.04,
     36.71,
-    40.02
+    40.02,
+    40.11
    ]
   },
   {
@@ -625,15 +625,14 @@
    "gauge": "fear",
    "chain": null,
    "unit": "",
-   "asOf": "2026-12-11",
-   "z": 0.97,
-   "score": 85.8,
+   "asOf": "2026-12-14",
+   "z": 1.26,
+   "score": 89.8,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 23.25,
+   "value": 24.61,
    "spark": [
-    17.65,
     16.45,
     16.59,
     16.15,
@@ -752,7 +751,8 @@
     21.83,
     20.73,
     26.23,
-    23.25
+    23.25,
+    24.61
    ]
   },
   {
@@ -761,15 +761,14 @@
    "gauge": "fear",
    "chain": null,
    "unit": "",
-   "asOf": "2026-12-11",
-   "z": 0.97,
-   "score": 85.8,
+   "asOf": "2026-12-14",
+   "z": 1.14,
+   "score": 88.4,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 29.47,
+   "value": 30.58,
    "spark": [
-    31.6,
     29.58,
     27.18,
     27.7,
@@ -888,7 +887,8 @@
     29.64,
     29.93,
     30.9,
-    29.47
+    29.47,
+    30.58
    ]
   },
   {
@@ -897,8 +897,8 @@
    "gauge": "gate",
    "chain": null,
    "unit": "%",
-   "asOf": "2026-12-11",
-   "z": 2.35,
+   "asOf": "2026-12-14",
+   "z": 2.47,
    "score": 97.1,
    "stale": false,
    "error": null,
@@ -1865,15 +1865,14 @@
    "gauge": "headwind",
    "chain": "usd",
    "unit": "%",
-   "asOf": "2026-12-14",
-   "z": 1.39,
-   "score": 92,
+   "asOf": "2026-12-15",
+   "z": 1.3,
+   "score": 91,
    "stale": false,
    "error": null,
    "weight": 0.25,
-   "value": 2.204,
+   "value": 2.07,
    "spark": [
-    2.328,
     2.238,
     2.155,
     2.032,
@@ -1992,7 +1991,8 @@
     2.83,
     2.546,
     2.306,
-    2.204
+    2.204,
+    2.07
    ]
   },
   {
@@ -2293,38 +2293,38 @@
   ]
  },
  "silver": {
-  "ratio": 86.84554125444618,
-  "chg20": 5.129247515969297,
+  "ratio": 86.1319292628323,
+  "chg20": 4.415635524355423,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3700.290039,
-   "at": "2026-12-15T11:21:32Z",
+   "price": 3722.300049,
+   "at": "2026-12-15T18:26:03Z",
    "trend": {
-    "price": 3722.199951171875,
+    "price": 3747.60009765625,
     "asOf": "2026-12-15",
-    "sma50": 3909.9879931640626,
-    "sma200": 4325.238996582031,
-    "ret20": -3.6747580817327097,
+    "sma50": 3910.49599609375,
+    "sma200": 4325.365997314453,
+    "ret20": -3.0174384086999573,
     "state": "down",
     "points": 537
    }
   },
   "silver": {
-   "price": 42.735001,
-   "at": "2026-12-15T11:21:32Z",
+   "price": 43.205502,
+   "at": "2026-12-15T18:26:02Z",
    "trend": {
-    "price": 42.86000061035156,
+    "price": 43.5099983215332,
     "asOf": "2026-12-15",
-    "sma50": 49.694499816894535,
-    "sma200": 64.18218479156494,
-    "ret20": -9.363893075857932,
+    "sma50": 49.707499771118165,
+    "sma200": 64.18543478012084,
+    "ret20": -7.98934195098282,
     "state": "down",
     "points": 537
    }
   },
-  "goldInr10g": 109842,
+  "goldInr10g": 110496,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2341,7 +2341,7 @@
   },
   "fedUpper": {
    "value": 4.25,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-15",
    "label": "Fed funds ceiling"
   },
   "y2": {
@@ -2370,8 +2370,8 @@
    "label": "USD/INR"
   },
   "dxy": {
-   "value": 105.80743223759879,
-   "asOf": "2026-12-14",
+   "value": 106.04140754432224,
+   "asOf": "2026-12-15",
    "label": "DXY"
   },
   "sahm": {
@@ -2514,7 +2514,7 @@
   3745.800048828125,
   3743.699951171875,
   3689.60009765625,
-  3722.199951171875
+  3747.60009765625
  ],
  "events": [],
  "calendar": {
@@ -2527,7 +2527,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 194.1
+    "hoursAway": 187.1
    },
    {
     "kind": "pce",
@@ -2537,7 +2537,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 194.1
+    "hoursAway": 187.1
    },
    {
     "kind": "jobs",
@@ -2546,7 +2546,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 578.1
+    "hoursAway": 571.1
    },
    {
     "kind": "cpi",
@@ -2555,7 +2555,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 698.1
+    "hoursAway": 691.1
    },
    {
     "kind": "fomc",
@@ -2564,7 +2564,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 1039.6
+    "hoursAway": 1032.6
    },
    {
     "kind": "gdp",
@@ -2574,7 +2574,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 1058.1
+    "hoursAway": 1051.1
    },
    {
     "kind": "pce",
@@ -2584,7 +2584,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 1058.1
+    "hoursAway": 1051.1
    }
   ],
   "refreshSoon": false
@@ -2595,8 +2595,8 @@
    "d": "2026-12-15",
    "prev": 3689.60009765625,
    "prevD": "2026-12-14",
-   "now": 3722.199951171875,
-   "chg": 0.88,
+   "now": 3747.60009765625,
+   "chg": 1.57,
    "sessions": 1,
    "refSettled": true,
    "kind": "pct"
@@ -2605,8 +2605,8 @@
    "d": "2026-12-15",
    "prev": 41.72999954223633,
    "prevD": "2026-12-14",
-   "now": 42.86000061035156,
-   "chg": 2.71,
+   "now": 43.5099983215332,
+   "chg": 4.27,
    "sessions": 1,
    "refSettled": true
   },
@@ -2617,16 +2617,18 @@
     "kind": "pct",
     "d": "2026-12-15",
     "prev": 105.91999816894531,
-    "now": 105.96800231933594,
-    "chg": 0.05,
+    "now": 105.68699645996094,
+    "chg": -0.22,
     "effect": null
    },
    {
     "key": "y10",
     "label": "US 10y yield",
     "kind": "bp",
-    "chg": null,
-    "note": "not open yet",
+    "d": "2026-12-15",
+    "prev": 4.859000205993652,
+    "now": 4.8389997482299805,
+    "chg": -2,
     "effect": null
    },
    {
@@ -2635,8 +2637,8 @@
     "kind": "pts",
     "d": "2026-12-15",
     "prev": 24.610000610351562,
-    "now": 23.84000015258789,
-    "chg": -0.8,
+    "now": 24.56999969482422,
+    "chg": 0,
     "effect": null
    },
    {
@@ -2645,21 +2647,23 @@
     "kind": "pct",
     "d": "2026-12-15",
     "prev": 84.77999877929688,
-    "now": 82.4800033569336,
-    "chg": -2.71,
-    "effect": null
+    "now": 81.93000030517578,
+    "chg": -3.36,
+    "effect": "down"
    },
    {
     "key": "spx",
     "label": "S&P 500",
     "kind": "pct",
-    "chg": null,
-    "note": "not open yet",
+    "d": "2026-12-15",
+    "prev": 6984.580078125,
+    "now": 6942.93994140625,
+    "chg": -0.6,
     "effect": null
    }
   ],
-  "big": false,
-  "tier": 0,
+  "big": true,
+  "tier": 1,
   "ref": {
    "d": "2026-12-14",
    "settled": true,
@@ -2667,16 +2671,31 @@
   },
   "dir": "up",
   "withIt": [
-   "Silver +2.7%: broad metals buying (flows, short covering)"
+   "Silver +4.3%: broad metals buying (flows, short covering)"
   ],
-  "against": [],
+  "against": [
+   "Oil drop (−3.4%)"
+  ],
   "notes": [
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
-  "summary": "Gold up 0.9%, moving with: silver +2.7%: broad metals buying (flows, short covering).",
-  "short": "Gold +0.9% this session, with silver +2.7%",
-  "headlines": []
+  "summary": "Gold up 1.6%, moving with: silver +4.3%: broad metals buying (flows, short covering). Against it: oil drop (−3.4%).",
+  "short": "Gold +1.6% this session, with silver +4.3%",
+  "headlines": [
+   {
+    "title": "Gold price rebounds despite PPI data showing inflation concerns",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBWdlIzLXE3cTc1TXZBSWowQXljQXJxRmVUWlBxYUY5VzJXLXMwSFU2T3RMWWhZb3RweFBfcTk1ckE1bkV3SXZDQWVYQksxdWhudTFCNGktRER6TWxNSGFFNXNrOUpOMjg1YVk2LQ?oc=5",
+    "source": "Mining.com.au",
+    "at": "2026-12-15T16:57:53.000Z"
+   },
+   {
+    "title": "Gold loses its shine: Odds of a $3,700 finish in 2026 fall as Australia reveals massive sale",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5WRHlYTmRUMEZoY3NtWjRwQm96WlVzbUhUX1d0REFfakszNGR3ZlNJaGEySC16YVFFTFBmM2FFZlZFTmxyeWJCSmdmdUt4REdYSF9UMGRnbnQzU3R6RzVBYS1JLWxzWTFVVUdNdkQwanJTR21jZUtCXzAxQQ?oc=5",
+    "source": "Kalshi News",
+    "at": "2026-12-15T15:38:58.000Z"
+   }
+  ]
  },
  "moves": {
   "from": {
@@ -2685,9 +2704,9 @@
   },
   "to": {
    "dataDate": "2026-12-11",
-   "meter": 38.5
+   "meter": 38.6
   },
-  "change": 1.3,
+  "change": 1.5,
   "top": [
    {
     "id": "real_yield",
@@ -3173,11 +3192,11 @@
   },
   {
    "dd": "2026-12-11",
-   "meter": 38.5,
-   "chg": 1.3,
+   "meter": 38.6,
+   "chg": 1.5,
    "regime": "t",
-   "fear": 51.9,
-   "headwind": 83,
+   "fear": 52.1,
+   "headwind": 82.8,
    "inflation": 43.4,
    "flows": 27.6,
    "gold": 3743.699951171875,
@@ -3482,7 +3501,7 @@
  },
  "forecasts": {
   "updated": "2026-12-08",
-  "goldNow": 3700,
+  "goldNow": 3722,
   "columns": [
    {
     "col": "2026-Q4",
@@ -3491,7 +3510,7 @@
     "median": 4200,
     "low": 4150,
     "high": 4250,
-    "vsNow": 13.5
+    "vsNow": 12.8
    },
    {
     "col": "2027-Q1",
@@ -3500,7 +3519,7 @@
     "median": 4000,
     "low": 4000,
     "high": 4000,
-    "vsNow": 8.1
+    "vsNow": 7.5
    },
    {
     "col": "2027-Q2",
@@ -3518,7 +3537,7 @@
     "median": 4750,
     "low": 4500,
     "high": 5000,
-    "vsNow": 28.4
+    "vsNow": 27.6
    },
    {
     "col": "2027-Q4",
@@ -3527,7 +3546,7 @@
     "median": 4625,
     "low": 4100,
     "high": 5000,
-    "vsNow": 25
+    "vsNow": 24.3
    },
    {
     "col": "2027-avg",
@@ -3536,7 +3555,7 @@
     "median": 4519,
     "low": 4275,
     "high": 4825,
-    "vsNow": 22.1
+    "vsNow": 21.4
    }
   ],
   "banks": [
@@ -3550,7 +3569,7 @@
       "col": "2027-avg",
       "value": 4438,
       "kind": "avg",
-      "vsNow": 19.9
+      "vsNow": 19.2
      }
     ],
     "note": "2027 average cut 7.8% from $4,813; 2028 average raised to $5,250. Sees a return to $5,000 possibly only by end-2027 or 2028.",
@@ -3569,25 +3588,25 @@
       "col": "2027-Q1",
       "value": 4000,
       "kind": "approx",
-      "vsNow": 8.1
+      "vsNow": 7.5
      },
      {
       "col": "2027-Q3",
       "value": 4500,
       "kind": "approx",
-      "vsNow": 21.6
+      "vsNow": 20.9
      },
      {
       "col": "2027-Q4",
       "value": 4500,
       "kind": "approx",
-      "vsNow": 21.6
+      "vsNow": 20.9
      },
      {
       "col": "2027-avg",
       "value": 4275,
       "kind": "avg",
-      "vsNow": 15.5
+      "vsNow": 14.8
      }
     ],
     "note": "Cut sharply: 0-3 month target $3,700 (was $4,500), 6-12 month $4,200 (was $5,000), 2027 average $4,275 (was $4,700). About $4,000 in Q1 2027, about $4,500 in H2 2027.",
@@ -3606,19 +3625,19 @@
       "col": "2026-Q4",
       "value": 4250,
       "kind": "end",
-      "vsNow": 14.9
+      "vsNow": 14.2
      },
      {
       "col": "2027-Q4",
       "value": 5000,
       "kind": "end",
-      "vsNow": 35.1
+      "vsNow": 34.3
      },
      {
       "col": "2027-avg",
       "value": 4600,
       "kind": "avg",
-      "vsNow": 24.3
+      "vsNow": 23.6
      }
     ],
     "note": "End-2026 cut to $4,250 (was $4,500); 2027 average trimmed to $4,600 (was $4,800); end-2027 kept at $5,000.",
@@ -3637,7 +3656,7 @@
       "col": "2027-Q4",
       "value": 4600,
       "kind": "approx",
-      "vsNow": 24.3
+      "vsNow": 23.6
      }
     ],
     "note": "About $4,600 by Q4 2027 as the Fed turns neutral after Q2 2027 and the dollar weakens in H2 2027.",
@@ -3656,7 +3675,7 @@
       "col": "2027-Q4",
       "value": 4100,
       "kind": "end",
-      "vsNow": 10.8
+      "vsNow": 10.1
      }
     ],
     "note": "Revised down: $4,100 by end-2027 as the real-rate drag fades and 2028 rate-cut talk starts.",
@@ -3675,13 +3694,13 @@
       "col": "2027-Q3",
       "value": 5000,
       "kind": "above",
-      "vsNow": 35.1
+      "vsNow": 34.3
      },
      {
       "col": "2027-Q4",
       "value": 5000,
       "kind": "above",
-      "vsNow": 35.1
+      "vsNow": 34.3
      }
     ],
     "note": "Gold its top commodity pick for 2027; back above $5,000 in H2 2027. (A quarterly path ending at $5,250 in Q4 2027 appears only on compilation sites, so it is not used.)",
@@ -3700,13 +3719,13 @@
       "col": "2026-Q4",
       "value": 4150,
       "kind": "end",
-      "vsNow": 12.2
+      "vsNow": 11.5
      },
      {
       "col": "2027-Q4",
       "value": 4650,
       "kind": "end",
-      "vsNow": 25.7
+      "vsNow": 24.9
      }
     ],
     "note": "Two cuts in November: end-2026 $4,650 -> $4,150; end-2027 $5,400 -> $4,800 -> $4,650. Expects another Fed hike in March 2027.",
@@ -3725,7 +3744,7 @@
       "col": "2027-avg",
       "value": 4825,
       "kind": "avg",
-      "vsNow": 30.4
+      "vsNow": 29.6
      }
     ],
     "note": "2027 average cut to $4,825 (was $4,925); 2026 average $4,490 (was $4,560).",
@@ -3747,7 +3766,7 @@
       "title": "Gold will reach $6,300 by year-end 2026 - J.P. Morgan (Kitco)",
       "url": "https://www.kitco.com/news/article/2026-02-25/gold-price-will-rise-22-above-current-level-reach-6300-year-end-2026-jp"
      },
-     "errorPct": 70.3
+     "errorPct": 69.3
     },
     {
      "bank": "Bank of America",
@@ -3758,7 +3777,7 @@
       "title": "Bank of America calls for $5,000 gold in 2026 (Kitco)",
       "url": "https://www.kitco.com/news/article/2025-10-14/bank-america-calls-5000-gold-and-65-silver-2026"
      },
-     "errorPct": 35.1
+     "errorPct": 34.3
     },
     {
      "bank": "Morgan Stanley",
@@ -3769,7 +3788,7 @@
       "title": "Morgan Stanley forecasts gold at $4,800 by Q4 2026 (Kitco)",
       "url": "https://www.kitco.com/news/off-the-wire/2026-01-06/morgan-stanley-forecasts-gold-4800-fourth-quarter-2026"
      },
-     "errorPct": 29.7
+     "errorPct": 29
     },
     {
      "bank": "HSBC",
@@ -3780,11 +3799,11 @@
       "title": "Gold could hit $5,000 in H1 2026, says HSBC (Kitco)",
       "url": "https://www.kitco.com/news/off-the-wire/2026-01-08/gold-could-hit-5000-ounce-first-half-2026-says-hsbc"
      },
-     "errorPct": 20.3
+     "errorPct": 19.5
     }
    ]
   },
-  "short": "Banks' middle forecast for end-2027: $4,625 (+25% from here; range $4,100-$5,000, 6 banks)"
+  "short": "Banks' middle forecast for end-2027: $4,625 (+24.3% from here; range $4,100-$5,000, 6 banks)"
  },
  "shadow": {
   "label": "Trial rules",
@@ -3802,6 +3821,13 @@
   "lotShort": 0.5
  },
  "alerts": [
+  {
+   "at": "2026-12-15T18:26:32.007Z",
+   "key": "move:2026-12-15:up:1",
+   "title": "Gold +1.6% vs the last settled close ($3,748)",
+   "body": "Gold up 1.6%, moving with: silver +4.3%: broad metals buying (flows, short covering). Against it: oil drop (−3.4%).\n• Bounce inside a downtrend (still below its 50-day average)\n• The Fed is still tightening, which caps rallies\nSame session: Dollar index −0.2% | US 10y yield −2bp | VIX (fear) 0.0 | Brent oil −3.4% | S&P 500 −0.6% | Silver +4.3%\nNews: Gold price rebounds despite PPI data showing inflation concerns (Mining.com.au)\nNews: Gold loses its shine: Odds of a $3,700 finish in 2026 fall as Australia reveals massive sale (Kalshi News)\nMeter read: Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
+   "level": "info"
+  },
   {
    "at": "2026-12-14T23:38:31.899Z",
    "key": "move:2026-12-14:down:1",
@@ -3899,17 +3925,11 @@
    "title": "Tug-of-war is over",
    "body": "War fear and the rate and dollar headwind are no longer both high.",
    "level": "info"
-  },
-  {
-   "at": "2026-11-28T20:09:08.489Z",
-   "key": "tug",
-   "title": "Tug-of-war: fear vs Fed",
-   "body": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
-   "level": "high"
   }
  ],
  "pending": [
   "liquidity",
+  "move:2026-12-15:up:1",
   "cot:2026-12-08",
   "cb:2026-11"
  ]
