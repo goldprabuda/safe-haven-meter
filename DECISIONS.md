@@ -25,6 +25,19 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
 
 ---
 
+## 16 Dec 2026: Tamil voice notes
+
+- `Voice note to Telegram` workflow (run by hand). Empty file box = write today's note from the latest data and send it;
+  a file name = send that .ogg from the `voice-notes` branch as is. Two runs on 16 Dec failed because the old default
+  (`latest.ogg`) did not exist and the job could not make a note itself.
+- Voice: AI4Bharat Indic-TTS Tamil (MIT), female speaker, slightly higher and younger, light breathy texture (chosen after
+  tests on 15-16 Dec; Meta MMS sounded robotic, the male-blended husky version was muddy, Kokoro-Tamil came out garbled).
+  AI4Bharat's Indic Parler-TTS would be better but needs a Hugging Face login.
+- Wording (user, 16 Dec): "out of 100, today N, because ...", never "meter" or "reading"; Tamil words over English ones.
+- The script is built from data only (no news). Notes with news need a hand-written script sent as a file.
+
+---
+
 ## 15 Dec 2026 (later): divergence fixes shipped
 
 **Model change (passed the artefact rule fixed earlier the same day, before running):** 20-day changes for the 2y,
