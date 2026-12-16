@@ -88,13 +88,20 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           python3 voice/make_script.py out > /dev/null
-          case "$VOICE" in ta-IN-Chirp3-HD-[A-Za-z]*|ta-IN-Wavenet-[A-Z]) ;; *) echo "::error::voice must look like ta-IN-Chirp3-HD-Name or ta-IN-Wavenet-A"; exit 1;; esac
-          if [ "$SAMPLE" = "true" ]; then
-            python3 voice/google_tts.py out/script.txt out/note.ogg "$VOICE" "$RATE" --first-paragraph
-            printf 'Voice test: %s (speed %s)' "${VOICE##*-}" "$RATE" > out/caption.txt
-          else
-            python3 voice/google_tts.py out/script.txt out/note.ogg "$VOICE" "$RATE"
-          fi
+          # several voices, comma-separated, are allowed in sample mode (one short clip each)
+          IFS=',' read -ra VOICES <<< "$VOICE"
+          n=${#VOICES[@]}; i=0
+          for v in "${VOICES[@]}"; do
+            v=$(echo "$v" | tr -d '[:space:]'); [ -z "$v" ] && continue
+            case "$v" in ta-IN-Chirp3-HD-[A-Za-z]*|ta-IN-Wavenet-[A-Z]) ;; *) echo "::error::voice must look like ta-IN-Chirp3-HD-Name or ta-IN-Wavenet-A"; exit 1;; esac
+            i=$((i + 1)); f=$(printf 'out/note-%02d' "$i")
+            if [ "$SAMPLE" = "true" ]; then
+              python3 voice/google_tts.py out/script.txt "$f.ogg" "$v" "$RATE" --first-paragraph
+              printf 'Voice test %d/%d: %s (speed %s)' "$i" "$n" "${v##*-}" "$RATE" > "$f.txt"
+            else
+              python3 voice/google_tts.py out/script.txt "$f.ogg" "$v" "$RATE"; cp out/caption.txt "$f.txt"; break
+            fi
+          done
       - if: inputs.file == '' && steps.engine.outputs.name == 'ai4bharat'
         uses: actions/setup-python@v5
         with: { python-version: '3.13', cache: pip, cache-dependency-path: voice/requirements.txt }
@@ -125,13 +132,18 @@ jobs:
       - name: Send to Telegram
         run: |
           set -euo pipefail
-          CAP=$(head -c 1000 out/caption.txt 2>/dev/null || true)
-          for i in 1 2 3; do
-            if curl -sS --fail-with-body --max-time 90 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVoice" \
-                 --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "voice=@out/note.ogg;type=audio/ogg" --form-string "caption=${CAP}" \
-                 -o resp.json; then
-              jq -c '{ok, message_id: .result.message_id, seconds: .result.voice.duration}' resp.json; exit 0
-            fi
-            echo "attempt $i failed: $(jq -c '{error_code, description}' resp.json 2>/dev/null || true)"; sleep $((i * 20))
+          # out/note.ogg (+ out/caption.txt), or out/note-01.ogg ... with matching .txt captions
+          files=$(ls out/note-*.ogg 2>/dev/null || ls out/note.ogg)
+          for f in $files; do
+            c="${f%.ogg}.txt"; [ -f "$c" ] || c=out/caption.txt
+            CAP=$(head -c 1000 "$c" 2>/dev/null || true); sent=0
+            for i in 1 2 3; do
+              if curl -sS --fail-with-body --max-time 90 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVoice" \
+                   --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "voice=@${f};type=audio/ogg" --form-string "caption=${CAP}" \
+                   -o resp.json; then
+                jq -c --arg f "$f" '{file: $f, ok, message_id: .result.message_id, seconds: .result.voice.duration}' resp.json; sent=1; break
+              fi
+              echo "attempt $i failed: $(jq -c '{error_code, description}' resp.json 2>/dev/null || true)"; sleep $((i * 20))
+            done
+            [ "$sent" = 1 ] || exit 1
           done
-          exit 1
