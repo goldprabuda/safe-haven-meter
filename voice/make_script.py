@@ -63,7 +63,7 @@ DAYS = ['திங்கள்', 'செவ்வாய்', 'புதன்', 
 def when(iso, now):
     t = datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(IST)
     d = (t.date() - now.date()).days
-    day = 'இன்று' if d == 0 else 'நாளை' if d == 1 else f'{DAYS[t.weekday()]}கிழமை' if d < 7 else f'{MONTHS[t.month - 1]} {num(t.day)}'
+    day = 'இன்று' if d == 0 else 'நாளை' if d == 1 else f'{MONTHS[t.month - 1]} {num(t.day)}'   # a date is clearer than "Wednesday"
     h = t.hour
     part = 'அதிகாலை' if h < 5 else 'காலை' if h < 12 else 'மதியம்' if h < 16 else 'மாலை' if h < 19 else 'இரவு'
     h12 = h % 12 or 12
@@ -76,95 +76,102 @@ EVENT = {'cpi': 'அமெரிக்க சி பி ஐ பணவீக்�
 
 
 def build(api, latest, now=None):
+    """Conversational spoken Tamil, agreed 17 Dec 2026: hook, today's number out of 100 and what it means,
+    "want to know why?" with numbered reasons, the season, what's next, what to do. Aim: about a minute."""
     now = now or datetime.now(IST)
-    P = []                                    # paragraphs
+    P = []
     m = api['meter']['value']
-    # 1. today's number
-    s = ['வணக்கம். தங்கம், இன்றைய நிலவரம்.', f'நூற்றுக்கு, இன்று {num(round(m))}.', 'ஐம்பது தான் சாதாரணம்.']
-    s.append('அதனால், தங்கத்துக்கு ஆதரவு மிகவும் குறைவு.' if m < 25 else
-             'அதனால், இப்போது தங்கத்துக்கு ஆதரவு குறைவு.' if m < 45 else
-             'அதனால், ஆதரவு சாதாரண அளவில் இருக்கிறது.' if m < 60 else
-             'அதனால், தங்கத்துக்கு நல்ல ஆதரவு இருக்கிறது.' if m < 75 else 'அதனால், தங்கத்துக்கு மிக வலுவான ஆதரவு.')
+    F, C = api['forces'], api['contributions']['byForce']
+    inp = {i['id']: i for i in api.get('inputs', [])}
+    sc = lambda k: (inp.get(k) or {}).get('score')
     mv = api.get('moves')
+    gold_now = api['market'].get('gold')
+    gm = (latest.get('move') or {}).get('gold')
+
+    # 1. hook
+    P.append('ஹேய்! இன்னைக்கு தங்கம், தங்கம், தங்கம்! இப்போ நிலைமை என்னன்னு தெரிஞ்சுக்கணுமா? இதோ!')
+
+    # 2. the number and what it means
+    s = [f'நூற்றுக்கு {num(round(m))}.']
+    if m < 45:
+        s.append(f'{num(45)}க்கும் கீழே. அதாவது, தங்கத்து மேல ஈர்ப்பு ' + ('ரொம்ப ரொம்பக் குறைவு.' if m < 25 else 'ரொம்பக் குறைவு.'))
+        s.append('அதனால, முதலீட்டாளர்கள் டாலர், பாண்ட் மாதிரி வேற பக்கம் போகலாம்.' if C.get('headwind', 0) < -2
+                 else 'அதனால, முதலீட்டாளர்கள் வேற முதலீடுகள் பக்கம் போகலாம்.')
+    elif m < 60:
+        s.append('இது சாதாரண அளவு. தங்கத்து மேல ஈர்ப்பு நார்மலா இருக்கு.')
+    elif m < 75:
+        s.append(f'{num(60)}க்கும் மேலே. தங்கத்து மேல நல்ல ஈர்ப்பு. பாதுகாப்பு தேடி பணம் தங்கத்துக்கு வருது.')
+    else:
+        s.append(f'{num(75)}க்கும் மேலே. தங்கத்து மேல ரொம்ப வலுவான ஈர்ப்பு.')
     if mv and round(abs(mv['change'])) >= 1:
-        s.append(f"முந்தைய நாளை விட, {count(round(abs(mv['change'])), 'புள்ளி')} {'ஏறியது' if mv['change'] > 0 else 'இறங்கியது'}.")
+        s.append(f"முந்தைய நாளை விட, {count(round(abs(mv['change'])), 'புள்ளி')} {'ஏறியிருக்கு' if mv['change'] > 0 else 'இறங்கியிருக்கு'}.")
+    if gm and gm.get('refSettled') and gm.get('chg') is not None and gold_now and abs(gm['chg']) >= 0.3:
+        s.append(f"தங்க விலை இன்னைக்கு {pct(gm['chg'])} {'ஏறி' if gm['chg'] > 0 else 'இறங்கி'}, சுமார் {dollars(gold_now)}.")
     P.append(' '.join(s))
 
-    # 2. why: the two forces that move it most, plus regime / credit stress / echo
-    F, C = api['forces'], api['contributions']['byForce']
-    lines = []
-    for k, v in sorted(C.items(), key=lambda kv: -abs(kv[1]))[:2]:
-        if abs(v) < 0.5: continue
-        pts = count(round(abs(v)), 'புள்ளி') if round(abs(v)) >= 1 else 'கொஞ்சம்'
-        if k == 'headwind':
-            lines.append(f'அமெரிக்க வட்டி விகிதமும், டாலரும் தங்கத்துக்கு எதிராக இருக்கின்றன. இது மட்டுமே {pts} கீழே இழுக்கிறது.' if v < 0
-                         else f'வட்டி விகிதமும், டாலரும் குறைந்து, தங்கத்துக்கு {pts} உதவுகின்றன.')
-        elif k == 'flows':
-            lines.append(f'தங்க ஈ டி எஃப், மத்திய வங்கி வாங்குதல் பலவீனமாக இருக்கிறது. இது {pts} கீழே இழுக்கிறது.' if v < 0
-                         else f'முதலீட்டாளர்களும், மத்திய வங்கிகளும் தங்கம் வாங்குகிறார்கள். இது {pts} மேலே தள்ளுகிறது.')
-        elif k == 'fear':
-            lines.append(f'உலக பதற்றமும், மார்க்கெட் பயமும் தங்கத்துக்கு {pts} ஆதரவு தருகின்றன.' if v > 0
-                         else 'மார்க்கெட்டில் பயம் குறைவு, அதனால் பாதுகாப்பு தேவை குறைவு.')
+    # 3. why: forces pushing the same way as the reading, strongest first; one counterpoint
+    def says(k, v):
+        out = []
+        if k == 'headwind' and v < 0:
+            if api['regime']['key'] == 'tightening': out.append('ஃபெட். வட்டியை உயர்த்துற மூடுல இருக்காங்க, இன்னும் உயர்வு வரலாம்.')
+            if (sc('dollar') or 0) >= 70: out.append('டாலர் ரொம்ப வலுவா இருக்கு.')
+            if not out: out.append('அமெரிக்க வட்டி விகிதம் உயர்ந்து இருக்கு.')
+        elif k == 'headwind': out.append('அமெரிக்க வட்டியும், டாலரும் குறையுது. அது தங்கத்துக்கு நல்லது.')
+        elif k == 'flows' and v < 0:
+            if (sc('gld_flow') or 50) < 35: out.append('கோல்ட் ஈ டி எஃப்ல இருந்து பணம் வெளியே போகுது.')
+            if (sc('cb_buying') or 50) < 35: out.append('மத்திய வங்கிகள் தங்கம் வாங்குறது குறைஞ்சிருக்கு.')
+            if not out: out.append('தங்கம் வாங்குறவங்க குறைவு.')
+        elif k == 'flows': out.append('ஈ டி எஃப், மத்திய வங்கிகள் தங்கம் வாங்குறாங்க.')
+        elif k == 'fear' and v > 0: out.append('உலக பதற்றமும், மார்க்கெட் பயமும் தங்கத்துக்கு ஆதரவு தருது.')
+        elif k == 'fear': out.append('மார்க்கெட்ல பயம் குறைவு, பாதுகாப்பு தேவை குறைவு.')
         elif k == 'inflation':
             hot = F['inflation']['score'] >= 50
-            if F['inflation']['effect'] < 0:
-                lines.append('பணவீக்கம் அதிகம், அதனால் வட்டி உயர்வு பயம் தொடர்கிறது.' if hot else 'பணவீக்கம் குறைவது, வட்டி உயர்வு பயத்தை கொஞ்சம் குறைக்கிறது.')
-            else:
-                lines.append('பணவீக்கம் அதிகம், அது தங்கத்துக்கு ஆதரவு.' if hot else 'பணவீக்கம் குறைவாக இருக்கிறது.')
-    reg = api['regime']['key']
-    if reg == 'tightening': lines.append('ஃபெட் வட்டியை உயர்த்தும் நிலையில் இருக்கிறது.')
-    elif reg == 'easing': lines.append('ஃபெட் வட்டியை குறைக்கும் நிலையில் இருக்கிறது.')
-    if api['gates']['credit']['stressed']: lines.append('கடன் சந்தையில் அழுத்தம் இருப்பதால், தங்கமும் முதலில் விழலாம்.')
-    if mv and mv.get('echoInputs') and mv['change'] > 0:
-        lines.append('இன்றைய ஏற்றத்தில் ஒரு பகுதி, பழைய பெரிய நாள் கணக்கில் இருந்து வெளியேறியதால் வந்தது, புது செய்தி இல்லை.')
-    elif mv and mv.get('echoInputs') and mv['change'] < 0:
-        lines.append('இன்றைய இறக்கத்தில் ஒரு பகுதி, பழைய பெரிய நாள் கணக்கில் இருந்து வெளியேறியதால் வந்தது, புது செய்தி இல்லை.')
-    P.append('ஏன் என்றால், ' + ' '.join(lines) if lines else 'ஏன் என்றால், எந்த ஒரு காரணமும் பெரிதாக இல்லை.')
-
-    # 3. comparison: a week ago vs now, and gold's price
-    days = [d for d in api.get('days', []) if d.get('meter') is not None]
-    gold_now = api['market'].get('gold')
-    s = ['ஒப்பீடு.']
-    if len(days) >= 6:
-        d0 = days[-6]
-        s.append(f"ஒரு வாரத்துக்கு முன், {num(round(d0['meter']))}. இப்போது {num(round(m))}.")
-        if d0.get('gold') and gold_now:
-            s.append(f"அதே நேரத்தில் தங்க விலை, {dollars(d0['gold'], 'frm')} இருந்து, {dollars(gold_now, 'to')} {'ஏறியது' if gold_now > d0['gold'] else 'இறங்கியது'}.")
-    gm = (latest.get('move') or {}).get('gold')
-    if gm and gm.get('chg') is not None and gm.get('refSettled') and abs(gm['chg']) >= 0.1:
-        s.append(f"இன்று மட்டும், {pct(gm['chg'])} {'ஏற்றம்' if gm['chg'] > 0 else 'இறக்கம்'}.")
+            if F['inflation']['effect'] < 0: out.append('பணவீக்கம் இன்னும் அதிகம், அதனால வட்டி உயர்வு பயம்.' if hot else 'பணவீக்கம் குறையுது, அது கொஞ்சம் ஆறுதல்.')
+            else: out.append('பணவீக்கம் அதிகம், அது தங்கத்துக்கு ஆதரவு.' if hot else 'பணவீக்கம் குறைவா இருக்கு.')
+        return out
+    weak = m < 50
+    same = [(k, v) for k, v in sorted(C.items(), key=lambda kv: -abs(kv[1])) if (v < 0) == weak and abs(v) >= 0.5]
+    other = [(k, v) for k, v in sorted(C.items(), key=lambda kv: -abs(kv[1])) if (v < 0) != weak and abs(v) >= 0.8]
+    reasons = [r for k, v in same for r in says(k, v)]
+    if weak and api['gates']['credit']['stressed']: reasons.append('கடன் சந்தையில அழுத்தம், அதனால தங்கமும் முதல்ல விழலாம்.')
+    reasons = reasons[:3]
+    ords = ['முதல் காரணம்,', 'ரெண்டாவது,', 'மூணாவது,']
+    s = ['ஏன்னு தெரிஞ்சுக்கணுமா?'] + [f'{o} {r}' for o, r in zip(ords, reasons)]
+    if other:
+        k, v = other[0]
+        s.append(('ஆனா ஒரு நல்ல விஷயம், ' if weak else 'ஆனா ஒரு கவலை, ') + ' '.join(says(k, v)))
+    if mv and mv.get('echoInputs') and abs(mv['change']) >= 2:
+        s.append('இன்னைக்கு மாற்றத்துல ஒரு பகுதி பழைய கணக்கு மாற்றம் தான், புது செய்தி இல்ல.')
     P.append(' '.join(s))
 
-    # 4. coming up: next three release times (IST), same-time releases grouped
-    ev = [e for e in (latest.get('calendar') or {}).get('upcoming', []) if e.get('at') and e.get('hoursAway', 0) >= 0]
-    groups = []
-    for e in ev:
-        name = EVENT.get(e.get('kind'), e.get('name', ''))
-        if groups and groups[-1][0] == e['at']: groups[-1][1].append(name.replace('அமெரிக்க ', ''))
-        else: groups.append((e['at'], [name]))
-    if groups:
-        P.append('வரும் நாட்கள். ' + ' '.join(f"{when(at, now)}, {' மற்றும் '.join(n)}." for at, n in groups[:3]))
+    # 4. season: year-end holidays thin the market
+    md = (now.month, now.day)
+    if md >= (12, 15) or md <= (1, 6):
+        P.append('இப்போ வருஷ கடைசி, கிறிஸ்துமஸ், புத்தாண்டு விடுமுறை நேரம். மார்க்கெட் அமைதியா இருக்கும். '
+                 'ஆனா ஆட்கள் குறைவா இருக்கறதால, சின்ன செய்தியிலும் பெரிய அசைவு வரலாம்.')
 
-    # 5. trade suggestion from the bot read
+    # 5. what's next: the next release time
+    ev = [e for e in (latest.get('calendar') or {}).get('upcoming', []) if e.get('at') and e.get('hoursAway', 0) >= 0]
+    if ev:
+        at = ev[0]['at']
+        names = [EVENT.get(e.get('kind'), e.get('name', '')) for e in ev if e['at'] == at]
+        names = names[:1] + [n.replace('அமெரிக்க ', '') for n in names[1:]]
+        P.append(f"அடுத்து என்ன? {when(at, now)}, {' மற்றும் '.join(names)}.")
+
+    # 6. what to do, from the bot read
     b, pol = api['bias']['value'], api['bias']['policy']
     trend = api['market'].get('goldTrend')
-    s = ['டிரேட் சஜஷன்.']
-    s.append({'caution': 'இப்போது கவனம் தேவை.', 'bullish': 'வாங்கும் பக்கம் சாதகம்.', 'bearish': 'விற்கும் பக்கம் சாதகம்.'}.get(b, 'தெளிவான திசை இல்லை.'))
-    s.append({'down': 'டிரெண்ட் இன்னும் கீழே தான்.', 'up': 'டிரெண்ட் மேலே இருக்கிறது.'}.get(trend, 'டிரெண்ட் தெளிவாக இல்லை.'))
+    s = ['அப்போ என்ன பண்ணலாம்?']
+    s.append({'caution': 'கவனமா இருங்க.', 'bullish': 'வாங்குற பக்கம் சாதகம், ஆனா ஸ்டாப் லாஸ் மறக்காதீங்க.',
+              'bearish': 'விக்குற பக்கம் சாதகம்.'}.get(b, 'தெளிவான திசை இல்ல.'))
+    if trend == 'down': s.append('டிரெண்ட் இன்னும் கீழே தான்.')
+    elif trend == 'up': s.append('டிரெண்ட் மேலே இருக்கு.')
     if b in ('caution', 'bearish', 'neutral'): s.append('பெரிய புது வாங்குதல் வேண்டாம்.')
     lf = pol.get('lotFactor', 1)
-    if lf <= 0: s.append('இப்போது டிரேட் வேண்டாம்.')
-    elif lf < 0.4: s.append('டிரேட் செய்தால், வழக்கமான லாட்டில் கால் பங்கு மட்டும்.')
-    elif lf < 0.9: s.append('டிரேட் செய்தால், வழக்கமான லாட்டில் பாதி மட்டும்.')
-    if not pol.get('allowLong'): s.append('வாங்க வேண்டாம்.')
-    if not pol.get('allowShort'): s.append('ஷார்ட் செல் வேண்டாம்.')
-    if not pol.get('pyramid'): s.append('பொசிஷனில் சேர்க்க வேண்டாம்.')
-    closes = [d['gold'] for d in days[-5:] if d.get('gold')]
-    if closes and gold_now:
-        low = min(closes)
-        s.append(f'தங்கம், இந்த வாரத்தின் குறைந்த விலைக்கு கீழே வந்துவிட்டது. கவனமாக இருங்கள்.' if gold_now < low
-                 else f'இந்த வாரத்தின் குறைந்த விலை, சுமார் {dollars(low)}. அதை கவனியுங்கள்.')
-    s.append('இது நிதி ஆலோசனை அல்ல. நன்றி.')
+    if lf <= 0: s.append('இப்போ டிரேட் வேண்டாம்.')
+    elif lf < 0.4: s.append('டிரேட் பண்ணா, கால் லாட் மட்டும்.')
+    elif lf < 0.9: s.append('டிரேட் பண்ணா, பாதி லாட் மட்டும்.')
+    s.append('இது நிதி ஆலோசனை இல்லை. நன்றி, நாளைக்கு பார்க்கலாம்!')
     P.append(' '.join(s))
 
     # English caption with the numbers
