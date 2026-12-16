@@ -1,43 +1,98 @@
-# Sends a voice note (an .ogg/Opus file on the voice-notes branch) to the meter's Telegram chat.
-# Run by hand: gh workflow run voice-note.yml -f file=<name>.ogg -f caption="..."
-# Uses the same secrets as the meter alerts. The audio is made elsewhere (open Tamil/English voice
-# models); this job only delivers it.
+# Tamil voice note to the meter's Telegram chat, run by hand ("Run workflow").
+#  - File box empty (default): waits for any meter run in progress, writes today's note from the latest
+#    data (voice/make_script.py), speaks it with AI4Bharat Indic-TTS (voice/synth.py) and sends it.
+#  - File box filled: sends that .ogg from the voice-notes branch as it is, with the caption you give.
+# Same Telegram secrets as the meter alerts. First run downloads the voice model (1.5 GB, then cached).
 name: Voice note to Telegram
 on:
   workflow_dispatch:
     inputs:
       file:
-        description: File on the voice-notes branch
-        required: true
-        default: latest.ogg
+        description: "Leave empty to make today's note from the latest data. Or a .ogg on the voice-notes branch to send as is."
+        required: false
+        default: ''
       caption:
-        description: Caption, plain text, up to 1024 characters
+        description: Caption, only used with a ready-made file (plain text)
         required: false
         default: ''
 permissions:
   contents: read
+  actions: read
 concurrency: { group: voice-note, cancel-in-progress: false }
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FILE: ${{ inputs.file }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Check Telegram secrets
+        run: |
+          if [ -z "${TELEGRAM_TOKEN}" ] || [ -z "${TELEGRAM_CHAT_ID}" ]; then echo "::error::Telegram secrets are not set"; exit 1; fi
+
+      # ---------- ready-made file ----------
+      - if: inputs.file != ''
+        uses: actions/checkout@v4
         with: { ref: voice-notes }
+      - if: inputs.file != ''
+        name: Use the given file
+        env: { CAPTION: "${{ inputs.caption }}" }
+        run: |
+          case "$FILE" in *..*|/*) echo "::error::bad file name"; exit 1;; esac
+          if [ ! -f "$FILE" ]; then
+            echo "::error::$FILE is not on the voice-notes branch. Leave the file box empty to make today's note."; ls *.ogg || true; exit 1
+          fi
+          mkdir -p out && cp "$FILE" out/note.ogg && printf '%s' "$CAPTION" > out/caption.txt
+
+      # ---------- today's note from the latest data ----------
+      - if: inputs.file == ''
+        name: Wait for a meter run in progress (so the note uses its data)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for i in $(seq 1 30); do
+            busy=$(gh run list -R "$GITHUB_REPOSITORY" --workflow meter.yml --limit 5 --json status \
+                   --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting")] | length' 2>/dev/null || echo 0)
+            [ "$busy" = "0" ] && break
+            echo "meter run in progress, waiting ($i/30)"; sleep 20
+          done
+      - if: inputs.file == ''
+        uses: actions/checkout@v4
+      - if: inputs.file == ''
+        uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: voice/requirements.txt }
+      - if: inputs.file == ''
+        id: model
+        name: Voice model cache (AI4Bharat Indic-TTS, Tamil)
+        uses: actions/cache@v4
+        with: { path: ~/indictts/ta, key: indictts-ta-v1-checkpoints }
+      - if: inputs.file == '' && steps.model.outputs.cache-hit != 'true'
+        name: Download voice model (first run only)
+        run: |
+          mkdir -p ~/indictts && cd ~/indictts
+          curl -sSfL --retry 3 -o ta.zip https://github.com/AI4Bharat/Indic-TTS/releases/download/v1-checkpoints-release/ta.zip
+          unzip -q ta.zip && rm ta.zip && ls -R ta | head -20
+      - if: inputs.file == ''
+        name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband || { echo "::error::ffmpeg has no rubberband filter"; exit 1; }
+          pip install -q -r voice/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - if: inputs.file == ''
+        name: Write and speak today's note
+        run: |
+          python voice/make_script.py out
+          python voice/synth.py ~/indictts/ta out/script.txt out/note.ogg
+
+      # ---------- send ----------
       - name: Send to Telegram
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FILE: ${{ inputs.file }}
-          CAPTION: ${{ inputs.caption }}
         run: |
           set -euo pipefail
-          if [ -z "${TELEGRAM_TOKEN}" ] || [ -z "${TELEGRAM_CHAT_ID}" ]; then echo "Telegram secrets are not set"; exit 1; fi
-          case "$FILE" in *..*|/*) echo "bad file name"; exit 1;; esac
-          test -f "$FILE" || { echo "$FILE not found on voice-notes"; exit 1; }
+          CAP=$(head -c 1000 out/caption.txt 2>/dev/null || true)
           for i in 1 2 3; do
-            if curl -sS --fail-with-body --max-time 60 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVoice" \
-                 --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "voice=@${FILE};type=audio/ogg" --form-string "caption=${CAPTION}" \
+            if curl -sS --fail-with-body --max-time 90 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVoice" \
+                 --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "voice=@out/note.ogg;type=audio/ogg" --form-string "caption=${CAP}" \
                  -o resp.json; then
               jq -c '{ok, message_id: .result.message_id, seconds: .result.voice.duration}' resp.json; exit 0
             fi
