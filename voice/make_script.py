@@ -91,20 +91,20 @@ def build(api, latest, now=None):
     # 1. hook
     P.append('ஹேய்! இன்னைக்கு தங்கம், தங்கம், தங்கம்! இப்போ நிலைமை என்னன்னு தெரிஞ்சுக்கணுமா? இதோ!')
 
-    # 2. the number and what it means
-    s = [f'நூற்றுக்கு {num(round(m))}.']
+    # 2. what today's level means, in words only (user, 17 Dec: no "N out of 100", no "below 45")
+    s = []
     if m < 45:
-        s.append(f'{num(45)}க்கும் கீழே. அதாவது, தங்கத்து மேல ஈர்ப்பு ' + ('ரொம்ப ரொம்பக் குறைவு.' if m < 25 else 'ரொம்பக் குறைவு.'))
+        s.append('தங்கத்து மேல ஈர்ப்பு ' + ('ரொம்ப ரொம்பக் குறைவு.' if m < 25 else 'ரொம்பக் குறைவு.'))
         s.append('அதனால, முதலீட்டாளர்கள் டாலர், பாண்ட் மாதிரி வேற பக்கம் போகலாம்.' if C.get('headwind', 0) < -2
                  else 'அதனால, முதலீட்டாளர்கள் வேற முதலீடுகள் பக்கம் போகலாம்.')
     elif m < 60:
-        s.append('இது சாதாரண அளவு. தங்கத்து மேல ஈர்ப்பு நார்மலா இருக்கு.')
+        s.append('தங்கத்து மேல ஈர்ப்பு நார்மலா இருக்கு.')
     elif m < 75:
-        s.append(f'{num(60)}க்கும் மேலே. தங்கத்து மேல நல்ல ஈர்ப்பு. பாதுகாப்பு தேடி பணம் தங்கத்துக்கு வருது.')
+        s.append('தங்கத்து மேல நல்ல ஈர்ப்பு. பாதுகாப்பு தேடி பணம் தங்கத்துக்கு வருது.')
     else:
-        s.append(f'{num(75)}க்கும் மேலே. தங்கத்து மேல ரொம்ப வலுவான ஈர்ப்பு.')
-    if mv and round(abs(mv['change'])) >= 1:
-        s.append(f"முந்தைய நாளை விட, {count(round(abs(mv['change'])), 'புள்ளி')} {'ஏறியிருக்கு' if mv['change'] > 0 else 'இறங்கியிருக்கு'}.")
+        s.append('தங்கத்து மேல ரொம்ப வலுவான ஈர்ப்பு.')
+    if mv and abs(mv['change']) >= 1:
+        s.append('முந்தைய நாளை விட, ஈர்ப்பு ' + ('கொஞ்சம் கூடியிருக்கு.' if mv['change'] > 0 else 'கொஞ்சம் குறைஞ்சிருக்கு.'))
     if gm and gm.get('refSettled') and gm.get('chg') is not None and gold_now and abs(gm['chg']) >= 0.3:
         s.append(f"தங்க விலை இன்னைக்கு {pct(gm['chg'])} {'ஏறி' if gm['chg'] > 0 else 'இறங்கி'}, சுமார் {dollars(gold_now)}.")
     P.append(' '.join(s))
