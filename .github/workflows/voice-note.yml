@@ -24,6 +24,10 @@ on:
         description: Speaking speed for the Google voice (1.0 = normal)
         required: false
         default: '1.0'
+      text:
+        description: "Your own Tamil text to speak instead of today's note (use | between paragraphs). Google voice only."
+        required: false
+        default: ''
       sample:
         description: Voice test, first paragraph only
         type: boolean
@@ -85,9 +89,11 @@ jobs:
           VOICE: ${{ inputs.voice }}
           RATE: ${{ inputs.rate }}
           SAMPLE: ${{ inputs.sample }}
+          TEXT: ${{ inputs.text }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           python3 voice/make_script.py out > /dev/null
+          if [ -n "$TEXT" ]; then printf '%s\n' "$TEXT" | tr '|' '\n' > out/script.txt; printf 'Custom text' > out/caption.txt; fi
           # several voices, comma-separated, are allowed in sample mode (one short clip each)
           IFS=',' read -ra VOICES <<< "$VOICE"
           n=${#VOICES[@]}; i=0
