@@ -37,6 +37,10 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
 - The script is built from data only (no news). Notes with news need a hand-written script sent as a file.
 - 16 Dec (later): user wants a real-sounding woman's voice. Chose Google Cloud Chirp 3 HD (Tamil; 1M characters/month free,
   a daily note is about 1,300). Used automatically when the GOOGLE_TTS_API_KEY secret exists; AI4Bharat stays as the fallback.
+- 17 Dec: tone locked (user): casual spoken style, stretched "Heyyy... gold, gold, gold" opening, level in words only (no number
+  out of 100), "want to know why?" reasons, year-end holiday line, next event, what to do, closing line "I'm an expert in gold
+  prediction, but not a SEBI-registered advisor" (user's wording). Voice Leda. Language choice at run time: Tamil or English
+  (Indian English). Each run also posts an English text summary to the notification app (ntfy) when NTFY_TOPIC is set.
 
 ---
 

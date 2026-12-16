@@ -1,6 +1,7 @@
-# Tamil voice note to the meter's Telegram chat, run by hand ("Run workflow").
+# Voice note (Tamil or English) to the meter's Telegram chat, plus a text summary to the notification
+# app (ntfy), run by hand ("Run workflow"). Tone and voice locked 17 Dec 2026: casual, Leda.
 #  - File box empty (default): waits for any meter run in progress, writes today's note from the latest
-#    data (voice/make_script.py), speaks it and sends it. Voice: Google Chirp 3 HD when the
+#    data in the chosen language (voice/make_script.py), speaks it and sends it. Voice: Google Chirp 3 HD when the
 #    GOOGLE_TTS_API_KEY secret is set (voice/google_tts.py), otherwise AI4Bharat Indic-TTS (voice/synth.py).
 #  - File box filled: sends that .ogg from the voice-notes branch as it is, with the caption you give.
 # Same Telegram secrets as the meter alerts. First run downloads the voice model (1.5 GB, then cached).
@@ -8,6 +9,11 @@ name: Voice note to Telegram
 on:
   workflow_dispatch:
     inputs:
+      language:
+        description: Language of today's note
+        type: choice
+        options: [Tamil, English]
+        default: Tamil
       file:
         description: "Leave empty to make today's note from the latest data. Or a .ogg on the voice-notes branch to send as is."
         required: false
@@ -17,15 +23,15 @@ on:
         required: false
         default: ''
       voice:
-        description: "Google voice (when the Google key is set), e.g. ta-IN-Chirp3-HD-Leda, -Sulafat, -Despina; cheaper: ta-IN-Wavenet-A or -C"
+        description: "Voice name: Leda (default), Sulafat, Gacrux, Charon, Algenib... (or a full name like en-IN-Chirp3-HD-Leda)"
         required: false
-        default: ta-IN-Chirp3-HD-Leda
+        default: Leda
       rate:
         description: Speaking speed for the Google voice (1.0 = normal)
         required: false
         default: '1.0'
       text:
-        description: "Your own Tamil text to speak instead of today's note (use | between paragraphs). Google voice only."
+        description: "Your own text to speak instead of today's note, in the chosen language (use | between paragraphs). Google voice only."
         required: false
         default: ''
       sample:
@@ -45,6 +51,7 @@ jobs:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       FILE: ${{ inputs.file }}
+      LANG_NAME: ${{ inputs.language }}
     steps:
       - name: Check Telegram secrets
         run: |
@@ -81,7 +88,10 @@ jobs:
         id: engine
         name: Choose the voice engine
         env: { GKEY: "${{ secrets.GOOGLE_TTS_API_KEY }}" }
-        run: echo "name=$([ -n "$GKEY" ] && echo google || echo ai4bharat)" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ -n "$GKEY" ]; then echo "name=google" >> "$GITHUB_OUTPUT"
+          elif [ "$LANG_NAME" = "Tamil" ]; then echo "name=ai4bharat" >> "$GITHUB_OUTPUT"
+          else echo "::error::$LANG_NAME needs the Google voice (GOOGLE_TTS_API_KEY secret)"; exit 1; fi
       - if: inputs.file == '' && steps.engine.outputs.name == 'google'
         name: Write and speak today's note (Google Chirp 3 HD)
         env:
@@ -93,15 +103,17 @@ jobs:
           CAPTION: ${{ inputs.caption }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          python3 voice/make_script.py out > /dev/null
+          case "$LANG_NAME" in English) L=en; LOC=en-IN;; *) L=ta; LOC=ta-IN;; esac
+          python3 voice/make_script.py out --lang=$L > /dev/null
           if [ -n "$TEXT" ]; then printf '%s\n' "$TEXT" | tr '|' '\n' > out/script.txt; printf '%s' "${CAPTION:-Custom text}" > out/caption.txt; fi
           # several voices, comma-separated, are allowed in sample mode (one short clip each)
           IFS=',' read -ra VOICES <<< "$VOICE"
           n=${#VOICES[@]}; i=0
           for v in "${VOICES[@]}"; do
             v=$(echo "$v" | tr -d '[:space:]'); [ -z "$v" ] && continue
+            case "$v" in *-*) ;; *) v="$LOC-Chirp3-HD-$v";; esac     # short name -> voice in the chosen language
             case "$v" in [a-z][a-z]-[A-Z][A-Z]-Chirp3-HD-[A-Za-z]*|[a-z][a-z]-[A-Z][A-Z]-Wavenet-[A-Z]) ;; *) echo "::error::voice must look like ta-IN-Chirp3-HD-Name (any language code) or ta-IN-Wavenet-A"; exit 1;; esac
-            if [ -z "$TEXT" ] && [ "${v:0:5}" != "ta-IN" ]; then echo "::error::today's note is written in Tamil; for $v give your own text in that language"; exit 1; fi
+            if [ -z "$TEXT" ] && [ "${v:0:5}" != "$LOC" ]; then echo "::error::today's note is in $LANG_NAME but $v is another language; pick a $LOC voice or give your own text"; exit 1; fi
             i=$((i + 1)); f=$(printf 'out/note-%02d' "$i")
             if [ "$SAMPLE" = "true" ]; then
               python3 voice/google_tts.py out/script.txt "$f.ogg" "$v" "$RATE" --first-paragraph
@@ -133,7 +145,7 @@ jobs:
       - if: inputs.file == '' && steps.engine.outputs.name == 'ai4bharat'
         name: Write and speak today's note (AI4Bharat Indic-TTS)
         run: |
-          python voice/make_script.py out
+          python voice/make_script.py out --lang=ta
           python voice/synth.py ~/indictts/ta out/script.txt out/note.ogg
 
       # ---------- send ----------
@@ -155,3 +167,15 @@ jobs:
             done
             [ "$sent" = 1 ] || exit 1
           done
+      - name: Summary to the notification app (ntfy)
+        if: success()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then echo "::notice::NTFY_TOPIC secret not set, no notification sent"; exit 0; fi
+          f=out/info.txt; [ -f "$f" ] || f=out/caption.txt
+          [ -f "$FILE" ] && [ ! -f out/info.txt ] && printf 'Voice note sent to Telegram.' >> "$f" || true
+          code=$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "${NTFY_SERVER:-https://ntfy.sh}/${NTFY_TOPIC}" \
+                 -H "Title: Gold voice note (${LANG_NAME:-Tamil})" -H "Tags: speaker,chart_with_upwards_trend" --data-binary @"$f")
+          echo "ntfy: HTTP $code"; [ "$code" = 200 ] || echo "::warning::notification app returned $code"

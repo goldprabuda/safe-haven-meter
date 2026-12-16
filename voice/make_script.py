@@ -3,7 +3,7 @@
 Reads docs/data/meter-api.json and docs/data/latest.json. Writes script.txt (one paragraph per line,
 numbers written out as Tamil words so the voice reads them correctly) and caption.txt.
 Wording follows what was agreed on 16 Dec 2026: "out of 100, today N, because ...", no "meter"/"reading".
-Standard library only.  Usage: python voice/make_script.py <out_dir>
+Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en]
 """
 import json, sys, os, re
 from datetime import datetime, timezone, timedelta
@@ -90,7 +90,7 @@ def talk(t):
     return t
 
 
-def build(api, latest, now=None):
+def build_ta(api, latest, now=None):
     """Casual spoken Tamil: hook, how gold looks today (in words), "want to know why?", the season,
     what's next, what to do. About a minute."""
     now = now or datetime.now(IST)
@@ -189,23 +189,154 @@ def build(api, latest, now=None):
     P.append(' '.join(s))
     P = [talk(p) for p in P]
 
-    # English caption with the numbers
-    cap = [f"Gold today · {now.strftime('%d %b %H:%M')} IST",
-           f"{round(m)}/100 ({api['meter']['zoneLabel']}; 50 = normal)" + (f", {mv['change']:+.1f} vs previous day" if mv else ''),
+    return '\n'.join(P) + '\n'
+
+
+
+# ---------- English: same tone, agreed 17 Dec 2026 (Indian English voice, digits are read fine) ----------
+EVENT_EN = {'cpi': 'US CPI inflation data', 'pce': 'PCE inflation data', 'gdp': 'US GDP', 'jobs': 'US jobs report',
+            'fomc': "Fed's interest rate decision"}
+
+
+def when_en(iso, now):
+    t = datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(IST)
+    d = (t.date() - now.date()).days
+    suf = 'th' if 11 <= t.day % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(t.day % 10, 'th')
+    day = 'Today' if d == 0 else 'Tomorrow' if d == 1 else f"On {t.strftime('%B')} {t.day}{suf}"
+    clock = t.strftime('%I:%M %p').lstrip('0').replace(':00', '')
+    return f'{day} at {clock} India time'
+
+
+def build_en(api, latest, now=None):
+    now = now or datetime.now(IST)
+    P = []
+    m = api['meter']['value']
+    F, C = api['forces'], api['contributions']['byForce']
+    inp = {i['id']: i for i in api.get('inputs', [])}
+    sc = lambda k: (inp.get(k) or {}).get('score')
+    mv = api.get('moves')
+    gold_now = api['market'].get('gold')
+    gm = (latest.get('move') or {}).get('gold')
+
+    P.append("Heyyy! Today it's gold, gold, gold! Want to know where things stand right now? Let me tell you.")
+
+    s = []
+    if m < 45:
+        s.append("Right now, the world's interest in gold is " + ('very, very low.' if m < 25 else 'really low.'))
+        s.append('So big investors may move their money into the dollar and bonds.' if C.get('headwind', 0) < -2
+                 else 'So big investors may move their money elsewhere.')
+    elif m < 60: s.append("Right now, the world's interest in gold is just normal.")
+    elif m < 75: s.append("Right now, there's good interest in gold around the world. Money is coming into gold for safety.")
+    else: s.append('Right now, interest in gold is huge. Everyone is looking to gold for safety.')
+    if mv and abs(mv['change']) >= 1:
+        s.append("It's a little better than yesterday." if mv['change'] > 0 else "It's a bit weaker than yesterday.")
+    if gm and gm.get('refSettled') and gm.get('chg') is not None and gold_now and abs(gm['chg']) >= 0.3:
+        s.append(f"Looking at the price, gold {'rose' if gm['chg'] > 0 else 'fell'} {abs(gm['chg']):.1f} percent today, "
+                 f"and it's sitting near {int(round(gold_now / 10.0)) * 10:,} dollars.")
+    P.append(' '.join(s))
+
+    def says(k, v):
+        out = []
+        if k == 'headwind' and v < 0:
+            if api['regime']['key'] == 'tightening': out.append("the US Fed. They're still in the mood to raise interest rates.")
+            if (sc('dollar') or 0) >= 70: out.append('the dollar is super strong.')
+            if not out: out.append('US interest rates are still high.')
+        elif k == 'headwind': out.append("US rates and the dollar are coming down, and that's good for gold.")
+        elif k == 'flows' and v < 0:
+            if (sc('gld_flow') or 50) < 35: out.append('money is flowing out of gold ETFs.')
+            if (sc('cb_buying') or 50) < 35: out.append('central banks have cut back on buying gold.')
+            if not out: out.append('fewer people are buying gold.')
+        elif k == 'flows': out.append('ETFs and central banks are buying gold.')
+        elif k == 'fear' and v > 0: out.append('world tensions and market fear are supporting gold.')
+        elif k == 'fear': out.append("there's not much fear in the market, so less need for safety.")
+        elif k == 'inflation':
+            hot = F['inflation']['score'] >= 50
+            if F['inflation']['effect'] < 0: out.append('prices are still rising, so people fear more rate hikes.' if hot else "price rises are slowing down a bit, and that's a small relief.")
+            else: out.append('prices are rising, and that supports gold.' if hot else 'price rises are low.')
+        return out
+    weak = m < 50
+    ranked = sorted(C.items(), key=lambda kv: -abs(kv[1]))
+    same = [(k, v) for k, v in ranked if (v < 0) == weak and abs(v) >= 0.5]
+    other = [(k, v) for k, v in ranked if (v < 0) != weak and abs(v) >= 0.8]
+    reasons = [r for k, v in same for r in says(k, v)]
+    if weak and api['gates']['credit']['stressed']: reasons.append("there's tension in the credit market, and at times like that, gold can fall first too.")
+    reasons = reasons[:3]
+    s = ["Want to know why? Here's why."] + [f'{o} {r}' for o, r in zip(['First,', 'Second,', 'Third,'], reasons)]
+    if other:
+        k, v = other[0]
+        s.append(('But one good thing: ' if weak else 'But one small worry: ') + ' '.join(says(k, v)))
+    P.append(' '.join(s))
+
+    md = (now.month, now.day)
+    if md >= (12, 15) or md <= (1, 6):
+        P.append("It's the end of the year now, Christmas and New Year holiday time. The market will be quiet. "
+                 'But with fewer people trading, even small news can cause big swings.')
+
+    ev = [e for e in (latest.get('calendar') or {}).get('upcoming', []) if e.get('at') and e.get('hoursAway', 0) >= 0]
+    if ev:
+        at = ev[0]['at']
+        names = [EVENT_EN.get(e.get('kind'), e.get('name', '')) for e in ev if e['at'] == at]
+        names = names[:1] + [n.replace('US ', '') for n in names[1:]]
+        P.append(f"What's next? {when_en(at, now)}, the {' and '.join(names)} {'come' if len(names) > 1 else 'comes'} out. Don't miss it.")
+
+    b, pol = api['bias']['value'], api['bias']['policy']
+    trend = api['market'].get('goldTrend')
+    s = ['So, what should we do now?']
+    s.append({'caution': 'Be a little patient.', 'bullish': "The buy side looks better. But don't forget your stop loss.",
+              'bearish': 'The sell side looks better.'}.get(b, "There's no clear direction right now."))
+    if trend == 'down': s.append('The market is still heading down.')
+    elif trend == 'up': s.append('The market is heading up.')
+    if b in ('caution', 'bearish', 'neutral'): s.append("So don't make big buys right now.")
+    lf = pol.get('lotFactor', 1)
+    if lf <= 0: s.append("For now, it's better not to trade.")
+    elif lf < 0.4: s.append('If you really have to trade, use only a quarter of your usual lot.')
+    elif lf < 0.9: s.append('If you really have to trade, use only half your usual lot.')
+    s.append("I'm an expert in gold prediction, but not a SEBI-registered advisor.")
+    P.append(' '.join(s))
+    return '\n'.join(P) + '\n'
+
+
+def summary(api, latest, now, lang_label):
+    """English caption (Telegram) and a fuller info text (notification app), same numbers in both."""
+    m, C, mv = api['meter']['value'], api['contributions']['byForce'], api.get('moves')
+    gold_now, gm = api['market'].get('gold'), (latest.get('move') or {}).get('gold')
+    b, pol, trend = api['bias']['value'], api['bias']['policy'], api['market'].get('goldTrend')
+    lf = pol.get('lotFactor', 1)
+    level = f"{round(m)}/100 ({api['meter']['zoneLabel']}; 50 = normal)" + (f", {mv['change']:+.1f} vs previous day" if mv else '')
+    price = (f"Gold ${gold_now:,.0f}" + (f" ({gm['chg']:+.1f}% today)" if gm and gm.get('refSettled') else '') + f", trend {trend}") if gold_now else ''
+    read = f"Read: {b.upper()}, lot x{lf}" + ('' if pol.get('pyramid') else ', no adding')
+    cap = [f"Gold today · {now.strftime('%d %b %H:%M')} IST · {lang_label}", level,
            'Biggest pulls: ' + ', '.join(f"{k} {v:+.1f}" for k, v in sorted(C.items(), key=lambda kv: -abs(kv[1]))[:3]),
-           (f"Gold ${gold_now:,.0f}" + (f" ({gm['chg']:+.1f}% today)" if gm and gm.get('refSettled') else '') + f", trend {trend}") if gold_now else '',
-           f"Read: {b.upper()}, lot x{lf}" + ('' if pol.get('pyramid') else ', no adding'),
-           'Not financial advice.']
-    return '\n'.join(P) + '\n', '\n'.join(c for c in cap if c)
+           price, read, 'Not a SEBI-registered advisor.']
+    ev = [e for e in (latest.get('calendar') or {}).get('upcoming', []) if e.get('at') and e.get('hoursAway', 0) >= 0]
+    nxt = ''
+    if ev:
+        at = ev[0]['at']; t = datetime.fromisoformat(at.replace('Z', '+00:00')).astimezone(IST)
+        nxt = f"Next: {t.strftime('%d %b %I:%M %p')} IST - " + ' + '.join(EVENT_EN.get(e.get('kind'), e.get('name', '')) for e in ev if e['at'] == at)
+    why = build_en(api, latest, now).split('\n')[2].replace("Want to know why? Here's why. ", '')
+    info = [level, price, 'Why: ' + why, nxt, read, f'Voice note ({lang_label}) sent to Telegram.', 'Not a SEBI-registered advisor.']
+    return '\n'.join(c for c in cap if c), '\n'.join(c for c in info if c)
+
+
+LANGS = {'ta': ('Tamil', build_ta), 'en': ('English', build_en)}
+
+
+def build(api, latest, now=None, lang='ta'):
+    now = now or datetime.now(IST)
+    label, fn = LANGS[lang]
+    caption, info = summary(api, latest, now, label)
+    return fn(api, latest, now), caption, info
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '.'
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    lang = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--lang=')), 'ta')
+    out = args[0] if args else '.'
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'data')
     api = json.load(open(os.path.join(root, 'meter-api.json'), encoding='utf-8'))
     latest = json.load(open(os.path.join(root, 'latest.json'), encoding='utf-8'))
-    script, caption = build(api, latest)
+    script, caption, info = build(api, latest, lang=lang)
     os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, 'script.txt'), 'w', encoding='utf-8').write(script)
-    open(os.path.join(out, 'caption.txt'), 'w', encoding='utf-8').write(caption)
-    print(script); print('---'); print(caption)
+    for name, text in (('script.txt', script), ('caption.txt', caption), ('info.txt', info)):
+        open(os.path.join(out, name), 'w', encoding='utf-8').write(text)
+    print(script); print('--- caption'); print(caption); print('--- info'); print(info)
