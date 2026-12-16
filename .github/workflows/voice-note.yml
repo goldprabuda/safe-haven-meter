@@ -13,7 +13,7 @@ on:
         required: false
         default: ''
       caption:
-        description: Caption, only used with a ready-made file (plain text)
+        description: Caption for a ready-made file or your own text (plain text)
         required: false
         default: ''
       voice:
@@ -90,16 +90,18 @@ jobs:
           RATE: ${{ inputs.rate }}
           SAMPLE: ${{ inputs.sample }}
           TEXT: ${{ inputs.text }}
+          CAPTION: ${{ inputs.caption }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           python3 voice/make_script.py out > /dev/null
-          if [ -n "$TEXT" ]; then printf '%s\n' "$TEXT" | tr '|' '\n' > out/script.txt; printf 'Custom text' > out/caption.txt; fi
+          if [ -n "$TEXT" ]; then printf '%s\n' "$TEXT" | tr '|' '\n' > out/script.txt; printf '%s' "${CAPTION:-Custom text}" > out/caption.txt; fi
           # several voices, comma-separated, are allowed in sample mode (one short clip each)
           IFS=',' read -ra VOICES <<< "$VOICE"
           n=${#VOICES[@]}; i=0
           for v in "${VOICES[@]}"; do
             v=$(echo "$v" | tr -d '[:space:]'); [ -z "$v" ] && continue
-            case "$v" in ta-IN-Chirp3-HD-[A-Za-z]*|ta-IN-Wavenet-[A-Z]) ;; *) echo "::error::voice must look like ta-IN-Chirp3-HD-Name or ta-IN-Wavenet-A"; exit 1;; esac
+            case "$v" in [a-z][a-z]-[A-Z][A-Z]-Chirp3-HD-[A-Za-z]*|[a-z][a-z]-[A-Z][A-Z]-Wavenet-[A-Z]) ;; *) echo "::error::voice must look like ta-IN-Chirp3-HD-Name (any language code) or ta-IN-Wavenet-A"; exit 1;; esac
+            if [ -z "$TEXT" ] && [ "${v:0:5}" != "ta-IN" ]; then echo "::error::today's note is written in Tamil; for $v give your own text in that language"; exit 1; fi
             i=$((i + 1)); f=$(printf 'out/note-%02d' "$i")
             if [ "$SAMPLE" = "true" ]; then
               python3 voice/google_tts.py out/script.txt "$f.ogg" "$v" "$RATE" --first-paragraph
