@@ -17,7 +17,7 @@ on:
         required: false
         default: ''
       voice:
-        description: "Google voice (when the Google key is set), e.g. ta-IN-Chirp3-HD-Leda, -Sulafat, -Despina, -Aoede, -Kore"
+        description: "Google voice (when the Google key is set), e.g. ta-IN-Chirp3-HD-Leda, -Sulafat, -Despina; cheaper: ta-IN-Wavenet-A or -C"
         required: false
         default: ta-IN-Chirp3-HD-Leda
       rate:
@@ -88,7 +88,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           python3 voice/make_script.py out > /dev/null
-          case "$VOICE" in ta-IN-Chirp3-HD-[A-Za-z]*) ;; *) echo "::error::voice must look like ta-IN-Chirp3-HD-Name"; exit 1;; esac
+          case "$VOICE" in ta-IN-Chirp3-HD-[A-Za-z]*|ta-IN-Wavenet-[A-Z]) ;; *) echo "::error::voice must look like ta-IN-Chirp3-HD-Name or ta-IN-Wavenet-A"; exit 1;; esac
           if [ "$SAMPLE" = "true" ]; then
             python3 voice/google_tts.py out/script.txt out/note.ogg "$VOICE" "$RATE" --first-paragraph
             printf 'Voice test: %s (speed %s)' "${VOICE##*-}" "$RATE" > out/caption.txt
