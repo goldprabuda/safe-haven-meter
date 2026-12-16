@@ -2,3 +2,4 @@ node_modules/
 .DS_Store
 data/cache/private/
 backtest/.cache/
+__pycache__/
