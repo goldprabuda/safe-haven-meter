@@ -35,6 +35,8 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   AI4Bharat's Indic Parler-TTS would be better but needs a Hugging Face login.
 - Wording (user, 16 Dec): "out of 100, today N, because ...", never "meter" or "reading"; Tamil words over English ones.
 - The script is built from data only (no news). Notes with news need a hand-written script sent as a file.
+- 16 Dec (later): user wants a real-sounding woman's voice. Chose Google Cloud Chirp 3 HD (Tamil; 1M characters/month free,
+  a daily note is about 1,300). Used automatically when the GOOGLE_TTS_API_KEY secret exists; AI4Bharat stays as the fallback.
 
 ---
 
