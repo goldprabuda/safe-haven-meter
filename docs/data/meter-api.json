@@ -1,12 +1,12 @@
 {
  "schemaVersion": "1.0",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-16T23:14:28.654Z",
- "generatedUnix": 1797462868,
+ "generatedAt": "2026-12-17T03:29:50.049Z",
+ "generatedUnix": 1797478190,
  "dataDate": "2026-12-15",
  "provisional": false,
  "meter": {
-  "value": 43.9,
+  "value": 43.7,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
@@ -40,22 +40,22 @@
    "gateMult": 1
   },
   "flows": {
-   "score": 28.9,
+   "score": 27.3,
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 28.9,
+   "beforeGate": 27.3,
    "gateMult": 1
   }
  },
  "contributions": {
-  "total": -6.1,
+  "total": -6.3,
   "byForce": {
    "fear": -0.82,
    "inflation": 1.03,
    "headwind": -3.1,
-   "flows": -3.17
+   "flows": -3.4
   },
   "byInput": {
    "gpr_threat": -0.79,
@@ -72,7 +72,7 @@
    "real_yield": 1.36,
    "dollar": -3.13,
    "cot_gold": 0.05,
-   "gld_flow": -1.44,
+   "gld_flow": -1.68,
    "cb_buying": -1.77
   }
  },
@@ -144,9 +144,9 @@
   },
   "to": {
    "dataDate": "2026-12-15",
-   "meter": 43.9
+   "meter": 43.7
   },
-  "change": 3.2,
+  "change": 3,
   "provisional": false,
   "top": [
    {
@@ -440,8 +440,8 @@
    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
    "force": "flows",
    "weight": 0.5,
-   "score": 21.1,
-   "asOf": "2026-12-15",
+   "score": 16.4,
+   "asOf": "2026-12-16",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -904,30 +904,30 @@
   },
   {
    "dd": "2026-12-15",
-   "meter": 43.9,
-   "chg": 3.2,
+   "meter": 43.7,
+   "chg": 3,
    "regime": "t",
    "fear": 48,
    "headwind": 60.3,
    "inflation": 43.1,
-   "flows": 28.9,
+   "flows": 27.3,
    "gold": 3738.10009765625,
    "goldChg": 1.31,
    "goldSettled": true,
    "prov": 0,
-   "first": null,
+   "first": 43.9,
    "live": 1
   }
  ],
  "market": {
-  "gold": 3663.540039,
-  "goldAt": "2026-12-16T23:14:06Z",
+  "gold": 3679.350098,
+  "goldAt": "2026-12-17T03:29:06Z",
   "goldTrend": "down",
-  "silverRatio": 86.18
+  "silverRatio": 85.94
  },
  "nextEvent": {
   "name": "US GDP",
   "at": "2026-12-23T13:30:00.000Z",
-  "hoursAway": 158.3
+  "hoursAway": 154
  }
 }

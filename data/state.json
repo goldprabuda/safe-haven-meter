@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[44,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,-1.5,[\"Gold slips to two-week low as dollar rallies, yields tick higher (GLD:NYSEARCA)\",\"Gold and silver prices decline as U.S. dollar tests yearly highs, Wall Street rebounds – Kitco PM Report\"],\"neutral\",\"out\",\"2026-11\",18,\"2026-12-08\",\"2026-12-08\",[\"down\",\"down\",\"down\",\"-\",\"-\"],48,43,60,29,\"2026-12-16\",[\"2026-12-14\",\"2026-12-14\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-16\",\"2026-11-01\",\"2026-11-01\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-16\",\"2026-12-14\",\"2026-12-15\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[43.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,1.5,[\"Gold prices rise in Iran despite global fall and pressure on household savings\",\"Commodity Corner: Oil extends gains on supply concerns; gold price steadies\"],\"neutral\",\"out\",\"2026-11\",18,\"2026-12-14\",\"2026-12-08\",[\"-\",\"x\",\"x\",\"-\",\"x\"],48,43,60,27,\"2026-12-17\",[\"2026-12-14\",\"2026-12-14\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-16\",\"2026-11-01\",\"2026-11-01\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-16\",\"2026-12-14\",\"2026-12-16\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -22,12 +22,28 @@
   "cot:2026-12-08": "2026-12-12T09:27:09.652Z",
   "move:2026-12-14:down:1": "2026-12-14T23:38:30.512Z",
   "move:2026-12-15:up:1": "2026-12-15T18:26:30.364Z",
-  "move:2026-12-16:down:1": "2026-12-16T11:18:04.590Z"
+  "move:2026-12-16:down:1": "2026-12-16T11:18:04.590Z",
+  "move:2026-12-17:up:1": "2026-12-17T03:29:49.231Z",
+  "cot:2026-12-14": "2026-12-17T03:29:49.231Z"
  },
  "active": [
   "liquidity"
  ],
  "log": [
+  {
+   "at": "2026-12-17T03:29:50.037Z",
+   "key": "move:2026-12-17:up:1",
+   "title": "Gold +1.7% vs the last settled close ($3,700)",
+   "body": "Gold up 1.7%, moving with: silver +4.0%: broad metals buying (flows, short covering).\n• Bounce inside a downtrend (still below its 50-day average)\n• The Fed is still tightening, which caps rallies\nSame session: Dollar index −0.1% | Brent oil +0.1% | Silver +4.0%\nNews: Gold prices rise in Iran despite global fall and pressure on household savings (Iran International)\nNews: Commodity Corner: Oil extends gains on supply concerns; gold price steadies (Moneycontrol.com)\nMeter read: Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
+   "level": "info"
+  },
+  {
+   "at": "2026-12-17T03:29:50.037Z",
+   "key": "cot:2026-12-14",
+   "title": "COMEX week to 2026-12-14: new selling",
+   "body": "New selling: gold fell with open interest rising: fresh short bets. Open interest +3.5% to 365k contracts; gold -2.8% (2026-12-08 to 2026-12-14).\nAfter weeks like this since 2008: gold +0.5% over the next month, higher 50% of the time (any week: +0.7%, 55%).\nHedge funds (managed money): net +107.6k (week +8.8k)\nOther large traders: net +60.1k (week −1.3k)\nSmall traders: net +21.7k (week +0.7k)\nBanks / swap dealers: net −188.7k (week −6.9k)\nMiners and refiners: net −0.7k (week −1.2k)\nLargest 4 traders hold 20.7% of longs and 37.3% of shorts.\nPositions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.",
+   "level": "info"
+  },
   {
    "at": "2026-12-16T11:18:06.018Z",
    "key": "move:2026-12-16:down:1",
@@ -253,5 +269,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-16T23:14:28.654Z"
+ "updatedAt": "2026-12-17T03:29:50.049Z"
 }
