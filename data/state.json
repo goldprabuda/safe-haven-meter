@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[43.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,2,[\"Gold Prices Could Rise Another Rs 12,000, Silver Rs 13,000, Says Nuvama. Here's The Case\",\"Gold gains as dollar softens; Fed rate concerns linger\"],\"neutral\",\"out\",\"2026-11\",21,\"2026-12-14\",\"2026-12-08\",[\"up\",\"x\",\"down\",\"-\",\"x\"],48,43,60,27,\"2026-12-17\",[\"2026-12-14\",\"2026-12-14\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-16\",\"2026-11-01\",\"2026-11-01\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-16\",\"2026-12-14\",\"2026-12-16\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[43.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,1.5,[\"Dollar's Big DXY Rebound Cuts Gold's 15% Annual Loss in Half for UK, Euro Investors\",\"Gold rises as dollar weakens amid Fed rate concerns\"],\"neutral\",\"out\",\"2026-11\",21,\"2026-12-14\",\"2026-12-08\",[\"up\",\"down\",\"down\",\"-\",\"-\"],48,43,60,27,\"2026-12-17\",[\"2026-12-14\",\"2026-12-14\",\"2026-12-15\",\"2026-12-16\",\"2026-12-16\",\"2026-12-16\",\"2026-12-16\",\"2026-12-15\",\"2026-12-16\",\"2026-11-01\",\"2026-11-01\",\"2026-12-15\",\"2026-12-15\",\"2026-12-15\",\"2026-12-16\",\"2026-12-14\",\"2026-12-16\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -269,5 +269,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-17T10:28:56.264Z"
+ "updatedAt": "2026-12-17T16:54:51.410Z"
 }

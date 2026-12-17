@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-17T10:28:56.264Z",
- "meter": 43.7,
+ "generatedAt": "2026-12-17T16:54:51.410Z",
+ "meter": 43.6,
  "coverage": 1,
  "zone": {
   "key": "calm",
@@ -13,9 +13,9 @@
    "weight": 0.4,
    "effect": 1,
    "baseEffect": 1,
-   "score": 48,
+   "score": 47.7,
    "coverage": 1,
-   "beforeGate": 41.8,
+   "beforeGate": 40.9,
    "mult": 0.25
   },
   "inflation": {
@@ -70,7 +70,7 @@
  },
  "gate": {
   "label": "Credit stress (junk-bond spread rank)",
-  "score": 97.1,
+  "score": 96.9,
   "stressed": true,
   "threshold": 90
  },
@@ -489,15 +489,14 @@
    "gauge": "fear",
    "chain": "oil",
    "unit": "",
-   "asOf": "2026-12-15",
-   "z": -0.38,
-   "score": 46.9,
+   "asOf": "2026-12-16",
+   "z": -0.47,
+   "score": 44.5,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 40.45,
+   "value": 38.91,
    "spark": [
-    46.46,
     45.07,
     43.17,
     40.76,
@@ -616,7 +615,8 @@
     36.71,
     40.02,
     40.11,
-    40.45
+    40.45,
+    38.91
    ]
   },
   {
@@ -625,15 +625,14 @@
    "gauge": "fear",
    "chain": null,
    "unit": "",
-   "asOf": "2026-12-15",
-   "z": 1.42,
-   "score": 92.2,
+   "asOf": "2026-12-16",
+   "z": 1.07,
+   "score": 87.6,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 25.4,
+   "value": 23.77,
    "spark": [
-    16.59,
     16.15,
     15.81,
     15.57,
@@ -752,7 +751,8 @@
     26.23,
     23.25,
     24.61,
-    25.4
+    25.4,
+    23.77
    ]
   },
   {
@@ -761,15 +761,14 @@
    "gauge": "fear",
    "chain": null,
    "unit": "",
-   "asOf": "2026-12-15",
-   "z": 0.91,
-   "score": 84.4,
+   "asOf": "2026-12-16",
+   "z": 0.94,
+   "score": 85,
    "stale": false,
    "error": null,
    "weight": 0.15,
-   "value": 29.15,
+   "value": 29.34,
    "spark": [
-    27.18,
     27.7,
     27.2,
     27.12,
@@ -888,7 +887,8 @@
     30.9,
     29.47,
     30.58,
-    29.15
+    29.15,
+    29.34
    ]
   },
   {
@@ -897,9 +897,9 @@
    "gauge": "gate",
    "chain": null,
    "unit": "%",
-   "asOf": "2026-12-15",
-   "z": 2.63,
-   "score": 97.1,
+   "asOf": "2026-12-16",
+   "z": 2.55,
+   "score": 96.9,
    "stale": false,
    "error": null,
    "weight": 1,
@@ -2293,38 +2293,38 @@
   ]
  },
  "silver": {
-  "ratio": 85.07061793805727,
-  "chg20": 1.9102782563061993,
+  "ratio": 85.48103163031456,
+  "chg20": 2.3206919485634927,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3680.100098,
-   "at": "2026-12-17T10:28:37Z",
+   "price": 3679.689941,
+   "at": "2026-12-17T16:53:37Z",
    "trend": {
-    "price": 3704.39990234375,
+    "price": 3696.199951171875,
     "asOf": "2026-12-17",
-    "sma50": 3891.2159912109373,
-    "sma200": 4310.967495117187,
-    "ret20": 0.5128178630782854,
+    "sma50": 3891.0519921875,
+    "sma200": 4310.926495361328,
+    "ret20": 0.2903256321225012,
     "state": "down",
     "points": 539
    }
   },
   "silver": {
-   "price": 43.354,
-   "at": "2026-12-17T10:28:36Z",
+   "price": 43.040001,
+   "at": "2026-12-17T16:53:36Z",
    "trend": {
-    "price": 43.54499816894531,
+    "price": 43.2400016784668,
     "asOf": "2026-12-17",
-    "sma50": 49.01531982421875,
-    "sma200": 63.78560478210449,
-    "ret20": -1.744218174719292,
+    "sma50": 49.00921989440918,
+    "sma200": 63.7840797996521,
+    "ret20": -2.432418195067565,
     "state": "down",
     "points": 539
    }
   },
-  "goldInr10g": 109243,
+  "goldInr10g": 109231,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2341,7 +2341,7 @@
   },
   "fedUpper": {
    "value": 4.25,
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-17",
    "label": "Fed funds ceiling"
   },
   "y2": {
@@ -2514,7 +2514,7 @@
   3689.60009765625,
   3738.10009765625,
   3638.800048828125,
-  3704.39990234375
+  3696.199951171875
  ],
  "events": [],
  "calendar": {
@@ -2527,7 +2527,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 147
+    "hoursAway": 140.6
    },
    {
     "kind": "pce",
@@ -2537,7 +2537,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 147
+    "hoursAway": 140.6
    },
    {
     "kind": "jobs",
@@ -2546,7 +2546,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 531
+    "hoursAway": 524.6
    },
    {
     "kind": "cpi",
@@ -2555,7 +2555,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 651
+    "hoursAway": 644.6
    },
    {
     "kind": "fomc",
@@ -2564,7 +2564,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 992.5
+    "hoursAway": 986.1
    },
    {
     "kind": "gdp",
@@ -2574,7 +2574,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 1011
+    "hoursAway": 1004.6
    },
    {
     "kind": "pce",
@@ -2584,7 +2584,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 1011
+    "hoursAway": 1004.6
    }
   ],
   "refreshSoon": false
@@ -2595,8 +2595,8 @@
    "d": "2026-12-17",
    "prev": 3638.800048828125,
    "prevD": "2026-12-16",
-   "now": 3704.39990234375,
-   "chg": 1.8,
+   "now": 3696.199951171875,
+   "chg": 1.58,
    "sessions": 1,
    "refSettled": true,
    "kind": "pct"
@@ -2605,8 +2605,8 @@
    "d": "2026-12-17",
    "prev": 41.38100051879883,
    "prevD": "2026-12-16",
-   "now": 43.54499816894531,
-   "chg": 5.23,
+   "now": 43.2400016784668,
+   "chg": 4.49,
    "sessions": 1,
    "refSettled": true
   },
@@ -2617,17 +2617,19 @@
     "kind": "pct",
     "d": "2026-12-17",
     "prev": 106.62000274658203,
-    "now": 106.27200317382812,
-    "chg": -0.33,
+    "now": 106.1760025024414,
+    "chg": -0.42,
     "effect": "up"
    },
    {
     "key": "y10",
     "label": "US 10y yield",
     "kind": "bp",
-    "chg": null,
-    "note": "not open yet",
-    "effect": null
+    "d": "2026-12-17",
+    "prev": 4.894999980926514,
+    "now": 4.979000091552734,
+    "chg": 8.4,
+    "effect": "down"
    },
    {
     "key": "vix",
@@ -2635,8 +2637,8 @@
     "kind": "pts",
     "d": "2026-12-17",
     "prev": 23.770000457763672,
-    "now": 21.850000381469727,
-    "chg": -1.9,
+    "now": 20.90999984741211,
+    "chg": -2.9,
     "effect": "down"
    },
    {
@@ -2645,16 +2647,18 @@
     "kind": "pct",
     "d": "2026-12-17",
     "prev": 86.18000030517578,
-    "now": 86,
-    "chg": -0.21,
+    "now": 87.58999633789062,
+    "chg": 1.64,
     "effect": null
    },
    {
     "key": "spx",
     "label": "S&P 500",
     "kind": "pct",
-    "chg": null,
-    "note": "not open yet",
+    "d": "2026-12-17",
+    "prev": 6974.080078125,
+    "now": 7167.41015625,
+    "chg": 2.77,
     "effect": null
    }
   ],
@@ -2667,30 +2671,31 @@
   },
   "dir": "up",
   "withIt": [
-   "Weaker dollar (−0.3%)",
-   "Silver +5.2%: broad metals buying (flows, short covering)"
+   "Weaker dollar (−0.4%)",
+   "Silver +4.5%: broad metals buying (flows, short covering)"
   ],
   "against": [
-   "Fear easing (VIX −1.9)"
+   "Higher US yields (+8bp)",
+   "Fear easing (VIX −2.9)"
   ],
   "notes": [
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
-  "summary": "Gold up 1.8%, moving with: weaker dollar (−0.3%), silver +5.2%: broad metals buying (flows, short covering). Against it: fear easing (VIX −1.9).",
-  "short": "Gold +1.8% this session, with weaker dollar (−0.3%), silver +5.2%",
+  "summary": "Gold up 1.6%, moving with: weaker dollar (−0.4%), silver +4.5%: broad metals buying (flows, short covering). Against it: higher US yields (+8bp), fear easing (VIX −2.9).",
+  "short": "Gold +1.6% this session, with weaker dollar (−0.4%), silver +4.5%",
   "headlines": [
    {
-    "title": "Gold Prices Could Rise Another Rs 12,000, Silver Rs 13,000, Says Nuvama. Here's The Case",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQ0NpWWRTVnNDVC04cmlmX1NqZnhSMDV1LVRRQ19UakNrZVpPQk1BMFFYNjl0dUtJZFE3WmJWZkhfcTFQN2tGY091RnRSM1dMSTlfUDc1TGxpTjREWm5iUnZZNFBGTEtKZmZ2WWFtM1VqemFCRlZVRTlicXRZWkZzWlRkSGp3cy1WWWVFQ2pZWVRUclV2MVAzWDJMUEZlZ2JMMGtXakhPMV9kTFBzUlVHOWQwa2c5bFNpeU1PMTN3NEJpczBYM09N0gHPAUFVX3lxTFBSY3F2YWpTRkRXd2dMQ1V6RThuNlR4S3dSWlpPblYtVkxkN2NndlNFZmdaZnZZbjBTajd6V0xmcXNwVUZyajY4NDVLdnJPSktKN2NtbHRYMENnb2dXOElleXJNNmxFNUQzejU4RC1nMnBQRmF5SzlPN0ZZcXZka1gzZzRiMXB3Y1hqbWtPQjRwd2NTNDBfaEVzQVkxNzRRelU1QkZYVEM3QUFqc2RrbGxEUFlhaXl6Wnh1RWpLdVBNTkg5WjdyNEhsdmVrNzBEOA?oc=5",
-    "source": "NDTV Profit",
-    "at": "2026-12-17T10:21:40.000Z"
+    "title": "Dollar's Big DXY Rebound Cuts Gold's 15% Annual Loss in Half for UK, Euro Investors",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZDJmZWwxY191ZUhKanJ0T204S3FHMmYzaXdWYW1RZ1AxS2J2UWxuZVlCdTJCbnJic0NoVV8tTVFUMDVJTlQxRTMzTXFiWGthWmFpeE5ZdkJPdDdfTWZOMVdMV1hOTlVnUDBTNDJOQ0pFMDZvZ25ERWtZQkFtVHJKYWpQelNZcGg3V084OEUyUV9ZWF9MZkQ5Sm5Ldw?oc=5",
+    "source": "BullionVault",
+    "at": "2026-12-17T16:26:41.000Z"
    },
    {
-    "title": "Gold gains as dollar softens; Fed rate concerns linger",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5",
-    "source": "Reuters",
-    "at": "2026-12-17T09:20:16.000Z"
+    "title": "Gold rises as dollar weakens amid Fed rate concerns",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQbElyS29yelNaZHI3cFd5TERNU3FNenpLT3IyQWE3MUtUQkV0blViaUM5bk8xaG1yZzdwT1FrSEZQSExlc2VrUlBNNDRvMW9hTFNWYnZWRTNTZGI2SldNVF9GTGMyUG1xS0ZzNzBBOWZqN3hjSWFZajlWaUhCcl9CQVRCeldkQQ?oc=5",
+    "source": "Crypto Briefing",
+    "at": "2026-12-17T13:35:14.000Z"
    }
   ]
  },
@@ -2701,9 +2706,9 @@
   },
   "to": {
    "dataDate": "2026-12-15",
-   "meter": 43.7
+   "meter": 43.6
   },
-  "change": 3,
+  "change": 2.9,
   "top": [
    {
     "id": "real_yield",
@@ -3191,10 +3196,10 @@
   },
   {
    "dd": "2026-12-15",
-   "meter": 43.7,
-   "chg": 3,
+   "meter": 43.6,
+   "chg": 2.9,
    "regime": "t",
-   "fear": 48,
+   "fear": 47.7,
    "headwind": 60.3,
    "inflation": 43.1,
    "flows": 27.3,
