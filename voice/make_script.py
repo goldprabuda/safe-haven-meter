@@ -3,7 +3,7 @@
 Reads docs/data/meter-api.json and docs/data/latest.json. Writes script.txt (one paragraph per line,
 numbers written out as Tamil words so the voice reads them correctly) and caption.txt.
 Wording follows what was agreed on 16 Dec 2026: "out of 100, today N, because ...", no "meter"/"reading".
-Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en]
+Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en] [--public]
 """
 import json, sys, os, re
 from datetime import datetime, timezone, timedelta
@@ -318,25 +318,92 @@ def summary(api, latest, now, lang_label):
     return '\n'.join(c for c in cap if c), '\n'.join(c for c in info if c)
 
 
+# ---------- public version (Instagram / YouTube), agreed 18 Dec 2026 ----------
+# Same tone, but no trade instructions (no buy/sell, no lot size: SEBI rules for people who are not
+# registered advisers), no XAUUSD/forex trading talk, and ~45-60 s. Ends with "what to watch" + follow.
+LEVEL_WORD = {'ta': ['ரொம்ப ரொம்பக் கம்மி', 'ரொம்பக் கம்மி', 'நார்மல்', 'நல்லா இருக்கு', 'செம ஸ்ட்ராங்'],
+              'en': ['very, very low', 'very low', 'normal', 'good', 'very strong']}
+
+
+def level_index(m):
+    return 0 if m < 25 else 1 if m < 45 else 2 if m < 60 else 3 if m < 75 else 4
+
+
+def next_event(latest, now, lang):
+    ev = [e for e in (latest.get('calendar') or {}).get('upcoming', []) if e.get('at') and e.get('hoursAway', 0) >= 0]
+    if not ev: return None
+    at = ev[0]['at']
+    if lang == 'ta':
+        names = [EVENT_TALK.get(e.get('kind'), e.get('name', '')) for e in ev if e['at'] == at]
+        names = names[:1] + [n.replace('அமெரிக்காவோட ', '') for n in names[1:]]
+        return talk(f"{when(at, now)}, {', '.join(names)}")
+    names = [EVENT_EN.get(e.get('kind'), e.get('name', '')) for e in ev if e['at'] == at]
+    names = names[:1] + [n.replace('US ', '') for n in names[1:]]
+    w = when_en(at, now)
+    return f"{w[0].lower() + w[1:]}, the {' and '.join(names)}"
+
+
+def public_script(private, latest, now, lang):
+    paras = [p for p in private.split('\n') if p.strip()]
+    keep = paras[:3]                                  # hook, today's level + price, why
+    md = (now.month, now.day)
+    holiday = md >= (12, 15) or md <= (1, 6)
+    nxt = next_event(latest, now, lang)
+    if lang == 'ta':
+        close = (f'அடுத்து கவனிக்க வேண்டியது, {nxt}. ' if nxt else '') + \
+                ('வருஷ கடைசி லீவ் நேரம், அதனால சின்ன நியூஸிலும் பெரிய ஆட்டம் வரலாம். ' if holiday else '') + \
+                'தினமும் தங்கம் அப்டேட்டுக்கு, ஃபாலோ பண்ணுங்க! ' \
+                'நான் தங்கம் கணிப்புல எக்ஸ்பர்ட் தான், ஆனா செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல. இது தகவலுக்காக மட்டும்.'
+    else:
+        close = (f'What to watch next: {nxt}. ' if nxt else '') + \
+                ("It's year-end holiday time, so even small news can cause big swings. " if holiday else '') + \
+                'Follow for your daily gold update! ' \
+                "I'm an expert in gold prediction, but not a SEBI-registered advisor. This is for information only."
+    return '\n'.join(keep + [close]) + '\n'
+
+
+def post_text(api, latest, now, lang):
+    """Title + description + hashtags for Instagram / YouTube, with the AI-voice and advice disclosures."""
+    m = api['meter']['value']; k = level_index(m)
+    gold_now, gm = api['market'].get('gold'), (latest.get('move') or {}).get('gold')
+    day = now.strftime('%d %b').lstrip('0')
+    chg = f" ({gm['chg']:+.1f}%)" if gm and gm.get('refSettled') and gm.get('chg') is not None else ''
+    nxt = next_event(latest, now, 'en')
+    nxt = nxt[0].upper() + nxt[1:] if nxt else nxt
+    if lang == 'ta':
+        title = f"தங்கம் இன்று {day}: ஆர்வம் {LEVEL_WORD['ta'][k]}! ஏன்? #shorts"
+        body = [f"தங்கம் ${gold_now:,.0f}{chg}" if gold_now else '', f"Next: {nxt}" if nxt else '',
+                '#தங்கம் #தங்கம்விலை #gold #goldprice #goldnews #tamil #shorts']
+    else:
+        title = f"Gold today, {day}: interest {LEVEL_WORD['en'][k]}. Here's why #shorts"
+        body = [f"Gold ${gold_now:,.0f}{chg}" if gold_now else '', f"What to watch: {nxt}" if nxt else '',
+                '#gold #goldprice #goldnews #fed #dollar #shorts']
+    body += ['AI voice. For information only, not investment advice. Not a SEBI-registered advisor.']
+    return title + '\n\n' + '\n'.join(b for b in body if b)
+
+
 LANGS = {'ta': ('Tamil', build_ta), 'en': ('English', build_en)}
 
 
-def build(api, latest, now=None, lang='ta'):
+def build(api, latest, now=None, lang='ta', public=False):
     now = now or datetime.now(IST)
     label, fn = LANGS[lang]
-    caption, info = summary(api, latest, now, label)
-    return fn(api, latest, now), caption, info
+    caption, info = summary(api, latest, now, label + (' · public' if public else ''))
+    script = fn(api, latest, now)
+    if public: script = public_script(script, latest, now, lang)
+    return script, caption, info, post_text(api, latest, now, lang)
 
 
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     lang = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--lang=')), 'ta')
+    public = '--public' in sys.argv
     out = args[0] if args else '.'
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'data')
     api = json.load(open(os.path.join(root, 'meter-api.json'), encoding='utf-8'))
     latest = json.load(open(os.path.join(root, 'latest.json'), encoding='utf-8'))
-    script, caption, info = build(api, latest, lang=lang)
+    script, caption, info, post = build(api, latest, lang=lang, public=public)
     os.makedirs(out, exist_ok=True)
-    for name, text in (('script.txt', script), ('caption.txt', caption), ('info.txt', info)):
+    for name, text in (('script.txt', script), ('caption.txt', caption), ('info.txt', info), ('post.txt', post)):
         open(os.path.join(out, name), 'w', encoding='utf-8').write(text)
-    print(script); print('--- caption'); print(caption); print('--- info'); print(info)
+    print(script); print('--- caption'); print(caption); print('--- info'); print(info); print('--- post'); print(post)
