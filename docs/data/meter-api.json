@@ -1,8 +1,8 @@
 {
  "schemaVersion": "1.0",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-17T03:29:50.049Z",
- "generatedUnix": 1797478190,
+ "generatedAt": "2026-12-17T10:28:56.264Z",
+ "generatedUnix": 1797503336,
  "dataDate": "2026-12-15",
  "provisional": false,
  "meter": {
@@ -920,14 +920,14 @@
   }
  ],
  "market": {
-  "gold": 3679.350098,
-  "goldAt": "2026-12-17T03:29:06Z",
+  "gold": 3680.100098,
+  "goldAt": "2026-12-17T10:28:37Z",
   "goldTrend": "down",
-  "silverRatio": 85.94
+  "silverRatio": 85.07
  },
  "nextEvent": {
   "name": "US GDP",
   "at": "2026-12-23T13:30:00.000Z",
-  "hoursAway": 154
+  "hoursAway": 147
  }
 }
