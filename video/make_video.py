@@ -27,7 +27,7 @@ from mix import mix, duration, INTRO, OUTRO   # noqa: E402
 SESSIONS = {'asia': ('Asia/Tokyo', 9, 0), 'europe': ('Europe/London', 8, 0), 'us': ('America/New_York', 8, 20)}
 PREV = {'europe': 'asia', 'us': 'europe'}
 FPS, XF = 30, 0.3                 # frames per second, cross-fade between slides (s)
-GAP_P, GAP_S = 0.3, 0.45          # silence between paragraphs on one slide / between slides (s)
+GAP_P, GAP_S = 0.2, 0.35          # silence between paragraphs on one slide / between slides (s)
 CAP_MAX = {'ta': 60, 'en': 90}    # characters per caption strip (three lines at most)
 MUSIC = ('acoustic-guitar.mp3', 'simple-mornings.mp3')   # low days / normal and better (user, 18-19 Dec)
 
@@ -188,7 +188,7 @@ def build(api, latest, now, lang, session, dialect, price, prev):
     hook, level, why, close = pub[0], pub[1], pub[2], pub[-1]
     brand = 'இது கோல்ட் பொன் ஸ்டேட்டஸ்!' if lang == 'ta' else 'This is Gold Pon Status!'
     hook = hook.replace(brand, f"{brand} {L['session'][session]}")
-    if session != 'asia' and L['ask_mark'] in hook:              # short videos: skip "want to know how things stand?"
+    if L['ask_mark'] in hook:              # videos get to the point: no "want to know how things stand?" (first 3 s matter)
         hook = hook[:hook.index(L['ask_mark'])]
     i = level.find(L['price_mark'])
     level = (level[:i] if i >= 0 else level).strip()
@@ -288,14 +288,17 @@ def synth(paras, lang, out, fake):
 
 def join_voice(files, slides, out):
     """Paragraph clips joined with short pauses -> voice.wav; returns each paragraph's (start, length) in it."""
+    trim = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08'
     ins, graph, labels, t, times = [], [], [], 0.0, []
     for i, f in enumerate(files):
+        w = f.rsplit('.', 1)[0] + '.wav'                         # paragraph without the silence at its ends
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-af', f'aresample=48000,aformat=channel_layouts=mono,{trim},areverse,{trim},areverse', w])
         if i:
             gap = GAP_S if slides[i] != slides[i - 1] else GAP_P
             graph.append(f'anullsrc=r=48000:cl=mono,atrim=0:{gap}[g{i}]'); labels.append(f'[g{i}]'); t += gap
-        ins += ['-i', f]
-        graph.append(f'[{i}:a]aresample=48000,aformat=channel_layouts=mono[a{i}]'); labels.append(f'[a{i}]')
-        d = duration(f); times.append((t, d)); t += d
+        ins += ['-i', w]
+        graph.append(f'[{i}:a]anull[a{i}]'); labels.append(f'[a{i}]')
+        d = duration(w); times.append((t, d)); t += d
     graph.append(''.join(labels) + f'concat=n={len(labels)}:v=0:a=1[v]')
     path = os.path.join(out, 'voice.wav')
     run(['ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(graph), '-map', '[v]', '-c:a', 'pcm_s16le', path])
@@ -341,24 +344,28 @@ def make(paras, data, lang, level_word, out, fake, music):
     ins, graph, n = [], [], 0
     for k, s in enumerate(order):
         span = ends[k] - starts[k]; L = span + (XF if k < len(order) - 1 else 0)
-        ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{L:.3f}', '-i', os.path.join(out, f'bg-{s}.png')]
+        ins += ['-i', os.path.join(out, f'bg-{s}.png')]
         N = max(1, round(L * FPS))
         graph.append(f"[{n}:v]scale=1620:2880,zoompan=z='1+0.035*on/{N}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-                     f":d=1:s=1080x1920:fps={FPS},setsar=1[z{k}]")
-        cur, n = f'z{k}', n + 1
-        for (cs_, t0, t1, ci) in [c for c in caps if c[0] == s]:
-            ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{L:.3f}', '-i', os.path.join(out, f'cap-{ci}.png')]
-            a, b = max(0.0, t0 - starts[k]), t1 - starts[k] - 0.001
-            graph.append(f"[{cur}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[c{ci}]")
-            cur, n = f'c{ci}', n + 1
-        graph.append(f'[{cur}]trim=duration={L:.3f},setpts=PTS-STARTPTS,format=yuv420p[s{k}]')
+                     f":d={N}:s=1080x1920:fps={FPS},setsar=1,trim=duration={L:.3f},format=yuv420p[s{k}]")
+        n += 1
     cur, off = 's0', 0.0
     for k in range(1, len(order)):
         off += ends[k - 1] - starts[k - 1]
         graph.append(f'[{cur}][s{k}]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{k}]'); cur = f'x{k}'
+    blank = os.path.join(out, 'cap-blank.png')
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=0x00000000:s=1080x1920,format=rgba', '-frames:v', '1', blank])
+    lines, t = ['ffconcat version 1.0'], 0.0
+    for (_, t0, t1, ci) in sorted(caps, key=lambda c: c[1]):
+        if t0 > t + 0.01: lines += [f"file '{blank}'", f'duration {t0 - t:.3f}']
+        lines += [f"file '{os.path.join(out, f'cap-{ci}.png')}'", f'duration {t1 - max(t0, t):.3f}']; t = t1
+    lines += [f"file '{blank}'", f'duration {max(0.1, total - t):.3f}', f"file '{blank}'"]
+    open(os.path.join(out, 'caps.ffconcat'), 'w').write('\n'.join(lines) + '\n')
+    ins += ['-f', 'concat', '-safe', '0', '-i', os.path.join(out, 'caps.ffconcat')]
+    graph.append(f'[{n}:v]fps={FPS},format=rgba[cc];[{cur}][cc]overlay=0:0:eof_action=pass,format=yuv420p[v]'); n += 1
     mp4 = os.path.join(out, 'video.mp4')
     run(['ffmpeg', '-y', '-loglevel', 'error', *ins, '-i', audio, '-filter_complex', ';'.join(graph),
-         '-map', f'[{cur}]', '-map', f'{n}:a', '-t', f'{total:.3f}', '-r', str(FPS),
+         '-map', '[v]', '-map', f'{n}:a', '-t', f'{total:.3f}', '-r', str(FPS),
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'copy',
          '-movflags', '+faststart', mp4])
     return mp4, total

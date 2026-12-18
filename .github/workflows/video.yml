@@ -136,16 +136,26 @@ jobs:
           set -euo pipefail
           for L in $LANGS; do
             if [ "$L" = ta ]; then
-              export TTS_PROMPT="Speak in Tamil like a warm, friendly young woman from a Tamil Brahmin (Iyer) family, chatting casually with friends about gold prices. Natural, gentle Iyer Tamil accent and rhythm, relaxed pace, natural pauses, a little excitement at the start. Respectful, not exaggerated, not like a news reader."
+              export TTS_PROMPT="Speak in Tamil like a warm, friendly young woman from a Tamil Brahmin (Iyer) family, chatting casually with friends about gold prices. Natural, gentle Iyer Tamil accent and rhythm. Brisk, lively pace for a short social-media video, short natural pauses, a little excitement at the start. Respectful, not exaggerated, not like a news reader."
               DIALECT=--dialect=iyer
             else
-              export TTS_PROMPT="Speak naturally and casually, like a friendly young woman chatting with friends about gold prices. Relaxed pace, natural pauses, a little excitement at the start. Not like a news reader."
+              export TTS_PROMPT="Speak naturally and casually, like a friendly young woman chatting with friends about gold prices. Brisk, lively pace for a short social-media video, short natural pauses, a little excitement at the start. Not like a news reader."
               DIALECT=
             fi
             python3 video/make_video.py "out/$L" --session="$SESSION" --lang="$L" $DIALECT --music-dir=music \
               --prices=session-prices.json $RECORD
             RECORD=   # the opening price is saved once per session
           done
+      - if: steps.gate.outputs.run == 'true'
+        name: Keep the videos for a day (for checking)
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ steps.gate.outputs.session }}
+          path: |
+            out/*/video.mp4
+            out/*/post.txt
+            out/*/script.txt
+          retention-days: 1
       - if: steps.gate.outputs.run == 'true'
         name: Send to Telegram (video + ready-to-paste title and description)
         run: |
