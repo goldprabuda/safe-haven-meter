@@ -3,7 +3,7 @@
 Reads docs/data/meter-api.json and docs/data/latest.json. Writes script.txt (one paragraph per line,
 numbers written out as Tamil words so the voice reads them correctly) and caption.txt.
 Wording follows what was agreed on 16 Dec 2026: "out of 100, today N, because ...", no "meter"/"reading".
-Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en] [--public] [--dialect=madurai]
+Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en] [--public] [--dialect=madurai|tirunelveli]
 """
 import json, sys, os, re
 from datetime import datetime, timezone, timedelta
@@ -388,22 +388,37 @@ def post_text(api, latest, now, lang):
 LANGS = {'ta': ('Tamil', build_ta), 'en': ('English', build_en)}
 
 
-# ---------- southern Tamil Nadu (Madurai) flavour, asked for 18 Dec 2026 ----------
-# Word swaps on the casual Tamil text: Madurai's "-ய்ங்க" plural (இருக்காய்ங்க), ரெம்ப, இப்ப, அதுனால, வேணாம்,
-# போய்க்கிட்டு, கொறையுது, ஏத்தம், டாலரு ... Kept light so it stays easy to follow anywhere.
-MADURAI = [
-    ('ஹேஏஏஏய்!', 'ஹேஏஏஏய் மக்களே!'), ('ரொம்ப ரொம்பக்', 'ரெம்ப ரெம்பக்'), ('ரொம்பக்', 'ரெம்பக்'), ('ரொம்ப', 'ரெம்ப'),
-    ('இப்போ', 'இப்ப'), ('அதனால', 'அதுனால'), ('வேண்டாம்', 'வேணாம்'), ('நேத்தை விட', 'நேத்தைய விட'),
-    ('என்னன்னு', 'என்னான்னு'), ('சொல்றேன்.', 'சொல்றேன், கேளுங்க.'), ('போயிட்டு இருக்கு', 'போய்க்கிட்டு இருக்கு'),
-    ('இருக்காங்க', 'இருக்காய்ங்க'), ('வாங்குறாங்க', 'வாங்குறாய்ங்க'), ('தேடுறாங்க', 'தேடுறாய்ங்க'),
-    ('குறைச்சிருக்காங்க', 'கொறச்சுட்டாய்ங்க'), ('வாங்குறதை', 'வாங்குறத'), ('பணத்தை', 'பணத்த'), ('குறையுது', 'கொறையுது'),
-    ('அவங்க', 'அவிங்க'), ('ஏற்றம்', 'ஏத்தம்'), ('டாலர் செம', 'டாலரு செம'), ('டாலர், பாண்ட்', 'டாலரு, பாண்டு'), ('ஃபாலோ பண்ணுங்க', 'ஃபாலோ பண்ணிக்கோங்க'),
-    ('வந்தாலும்', 'வந்தாக்கூட'), ('நியூஸிலும்', 'நியூஸ் வந்தாக்கூட'), ('இருக்கு.', 'இருக்குது.'), ('கம்மியா இருக்காங்க', 'கம்மியா இருக்காய்ங்க'),
-]
+# ---------- southern Tamil Nadu flavours, asked for 18 Dec 2026 ----------
+# Word swaps on the casual Tamil text, kept light so it stays easy to follow anywhere.
+# Madurai: "-ய்ங்க" plural (இருக்காய்ங்க), அவிங்க, ரெம்ப, இப்ப, அதுனால, போய்க்கிட்டு, கொறையுது, ஏத்தம், டாலரு.
+# Tirunelveli: "-தேன்" (சொல்லுதேன்), "-த-" present (வாங்குதாக, ஏத்துத), "-ஆக" plural (இருக்காக), "-ல்லா" tag, -கிடுங்க.
+HOOK_SOUTH = ('ஹேஏஏஏய்!', 'ஹேஏஏஏய் கோல்ட் விரும்பும் மக்களே!')          # user's wording, 18 Dec
+DIALECTS = {
+    'madurai': [
+        HOOK_SOUTH, ('ரொம்ப ரொம்பக்', 'ரெம்ப ரெம்பக்'), ('ரொம்பக்', 'ரெம்பக்'), ('ரொம்ப', 'ரெம்ப'),
+        ('இப்போ', 'இப்ப'), ('அதனால', 'அதுனால'), ('வேண்டாம்', 'வேணாம்'), ('நேத்தை விட', 'நேத்தைய விட'),
+        ('என்னன்னு', 'என்னான்னு'), ('சொல்றேன்.', 'சொல்றேன், கேளுங்க.'), ('போயிட்டு இருக்கு', 'போய்க்கிட்டு இருக்கு'),
+        ('இருக்காங்க', 'இருக்காய்ங்க'), ('வாங்குறாங்க', 'வாங்குறாய்ங்க'), ('தேடுறாங்க', 'தேடுறாய்ங்க'),
+        ('குறைச்சிருக்காங்க', 'கொறச்சுட்டாய்ங்க'), ('வாங்குறதை', 'வாங்குறத'), ('பணத்தை', 'பணத்த'), ('குறையுது', 'கொறையுது'),
+        ('அவங்க', 'அவிங்க'), ('ஏற்றம்', 'ஏத்தம்'), ('டாலர் செம', 'டாலரு செம'), ('டாலர், பாண்ட்', 'டாலரு, பாண்டு'),
+        ('ஃபாலோ பண்ணுங்க', 'ஃபாலோ பண்ணிக்கோங்க'), ('வந்தாலும்', 'வந்தாக்கூட'), ('நியூஸிலும்', 'நியூஸ் வந்தாக்கூட'),
+        ('இருக்கு.', 'இருக்குது.'),
+    ],
+    'tirunelveli': [
+        HOOK_SOUTH, ('ரொம்ப ரொம்பக்', 'ரெம்ப ரெம்பக்'), ('ரொம்பக்', 'ரெம்பக்'), ('ரொம்ப', 'ரெம்ப'),
+        ('இப்போ', 'இப்ப'), ('வேண்டாம்', 'வேண்டாம்'), ('நேத்தை விட', 'நேத்தைக்கு விட'), ('பரவாயில்ல', 'பரவால்ல'),
+        ('என்னன்னு', 'என்னான்னு'), ('சொல்றேன்.', 'சொல்லுதேன், கேளுங்க.'), ('போயிட்டு இருக்கு', 'போய்க்கிட்டு கெடக்கு'),
+        ('இருக்காங்க', 'இருக்காக'), ('வாங்குறாங்க', 'வாங்குதாக'), ('தேடுறாங்க', 'தேடுதாக'),
+        ('குறைச்சிருக்காங்க', 'கொறச்சுட்டாக'), ('வாங்குறதை', 'வாங்குதத'), ('பணத்தை', 'பணத்த'), ('குறையுது', 'கொறையுது'),
+        ('அவங்க', 'அவுக'), ('கொஞ்சம்', 'செத்த'), ('இறங்கி', 'எறங்கி'), ('ஏத்துற', 'ஏத்துத'), ('ஏற்றம்', 'ஏத்தம்'), ('டாலர் செம', 'டாலரு செம'), ('டாலர், பாண்ட்', 'டாலரு, பாண்டு'),
+        ('ஃபாலோ பண்ணுங்க', 'ஃபாலோ பண்ணிக்கிடுங்க'), ('வந்தாலும்', 'வந்தாக்கூட'), ('நியூஸிலும்', 'நியூஸ் வந்தாக்கூட'),
+        ('நார்மலா தான் இருக்கு.', 'நார்மலா தான் இருக்குல்லா.'), ('கிட்ட இருக்கு.', 'கிட்ட நிக்குது.'),
+    ],
+}
 
 
-def madurai(text):
-    for a, b in MADURAI:
+def dialect_text(text, dialect):
+    for a, b in DIALECTS.get(dialect, []):
         text = re.sub(rf'(?<![\u0B80-\u0BFF]){re.escape(a)}(?![\u0B80-\u0BFF])', b, text)
     return text
 
@@ -414,7 +429,7 @@ def build(api, latest, now=None, lang='ta', public=False, dialect=None):
     caption, info = summary(api, latest, now, label + (' · public' if public else ''))
     script = fn(api, latest, now)
     if public: script = public_script(script, latest, now, lang)
-    if lang == 'ta' and dialect == 'madurai': script = madurai(script)
+    if lang == 'ta' and dialect: script = dialect_text(script, dialect)
     return script, caption, info, post_text(api, latest, now, lang)
 
 
