@@ -118,8 +118,8 @@ jobs:
         name: Sign in to Google without a key (Gemini voice)
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
-          service_account: ${{ vars.GCP_SA }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER || 'projects/715939416760/locations/global/workloadIdentityPools/github/providers/safe-haven-meter' }}
+          service_account: ${{ vars.GCP_SA || 'gold-voice@gold-voice.iam.gserviceaccount.com' }}
           token_format: access_token
       - if: inputs.file == '' && steps.engine.outputs.name == 'google'
         name: Write and speak today's note (Google voice)
@@ -132,7 +132,7 @@ jobs:
           CAPTION: ${{ inputs.caption }}
           PUBLIC: ${{ inputs.public }}
           GOOGLE_OAUTH_TOKEN: ${{ steps.gauth.outputs.access_token }}
-          GOOGLE_PROJECT: ${{ vars.GCP_PROJECT }}
+          GOOGLE_PROJECT: ${{ vars.GCP_PROJECT || 'gold-voice' }}
           STYLE: ${{ inputs.style }}
           ENGINE: ${{ inputs.engine }}
         run: |
