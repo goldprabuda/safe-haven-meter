@@ -315,6 +315,7 @@ def voice_only(voice, out):
 
 # ---------- video ----------
 def make(paras, data, lang, level_word, out, fake, music):
+    out = os.path.abspath(out)                    # the caption list names files by full path
     os.makedirs(out, exist_ok=True)
     slide_of = [s for s, _ in paras]
     files = synth(paras, lang, out, fake)
