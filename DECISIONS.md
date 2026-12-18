@@ -50,6 +50,11 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   Identity Federation limited to this repo's main branch; no stored key). Iyer (Tamil Brahmin) style added, kept light.
   **Locked by the user: Iyer style + Gemini voice (Leda) as the defaults.** Madurai, Standard, Tirunelveli and Chirp
   stay as options. Gemini has no free allowance; about ₹1.5–2 per note.
+- 19 Dec: channel name chosen by the user: **Gold Pon Status** (@GoldPonStatus; YouTube handle looked free, Instagram
+  not checked). Every note now opens "இது கோல்ட் பொன் ஸ்டேட்டஸ்!" / "This is Gold Pon Status!", the public close says
+  "Follow Gold Pon Status", and post text carries #GoldPonStatus. Logo, YouTube banner (all text inside the 1546×423
+  safe area) and the four-slide video template are in `brand/` and `video/template/`; all drawn by us, no stock art.
+  Still open: posting times and the music-to-mood mapping.
 
 ---
 

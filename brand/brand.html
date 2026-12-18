@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  /* Gold Pon Status: logo (800x800) and YouTube banner (2560x1440). Same "gold glow" look as the slides. */
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0805; font-family: 'Catamaran', 'Noto Sans Tamil', 'Poppins', sans-serif; color: #fff7e6; }
+  .glow { background:
+      radial-gradient(60% 50% at 75% 15%, rgba(245,196,81,.32), transparent 60%),
+      radial-gradient(60% 60% at 10% 95%, rgba(184,134,43,.38), transparent 60%),
+      radial-gradient(90% 80% at 50% 55%, #1c130a, #0b0805 72%); }
+  #logo { width: 800px; height: 800px; position: relative; overflow: hidden; display: none; }
+  #banner { width: 2560px; height: 1440px; position: relative; overflow: hidden; display: none; }
+  .on { display: block !important; }
+  .bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,223,138,.5), rgba(255,223,138,0) 70%); }
+  .safe { position: absolute; left: 507px; top: 508px; width: 1546px; height: 423px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; }
+  .row { display: flex; align-items: center; gap: 40px; }
+  .name { font: 900 118px/0.95 'Poppins'; letter-spacing: .02em; color: #ffdf8a; text-shadow: 0 0 50px rgba(245,196,81,.5); white-space: nowrap; }
+  .name small { display: block; font: 800 50px/1.3 'Catamaran'; color: #fff7e6; letter-spacing: 0; text-shadow: none; margin-top: 12px; }
+  .tag { font: 700 38px/1.3 'Catamaran'; color: #cbb894; margin-top: 6px; white-space: nowrap; }
+  .chips { display: flex; gap: 18px; justify-content: center; }
+  .chip { white-space: nowrap; font: 700 30px/1 'Catamaran'; padding: 14px 26px; border-radius: 40px; border: 2px solid rgba(245,196,81,.55); color: #ffdf8a; background: rgba(255,223,138,.06); }
+</style></head>
+<body>
+<div id="logo" class="glow"></div>
+<div id="banner" class="glow"></div>
+<script>
+// gauge mark: gold arc with a marker, and a பொன் coin in the middle
+function mark(size, val = 62) {
+  const cx = size / 2, cy = size * 0.60, r = size * 0.38, a = Math.PI * (1 - val / 100), w = size * 0.075;
+  const coinR = size * 0.23;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs>
+    <linearGradient id="g${size}" x1="0" x2="1"><stop offset="0" stop-color="#6b4a16"/><stop offset=".5" stop-color="#f5c451"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
+    <radialGradient id="c${size}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#f5c451"/><stop offset="1" stop-color="#8a5f1c"/></radialGradient>
+    <filter id="f${size}"><feGaussianBlur stdDeviation="${size * 0.012}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="rgba(255,247,230,.12)" stroke-width="${w}" stroke-linecap="round"/>
+    <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r * Math.cos(a)} ${cy - r * Math.sin(a)}" fill="none" stroke="url(#g${size})" stroke-width="${w}" stroke-linecap="round" filter="url(#f${size})"/>
+    <circle cx="${cx + r * Math.cos(a)}" cy="${cy - r * Math.sin(a)}" r="${w * 0.62}" fill="#fff7e6" stroke="#f5c451" stroke-width="${w * 0.18}" filter="url(#f${size})"/>
+    <circle cx="${cx}" cy="${cy - coinR * 0.35}" r="${coinR}" fill="url(#c${size})" filter="url(#f${size})"/>
+    <circle cx="${cx}" cy="${cy - coinR * 0.35}" r="${coinR * 0.84}" fill="none" stroke="rgba(90,60,15,.55)" stroke-width="${size * 0.008}"/>
+    <text x="${cx}" y="${cy - coinR * 0.35 + coinR * 0.16}" text-anchor="middle" font-family="Catamaran" font-weight="900" font-size="${coinR * 0.40}" fill="#3a2408">பொன்</text>
+  </svg>`;
+}
+const L = document.getElementById('logo');
+L.innerHTML = `<div style="position:absolute;inset:0;display:grid;place-items:center">${mark(800)}</div>
+  <div style="position:absolute;left:0;right:0;bottom:92px;text-align:center;font:900 70px/1 Poppins;letter-spacing:.06em;color:#ffdf8a;text-shadow:0 0 30px rgba(245,196,81,.5)">STATUS</div>`;
+const B = document.getElementById('banner');
+const bk = [[180, 260, 260], [2200, 180, 200], [2350, 1180, 300], [120, 1150, 220], [1300, 1280, 160], [1900, 760, 120], [650, 300, 110]]
+  .map(([x, y, r]) => `<i style="left:${x}px;top:${y}px;width:${r}px;height:${r}px"></i>`).join('');
+B.innerHTML = `<div class="bokeh">${bk}</div>
+  <div class="safe"><div class="row"><div style="flex:none">${mark(290)}</div>
+    <div><div class="name">Gold Pon Status<small>தினமும் தங்க நிலவரம்</small></div>
+      <div class="tag">Daily gold update in one minute · Tamil &amp; English</div></div></div>
+    <div class="chips"><span class="chip">தினமும் · Daily</span><span class="chip">AI voice</span><span class="chip">கல்விக்காக மட்டும் · Educational only</span><span class="chip">Not SEBI-registered</span></div></div>`;
+window.show = id => ['logo', 'banner'].forEach(x => document.getElementById(x).classList.toggle('on', x === id));
+</script></body></html>

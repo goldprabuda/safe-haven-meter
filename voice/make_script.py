@@ -76,7 +76,7 @@ EVENT = {'cpi': 'அமெரிக்க சி பி ஐ பணவீக்�
 
 
 # Everyday spoken Tamil (17 Dec 2026): how a friend would say it, not a translation.
-HOOK = 'ஹேஏஏஏய்! இன்னைக்கு தங்கம்ம்ம்ம், தங்கம், தங்கம்!'
+HOOK = 'ஹேஏஏஏய்! இது கோல்ட் பொன் ஸ்டேட்டஸ்! இன்னைக்கு தங்கம்ம்ம்ம், தங்கம், தங்கம்!'   # channel name added 19 Dec
 SPOKEN = [('ஒன்று', 'ஒண்ணு'), ('இரண்டு', 'ரெண்டு'), ('மூன்று', 'மூணு'), ('நான்கு', 'நாலு'), ('ஐந்து', 'அஞ்சு')]
 PART = {'அதிகாலை': 'விடியற்காலை', 'காலை': 'காலையில', 'மதியம்': 'மதியம்', 'மாலை': 'சாயங்காலம்', 'இரவு': 'ராத்திரி'}
 EVENT_TALK = {'cpi': 'அமெரிக்காவோட சி பி ஐ பணவீக்க டேட்டா', 'pce': 'பி சி இ பணவீக்க டேட்டா', 'gdp': 'அமெரிக்காவோட ஜி டி பி',
@@ -220,7 +220,7 @@ def build_en(api, latest, now=None):
     gold_now = api['market'].get('gold')
     gm = (latest.get('move') or {}).get('gold')
 
-    P.append("Heyyy! Today it's gold, gold, gold! Want to know where things stand right now? Let me tell you.")
+    P.append("Heyyy! This is Gold Pon Status! Today it's gold, gold, gold! Want to know where things stand right now? Let me tell you.")
 
     s = []
     if m < 45:
@@ -355,12 +355,12 @@ def public_script(private, latest, now, lang):
     if lang == 'ta':
         close = (f'அடுத்து கவனிக்க வேண்டியது, {nxt}. ' if nxt else '') + \
                 ('வருஷ கடைசி லீவ் நேரம், அதனால சின்ன நியூஸிலும் பெரிய ஆட்டம் வரலாம். ' if holiday else '') + \
-                'தினமும் தங்கம் அப்டேட்டுக்கு, ஃபாலோ பண்ணுங்க! ' \
+                'தினமும் தங்கம் அப்டேட்டுக்கு, கோல்ட் பொன் ஸ்டேட்டஸ ஃபாலோ பண்ணுங்க! ' \
                 'நான் தங்கம் கணிப்புல எக்ஸ்பர்ட் தான், ஆனா செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல. இது கல்வி நோக்கத்துக்காக மட்டும் தான்.'
     else:
         close = (f'What to watch next: {nxt}. ' if nxt else '') + \
                 ("It's year-end holiday time, so even small news can cause big swings. " if holiday else '') + \
-                'Follow for your daily gold update! ' \
+                'Follow Gold Pon Status for your daily gold update! ' \
                 "I'm an expert in gold prediction, but not a SEBI-registered advisor. For educational purposes only."
     return '\n'.join(keep + [close]) + '\n'
 
@@ -376,11 +376,11 @@ def post_text(api, latest, now, lang):
     if lang == 'ta':
         title = f"தங்கம் இன்று {day}: ஆர்வம் {LEVEL_WORD['ta'][k]}! ஏன்? #shorts"
         body = [f"தங்கம் ${gold_now:,.0f}{chg}" if gold_now else '', f"Next: {nxt}" if nxt else '',
-                '#தங்கம் #தங்கம்விலை #gold #goldprice #goldnews #tamil #shorts']
+                '#GoldPonStatus #தங்கம் #தங்கம்விலை #gold #goldprice #goldnews #tamil #shorts']
     else:
         title = f"Gold today, {day}: interest {LEVEL_WORD['en'][k]}. Here's why #shorts"
         body = [f"Gold ${gold_now:,.0f}{chg}" if gold_now else '', f"What to watch: {nxt}" if nxt else '',
-                '#gold #goldprice #goldnews #fed #dollar #shorts']
+                '#GoldPonStatus #gold #goldprice #goldnews #fed #dollar #shorts']
     body += ['AI voice. For educational purposes only, not investment advice. Not a SEBI-registered advisor.']
     return title + '\n\n' + '\n'.join(b for b in body if b)
 
