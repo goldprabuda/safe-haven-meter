@@ -1,24 +1,24 @@
 {
  "schemaVersion": "1.0",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-18T13:17:43.968Z",
- "generatedUnix": 1797599863,
+ "generatedAt": "2026-12-18T18:21:43.796Z",
+ "generatedUnix": 1797618103,
  "dataDate": "2026-12-16",
  "provisional": false,
  "meter": {
-  "value": 45,
+  "value": 44.7,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
  },
  "forces": {
   "fear": {
-   "score": 47.7,
+   "score": 47.1,
    "weight": 0.4,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 40.9,
+   "beforeGate": 38.4,
    "gateMult": 0.25
   },
   "inflation": {
@@ -31,12 +31,12 @@
    "gateMult": 1
   },
   "headwind": {
-   "score": 55,
+   "score": 55.2,
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
    "coverage": 1,
-   "beforeGate": 55,
+   "beforeGate": 55.2,
    "gateMult": 1
   },
   "flows": {
@@ -50,27 +50,27 @@
   }
  },
  "contributions": {
-  "total": -5,
+  "total": -5.3,
   "byForce": {
-   "fear": -0.91,
+   "fear": -1.16,
    "inflation": 1,
-   "headwind": -1.51,
+   "headwind": -1.57,
    "flows": -3.58
   },
   "byInput": {
    "gpr_threat": -0.79,
    "gpr_acts": -0.22,
    "oil_shock": -0.91,
-   "ovx": -0.08,
-   "vix": 0.56,
-   "gvz": 0.53,
+   "ovx": -0.06,
+   "vix": 0.39,
+   "gvz": 0.43,
    "breakeven": 2.5,
    "cpi": -1.14,
    "core_cpi": -0.36,
    "fed_path": -2.11,
    "y2_chg": 1.47,
    "real_yield": 2.37,
-   "dollar": -3.24,
+   "dollar": -3.3,
    "cot_gold": 0.05,
    "gld_flow": -1.86,
    "cb_buying": -1.77
@@ -99,7 +99,7 @@
  },
  "gates": {
   "credit": {
-   "score": 96.9,
+   "score": 94.3,
    "stressed": true,
    "threshold": 90,
    "fearMult": 0.5
@@ -143,9 +143,9 @@
   },
   "to": {
    "dataDate": "2026-12-16",
-   "meter": 45
+   "meter": 44.7
   },
-  "change": 1,
+  "change": 0.7,
   "provisional": false,
   "top": [
    {
@@ -244,10 +244,10 @@
    "label": "Oil volatility (OVX)",
    "force": "fear",
    "weight": 0.15,
-   "score": 44.5,
-   "asOf": "2026-12-16",
+   "score": 46.1,
+   "asOf": "2026-12-17",
    "stale": false,
-   "value": 38.91,
+   "value": 40.3,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -258,10 +258,10 @@
    "label": "Equity fear (VIX)",
    "force": "fear",
    "weight": 0.15,
-   "score": 87.6,
-   "asOf": "2026-12-16",
+   "score": 76,
+   "asOf": "2026-12-17",
    "stale": false,
-   "value": 23.77,
+   "value": 20.38,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -272,10 +272,10 @@
    "label": "Gold volatility (GVZ)",
    "force": "fear",
    "weight": 0.15,
-   "score": 85,
-   "asOf": "2026-12-16",
+   "score": 78.9,
+   "asOf": "2026-12-17",
    "stale": false,
-   "value": 29.34,
+   "value": 27.65,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -286,8 +286,8 @@
    "label": "Junk-bond credit spread",
    "force": "gate",
    "weight": 1,
-   "score": 96.9,
-   "asOf": "2026-12-16",
+   "score": 94.3,
+   "asOf": "2026-12-17",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -407,10 +407,10 @@
    "label": "US dollar index (DXY), 20-day change (5-day smoothed)",
    "force": "headwind",
    "weight": 0.25,
-   "score": 93.2,
-   "asOf": "2026-12-17",
+   "score": 93.9,
+   "asOf": "2026-12-18",
    "stale": false,
-   "value": 2.2516,
+   "value": 2.3611,
    "unit": "%",
    "transform": {
     "kind": "pct",
@@ -901,11 +901,11 @@
   },
   {
    "dd": "2026-12-16",
-   "meter": 45,
-   "chg": 1,
+   "meter": 44.7,
+   "chg": 0.7,
    "regime": "t",
-   "fear": 47.7,
-   "headwind": 55,
+   "fear": 47.1,
+   "headwind": 55.2,
    "inflation": 43.3,
    "flows": 26.1,
    "gold": 3638.800048828125,
@@ -917,14 +917,14 @@
   }
  ],
  "market": {
-  "gold": 3654.159912,
-  "goldAt": "2026-12-18T13:17:09Z",
+  "gold": 3658.100098,
+  "goldAt": "2026-12-18T18:21:09Z",
   "goldTrend": "down",
-  "silverRatio": 85.91
+  "silverRatio": 85.13
  },
  "nextEvent": {
   "name": "US GDP",
   "at": "2026-12-23T13:30:00.000Z",
-  "hoursAway": 120.2
+  "hoursAway": 115.1
  }
 }
