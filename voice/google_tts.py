@@ -95,4 +95,4 @@ if __name__ == '__main__':
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav_path, '-af', 'loudnorm=I=-16:TP=-1.5',
                     '-ar', '48000', '-ac', '1', '-c:a', 'libopus', '-b:a', '48k', '-application', 'voip', out], check=True)
     secs = sum(len(f) for f in frames) / 2 / sr
-    print(f'{out}: {secs:.0f} s, voice {voice}, rate {rate}')
+    print(f'{out}: {secs:.0f} s, ' + (f'Gemini {model}, voice {voice.split("-")[-1]}, style prompt {"yes" if prompt else "no"}' if model else f'voice {voice}, rate {rate}'))
