@@ -27,8 +27,15 @@ def request(text, voice, rate, key, model=None, prompt=None):
     else:
         body = {'input': {'text': text}, 'voice': {'languageCode': '-'.join(voice.split('-')[:2]), 'name': voice},
                 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': RATE_HZ, 'speakingRate': rate}}
-    req = urllib.request.Request(API, data=json.dumps(body).encode(), method='POST',
-                                 headers={'Content-Type': 'application/json; charset=utf-8', 'X-Goog-Api-Key': key})
+    # Gemini voices need a Google identity (service account) rather than an API key: when GitHub has signed in
+    # keylessly (google-github-actions/auth), use that short-lived token for Gemini; Chirp keeps the API key.
+    token, project = os.environ.get('GOOGLE_OAUTH_TOKEN', '').strip(), os.environ.get('GOOGLE_PROJECT', '').strip()
+    headers = {'Content-Type': 'application/json; charset=utf-8'}
+    if model and token:
+        headers.update({'Authorization': f'Bearer {token}', **({'x-goog-user-project': project} if project else {})})
+    else:
+        headers['X-Goog-Api-Key'] = key
+    req = urllib.request.Request(API, data=json.dumps(body).encode(), method='POST', headers=headers)
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=240) as r:
@@ -68,7 +75,7 @@ if __name__ == '__main__':
     voice = args[2] if len(args) > 2 and args[2] else 'ta-IN-Chirp3-HD-Leda'
     rate = float(args[3]) if len(args) > 3 and args[3] else 1.0
     key = os.environ.get('GOOGLE_TTS_API_KEY', '').strip()
-    if not key: sys.exit('GOOGLE_TTS_API_KEY is not set')
+    if not key and not (model and os.environ.get('GOOGLE_OAUTH_TOKEN')): sys.exit('GOOGLE_TTS_API_KEY is not set')
     paras = [p.strip() for p in open(src, encoding='utf-8').read().split('\n') if p.strip()]
     if first_only: paras = paras[:1]
     frames, sr = [], RATE_HZ

@@ -62,6 +62,7 @@ on:
 permissions:
   contents: read
   actions: read
+  id-token: write      # keyless sign-in to Google for the Gemini voice (no stored key)
 concurrency: { group: voice-note, cancel-in-progress: false }
 jobs:
   send:
@@ -112,8 +113,16 @@ jobs:
           if [ -n "$GKEY" ]; then echo "name=google" >> "$GITHUB_OUTPUT"
           elif [ "$LANG_NAME" = "Tamil" ]; then echo "name=ai4bharat" >> "$GITHUB_OUTPUT"
           else echo "::error::$LANG_NAME needs the Google voice (GOOGLE_TTS_API_KEY secret)"; exit 1; fi
+      - if: inputs.file == '' && steps.engine.outputs.name == 'google' && inputs.engine == 'Gemini'
+        id: gauth
+        name: Sign in to Google without a key (Gemini voice)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SA }}
+          token_format: access_token
       - if: inputs.file == '' && steps.engine.outputs.name == 'google'
-        name: Write and speak today's note (Google Chirp 3 HD)
+        name: Write and speak today's note (Google voice)
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           VOICE: ${{ inputs.voice }}
@@ -122,6 +131,8 @@ jobs:
           TEXT: ${{ inputs.text }}
           CAPTION: ${{ inputs.caption }}
           PUBLIC: ${{ inputs.public }}
+          GOOGLE_OAUTH_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GOOGLE_PROJECT: ${{ vars.GCP_PROJECT }}
           STYLE: ${{ inputs.style }}
           ENGINE: ${{ inputs.engine }}
         run: |
