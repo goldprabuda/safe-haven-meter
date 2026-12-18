@@ -1,7 +1,8 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-  /* "Gold glow": everything drawn by us (no stock images), 1080x1920 vertical. */
+  /* "Gold glow": everything drawn by us (no stock images), 1080x1920 vertical.
+     Content stays between y=170 and y=1550 and clear of the right edge, where Shorts/Reels put their own buttons and text. */
   :root { --gold: #f5c451; --gold2: #ffdf8a; --deep: #b8862b; --ink: #fff7e6; --muted: #cbb894; --bg: #0b0805;
           --down: #ff7a6b; --up: #5fd39a; }
   * { box-sizing: border-box; margin: 0; }
@@ -17,49 +18,53 @@
   .bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,223,138,.55), rgba(255,223,138,0) 70%); }
   .grain { position: absolute; inset: 0; opacity: .08; background-image:
            repeating-radial-gradient(circle at 17% 32%, #fff 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
-  .top { position: absolute; top: 120px; left: 80px; right: 80px; display: flex; justify-content: space-between; align-items: center; }
+  .top { position: absolute; top: 170px; left: 80px; right: 80px; display: flex; justify-content: space-between; align-items: center; }
   .brand { font: 800 40px/1 'Poppins'; letter-spacing: .12em; color: var(--gold2); }
   .brand b { display: inline-block; width: 46px; height: 46px; margin-right: 14px; vertical-align: -8px; border-radius: 50%;
              background: conic-gradient(from 200deg, var(--deep), var(--gold2), var(--gold), var(--deep)); box-shadow: 0 0 30px rgba(245,196,81,.6); }
   .date { font: 600 34px/1 'Poppins'; color: var(--muted); }
-  .kicker { position: absolute; top: 250px; left: 80px; right: 80px; font: 900 92px/1.05 'Catamaran'; color: var(--gold2);
+  .kicker { position: absolute; top: 260px; left: 80px; right: 80px; font: 900 88px/1.05 'Catamaran'; color: var(--gold2);
             text-shadow: 0 0 40px rgba(245,196,81,.45); }
   .kicker small { display: block; font: 700 46px/1.2 'Catamaran'; color: var(--ink); margin-top: 14px; text-shadow: none; }
   /* gauge */
-  .gauge { position: absolute; top: 520px; left: 90px; width: 900px; height: 520px; }
-  .lvl { position: absolute; top: 1030px; left: 60px; right: 60px; text-align: center; font: 900 78px/1.1 'Catamaran'; color: var(--gold2); }
+  .gauge { position: absolute; top: 450px; left: 140px; width: 800px; height: 462px; }
+  .low { position: absolute; top: 885px; left: 60px; right: 60px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .lvl { text-align: center; font: 900 68px/1.1 'Catamaran'; color: var(--gold2); }
   .lvl small { display: block; font: 700 40px/1.3 'Catamaran'; color: var(--muted); }
-  .price { position: absolute; top: 1290px; left: 140px; right: 140px; padding: 34px 40px; border-radius: 36px;
+  .price { width: 800px; padding: 26px 40px; border-radius: 36px;
            background: linear-gradient(135deg, rgba(255,223,138,.16), rgba(255,223,138,.04)); border: 2px solid rgba(245,196,81,.55);
            display: flex; justify-content: space-between; align-items: baseline; box-shadow: 0 20px 80px rgba(0,0,0,.5); }
   .price .v { font: 800 92px/1 'Poppins'; color: var(--ink); }
-  .price .c { font: 800 60px/1 'Poppins'; }
+  .price .c { font: 800 60px/1 'Poppins'; text-align: right; }
+  .price .c small { display: block; font: 600 26px/1.4 'Catamaran'; color: var(--muted); margin-top: 6px; }
   /* reason cards */
-  .cards { position: absolute; top: 560px; left: 80px; right: 80px; display: grid; gap: 30px; }
-  .card { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; padding: 26px 34px; border-radius: 34px;
+  .cards { position: absolute; top: 450px; left: 90px; right: 110px; display: grid; gap: 22px; }
+  .card { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; padding: 22px 30px; border-radius: 34px;
           background: linear-gradient(135deg, rgba(255,223,138,.13), rgba(255,223,138,.03)); border: 2px solid rgba(245,196,81,.45); }
   .card .n { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; font: 900 66px/1 'Poppins'; color: #2a1a05;
              background: radial-gradient(circle at 35% 30%, var(--gold2), var(--gold) 55%, var(--deep)); box-shadow: 0 0 40px rgba(245,196,81,.45); }
-  .card .t { font: 800 50px/1.25 'Catamaran'; }
+  .card .t { font: 800 46px/1.25 'Catamaran'; }
   .card.good { border-color: rgba(95,211,154,.6); background: linear-gradient(135deg, rgba(95,211,154,.16), rgba(95,211,154,.03)); }
   .card.good .n { background: radial-gradient(circle at 35% 30%, #b8f5d6, var(--up) 60%, #2f8f62); color: #062b19; font-size: 72px; }
+  .card.warn { border-color: rgba(255,122,107,.6); background: linear-gradient(135deg, rgba(255,122,107,.16), rgba(255,122,107,.03)); }
+  .card.warn .n { background: radial-gradient(circle at 35% 30%, #ffd2cc, var(--down) 60%, #a8392d); color: #2b0906; font-size: 72px; }
   /* calendar */
-  .cal { position: absolute; top: 520px; left: 190px; width: 700px; border-radius: 44px; overflow: hidden; text-align: center;
+  .cal { position: absolute; top: 450px; left: 190px; width: 700px; border-radius: 44px; overflow: hidden; text-align: center;
          background: rgba(255,247,230,.06); border: 2px solid rgba(245,196,81,.55); box-shadow: 0 30px 90px rgba(0,0,0,.55); }
   .cal .m { background: linear-gradient(90deg, var(--deep), var(--gold)); color: #2a1a05; font: 800 58px/1 'Poppins'; padding: 30px 0; letter-spacing: .1em; }
-  .cal .d { font: 900 260px/1 'Poppins'; color: var(--gold2); padding: 30px 0 0; }
+  .cal .d { font: 900 230px/1 'Poppins'; color: var(--gold2); padding: 30px 0 0; }
   .cal .h { font: 700 56px/1.2 'Poppins'; color: var(--ink); padding: 10px 0 40px; }
-  .ev { position: absolute; top: 1080px; left: 80px; right: 80px; text-align: center; font: 800 62px/1.25 'Catamaran'; }
-  .note { position: absolute; top: 1290px; left: 140px; right: 140px; text-align: center; padding: 24px 30px; border-radius: 26px;
-          font: 700 40px/1.3 'Catamaran'; color: var(--muted); border: 2px dashed rgba(203,184,148,.5); }
+  .ev { position: absolute; top: 965px; left: 80px; right: 80px; text-align: center; font: 800 62px/1.25 'Catamaran'; }
+  .note { position: absolute; top: 1140px; left: 140px; right: 140px; text-align: center; padding: 20px 30px; border-radius: 26px;
+          font: 700 36px/1.3 'Catamaran'; color: var(--muted); border: 2px dashed rgba(203,184,148,.5); }
   /* close */
-  .follow { position: absolute; top: 980px; left: 120px; right: 120px; padding: 40px; border-radius: 80px; text-align: center;
+  .follow { position: absolute; top: 930px; left: 120px; right: 120px; padding: 40px; border-radius: 80px; text-align: center;
             font: 900 60px/1.1 'Catamaran'; color: #2a1a05; background: linear-gradient(90deg, var(--deep), var(--gold2), var(--gold)); white-space: nowrap;
             box-shadow: 0 0 60px rgba(245,196,81,.6); }
-  .disc { position: absolute; top: 1200px; left: 110px; right: 110px; text-align: center; font: 600 36px/1.4 'Catamaran'; color: var(--muted); }
+  .disc { position: absolute; top: 1110px; left: 110px; right: 110px; text-align: center; font: 600 36px/1.4 'Catamaran'; color: var(--muted); }
   /* caption strip (sentence of the voice, changes as she speaks) */
-  .cap { position: absolute; left: 70px; right: 70px; top: 1500px; padding: 22px 30px; border-radius: 24px; text-align: center;
-         background: rgba(0,0,0,.55); font: 800 50px/1.3 'Catamaran'; color: #fff; }
+  .cap { position: absolute; left: 120px; right: 120px; top: 1330px; padding: 20px 28px; border-radius: 24px; text-align: center;
+         background: rgba(0,0,0,.62); font: 800 44px/1.3 'Catamaran'; color: #fff; }
   .cap em { font-style: normal; color: var(--gold2); }
 </style></head>
 <body>
@@ -76,51 +81,59 @@ function frame(n) {
     el('div', { class: 'top', html: `<div class="brand"><b></b>${D.brand}</div><div class="date">${D.date}</div>` }));
   return s;
 }
-function gauge(v) {   // semicircle 0..100 with gold arc, needle at v
+function gauge(v, id = 'a') {   // semicircle 0..100 with gold arc, needle at v; id keeps gradient ids unique
   const cx = 450, cy = 470, r = 380, a = Math.PI * (1 - v / 100);
   const nx = cx + (r - 40) * Math.cos(a), ny = cy - (r - 40) * Math.sin(a);
   const ticks = [0, 25, 45, 60, 75, 100].map(t => { const q = Math.PI * (1 - t / 100);
     return `<line x1="${cx + (r + 18) * Math.cos(q)}" y1="${cy - (r + 18) * Math.sin(q)}" x2="${cx + (r + 50) * Math.cos(q)}" y2="${cy - (r + 50) * Math.sin(q)}" stroke="#cbb894" stroke-width="6"/>`; }).join('');
   return `<svg class="gauge" viewBox="0 0 900 520"><defs>
-    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#6b4a16"/><stop offset=".5" stop-color="#f5c451"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <linearGradient id="g${id}" x1="0" x2="1"><stop offset="0" stop-color="#6b4a16"/><stop offset=".5" stop-color="#f5c451"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
+    <filter id="glow${id}"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
     <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="rgba(255,247,230,.10)" stroke-width="70" stroke-linecap="round"/>
-    <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r * Math.cos(a)} ${cy - r * Math.sin(a)}" fill="none" stroke="url(#g)" stroke-width="70" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r * Math.cos(a)} ${cy - r * Math.sin(a)}" fill="none" stroke="url(#g${id})" stroke-width="70" stroke-linecap="round" filter="url(#glow${id})"/>
     ${ticks}
-    <circle cx="${cx + r * Math.cos(a)}" cy="${cy - r * Math.sin(a)}" r="46" fill="#fff7e6" stroke="#f5c451" stroke-width="12" filter="url(#glow)"/>
-    ${D.showNumber ? `<text x="${cx}" y="${cy - 70}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="150" fill="#fff7e6">${Math.round(v)}</text>` : `<circle cx="${cx}" cy="${cy - 90}" r="104" fill="url(#g)" filter="url(#glow)"/><circle cx="${cx}" cy="${cy - 90}" r="88" fill="none" stroke="rgba(90,60,15,.55)" stroke-width="5"/><text x="${cx}" y="${cy - 74}" text-anchor="middle" font-family="Catamaran" font-weight="900" font-size="44" fill="#2a1a05">பொன்</text>`}
+    <circle cx="${cx + r * Math.cos(a)}" cy="${cy - r * Math.sin(a)}" r="46" fill="#fff7e6" stroke="#f5c451" stroke-width="12" filter="url(#glow${id})"/>
+    ${D.showNumber ? `<text x="${cx}" y="${cy - 70}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="150" fill="#fff7e6">${Math.round(v)}</text>` : `<circle cx="${cx}" cy="${cy - 90}" r="104" fill="url(#g${id})" filter="url(#glow${id})"/><circle cx="${cx}" cy="${cy - 90}" r="88" fill="none" stroke="rgba(90,60,15,.55)" stroke-width="5"/><text x="${cx}" y="${cy - 74}" text-anchor="middle" font-family="Catamaran" font-weight="900" font-size="44" fill="#2a1a05">பொன்</text>`}
   </svg>`;
 }
 const R = document.getElementById('root');
+const cap = i => D.caps && D.caps[i] ? el('div', { class: 'cap', html: D.caps[i] }) : null;   // mockups only; videos overlay captions
 // 1. hook + level + price
 let s = frame(1);
 s.append(el('div', { class: 'kicker', html: `${D.t.hook}<small>${D.t.hookSub}</small>` }));
 s.insertAdjacentHTML('beforeend', gauge(D.level));
-s.append(el('div', { class: 'lvl', html: `${D.t.levelWord}<small>${D.t.levelSub}</small>` }),
-  el('div', { class: 'price', html: `<span class="v">$${D.gold.toLocaleString('en-US')}</span><span class="c" style="color:var(${D.chg >= 0 ? '--up' : '--down'})">${D.chg >= 0 ? '▲' : '▼'} ${Math.abs(D.chg).toFixed(1)}%</span>` }),
-  el('div', { class: 'cap', html: D.caps[0] }));
+const chg = D.chg == null ? '' : `<span class="c" style="color:var(${D.chg >= 0 ? '--up' : '--down'})">${D.chg >= 0 ? '▲' : '▼'} ${Math.abs(D.chg).toFixed(1)}%${D.chgLabel ? `<small>${D.chgLabel}</small>` : ''}</span>`;
+s.append(el('div', { class: 'low' }, [el('div', { class: 'lvl', html: `${D.t.levelWord}<small>${D.t.levelSub}</small>` }),
+  el('div', { class: 'price', html: `<span class="v">$${Math.round(D.gold).toLocaleString('en-US')}</span>${chg}` })]), cap(0));
 R.append(s);
 // 2. why
 s = frame(2);
 s.append(el('div', { class: 'kicker', html: `${D.t.why}<small>${D.t.whySub}</small>` }));
 const c = el('div', { class: 'cards' });
-D.reasons.forEach((r, i) => c.append(el('div', { class: 'card', html: `<span class="n">${i + 1}</span><span class="t">${r}</span>` })));
-if (D.good) c.append(el('div', { class: 'card good', html: `<span class="n">+</span><span class="t">${D.good}</span>` }));
-s.append(c, el('div', { class: 'cap', html: D.caps[1] }));
+(D.reasons || []).forEach((r, i) => c.append(el('div', { class: 'card', html: `<span class="n">${i + 1}</span><span class="t">${r}</span>` })));
+if (D.good) c.append(el('div', { class: 'card ' + (D.goodKind || 'good'), html: `<span class="n">${D.goodKind === 'warn' ? '!' : '+'}</span><span class="t">${D.good}</span>` }));
+s.append(c, cap(1));
 R.append(s);
 // 3. what to watch
-s = frame(3);
-s.append(el('div', { class: 'kicker', html: `${D.t.watch}<small>${D.t.watchSub}</small>` }),
-  el('div', { class: 'cal', html: `<div class="m">${D.ev.mon}</div><div class="d">${D.ev.day}</div><div class="h">${D.ev.time}</div>` }),
-  el('div', { class: 'ev', html: D.ev.name }), D.t.holiday ? el('div', { class: 'note', html: D.t.holiday }) : null,
-  el('div', { class: 'cap', html: D.caps[2] }));
-R.append(s);
+if (D.ev) {
+  s = frame(3);
+  s.append(el('div', { class: 'kicker', html: `${D.t.watch}<small>${D.t.watchSub}</small>` }),
+    el('div', { class: 'cal', html: `<div class="m">${D.ev.mon}</div><div class="d">${D.ev.day}</div><div class="h">${D.ev.time}</div>` }),
+    el('div', { class: 'ev', html: D.ev.name }), D.t.holiday ? el('div', { class: 'note', html: D.t.holiday }) : null, cap(2));
+  R.append(s);
+}
 // 4. follow + disclaimer
 s = frame(4);
 s.append(el('div', { class: 'kicker', html: `${D.t.close}<small>${D.t.closeSub}</small>` }));
-s.insertAdjacentHTML('beforeend', gauge(D.level).replace('class="gauge"', 'class="gauge" style="top:420px;transform:scale(.8);opacity:.85"'));
-s.append(el('div', { class: 'follow', html: D.t.follow }), el('div', { class: 'disc', html: D.t.disc }), el('div', { class: 'cap', html: D.caps[3] }));
+s.insertAdjacentHTML('beforeend', gauge(D.level, 'b').replace('class="gauge"', 'class="gauge" style="top:450px;transform:scale(.72);transform-origin:50% 100%;opacity:.9"'));
+s.append(el('div', { class: 'follow', html: D.t.follow }), el('div', { class: 'disc', html: D.t.disc }), cap(3));
 R.append(s);
-window.show = n => document.querySelectorAll('.slide').forEach(x => x.classList.toggle('on', x.id === 's' + n));
+// show(n): one slide; capOnly(html): only a caption strip on a transparent page (burned into the video over the slide)
+window.show = n => { document.body.style.background = ''; const x = document.getElementById('capx'); if (x) x.style.display = 'none';
+  document.querySelectorAll('.slide').forEach(e => e.classList.toggle('on', e.id === 's' + n)); };
+window.capOnly = html => { document.querySelectorAll('.slide').forEach(e => e.classList.remove('on'));
+  document.body.style.background = 'transparent'; let x = document.getElementById('capx');
+  if (!x) { x = el('div', { class: 'cap', id: 'capx' }); document.body.append(x); }
+  x.style.display = 'block'; x.innerHTML = html; return x.getBoundingClientRect().bottom; };
 show(1);
 </script></body></html>

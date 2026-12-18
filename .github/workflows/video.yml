@@ -1,0 +1,184 @@
+# Gold Pon Status: Shorts/Reels video at each market-session open, sent to Telegram ready to post (agreed 19 Dec 2026).
+#   Asia   Tokyo 09:00  = 5:30 AM IST                      full update (~60 s, 4 slides)
+#   Europe London 08:00 = 1:30 PM IST (12:30 PM in summer)  short update (~30-40 s)
+#   US     COMEX 08:20 New York = 6:50 PM IST (5:50 PM in summer)
+# Each in Tamil (Iyer, Gemini voice Leda) and English. Public rules: no trade calls, AI voice labelled, disclaimer.
+# Two cron lines per Europe/US session cover summer and winter time; the gate step keeps only the right one.
+# Music: private Google Cloud Storage bucket in the gold-voice project (Pixabay tracks may not be published raw);
+# read with the same keyless sign-in as the voice. No bucket or no file = video without music.
+name: Video for Shorts / Reels
+on:
+  schedule:
+    - cron: '44 23 * * 0-4'   # Asia open (Mon-Fri)
+    - cron: '44 6 * * 1-5'    # Europe open, London summer time
+    - cron: '44 7 * * 1-5'    # Europe open, London winter time
+    - cron: '52 11 * * 1-5'   # US open, New York summer time
+    - cron: '52 12 * * 1-5'   # US open, New York winter time
+  workflow_dispatch:
+    inputs:
+      session:
+        description: Market session
+        type: choice
+        options: [asia, europe, us]
+        default: asia
+      languages:
+        description: Languages
+        type: choice
+        options: [Tamil and English, Tamil, English]
+        default: Tamil and English
+      music:
+        description: Music under the voice
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+  id-token: write      # keyless sign-in to Google (Gemini voice, music bucket)
+concurrency: { group: video, cancel-in-progress: false }
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MUSIC_BUCKET: ${{ vars.MUSIC_BUCKET || 'gold-voice-music-715939416760' }}
+    steps:
+      - name: Which session (and is it the right cron line for summer/winter time?)
+        id: gate
+        env:
+          SCHED: ${{ github.event.schedule }}
+          MANUAL: ${{ inputs.session }}
+          LANGS: ${{ inputs.languages || 'Tamil and English' }}
+        run: |
+          python3 - <<'EOF'
+          import datetime as dt, os
+          from zoneinfo import ZoneInfo
+          cron = {'44 23 * * 0-4': ('asia', None), '44 6 * * 1-5': ('europe', True), '44 7 * * 1-5': ('europe', False),
+                  '52 11 * * 1-5': ('us', True), '52 12 * * 1-5': ('us', False)}
+          tz = {'asia': 'Asia/Tokyo', 'europe': 'Europe/London', 'us': 'America/New_York'}
+          sched, manual = os.environ['SCHED'], os.environ['MANUAL']
+          if manual:
+              session, go, why = manual, True, 'run by hand'
+          else:
+              session, summer = cron[sched]
+              local = dt.datetime.now(ZoneInfo(tz[session]))
+              go, why = True, 'scheduled'
+              if summer is not None and bool(local.dst()) != summer:
+                  go, why = False, 'other cron line covers this time of year'
+              if local.strftime('%m-%d') in ('12-25', '01-01'):
+                  go, why = False, 'gold market closed (holiday)'
+          langs = {'Tamil': 'ta', 'English': 'en'}
+          picked = ' '.join(v for k, v in langs.items() if k in os.environ['LANGS'])
+          print(f'session={session} run={go} ({why}) languages={picked}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'session={session}\nrun={str(go).lower()}\nlangs={picked}\n')
+          EOF
+      - if: steps.gate.outputs.run == 'true'
+        name: Check the Telegram secrets
+        run: |
+          [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || { echo "::error::TELEGRAM_TOKEN / TELEGRAM_CHAT_ID secrets missing"; exit 1; }
+      - if: steps.gate.outputs.run == 'true'
+        name: Let a meter run that is in progress finish (fresh data)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for i in $(seq 1 9); do
+            busy=$(gh run list -R "$GITHUB_REPOSITORY" --workflow meter.yml --limit 5 --json status \
+                   --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length' 2>/dev/null || echo 0)
+            [ "$busy" = "0" ] && break
+            echo "meter run in progress, waiting ($i/9)"; sleep 20
+          done
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.run == 'true'
+        name: Previous session prices
+        uses: actions/cache/restore@v4
+        with:
+          path: session-prices.json
+          key: session-prices-${{ github.run_id }}
+          restore-keys: session-prices-
+      - if: steps.gate.outputs.run == 'true'
+        name: Tools (ffmpeg, fonts, browser)
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p ~/.fonts && cp video/fonts/*.ttf ~/.fonts/ && fc-cache -f > /dev/null
+          npm i --silent --prefix "$RUNNER_TEMP/pw" playwright@1.49.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - if: steps.gate.outputs.run == 'true'
+        id: gauth
+        name: Sign in to Google without a key
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER || 'projects/715939416760/locations/global/workloadIdentityPools/github/providers/safe-haven-meter' }}
+          service_account: ${{ vars.GCP_SA || 'gold-voice@gold-voice.iam.gserviceaccount.com' }}
+          token_format: access_token
+      - if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.music)
+        name: Music from the private bucket
+        env: { TOKEN: "${{ steps.gauth.outputs.access_token }}" }
+        run: |
+          mkdir -p music
+          for f in acoustic-guitar.mp3 simple-mornings.mp3; do
+            code=$(curl -sS --max-time 60 -o "music/$f" -w '%{http_code}' -H "Authorization: Bearer $TOKEN" \
+                   "https://storage.googleapis.com/storage/v1/b/${MUSIC_BUCKET}/o/${f}?alt=media" || echo 000)
+            if [ "$code" = 200 ]; then echo "$f: ok"; else rm -f "music/$f"; echo "::warning::music $f not available (HTTP $code), video without it"; fi
+          done
+      - if: steps.gate.outputs.run == 'true'
+        name: Make the videos
+        env:
+          GOOGLE_OAUTH_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GOOGLE_PROJECT: ${{ vars.GCP_PROJECT || 'gold-voice' }}
+          SESSION: ${{ steps.gate.outputs.session }}
+          LANGS: ${{ steps.gate.outputs.langs }}
+          RECORD: ${{ github.event_name == 'schedule' && '--record' || '' }}
+        run: |
+          set -euo pipefail
+          for L in $LANGS; do
+            if [ "$L" = ta ]; then
+              export TTS_PROMPT="Speak in Tamil like a warm, friendly young woman from a Tamil Brahmin (Iyer) family, chatting casually with friends about gold prices. Natural, gentle Iyer Tamil accent and rhythm, relaxed pace, natural pauses, a little excitement at the start. Respectful, not exaggerated, not like a news reader."
+              DIALECT=--dialect=iyer
+            else
+              export TTS_PROMPT="Speak naturally and casually, like a friendly young woman chatting with friends about gold prices. Relaxed pace, natural pauses, a little excitement at the start. Not like a news reader."
+              DIALECT=
+            fi
+            python3 video/make_video.py "out/$L" --session="$SESSION" --lang="$L" $DIALECT --music-dir=music \
+              --prices=session-prices.json $RECORD
+            RECORD=   # the opening price is saved once per session
+          done
+      - if: steps.gate.outputs.run == 'true'
+        name: Send to Telegram (video + ready-to-paste title and description)
+        run: |
+          set -euo pipefail
+          for d in out/*/; do
+            f="${d}video.mp4"; CAP=$(head -c 1000 "${d}post.txt"); sent=0
+            for i in 1 2 3; do
+              if curl -sS --fail-with-body --max-time 180 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
+                   --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "video=@${f};type=video/mp4" -F width=1080 -F height=1920 \
+                   -F supports_streaming=true --form-string "caption=${CAP}" -o resp.json; then
+                jq -c --arg f "$f" '{file: $f, ok, message_id: .result.message_id, seconds: .result.video.duration}' resp.json; sent=1; break
+              fi
+              echo "attempt $i failed: $(jq -c '{error_code, description}' resp.json 2>/dev/null || true)"; sleep $((i * 20))
+            done
+            [ "$sent" = 1 ] || exit 1
+          done
+      - if: steps.gate.outputs.run == 'true' && github.event_name == 'schedule'
+        name: Save this session's opening price
+        uses: actions/cache/save@v4
+        with:
+          path: session-prices.json
+          key: session-prices-${{ github.run_id }}
+      - if: steps.gate.outputs.run == 'true' && always()
+        name: Tell the notification app (ntfy)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          SESSION: ${{ steps.gate.outputs.session }}
+          RESULT: ${{ job.status }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then exit 0; fi
+          if [ "$RESULT" = success ]; then msg="Gold Pon Status: $SESSION-open videos are on Telegram, ready to post."
+          else msg="Gold Pon Status: $SESSION-open video failed. See GitHub Actions."; fi
+          code=$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "${NTFY_SERVER:-https://ntfy.sh}/${NTFY_TOPIC}" \
+                 -H "Title: Gold Pon Status video" -H "Tags: movie_camera" --data-binary "$msg")
+          echo "ntfy: HTTP $code"

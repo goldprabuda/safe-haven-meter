@@ -55,6 +55,15 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   "Follow Gold Pon Status", and post text carries #GoldPonStatus. Logo, YouTube banner (all text inside the 1546×423
   safe area) and the four-slide video template are in `brand/` and `video/template/`; all drawn by us, no stock art.
   Still open: posting times and the music-to-mood mapping.
+- 19 Dec (later): **user: post at every market-session open (Asia, Europe, US); music as proposed.** New workflow
+  `video.yml` + `video/make_video.py`: Asia open (Tokyo 09:00 = 5:30 AM IST) gets the full ~60 s video (4 slides);
+  Europe (London 08:00) and US (COMEX 08:20 New York) get a ~30 s update (move since the previous open, what to watch,
+  follow) so the three daily videos are not repeats. Two cron lines per Europe/US session for summer/winter time.
+  Tamil (Iyer) and English each time, Gemini voice per paragraph, captions burned in, slow zoom + cross-fades, sent to
+  Telegram with title and description. Music by mood: acoustic guitar when interest is low, Simple Mornings otherwise;
+  Car Rap Beat dropped (YouTube claim risk). Tracks live in a private Google Cloud Storage bucket in the gold-voice
+  project (Pixabay licence: no raw redistribution), read with the keyless sign-in. Layout keeps text clear of the
+  areas Shorts/Reels cover. Posting stays manual for now (YouTube API uploads stay private until Google audits the app).
 
 ---
 
