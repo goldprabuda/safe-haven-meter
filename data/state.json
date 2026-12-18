@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[44.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,-1.5,[\"Swiss Gold Exports to India Reach 13-Month High as Shipments to Britain Fall 95%\",\"Infographic: Global and domestic gold prices surge on December 18\"],\"neutral\",\"out\",\"2026-11\",21,\"2026-12-14\",\"2026-12-08\",[\"-\",\"-\",\"down\",\"-\",\"-\"],47,43,55,26,\"2026-12-18\",[\"2026-12-14\",\"2026-12-14\",\"2026-12-15\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-16\",\"2026-12-17\",\"2026-11-01\",\"2026-11-01\",\"2026-12-16\",\"2026-12-16\",\"2026-12-16\",\"2026-12-18\",\"2026-12-14\",\"2026-12-17\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[44,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,-1.5,[\"Gold falls Rs2,900/tola as global prices slide\",\"Gold Slides for a Second Week as Global Rate Hikes Bite\"],\"neutral\",\"out\",\"2026-11\",21,\"2026-12-16\",\"2026-12-08\",[\"down\",\"-\",\"down\",\"-\",\"-\"],47,46,57,25,\"2026-12-18\",[\"2026-12-14\",\"2026-12-14\",\"2026-12-15\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-18\",\"2026-11-01\",\"2026-11-01\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-18\",\"2026-12-16\",\"2026-12-17\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -25,12 +25,20 @@
   "move:2026-12-17:up:1": "2026-12-17T03:29:49.231Z",
   "cot:2026-12-14": "2026-12-17T03:29:49.231Z",
   "move:2026-12-18:up:1": "2026-12-18T00:58:27.776Z",
-  "move:2026-12-18:down:1": "2026-12-18T13:17:43.202Z"
+  "move:2026-12-18:down:1": "2026-12-18T13:17:43.202Z",
+  "cot:2026-12-16": "2026-12-18T22:24:39.466Z"
  },
  "active": [
   "liquidity"
  ],
  "log": [
+  {
+   "at": "2026-12-18T22:24:40.334Z",
+   "key": "cot:2026-12-16",
+   "title": "COMEX week to 2026-12-16: little change",
+   "body": "Little change: neither gold nor open interest moved much. Open interest +0.1% to 365k contracts; gold -1.4% (2026-12-14 to 2026-12-16).\nAfter weeks like this since 2008: gold +0.7% over the next month, higher 54% of the time (any week: +0.7%, 55%).\nHedge funds (managed money): net +106.9k (week −0.7k)\nOther large traders: net +61.6k (week +1.6k)\nSmall traders: net +21.8k (week +0.1k)\nBanks / swap dealers: net −190.2k (week −1.6k)\nMiners and refiners: net −0.2k (week +0.6k)\nLargest 4 traders hold 20.9% of longs and 38% of shorts.\nPositions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.",
+   "level": "info"
+  },
   {
    "at": "2026-12-18T13:17:43.959Z",
    "key": "move:2026-12-18:down:1",
@@ -284,5 +292,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-18T18:21:43.796Z"
+ "updatedAt": "2026-12-18T22:24:40.340Z"
 }
