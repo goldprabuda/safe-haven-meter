@@ -39,6 +39,16 @@ on:
         type: boolean
         required: false
         default: false
+      public:
+        description: Public version (for Instagram/YouTube, no trade calls)
+        type: boolean
+        required: false
+        default: false
+      keep_audio:
+        description: Save the audio and script as a download (1 day) instead of sending them
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
   actions: read
@@ -101,10 +111,11 @@ jobs:
           SAMPLE: ${{ inputs.sample }}
           TEXT: ${{ inputs.text }}
           CAPTION: ${{ inputs.caption }}
+          PUBLIC: ${{ inputs.public }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           case "$LANG_NAME" in English) L=en; LOC=en-IN;; *) L=ta; LOC=ta-IN;; esac
-          python3 voice/make_script.py out --lang=$L > /dev/null
+          python3 voice/make_script.py out --lang=$L $([ "$PUBLIC" = "true" ] && echo --public) > /dev/null
           if [ -n "$TEXT" ]; then printf '%s\n' "$TEXT" | tr '|' '\n' > out/script.txt; printf '%s' "${CAPTION:-Custom text}" > out/caption.txt; fi
           # several voices, comma-separated, are allowed in sample mode (one short clip each)
           IFS=',' read -ra VOICES <<< "$VOICE"
@@ -149,7 +160,12 @@ jobs:
           python voice/synth.py ~/indictts/ta out/script.txt out/note.ogg
 
       # ---------- send ----------
+      - if: inputs.keep_audio
+        name: Save audio and script (download, kept 1 day)
+        uses: actions/upload-artifact@v4
+        with: { name: voice-note, path: "out/*", retention-days: 1 }
       - name: Send to Telegram
+        if: ${{ !inputs.keep_audio }}
         run: |
           set -euo pipefail
           # out/note.ogg (+ out/caption.txt), or out/note-01.ogg ... with matching .txt captions
@@ -168,7 +184,7 @@ jobs:
             [ "$sent" = 1 ] || exit 1
           done
       - name: Summary to the notification app (ntfy)
-        if: success()
+        if: success() && !inputs.keep_audio
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
