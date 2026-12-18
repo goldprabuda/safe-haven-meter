@@ -17,8 +17,8 @@ on:
       style:
         description: "Tamil style: Standard casual, Madurai or Tirunelveli (south Tamil Nadu words)"
         type: choice
-        options: [Standard, Madurai, Tirunelveli]
-        default: Standard
+        options: [Madurai, Standard, Tirunelveli]
+        default: Madurai
       engine:
         description: "Google voice engine: Chirp 3 HD, or Gemini (follows a speaking-style instruction)"
         type: choice

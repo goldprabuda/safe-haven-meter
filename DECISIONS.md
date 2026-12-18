@@ -41,6 +41,11 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   out of 100), "want to know why?" reasons, year-end holiday line, next event, what to do, closing line "I'm an expert in gold
   prediction, but not a SEBI-registered advisor" (user's wording). Voice Leda. Language choice at run time: Tamil or English
   (Indian English). Each run also posts an English text summary to the notification app (ntfy) when NTFY_TOPIC is set.
+- 18 Dec: public version for Instagram/YouTube (no trade calls, what-to-watch close, post text with AI-voice and
+  not-advice notes); "educational purposes only" added to every disclaimer (user). Southern styles added; user chose
+  **Madurai** as the default Tamil style, opening "ஹேஏஏஏய் கோல்ட் விரும்பும் மக்களே!" (user's words). Tirunelveli and
+  Standard stay as options. Gemini voice (speaking-style instruction) is wired in but needs the Agent Platform API
+  enabled on the Google project.
 
 ---
 
