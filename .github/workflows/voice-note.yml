@@ -14,6 +14,16 @@ on:
         type: choice
         options: [Tamil, English]
         default: Tamil
+      style:
+        description: "Tamil style: Standard casual, or Madurai (south Tamil Nadu words)"
+        type: choice
+        options: [Standard, Madurai]
+        default: Standard
+      engine:
+        description: "Google voice engine: Chirp 3 HD, or Gemini (follows a speaking-style instruction)"
+        type: choice
+        options: [Chirp 3 HD, Gemini]
+        default: Chirp 3 HD
       file:
         description: "Leave empty to make today's note from the latest data. Or a .ogg on the voice-notes branch to send as is."
         required: false
@@ -112,10 +122,18 @@ jobs:
           TEXT: ${{ inputs.text }}
           CAPTION: ${{ inputs.caption }}
           PUBLIC: ${{ inputs.public }}
+          STYLE: ${{ inputs.style }}
+          ENGINE: ${{ inputs.engine }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           case "$LANG_NAME" in English) L=en; LOC=en-IN;; *) L=ta; LOC=ta-IN;; esac
-          python3 voice/make_script.py out --lang=$L $([ "$PUBLIC" = "true" ] && echo --public) > /dev/null
+          python3 voice/make_script.py out --lang=$L $([ "$PUBLIC" = "true" ] && echo --public) $([ "$STYLE" = "Madurai" ] && echo --dialect=madurai) > /dev/null
+          MODEL=""; if [ "$ENGINE" = "Gemini" ]; then MODEL="--model=gemini-2.5-flash-tts"; fi
+          if [ "$STYLE" = "Madurai" ] && [ "$L" = "ta" ]; then
+            export TTS_PROMPT="Speak in Tamil like a warm, friendly young woman from Madurai in south Tamil Nadu, chatting casually with friends about gold prices. Natural southern Tamil Nadu accent and rhythm, relaxed pace, natural pauses, a little excitement at the start. Not like a news reader."
+          else
+            export TTS_PROMPT="Speak naturally and casually, like a friendly young woman chatting with friends about gold prices. Relaxed pace, natural pauses, a little excitement at the start. Not like a news reader."
+          fi
           if [ -n "$TEXT" ]; then printf '%s\n' "$TEXT" | tr '|' '\n' > out/script.txt; printf '%s' "${CAPTION:-Custom text}" > out/caption.txt; fi
           # several voices, comma-separated, are allowed in sample mode (one short clip each)
           IFS=',' read -ra VOICES <<< "$VOICE"
@@ -127,10 +145,10 @@ jobs:
             if [ -z "$TEXT" ] && [ "${v:0:5}" != "$LOC" ]; then echo "::error::today's note is in $LANG_NAME but $v is another language; pick a $LOC voice or give your own text"; exit 1; fi
             i=$((i + 1)); f=$(printf 'out/note-%02d' "$i")
             if [ "$SAMPLE" = "true" ]; then
-              python3 voice/google_tts.py out/script.txt "$f.ogg" "$v" "$RATE" --first-paragraph
+              python3 voice/google_tts.py out/script.txt "$f.ogg" "$v" "$RATE" --first-paragraph $MODEL
               printf 'Voice test %d/%d: %s (speed %s)' "$i" "$n" "${v##*-}" "$RATE" > "$f.txt"
             else
-              python3 voice/google_tts.py out/script.txt "$f.ogg" "$v" "$RATE"; cp out/caption.txt "$f.txt"; break
+              python3 voice/google_tts.py out/script.txt "$f.ogg" "$v" "$RATE" $MODEL; cp out/caption.txt "$f.txt"; break
             fi
           done
       - if: inputs.file == '' && steps.engine.outputs.name == 'ai4bharat'

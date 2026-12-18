@@ -3,7 +3,7 @@
 Reads docs/data/meter-api.json and docs/data/latest.json. Writes script.txt (one paragraph per line,
 numbers written out as Tamil words so the voice reads them correctly) and caption.txt.
 Wording follows what was agreed on 16 Dec 2026: "out of 100, today N, because ...", no "meter"/"reading".
-Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en] [--public]
+Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en] [--public] [--dialect=madurai]
 """
 import json, sys, os, re
 from datetime import datetime, timezone, timedelta
@@ -388,12 +388,33 @@ def post_text(api, latest, now, lang):
 LANGS = {'ta': ('Tamil', build_ta), 'en': ('English', build_en)}
 
 
-def build(api, latest, now=None, lang='ta', public=False):
+# ---------- southern Tamil Nadu (Madurai) flavour, asked for 18 Dec 2026 ----------
+# Word swaps on the casual Tamil text: Madurai's "-ய்ங்க" plural (இருக்காய்ங்க), ரெம்ப, இப்ப, அதுனால, வேணாம்,
+# போய்க்கிட்டு, கொறையுது, ஏத்தம், டாலரு ... Kept light so it stays easy to follow anywhere.
+MADURAI = [
+    ('ஹேஏஏஏய்!', 'ஹேஏஏஏய் மக்களே!'), ('ரொம்ப ரொம்பக்', 'ரெம்ப ரெம்பக்'), ('ரொம்பக்', 'ரெம்பக்'), ('ரொம்ப', 'ரெம்ப'),
+    ('இப்போ', 'இப்ப'), ('அதனால', 'அதுனால'), ('வேண்டாம்', 'வேணாம்'), ('நேத்தை விட', 'நேத்தைய விட'),
+    ('என்னன்னு', 'என்னான்னு'), ('சொல்றேன்.', 'சொல்றேன், கேளுங்க.'), ('போயிட்டு இருக்கு', 'போய்க்கிட்டு இருக்கு'),
+    ('இருக்காங்க', 'இருக்காய்ங்க'), ('வாங்குறாங்க', 'வாங்குறாய்ங்க'), ('தேடுறாங்க', 'தேடுறாய்ங்க'),
+    ('குறைச்சிருக்காங்க', 'கொறச்சுட்டாய்ங்க'), ('வாங்குறதை', 'வாங்குறத'), ('பணத்தை', 'பணத்த'), ('குறையுது', 'கொறையுது'),
+    ('அவங்க', 'அவிங்க'), ('ஏற்றம்', 'ஏத்தம்'), ('டாலர் செம', 'டாலரு செம'), ('டாலர், பாண்ட்', 'டாலரு, பாண்டு'), ('ஃபாலோ பண்ணுங்க', 'ஃபாலோ பண்ணிக்கோங்க'),
+    ('வந்தாலும்', 'வந்தாக்கூட'), ('நியூஸிலும்', 'நியூஸ் வந்தாக்கூட'), ('இருக்கு.', 'இருக்குது.'), ('கம்மியா இருக்காங்க', 'கம்மியா இருக்காய்ங்க'),
+]
+
+
+def madurai(text):
+    for a, b in MADURAI:
+        text = re.sub(rf'(?<![\u0B80-\u0BFF]){re.escape(a)}(?![\u0B80-\u0BFF])', b, text)
+    return text
+
+
+def build(api, latest, now=None, lang='ta', public=False, dialect=None):
     now = now or datetime.now(IST)
     label, fn = LANGS[lang]
     caption, info = summary(api, latest, now, label + (' · public' if public else ''))
     script = fn(api, latest, now)
     if public: script = public_script(script, latest, now, lang)
+    if lang == 'ta' and dialect == 'madurai': script = madurai(script)
     return script, caption, info, post_text(api, latest, now, lang)
 
 
@@ -401,11 +422,12 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     lang = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--lang=')), 'ta')
     public = '--public' in sys.argv
+    dialect = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--dialect=')), None)
     out = args[0] if args else '.'
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'data')
     api = json.load(open(os.path.join(root, 'meter-api.json'), encoding='utf-8'))
     latest = json.load(open(os.path.join(root, 'latest.json'), encoding='utf-8'))
-    script, caption, info, post = build(api, latest, lang=lang, public=public)
+    script, caption, info, post = build(api, latest, lang=lang, public=public, dialect=dialect)
     os.makedirs(out, exist_ok=True)
     for name, text in (('script.txt', script), ('caption.txt', caption), ('info.txt', info), ('post.txt', post)):
         open(os.path.join(out, name), 'w', encoding='utf-8').write(text)
