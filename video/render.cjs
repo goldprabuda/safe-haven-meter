@@ -13,7 +13,7 @@ const html = path.join(__dirname, 'template', 'slides.html');
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.addInitScript(`window.DATA = ${JSON.stringify(D)};`);
   await p.goto('file://' + html);
-  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));   // every bundled face, before any picture
   await p.waitForTimeout(200);
   const warn = [];
   for (const n of D.slides) {

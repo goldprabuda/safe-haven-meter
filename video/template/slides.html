@@ -1,6 +1,15 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
+  /* bundled fonts (video/fonts, SIL OFL), named here so the look does not depend on the fonts a machine has */
+  @font-face { font-family: 'Catamaran'; font-weight: 400; font-display: block; src: url('../fonts/Catamaran-400.ttf'); }
+  @font-face { font-family: 'Catamaran'; font-weight: 700; font-display: block; src: url('../fonts/Catamaran-700.ttf'); }
+  @font-face { font-family: 'Catamaran'; font-weight: 900; font-display: block; src: url('../fonts/Catamaran-900.ttf'); }
+  @font-face { font-family: 'Noto Sans Tamil'; font-weight: 400; font-display: block; src: url('../fonts/NotoSansTamil-400.ttf'); }
+  @font-face { font-family: 'Noto Sans Tamil'; font-weight: 700; font-display: block; src: url('../fonts/NotoSansTamil-700.ttf'); }
+  @font-face { font-family: 'Noto Sans Tamil'; font-weight: 900; font-display: block; src: url('../fonts/NotoSansTamil-900.ttf'); }
+  @font-face { font-family: 'Poppins'; font-weight: 600; font-display: block; src: url('../fonts/Poppins-600.ttf'); }
+  @font-face { font-family: 'Poppins'; font-weight: 800; font-display: block; src: url('../fonts/Poppins-800.ttf'); }
   /* "Gold glow": everything drawn by us (no stock images), 1080x1920 vertical.
      Content stays between y=170 and y=1550 and clear of the right edge, where Shorts/Reels put their own buttons and text. */
   :root { --gold: #f5c451; --gold2: #ffdf8a; --deep: #b8862b; --ink: #fff7e6; --muted: #cbb894; --bg: #0b0805;
@@ -97,7 +106,7 @@ function gauge(v, id = 'a') {   // semicircle 0..100 with gold arc, needle at v;
   </svg>`;
 }
 const R = document.getElementById('root');
-const cap = i => D.caps && D.caps[i] ? el('div', { class: 'cap', html: D.caps[i] }) : null;   // mockups only; videos overlay captions
+const cap = i => D.caps && D.caps[i] ? el('div', { class: 'cap', html: D.caps[i] }) : '';   // '' not null: append(null) prints "null"   // mockups only; videos overlay captions
 // 1. hook + level + price
 let s = frame(1);
 s.append(el('div', { class: 'kicker', html: `${D.t.hook}<small>${D.t.hookSub}</small>` }));
@@ -119,7 +128,7 @@ if (D.ev) {
   s = frame(3);
   s.append(el('div', { class: 'kicker', html: `${D.t.watch}<small>${D.t.watchSub}</small>` }),
     el('div', { class: 'cal', html: `<div class="m">${D.ev.mon}</div><div class="d">${D.ev.day}</div><div class="h">${D.ev.time}</div>` }),
-    el('div', { class: 'ev', html: D.ev.name }), D.t.holiday ? el('div', { class: 'note', html: D.t.holiday }) : null, cap(2));
+    el('div', { class: 'ev', html: D.ev.name }), D.t.holiday ? el('div', { class: 'note', html: D.t.holiday }) : '', cap(2));
   R.append(s);
 }
 // 4. follow + disclaimer
