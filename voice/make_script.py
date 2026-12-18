@@ -3,7 +3,7 @@
 Reads docs/data/meter-api.json and docs/data/latest.json. Writes script.txt (one paragraph per line,
 numbers written out as Tamil words so the voice reads them correctly) and caption.txt.
 Wording follows what was agreed on 16 Dec 2026: "out of 100, today N, because ...", no "meter"/"reading".
-Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en] [--public] [--dialect=madurai|tirunelveli]
+Standard library only.  Usage: python voice/make_script.py <out_dir> [--lang=ta|en] [--public] [--dialect=madurai|tirunelveli|iyer]
 """
 import json, sys, os, re
 from datetime import datetime, timezone, timedelta
@@ -413,6 +413,15 @@ DIALECTS = {
         ('அவங்க', 'அவுக'), ('கொஞ்சம்', 'செத்த'), ('இறங்கி', 'எறங்கி'), ('ஏத்துற', 'ஏத்துத'), ('ஏற்றம்', 'ஏத்தம்'), ('டாலர் செம', 'டாலரு செம'), ('டாலர், பாண்ட்', 'டாலரு, பாண்டு'),
         ('ஃபாலோ பண்ணுங்க', 'ஃபாலோ பண்ணிக்கிடுங்க'), ('வந்தாலும்', 'வந்தாக்கூட'), ('நியூஸிலும்', 'நியூஸ் வந்தாக்கூட'),
         ('நார்மலா தான் இருக்கு.', 'நார்மலா தான் இருக்குல்லா.'), ('கிட்ட இருக்கு.', 'கிட்ட நிக்குது.'),
+    ],
+    # Iyer (Tamil Brahmin) Tamil, asked for 18 Dec: நமஸ்காரம், -ங்கோ, அவா/இருக்கா, -ண்டு, -அற/-அறது, இன்னிக்கு. Respectful, light.
+    'iyer': [
+        ('ஹேஏஏஏய்!', 'ஹேஏஏஏய்! கோல்ட் விரும்பற எல்லாருக்கும் நமஸ்காரம்!'), ('இன்னைக்கு', 'இன்னிக்கு'), ('இப்போ', 'இப்போ'),
+        ('சொல்றேன்.', 'சொல்றேன், கேளுங்கோ.'), ('போயிட்டு இருக்கு', 'போயிண்டு இருக்கு'), ('அவங்க', 'அவா'),
+        ('இருக்காங்க', 'இருக்கா'), ('வாங்குறாங்க', 'வாங்கறா'), ('தேடுறாங்க', 'தேடறா'), ('குறைச்சிருக்காங்க', 'குறைச்சிருக்கா'),
+        ('வாங்குறதை', 'வாங்கறதை'), ('ஏத்துற', 'ஏத்தற'), ('மூடுல', 'மூட்ல'), ('குறையுது', 'குறையறது'), ('ஏற்றம்', 'ஏத்தம்'),
+        ('செம', 'ரொம்ப'), ('ஃபாலோ பண்ணுங்க', 'ஃபாலோ பண்ணுங்கோ'), ('பார்த்தா', 'பாத்தா'), ('பரவாயில்ல', 'பரவாயில்லை'),
+        ('போகல?', 'போகலை?'), ('லீவ் நேரம்', 'லீவு சமயம்'), ('அட்வைசர் இல்ல', 'அட்வைசர் இல்லை'), ('இறங்கி', 'இறங்கி'),
     ],
 }
 
