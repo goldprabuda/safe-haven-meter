@@ -46,6 +46,10 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   **Madurai** as the default Tamil style, opening "ஹேஏஏஏய் கோல்ட் விரும்பும் மக்களே!" (user's words). Tirunelveli and
   Standard stay as options. Gemini voice (speaking-style instruction) is wired in but needs the Agent Platform API
   enabled on the Google project.
+- 18 Dec (later): Gemini voice working through keyless GitHub-to-Google sign-in (service account `gold-voice`, Workload
+  Identity Federation limited to this repo's main branch; no stored key). Iyer (Tamil Brahmin) style added, kept light.
+  **Locked by the user: Iyer style + Gemini voice (Leda) as the defaults.** Madurai, Standard, Tirunelveli and Chirp
+  stay as options. Gemini has no free allowance; about ₹1.5–2 per note.
 
 ---
 

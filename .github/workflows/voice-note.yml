@@ -1,5 +1,5 @@
 # Voice note (Tamil or English) to the meter's Telegram chat, plus a text summary to the notification
-# app (ntfy), run by hand ("Run workflow"). Tone and voice locked 17 Dec 2026: casual, Leda.
+# app (ntfy), run by hand ("Run workflow"). Voice locked 18 Dec 2026: Iyer style, Gemini voice (Leda), casual.
 #  - File box empty (default): waits for any meter run in progress, writes today's note from the latest
 #    data in the chosen language (voice/make_script.py), speaks it and sends it. Voice: Google Chirp 3 HD when the
 #    GOOGLE_TTS_API_KEY secret is set (voice/google_tts.py), otherwise AI4Bharat Indic-TTS (voice/synth.py).
@@ -17,13 +17,13 @@ on:
       style:
         description: "Tamil style: Madurai, Standard casual, Tirunelveli or Iyer"
         type: choice
-        options: [Madurai, Standard, Tirunelveli, Iyer]
-        default: Madurai
+        options: [Iyer, Madurai, Standard, Tirunelveli]
+        default: Iyer
       engine:
         description: "Google voice engine: Chirp 3 HD, or Gemini (follows a speaking-style instruction)"
         type: choice
-        options: [Chirp 3 HD, Gemini]
-        default: Chirp 3 HD
+        options: [Gemini, Chirp 3 HD]
+        default: Gemini
       file:
         description: "Leave empty to make today's note from the latest data. Or a .ogg on the voice-notes branch to send as is."
         required: false
