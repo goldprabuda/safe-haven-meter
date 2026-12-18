@@ -185,7 +185,7 @@ def build_ta(api, latest, now=None):
     if lf <= 0: s.append('இப்போதைக்கு டிரேட் பண்ணாம இருக்கறது தான் நல்லது.')
     elif lf < 0.4: s.append('டிரேட் பண்ணியே ஆகணும்னா, வழக்கமா போடுற லாட்ல கால் பங்கு மட்டும் போடுங்க.')
     elif lf < 0.9: s.append('டிரேட் பண்ணியே ஆகணும்னா, வழக்கமா போடுற லாட்ல பாதி மட்டும் போடுங்க.')
-    s.append('நான் தங்கம் கணிப்புல எக்ஸ்பர்ட் தான், ஆனா செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல.')   # user's wording, 17 Dec
+    s.append('நான் தங்கம் கணிப்புல எக்ஸ்பர்ட் தான், ஆனா செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல. இது கல்வி நோக்கத்துக்காக மட்டும் தான்.')   # user's wording, 17-18 Dec
     P.append(' '.join(s))
     P = [talk(p) for p in P]
 
@@ -291,7 +291,7 @@ def build_en(api, latest, now=None):
     if lf <= 0: s.append("For now, it's better not to trade.")
     elif lf < 0.4: s.append('If you really have to trade, use only a quarter of your usual lot.')
     elif lf < 0.9: s.append('If you really have to trade, use only half your usual lot.')
-    s.append("I'm an expert in gold prediction, but not a SEBI-registered advisor.")
+    s.append("I'm an expert in gold prediction, but not a SEBI-registered advisor. For educational purposes only.")
     P.append(' '.join(s))
     return '\n'.join(P) + '\n'
 
@@ -307,14 +307,14 @@ def summary(api, latest, now, lang_label):
     read = f"Read: {b.upper()}, lot x{lf}" + ('' if pol.get('pyramid') else ', no adding')
     cap = [f"Gold today · {now.strftime('%d %b %H:%M')} IST · {lang_label}", level,
            'Biggest pulls: ' + ', '.join(f"{k} {v:+.1f}" for k, v in sorted(C.items(), key=lambda kv: -abs(kv[1]))[:3]),
-           price, read, 'Not a SEBI-registered advisor.']
+           price, read, 'Educational purposes only. Not a SEBI-registered advisor.']
     ev = [e for e in (latest.get('calendar') or {}).get('upcoming', []) if e.get('at') and e.get('hoursAway', 0) >= 0]
     nxt = ''
     if ev:
         at = ev[0]['at']; t = datetime.fromisoformat(at.replace('Z', '+00:00')).astimezone(IST)
         nxt = f"Next: {t.strftime('%d %b %I:%M %p')} IST - " + ' + '.join(EVENT_EN.get(e.get('kind'), e.get('name', '')) for e in ev if e['at'] == at)
     why = build_en(api, latest, now).split('\n')[2].replace("Want to know why? Here's why. ", '')
-    info = [level, price, 'Why: ' + why, nxt, read, f'Voice note ({lang_label}) sent to Telegram.', 'Not a SEBI-registered advisor.']
+    info = [level, price, 'Why: ' + why, nxt, read, f'Voice note ({lang_label}) sent to Telegram.', 'Educational purposes only. Not a SEBI-registered advisor.']
     return '\n'.join(c for c in cap if c), '\n'.join(c for c in info if c)
 
 
@@ -353,12 +353,12 @@ def public_script(private, latest, now, lang):
         close = (f'அடுத்து கவனிக்க வேண்டியது, {nxt}. ' if nxt else '') + \
                 ('வருஷ கடைசி லீவ் நேரம், அதனால சின்ன நியூஸிலும் பெரிய ஆட்டம் வரலாம். ' if holiday else '') + \
                 'தினமும் தங்கம் அப்டேட்டுக்கு, ஃபாலோ பண்ணுங்க! ' \
-                'நான் தங்கம் கணிப்புல எக்ஸ்பர்ட் தான், ஆனா செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல. இது தகவலுக்காக மட்டும்.'
+                'நான் தங்கம் கணிப்புல எக்ஸ்பர்ட் தான், ஆனா செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல. இது கல்வி நோக்கத்துக்காக மட்டும் தான்.'
     else:
         close = (f'What to watch next: {nxt}. ' if nxt else '') + \
                 ("It's year-end holiday time, so even small news can cause big swings. " if holiday else '') + \
                 'Follow for your daily gold update! ' \
-                "I'm an expert in gold prediction, but not a SEBI-registered advisor. This is for information only."
+                "I'm an expert in gold prediction, but not a SEBI-registered advisor. For educational purposes only."
     return '\n'.join(keep + [close]) + '\n'
 
 
@@ -378,7 +378,7 @@ def post_text(api, latest, now, lang):
         title = f"Gold today, {day}: interest {LEVEL_WORD['en'][k]}. Here's why #shorts"
         body = [f"Gold ${gold_now:,.0f}{chg}" if gold_now else '', f"What to watch: {nxt}" if nxt else '',
                 '#gold #goldprice #goldnews #fed #dollar #shorts']
-    body += ['AI voice. For information only, not investment advice. Not a SEBI-registered advisor.']
+    body += ['AI voice. For educational purposes only, not investment advice. Not a SEBI-registered advisor.']
     return title + '\n\n' + '\n'.join(b for b in body if b)
 
 
