@@ -152,7 +152,9 @@ def build_ta(api, latest, now=None):
     if weak and api['gates']['credit']['stressed']: reasons.append('கடன் மார்க்கெட்ல டென்ஷன். அப்படி நேரத்துல, தங்கமும் முதல்ல விழலாம்.')
     reasons = reasons[:3]
     ords = ['முதல்ல,', 'ரெண்டாவது,', 'மூணாவது,']
-    s = ['ஏன்னு தெரியணுமா? சொல்றேன்.'] + [f'{o} {r}' for o, r in zip(ords, reasons)]
+    # level 'normal' but still below 50: the reasons explain what holds it back, so ask it that way
+    ask = 'ஏன் இன்னும் மேல போகல? சொல்றேன்.' if 45 <= m < 50 else 'ஏன்னு தெரியணுமா? சொல்றேன்.'
+    s = [ask] + [f'{o} {r}' for o, r in zip(ords, reasons)]
     if other:
         k, v = other[0]
         s.append(('ஆனா ஒரு நல்ல விஷயம், ' if weak else 'ஆனா ஒரு சின்ன கவலை, ') + ' '.join(says(k, v)))
@@ -261,7 +263,8 @@ def build_en(api, latest, now=None):
     reasons = [r for k, v in same for r in says(k, v)]
     if weak and api['gates']['credit']['stressed']: reasons.append("there's tension in the credit market, and at times like that, gold can fall first too.")
     reasons = reasons[:3]
-    s = ["Want to know why? Here's why."] + [f'{o} {r}' for o, r in zip(['First,', 'Second,', 'Third,'], reasons)]
+    ask = "Why isn't it higher? Here's why." if 45 <= m < 50 else "Want to know why? Here's why."
+    s = [ask] + [f'{o} {r}' for o, r in zip(['First,', 'Second,', 'Third,'], reasons)]
     if other:
         k, v = other[0]
         s.append(('But one good thing: ' if weak else 'But one small worry: ') + ' '.join(says(k, v)))
@@ -313,7 +316,7 @@ def summary(api, latest, now, lang_label):
     if ev:
         at = ev[0]['at']; t = datetime.fromisoformat(at.replace('Z', '+00:00')).astimezone(IST)
         nxt = f"Next: {t.strftime('%d %b %I:%M %p')} IST - " + ' + '.join(EVENT_EN.get(e.get('kind'), e.get('name', '')) for e in ev if e['at'] == at)
-    why = build_en(api, latest, now).split('\n')[2].replace("Want to know why? Here's why. ", '')
+    why = build_en(api, latest, now).split('\n')[2].replace("Want to know why? Here's why. ", '').replace("Why isn't it higher? Here's why. ", '')
     info = [level, price, 'Why: ' + why, nxt, read, f'Voice note ({lang_label}) sent to Telegram.', 'Educational purposes only. Not a SEBI-registered advisor.']
     return '\n'.join(c for c in cap if c), '\n'.join(c for c in info if c)
 
