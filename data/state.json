@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[44,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,-1.5,[\"Gold and silver rates today, 19 Dec, 2026 surges in Bengaluru and Chennai, check gold prices of 18K, 22K, ...\",\"Chennai gold price rises by Rs 80 per sovereign on December 19, 2026; check today's gold, silver rate\"],\"neutral\",\"out\",\"2026-11\",22,\"2026-12-16\",\"2026-12-08\",[\"-\",\"-\",\"down\",\"-\",\"-\"],47,46,57,25,\"2026-12-18\",[\"2026-12-14\",\"2026-12-14\",\"2026-12-15\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-18\",\"2026-11-01\",\"2026-11-01\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-18\",\"2026-12-16\",\"2026-12-17\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[44,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,-1.5,[\"Gold ETFs pulled in $50 billion from U.S. investors in 2025 while bar and coin demand fell 25%\",\"Gold prices slip 0.37%\"],\"neutral\",\"out\",\"2026-11\",22,\"2026-12-16\",\"2026-12-08\",[\"-\",\"-\",\"down\",\"-\",\"-\"],47,46,57,25,\"2026-12-18\",[\"2026-12-14\",\"2026-12-14\",\"2026-12-15\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-18\",\"2026-11-01\",\"2026-11-01\",\"2026-12-17\",\"2026-12-17\",\"2026-12-17\",\"2026-12-18\",\"2026-12-16\",\"2026-12-17\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -292,5 +292,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-19T05:16:48.190Z"
+ "updatedAt": "2026-12-19T12:15:40.209Z"
 }
