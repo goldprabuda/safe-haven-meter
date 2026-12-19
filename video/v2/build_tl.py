@@ -10,7 +10,7 @@ D = json.load(open(dataf))
 FPS = 30
 
 # ---- pauses in the voice ----
-log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', audio, '-af', 'highpass=f=200,silencedetect=n=-32dB:d=0.16', '-f', 'null', '-'],
+log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', audio, '-af', 'highpass=f=200,silencedetect=n=-32dB:d=0.12', '-f', 'null', '-'],
                      capture_output=True, text=True).stderr
 sil = [(float(a), float(b)) for a, b in re.findall(r'silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)', log)]
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', audio], capture_output=True, text=True).stdout)

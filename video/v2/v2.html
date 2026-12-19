@@ -9,7 +9,15 @@
 @font-face{font-family:'DM Serif Display';font-weight:400;src:url(../fonts/DMSerifDisplay-400.ttf)}
 @font-face{font-family:'Space Grotesk';font-weight:700;src:url(../fonts/SpaceGrotesk-700.ttf)}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
-body{background:radial-gradient(900px 1000px at 50% 38%,#3a2a0e 0%,#1a1206 55%,#0a0704 100%);font-family:'Catamaran';position:relative}
+body{background:#0a0704;font-family:'Catamaran';position:relative}
+/* one background per session: kolam (Asia open), green (Europe open), blue (US open); cards, Ponnu and captions stay the same */
+body.kolam{background:radial-gradient(1200px 1000px at 50% 35%,#7a1424 0%,#4a0b16 52%,#240509 100%)}
+body.green{background:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px) 0 0/100% 96px,radial-gradient(900px 800px at 85% 8%,rgba(245,196,81,.16),transparent 70%),radial-gradient(1300px 1200px at 30% 55%,#114232 0%,#0a2219 50%,#05100b 100%)}
+body.blue{background:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px) 0 0/100% 80px,linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px) 0 0/80px 100%,radial-gradient(1100px 900px at 80% 8%,#1e4290 0%,#0b1736 55%,#060c1d 100%)}
+.kol path{fill:none;stroke:rgba(245,196,81,.24);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}.kol circle{fill:rgba(245,196,81,.38)}
+.bk.green{background:radial-gradient(circle,rgba(61,220,151,.22),rgba(61,220,151,0) 70%)}
+.bk.blue{background:radial-gradient(circle,rgba(150,185,255,.26),rgba(150,185,255,0) 70%)}
+.sweep{top:0;left:-50%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent)}
 *{box-sizing:border-box}
 .a{position:absolute}
 .bk{border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.35),rgba(245,196,81,0) 70%)}
@@ -41,9 +49,32 @@ const show = (e, t0, t1, from = { opacity: 0, transform: 'scale(.92) translateY(
   e.animate([from, { opacity: 1, transform: 'none' }], { delay: ms(t0), duration: dur, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' });
   if (t1 != null) e.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.97)' }], { delay: ms(t1), duration: 220, fill: 'forwards' });
 };
+const TH = window.THEME || 'kolam'; document.body.classList.add(TH);
+if (TH === 'kolam') {   // pulli kolam drawn behind everything, temple border top and bottom
+  const n = 7, g = 130; let p = '', c = '';
+  for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) { const x = q * g + 40, y = r * g + 40, h = g / 2; c += `<circle cx="${x}" cy="${y}" r="7"/>`;
+    if ((r + q) % 2 === 0) p += `<path pathLength="1" d="M${x} ${y - h} Q${x + h} ${y - h} ${x + h} ${y} Q${x + h} ${y + h} ${x} ${y + h} Q${x - h} ${y + h} ${x - h} ${y} Q${x - h} ${y - h} ${x} ${y - h}Z"/>`; }
+  const W = (n - 1) * g + 80; p += `<path pathLength="1" d="M${W / 2} 0 A${W / 2 - 4} ${W / 2 - 4} 0 1 1 ${W / 2 - .1} 0"/>`;
+  const k = add(`<svg class="a kol" style="left:${540 - W / 2}px;top:${760 - W / 2}px" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${p}${c}</svg>`);
+  k.querySelectorAll('path').forEach((e, i) => e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 100 + i * 60, duration: 1400, fill: 'both', easing: 'ease-in-out' }));
+  k.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 240000, iterations: Infinity });
+  const fr = y => { let s = ''; for (let x = 0; x < 1080; x += 60) s += `<path d="M${x} 40 L${x} 22 Q${x + 30} -6 ${x + 60} 22 L${x + 60} 40"/><circle cx="${x + 30}" cy="26" r="5" fill="#f5c451" stroke="none"/>`;
+    add(`<svg class="a" style="left:0;top:${y}px" width="1080" height="46" viewBox="0 0 1080 46"><g fill="none" stroke="#d4a73c" stroke-width="3">${s}</g><line x1="0" y1="43" x2="1080" y2="43" stroke="#d4a73c" stroke-width="3"/></svg>`); };
+  fr(92); fr(1585);
+}
+if (TH === 'blue') {    // newsroom: grid plus a light that sweeps across now and then
+  add('<div class="a sweep"></div>').animate([{ left: '-50%' }, { left: '130%' }], { duration: 5200, iterations: Infinity, easing: 'ease-in-out' });
+}
+if (TH === 'green') {   // chart room: gold's last 30 days drawn faintly behind everything
+  const s = D.series, mn = Math.min(...s), mx = Math.max(...s), X = i => 40 + i / (s.length - 1) * 1000, Y = v => 1250 - (v - mn) / (mx - mn) * 650;
+  const d = 'M' + s.map((v, i) => `${X(i).toFixed(0)},${Y(v).toFixed(0)}`).join(' L');
+  const ch = add(`<svg class="a" style="left:0;top:0;opacity:.28" width="1080" height="1920"><defs><linearGradient id="gfa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(245,196,81,.5)"/><stop offset="1" stop-color="rgba(245,196,81,0)"/></linearGradient></defs>
+    <path d="${d} L1040,1350 L40,1350 Z" fill="url(#gfa)"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="#f5c451" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+  ch.querySelector('.ln').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 200, duration: 2600, fill: 'both', easing: 'ease-in-out' });
+}
 // background bokeh, slow drift
 [[120, 300, 260], [860, 520, 200], [200, 1250, 320], [900, 1500, 240], [520, 900, 420], [60, 760, 160]].forEach(([x, y, r], i) => {
-  const b = add(`<div class="a bk" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px"></div>`);
+  const b = add(`<div class="a bk ${TH}" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px"></div>`);
   b.animate([{ transform: 'translate(0,0)', opacity: .6 }, { transform: `translate(${(i % 2 ? -1 : 1) * 60}px,${-80 + i * 10}px)`, opacity: 1 }, { transform: 'translate(0,0)', opacity: .6 }], { duration: 9000 + i * 1300, iterations: Infinity, easing: 'ease-in-out' });
 });
 const coin = sz => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f5c451" stroke="#8a5a12" stroke-width="4"/><text x="50" y="58" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="22" fill="#3a2408">பொன்</text></svg>`;
