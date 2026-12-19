@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T22:24:40.340Z",
+ "generatedAt": "2026-12-19T01:38:58.932Z",
  "meter": 43.8,
  "coverage": 1,
  "zone": {
@@ -2300,7 +2300,7 @@
  "market": {
   "gold": {
    "price": 3657.75,
-   "at": "2026-12-18T22:24:10Z",
+   "at": "2026-12-19T01:38:10Z",
    "trend": {
     "price": 3675.10009765625,
     "asOf": "2026-12-18",
@@ -2313,7 +2313,7 @@
   },
   "silver": {
    "price": 42.906502,
-   "at": "2026-12-18T22:24:09Z",
+   "at": "2026-12-19T01:38:09Z",
    "trend": {
     "price": 43.10499954223633,
     "asOf": "2026-12-18",
@@ -2527,7 +2527,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 111.1
+    "hoursAway": 107.9
    },
    {
     "kind": "pce",
@@ -2537,7 +2537,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 111.1
+    "hoursAway": 107.9
    },
    {
     "kind": "jobs",
@@ -2546,7 +2546,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 495.1
+    "hoursAway": 491.9
    },
    {
     "kind": "cpi",
@@ -2555,7 +2555,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 615.1
+    "hoursAway": 611.9
    },
    {
     "kind": "fomc",
@@ -2564,7 +2564,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 956.6
+    "hoursAway": 953.4
    },
    {
     "kind": "gdp",
@@ -2574,7 +2574,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 975.1
+    "hoursAway": 971.9
    },
    {
     "kind": "pce",
@@ -2584,7 +2584,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 975.1
+    "hoursAway": 971.9
    }
   ],
   "refreshSoon": false
@@ -2680,16 +2680,16 @@
   "short": "Gold −1.6% this session, with stronger dollar (+0.4%), fear easing (VIX −3.0)",
   "headlines": [
    {
+    "title": "Spot gold falls 1% on Dec 18 as dollar and bond yields rise",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9YeWljclN4U2REMHBDTHkxR1RoaWtuazNpMGZpVGJYRjRmWFVmb1pXUUQtVWdaRklIVEJsZU81aERrajNZcnQ1dnF0TW91T0JnS2dnbFVTdnZadThJQ09SUzdqR19IN0ptZGstZXJZRExGcTRpRnc?oc=5",
+    "source": "Nation Thailand",
+    "at": "2026-12-19T00:02:00.000Z"
+   },
+   {
     "title": "Gold falls Rs2,900/tola as global prices slide",
     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdnVzRzBKTTdNRFZjWFl2WXJhUWFZNXRmYmlmblFHMGZKdDdCM2FLS1JzWU5oQ0cwTTh3U0FtbUlKOTdVc0lUYkQxTUhNLVd6TFRjRHhuNnNaTWNmWkhPTm84eDhUejFUMUhjUGk1SUJ4bU5WajlQb1NObkM5S2FvMGp0Y3FIUmVn0gGQAUFVX3lxTE01MWNSaWZKak15dnBEaENaUXFsc3BHS3c4eFRRakdFeUlFa0g5YWJ3UjNFaVRxUVgyU1JaYU8tZ09EaGR1Nks3VUg0Z1NBZGp3Snk3RkVveEZYM0YwckRiWU9UY0t6VnBjNmJnZ0FGUFFSeGhpQ2lpT3hRYTRsUnBWRjhyYzZfSUdsd3J2VV9tUQ?oc=5",
     "source": "The Express Tribune",
     "at": "2026-12-18T21:59:06.000Z"
-   },
-   {
-    "title": "Gold Slides for a Second Week as Global Rate Hikes Bite",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNREdMYndWLWlHTUJ2cHA4dmkxWlotVVlRdWJZZzJReUtUYVhVWXlhUFE1R1NpU01HMEFmTkxGeGJLQkJDd1NrRlpSdlFZc3llbFkxRVp4aldrUGxOb1JCV3Z6XzhLY0NnOUYzMWExUGs1VVVPVWxYR2NmNnFLTk9ZLV9ib0htVnY4NXdWcFh5ejNoRTcybTQ4YXYzRjdNaXVBRWc?oc=5",
-    "source": "Yahoo Finance",
-    "at": "2026-12-18T20:03:40.000Z"
    }
   ]
  },
@@ -3199,7 +3199,7 @@
    "goldChg": 2.63,
    "goldSettled": true,
    "prov": 0,
-   "first": null,
+   "first": 43.8,
    "live": 1
   }
  ],
@@ -3558,7 +3558,7 @@
    {
     "bank": "Bank of America",
     "published": "2026-12-03",
-    "ageDays": 15,
+    "ageDays": 16,
     "stale": false,
     "points": [
      {
@@ -3577,7 +3577,7 @@
    {
     "bank": "Citi",
     "published": "2026-12-03",
-    "ageDays": 15,
+    "ageDays": 16,
     "stale": false,
     "points": [
      {
@@ -3614,7 +3614,7 @@
    {
     "bank": "UBS",
     "published": "2026-12-01",
-    "ageDays": 17,
+    "ageDays": 18,
     "stale": false,
     "points": [
      {
@@ -3645,7 +3645,7 @@
    {
     "bank": "J.P. Morgan",
     "published": "2026-11-27",
-    "ageDays": 21,
+    "ageDays": 22,
     "stale": false,
     "points": [
      {
@@ -3664,7 +3664,7 @@
    {
     "bank": "Commerzbank",
     "published": "2026-11-24",
-    "ageDays": 24,
+    "ageDays": 25,
     "stale": false,
     "points": [
      {
@@ -3683,7 +3683,7 @@
    {
     "bank": "Morgan Stanley",
     "published": "2026-11-19",
-    "ageDays": 29,
+    "ageDays": 30,
     "stale": false,
     "points": [
      {
@@ -3708,7 +3708,7 @@
    {
     "bank": "Goldman Sachs",
     "published": "2026-11-16",
-    "ageDays": 32,
+    "ageDays": 33,
     "stale": false,
     "points": [
      {
@@ -3733,7 +3733,7 @@
    {
     "bank": "HSBC",
     "published": "2026-10-01",
-    "ageDays": 78,
+    "ageDays": 79,
     "stale": true,
     "points": [
      {
