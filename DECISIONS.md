@@ -70,6 +70,11 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   2-3 word captions with one gold word, section title top-left, Ponnu (our coin mascot) presents with a mouth that
   follows the voice. Timing per paragraph from the voice clips, phrase ends snapped to real pauses. On weekends the
   video says "weekend update" instead of "Asia opening". Green and blue backgrounds kept as options (THEME).
+- 19 Dec (afternoon): **user: add India gold rate (22K, 24K) from an approved source, and silver, with change from
+  yesterday.** Source: IBJA (RBI uses its 999 closing rate for Sovereign Gold Bonds), public rates page read once a
+  day, quoted with attribution; latest closing (PM) rate vs the closing before, per பவுன் (8 g) and per gram; silver
+  per kg / per gram plus the world silver price. Said as "yesterday evening's IBJA rate" (5:30 AM video), with the
+  GST + making-charges note. No IBJA = no rupee card that day; never a fallback to unofficial sites.
 
 ---
 

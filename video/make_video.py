@@ -25,6 +25,8 @@ import make_script as ms                      # noqa: E402
 from mix import mix, duration, INTRO, OUTRO   # noqa: E402
 sys.path.insert(0, os.path.join(HERE, 'v2'))
 from timeline import timeline                 # noqa: E402
+sys.path.insert(0, HERE)
+import ibja                                   # noqa: E402
 
 SESSIONS = {'asia': ('Asia/Tokyo', 9, 0), 'europe': ('Europe/London', 8, 0), 'us': ('America/New_York', 8, 20)}
 PREV = {'europe': 'asia', 'us': 'europe'}
@@ -194,7 +196,56 @@ def move_line(lang, session, latest, now, price, prev):
 
 
 # ---------- script + slide data ----------
-def build(api, latest, now, lang, session, dialect, price, prev):
+# ---------- India rates (IBJA), added 19 Dec at the user's request ----------
+def ta_amount(n):
+    """Rupee amounts in Tamil words, up to lakhs (make_script's num() stops at 9,999)."""
+    n = int(n)
+    if n >= 100000:
+        l, r = divmod(n, 100000)
+        head = 'ஒரு லட்சம்' if l == 1 else f'{ta_amount(l)} லட்சம்'
+        return head if r == 0 else head[:-2] + 'த்து ' + ta_amount(r)
+    if n >= 10000:
+        th, r = divmod(n, 1000)
+        w = ms.num(th)
+        base = w[:-1] + 'ா' if w.endswith('ு') else w + ' ஆ'
+        return base + ('யிரம்' if r == 0 else 'யிரத்து ' + ms.num(r))
+    return ms.num(n)
+
+
+def ib_ref(lang, ib, now, evening=True):
+    d = date.fromisoformat(ib['d']); days = (now.date() - d).days
+    if lang == 'ta':
+        return ('நேத்து' if days <= 1 else KIZHAMAI[d.weekday()]) + (' மாலை' if evening else '')
+    return ('yesterday' if days <= 1 else f'on {WEEKDAY[d.weekday()]}') + (' evening' if evening else '')
+
+
+def rate_para(lang, ib, now):
+    """22K per sovereign (8 g) and its change, silver per gram, and the GST/making-charges note."""
+    p22, c22, ag = r10(ib['g22_pavun']), r10(ib['ch22_pavun']), int(round(ib['ag_g']))
+    if lang == 'ta':
+        s = (f"இந்தியாவுல, ஐ பி ஜே ஏ விலைப்படி, {ib_ref('ta', ib, now)}, இருபத்தி இரண்டு கேரட் தங்கம் ஒரு பவுன், {ta_amount(p22)} ரூபாய். "
+             + ('முந்தின நாளை விட பெருசா மாற்றம் இல்ல. ' if abs(c22) < 10 else
+                f"முந்தின நாளை விட, {ta_amount(abs(c22))} ரூபாய் {'கூடுதல்' if c22 > 0 else 'குறைவு'}. ")
+             + f'வெள்ளி ஒரு கிராம், {ta_amount(ag)} ரூபாய். கடை விலையில, ஜி எஸ் டி, சேதாரம் சேரும்.')
+        return ms.talk(s)
+    return (f"In India, as per IBJA, {ib_ref('en', ib, now)}, 22-carat gold was {p22:,} rupees a sovereign. "
+            + ('About the same as the day before. ' if abs(c22) < 10 else
+               f"That's {abs(c22):,} rupees {'more' if c22 > 0 else 'less'} than the day before. ")
+            + f'Silver was {ag} rupees a gram. Shop prices add GST and making charges.')
+
+
+def ib_card(lang, ib, now):
+    if not ib: return None
+    d = date.fromisoformat(ib['d'])
+    day = f"{d.day} {ms.MONTHS[d.month - 1]}" if lang == 'ta' else d.strftime('%d %b').lstrip('0').upper()
+    u = (dict(pavun='பவுன்', gram='1 கிராம்', kg='கிலோ', world='உலக விலை', head=f'IBJA · {day} மாலை', silver='வெள்ளி · IBJA',
+              note='GST, சேதாரம் சேர்க்கவில்லை') if lang == 'ta' else
+         dict(pavun='sovereign', gram='1 g', kg='kg', world='World price', head=f'IBJA · {day} CLOSING', silver='SILVER · IBJA',
+              note='Without GST & making charges'))
+    return dict(ib, u=u)
+
+
+def build(api, latest, now, lang, session, dialect, price, prev, ib=None):
     L = T[lang]
     base = ms.LANGS[lang][1](api, latest, now)                    # private note, before any dialect
     pub = ms.public_script(base, latest, now, lang).strip().split('\n')
@@ -211,6 +262,7 @@ def build(api, latest, now, lang, session, dialect, price, prev):
     watch, follow = close[:i].strip(), close[i:].strip()
 
     paras, roles = [(1, hook), (1, level)], ['hook', 'level']
+    if ib: paras.insert(1, (1, rate_para(lang, ib, now))); roles.insert(1, 'rate')
     if session in ('asia', 'weekend'): paras.append((2, why)); roles.append('why')
     if watch: paras.append((3, watch)); roles.append('watch')
     paras.append((4, follow)); roles.append('follow')
@@ -255,7 +307,7 @@ def build(api, latest, now, lang, session, dialect, price, prev):
     data = dict(brand='GOLD PON STATUS', date=now.strftime('%d %b %Y').lstrip('0'), level=m, gold=price,
                 chg=None if chg is None else round(chg, 2), chgLabel=chg_label, t=labels, reasons=reasons,
                 good=other[0] if other else '', goodKind=kind, ev=evd,
-                slides=sorted({s for s, _ in paras}), roles=roles, icons=icons, otherIcon=other_icon, nLine=n_line, k=k, session=session)
+                slides=sorted({s for s, _ in paras}), ibja=ib_card(lang, ib, now), roles=roles, icons=icons, otherIcon=other_icon, nLine=n_line, k=k, session=session)
     return paras, data, (k, chg, chg_label)
 
 
@@ -411,6 +463,11 @@ def v2_spec(paras, data, lang):
             if se in V['sess']:
                 key = {'asia': ('ஆசிய', 'Asian'), 'weekend': ('வார', 'weekend')}[se][0 if lang == 'ta' else 1]
                 cue(p, at(p, key), se, *V['sess'][se])
+        elif role == 'rate':
+            u = data['ibja']['u']
+            secs.append(dict(pill='IBJA · ' + ('இந்தியா' if lang == 'ta' else 'INDIA'), head='தங்கம் விலை' if lang == 'ta' else 'Gold rate')); moods.append(0)
+            cue(p, 0, 'rate', u['note'], u['head'])
+            cue(p, at(p, 'வெள்ளி', 'Silver'), 'silver', u['note'], u['silver'])
         elif role == 'level':
             secs.append(dict(pill=V['meter'], head=V['now'])); moods.append(-1 if k <= 1 else 0 if k == 2 else 1)
             n = len(sentences(paras[p][1])); pi = n - data['nLine']
@@ -448,7 +505,11 @@ def make_v2(paras, data, lang, out, fake, music, theme='kolam', speed=1.2):
          '-ac', '1', '-ar', '16000', clock])
     windows = [(INTRO + a, INTRO + a + n) for a, n in times]
     cues, secs, moods = v2_spec(paras, data, lang)
-    tl = timeline([t for _, t in paras], windows, clock, total, cues, secs, moods, lang)
+    shown = [t for _, t in paras]                      # captions show letters as letters: "IBJA", not "ஐ பி ஜே ஏ"
+    for spoken, seen in [('ஐ பி ஜே ஏ', 'IBJA'), ('ஜி எஸ் டி', 'GST'), ('ஈ டி எஃப்ல', 'ETF-ல'), ('ஜி டி பி', 'GDP'), ('பி சி இ', 'PCE'),
+                         ('சி பி ஐ', 'CPI'), ('ஈ டி எஃப்', 'ETF')]:
+        shown = [t.replace(spoken, seen) for t in shown]
+    tl = timeline(shown, windows, clock, total, cues, secs, moods, lang)
     json.dump(data, open(os.path.join(out, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(tl, open(os.path.join(out, 'timeline.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     subprocess.run(['node', os.path.join(HERE, 'v2', 'capture2.cjs'), out, 'frames'], check=True, env=dict(os.environ, THEME=theme))
@@ -462,7 +523,7 @@ def make_v2(paras, data, lang, out, fake, music, theme='kolam', speed=1.2):
     return mp4, total
 
 
-def post(api, latest, now, lang, session, k, price, chg, chg_label):
+def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None):
     """Title + description for YouTube / Instagram (no trade calls; AI voice and not-advice notes)."""
     day = now.strftime('%d %b').lstrip('0')
     word = ms.LEVEL_WORD[lang][k]
@@ -476,6 +537,18 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label):
         title = (f"Gold weekend update, {day}: interest {word} #shorts" if session == 'weekend' else
                  f"Gold at the {T['en']['kicker'][session].replace(' open', '')} open, {day}: interest {word} #shorts")
         body.insert(0, f'Gold ${price:,.0f}{pc}')
+    if ib:   # India rates for the description (also helps search: "gold rate today")
+        def f(x):        # Indian grouping: 1,47,330
+            n = str(int(round(abs(x)))); head, tail = n[:-3], n[-3:]
+            head = ','.join([head[max(0, i - 2):i] for i in range(len(head), 0, -2)][::-1])
+            return ('-' if x < 0 else '') + '₹' + (head + ',' + tail if head else tail)
+        dd = date.fromisoformat(ib['d']).strftime('%d %b').lstrip('0')
+        if lang == 'ta':
+            body.insert(1, f"IBJA ({dd} மாலை, GST/சேதாரம் இல்லாமல்): 22K பவுன் {f(ib['g22_pavun'])} ({'+' if ib['ch22_pavun'] >= 0 else ''}{f(ib['ch22_pavun'])}) · "
+                           f"24K பவுன் {f(ib['g24_pavun'])} · வெள்ளி கிலோ {f(ib['ag'])} ({'+' if ib['ch_ag_kg'] >= 0 else ''}{f(ib['ch_ag_kg'])})")
+        else:
+            body.insert(1, f"IBJA ({dd} closing, without GST/making): 22K sovereign {f(ib['g22_pavun'])} ({'+' if ib['ch22_pavun'] >= 0 else ''}{f(ib['ch22_pavun'])}) · "
+                           f"24K sovereign {f(ib['g24_pavun'])} · Silver/kg {f(ib['ag'])} ({'+' if ib['ch_ag_kg'] >= 0 else ''}{f(ib['ch_ag_kg'])})")
     return title + '\n\n' + '\n'.join(body)
 
 
@@ -492,7 +565,14 @@ if __name__ == '__main__':
     price = float(opt('price') or 0) or live_gold(api)
     prev = previous_open(prices, session, now_utc)
     if session == 'asia' and now.weekday() >= 5: session = 'weekend'      # markets shut: say so, don't say "opening now"
-    paras, data, (k, chg, chg_label) = build(api, latest, now, lang, session, dialect, price, prev)
+    ib = None if '--no-ibja' in sys.argv else ibja.latest(now.date())
+    if ib:
+        try:
+            req = urllib.request.Request('https://api.gold-api.com/price/XAG', headers={'User-Agent': 'gold-pon-status'})
+            with urllib.request.urlopen(req, timeout=15) as r: ib['agWorld'] = float(json.load(r)['price'])
+        except Exception as e:
+            print('world silver price unavailable:', e)
+    paras, data, (k, chg, chg_label) = build(api, latest, now, lang, session, dialect, price, prev, ib)
     music = None
     if opt('music-dir'):
         m = os.path.join(opt('music-dir'), MUSIC[0] if k <= 1 else MUSIC[1])
@@ -502,7 +582,7 @@ if __name__ == '__main__':
     else:
         mp4, total = make(paras, data, lang, data['t']['levelWord'].split(': ')[-1].replace('ஆர்வம் ', ''),
                           out, '--fake-voice' in sys.argv, music)
-    open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(post(api, latest, now, lang, session, k, price, chg, chg_label))
+    open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(post(api, latest, now, lang, session, k, price, chg, chg_label, ib))
     open(os.path.join(out, 'script.txt'), 'w', encoding='utf-8').write('\n'.join(t for _, t in paras) + '\n')
     if '--record' in sys.argv and pfile:
         prices = [e for e in prices if now_utc - datetime.fromisoformat(e['at']) < timedelta(days=4)]

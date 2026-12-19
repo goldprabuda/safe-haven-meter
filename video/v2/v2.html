@@ -34,6 +34,15 @@ body.blue{background:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px)
 .card .u.gr{color:#2e9e6a}
 .card .big{font:400 150px/1 'DM Serif Display';color:#1d1b16;margin-top:70px}
 .card .chg{font:700 64px 'Space Grotesk';color:#d64b3c;margin-top:10px}
+.card .rh{font:800 30px 'Catamaran';color:#e8743c;letter-spacing:2px;margin-top:44px}
+.card .rr{display:flex;align-items:baseline;justify-content:center;gap:16px;margin-top:30px}
+.card .rr .k{font:700 34px 'Space Grotesk';background:#1d1b16;color:#f5c451;padding:2px 14px;border-radius:10px}
+.card .rr .v,.card .sv{font:400 96px/1 'DM Serif Display';color:#1d1b16}
+.card .sv{font-size:104px;margin-top:26px}
+.card .pu{font:800 30px 'Catamaran';color:#6b5d45}
+.card .rc{font:700 32px 'Space Grotesk','Catamaran';color:#6b5d45;margin-top:8px}
+.card .rw{font:700 32px 'Space Grotesk','Catamaran';color:#263349;margin-top:22px}
+.card .rf{font:800 26px 'Catamaran';color:#8a7a5d;position:absolute;left:0;right:0;bottom:34px}
 .card .chg small{font:800 36px 'Catamaran';color:#6b5d45;margin-left:10px}
 .streak{left:-400px;top:0;width:220px;height:2600px;background:linear-gradient(90deg,transparent,rgba(255,236,200,.0) 20%,rgba(255,236,200,.85) 50%,rgba(232,116,60,.0) 80%,transparent);transform:rotate(25deg);transform-origin:0 0;mix-blend-mode:screen}
 .ponnu{left:280px;top:600px;width:520px;height:520px;transform-origin:50% 50%}
@@ -133,7 +142,16 @@ Object.assign(IL, {
 const streak = t => { const s = add('<div class="a streak"></div>'); s.animate([{ transform: 'rotate(25deg) translateX(0)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'rotate(25deg) translateX(1900px)', opacity: 0 }], { delay: ms(t), duration: 520, fill: 'both', easing: 'ease-in-out' }); };
 TL.cards.forEach(c => {
   let inner;
-  if (c.icon === 'price') {
+  const I = D.ibja, R = n => '₹' + Math.round(n).toLocaleString('en-IN'),
+        CH = v => Math.abs(v) < 10 ? '≈' : `<span style="color:${v < 0 ? '#d64b3c' : '#2e9e6a'}">${v < 0 ? '▼' : '▲'} ${R(Math.abs(Math.round(v / 10) * 10))}</span>`;
+  if (c.icon === 'rate' && I) {
+    const row = (k, v, ch, g) => `<div class="rr"><span class="k">${k}</span><span class="v">${R(Math.round(v / 10) * 10)}</span><span class="pu">/ ${I.u.pavun}</span></div><div class="rc">${CH(ch)} · ${I.u.gram} ${R(g / 10)}</div>`;
+    inner = `<div class="rh">${c.sub}</div>${row('22K', I.g22_pavun, I.ch22_pavun, I.g22)}${row('24K', I.g24_pavun, I.ch24_pavun, I.g24)}<div class="rf">${c.title}</div>`;
+  } else if (c.icon === 'silver' && I) {
+    const bars = `<svg class="il" width="600" height="120" viewBox="0 0 600 120" style="margin-top:30px">${P('M200 100 L230 50 L370 50 L400 100 Z')}${P('M250 50 L270 15 L330 15 L350 50')}</svg>`;
+    inner = `${bars}<div class="rh" style="margin-top:6px">${c.sub}</div><div class="sv">${R(I.ag)}<span class="pu"> / ${I.u.kg}</span></div>
+      <div class="rc">${CH(I.ch_ag_kg)} · ${I.u.gram} ${'₹' + I.ag_g.toFixed(0)}</div>${I.agWorld ? `<div class="rw">${I.u.world} $${I.agWorld.toFixed(2)} / oz</div>` : ''}<div class="rf">${c.title}</div>`;
+  } else if (c.icon === 'price') {
     const dn = (D.chg || 0) < 0, col = dn ? '#d64b3c' : '#2e9e6a';
     const chg = D.chg == null ? '' : `<div class="chg" style="color:${col}">${dn ? '▼' : '▲'} ${Math.abs(D.chg).toFixed(1)}%<small>${D.chgLabel}</small></div>`;
     const ln = dn ? P('M60 30 L170 70 L240 50 L330 110 L420 95 L540 150', 'r') + P('M505 150 L542 152 L530 117', 'r') : P('M60 150 L170 110 L240 130 L330 70 L420 85 L540 30', 'gr') + P('M505 30 L542 28 L530 63', 'gr');

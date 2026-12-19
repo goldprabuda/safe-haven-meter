@@ -7,9 +7,9 @@ and cards land on the words that name them. Cards are cued by (paragraph, senten
 import array, math, re, subprocess, wave
 
 KEY = {'ta': ['தங்கம்', 'ஆர்வம்', 'டாலர்', 'ஃபெட்', 'எஃப்ல', 'வங்கிகள்', 'விலைவாசி', 'டிசம்பர்', 'ஜனவரி', 'கோல்ட்', 'ஸ்டேட்டஸ்',
-              'செபி', 'ஃபாலோ', 'ஆசிய', 'கம்மி', 'லீவு', 'முதல்ல', 'ரெண்டாவது', 'மூணாவது', 'வார'],
+              'செபி', 'ஃபாலோ', 'ஆசிய', 'கம்மி', 'லீவு', 'முதல்ல', 'ரெண்டாவது', 'மூணாவது', 'வார', 'பவுன்', 'வெள்ளி', 'கேரட்'],
        'en': ['gold', 'Gold', 'interest', 'dollar', 'Fed', 'ETF', 'ETFs', 'central', 'prices', 'December', 'January', 'GDP',
-              'PCE', 'CPI', 'SEBI', 'Follow', 'First,', 'Second,', 'Third,', 'Asian', 'weekend', 'low', 'high']}
+              'PCE', 'CPI', 'SEBI', 'Follow', 'First,', 'Second,', 'Third,', 'Asian', 'weekend', 'low', 'high', 'sovereign.', 'Silver', '22-carat']}
 
 
 def silences(wav, d=0.12):
