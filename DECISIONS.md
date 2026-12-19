@@ -82,6 +82,11 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   but written permission was recommended to the user. Quiet day = IBJA 22K gram move < 0.5% and meter move < 3 points:
   hook, IBJA, board rate, meter in one line + main reason, follow + disclaimer (~45-50 s). Otherwise also the world
   price move, three reasons and the next event. The "Asia market opening" line is gone (rates are the focus now).
+- 19 Dec (evening): **user: Tamil version Chennai (board) rate only, no national (IBJA) rate; more reasons, "money moves to
+  the dollar", and important dates, faster, as flash cards.** Tamil: board rate (IBJA only if the board rate is missing);
+  English keeps IBJA + board rate. After the meter line, a numbered flash run (1/n): where money is moving, the world
+  price move on busy days, three reasons, the counterpoint on busy days; then key dates (US data/Fed within 3 weeks and
+  world gold-market holidays, 25 Dec / 1 Jan), 3-4 cards. Flash cards swipe faster (220 ms).
 
 ---
 

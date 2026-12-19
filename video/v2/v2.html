@@ -34,6 +34,7 @@ body.blue{background:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px)
 .card .u.gr{color:#2e9e6a}
 .card .big{font:400 150px/1 'DM Serif Display';color:#1d1b16;margin-top:70px}
 .card .chg{font:700 64px 'Space Grotesk';color:#d64b3c;margin-top:10px}
+.card .fc{position:absolute;top:22px;right:30px;font:700 28px 'Space Grotesk';color:#e8743c;letter-spacing:1px}
 .card .rh{font:800 30px 'Catamaran';color:#e8743c;letter-spacing:2px;margin-top:44px}
 .card .rr{display:flex;align-items:baseline;justify-content:center;gap:16px;margin-top:30px}
 .card .rr .k{font:700 34px 'Space Grotesk';background:#1d1b16;color:#f5c451;padding:2px 14px;border-radius:10px}
@@ -102,6 +103,8 @@ const P = (d, c = '') => `<path class="s ${c}" pathLength="1" d="${d}"/>`;
 const C = (cx, cy, r, c = '') => `<circle class="s ${c}" pathLength="1" cx="${cx}" cy="${cy}" r="${r}"/>`;
 const TX = (x, y, s, sz, col = '#263349', f = 'Space Grotesk') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="700" font-size="${sz}" fill="${col}">${s}</text>`;
 const lvA = Math.PI * (1 - D.level / 100), EV = D.ev || { mon: '', day: '' };
+const EVI = (mon, day) => `<rect class="s" pathLength="1" x="150" y="60" width="300" height="270" rx="24"/>` + P('M150 130 L450 130', 'o') + P('M220 40 L220 90 M380 40 L380 90') + TX(300, 117, mon, String(mon).length > 4 ? 30 : 40, '#e8743c', 'Catamaran') + TX(300, 265, day, 120, '#1d1b16', 'DM Serif Display') +
+C(520, 250, 45, 'o') + P('M520 250 L520 222 M520 250 L540 262', 'o');   // calendar page with its own date (flash date cards)
 const IL = {
   asia: P('M60 300 L540 300') + P('M180 300 A120 120 0 0 1 420 300', 'o') + [0, 30, 60, 90, 120, 150, 180].map(a => { const r = a * Math.PI / 180; return P(`M${300 + 150 * Math.cos(r)} ${300 - 150 * Math.sin(r)} L${300 + 190 * Math.cos(r)} ${300 - 190 * Math.sin(r)}`, 'o'); }).join('') +
         P('M240 60 L240 20 M360 60 L360 20') + `<rect class="s" pathLength="1" x="200" y="60" width="200" height="80" rx="14"/>` + TX(300, 116, 'OPEN', 44, '#e8743c'),
@@ -116,8 +119,7 @@ const IL = {
   fed: C(200, 120, 40, 'o') + C(400, 260, 40, 'o') + P('M420 80 L180 300', 'o') + P('M520 300 L520 120', 'r') + P('M490 150 L520 115 L550 150', 'r') + TX(90, 330, 'FED', 40),
   infl: P('M70 90 L130 90 L180 250 L440 250 L480 130 L150 130') + C(210, 290, 22) + C(410, 290, 22) + `<rect class="s o" pathLength="1" x="250" y="40" width="120" height="70" rx="10" transform="rotate(-12 310 75)"/>` + TX(305, 92, '₹', 40, '#e8743c', 'Catamaran') +
         P('M520 120 L520 280', 'gr') + P('M490 250 L520 285 L550 250', 'gr'),
-  event: `<rect class="s" pathLength="1" x="150" y="60" width="300" height="270" rx="24"/>` + P('M150 130 L450 130', 'o') + P('M220 40 L220 90 M380 40 L380 90') + TX(300, 115, EV.mon, 40, '#e8743c', 'Catamaran') + TX(300, 265, EV.day, 120, '#1d1b16', 'DM Serif Display') +
-         C(520, 250, 45, 'o') + P('M520 250 L520 222 M520 250 L540 262', 'o'),
+  event: EVI(EV.mon, EV.day),
   holiday: `<rect class="s o" pathLength="1" x="80" y="150" width="200" height="170" rx="12"/>` + P('M80 210 L280 210 M180 150 L180 320', 'o') + P('M180 150 Q130 90 120 140 Q150 160 180 150 Q210 90 240 140 Q210 160 180 150', 'o') +
            P('M320 250 L360 170 L400 290 L440 120 L480 240 L520 200'),
   follow: P('M300 60 Q380 60 390 150 L400 240 L430 280 L170 280 L200 240 L210 150 Q220 60 300 60 Z', 'g') + P('M265 300 Q300 340 335 300', 'g') + P('M450 90 Q490 130 470 180 M130 90 Q90 130 110 180', 'o'),
@@ -166,12 +168,13 @@ TL.cards.forEach(c => {
     inner = `<div class="big">$${Math.round(D.gold).toLocaleString('en-US')}</div>${chg}<svg class="il" width="600" height="170" viewBox="0 0 600 170" style="margin-top:10px">${ln}</svg>`;
   } else {
     const [t, u, cls] = [c.title, c.sub, c.cls];
-    inner = `<svg class="il" width="600" height="360" viewBox="0 0 600 360">${IL[c.icon] || IL.why}</svg><div class="t" style="font-size:${t.length > 24 ? 40 : t.length > 16 ? 46 : 54}px">${t}</div><div class="u ${cls || ''}">${u}</div>`;
+    inner = `<svg class="il" width="600" height="360" viewBox="0 0 600 360">${(c.icon === 'event' && c.day ? EVI(c.mon, c.day) : IL[c.icon]) || IL.why}</svg><div class="t" style="font-size:${t.length > 24 ? 40 : t.length > 16 ? 46 : 54}px">${t}</div><div class="u ${cls || ''}">${u}</div>`;
   }
+  if (c.flash) inner = `<div class="fc">${c.flash}</div>` + inner;   // flash cards: numbered, quicker swipe
   const e = add(`<div class="a card">${inner}</div>`);
   // cards swipe in from the right and out to the left, like a deck
-  e.animate([{ opacity: 0, transform: 'translateX(115%) rotate(5deg)' }, { opacity: 1, transform: 'none' }], { delay: ms(c.t0), duration: 340, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' });
-  e.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-115%) rotate(-5deg)' }], { delay: ms(c.t1 - 0.12), duration: 280, fill: 'forwards', easing: 'cubic-bezier(.6,0,.8,.4)' });
+  e.animate([{ opacity: 0, transform: 'translateX(115%) rotate(5deg)' }, { opacity: 1, transform: 'none' }], { delay: ms(c.t0), duration: c.flash ? 220 : 340, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' });
+  e.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-115%) rotate(-5deg)' }], { delay: ms(c.t1 - (c.flash ? 0.08 : 0.12)), duration: c.flash ? 180 : 280, fill: 'forwards', easing: 'cubic-bezier(.6,0,.8,.4)' });
   e.querySelectorAll('.s').forEach((p, i) => p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: ms(c.t0 + 0.15 + i * 0.04), duration: 800, fill: 'both', easing: 'ease-out' }));
   e.querySelectorAll('text').forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { delay: ms(c.t0 + 0.5), duration: 300, fill: 'both' }));
   const nd = e.querySelector('.needle');

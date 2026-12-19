@@ -482,6 +482,74 @@ def tn_para(lang, tn, now):
     return s + ' GST and making charges are extra.'
 
 
+FLASH = {   # spoken flash lines, one per card (user, 19 Dec: "reasons a little more, faster, with flash cards")
+    'ta': dict(why='ஏன்? ஃபாஸ்டா பார்க்கலாம்!', dates='முக்கிய தேதிகள்!', world='உலக சந்தையில, ', but='ஆனா, ',
+               money=['பெரிய முதலீட்டாளர்கள், பணத்தை டாலர், பாண்ட் பக்கம் திருப்பலாம்.', 'பாதுகாப்புக்காக பணம் தங்கத்து பக்கம் வருது.'],
+               moneyCard=['பணம் டாலர், பாண்ட் பக்கம்', 'பணம் தங்கத்து பக்கம்'],
+               r=dict(fed='அமெரிக்க ஃபெட் இன்னும் வட்டி உயர்வு மூட்ல இருக்கு.', dollar='டாலர் செம ஸ்ட்ராங், பணம் டாலர் பக்கம் போகுது.',
+                      rates='அமெரிக்க வட்டி இன்னும் உயரத்துல, தங்கத்துக்கு அழுத்தம்.', ratesdown='அமெரிக்க வட்டியும் டாலரும் இறங்குது, தங்கத்துக்கு நல்லது.',
+                      etf='கோல்ட் ஈ டி எஃப்ல இருந்து பணம் வெளியே போகுது.', cb='மத்திய வங்கிகள் தங்கம் வாங்குறது குறைஞ்சிருக்கு.',
+                      buyers='தங்கம் வாங்குறவங்க கம்மியா இருக்காங்க.', cbbuy='ஈ டி எஃப், மத்திய வங்கிகள் தங்கம் வாங்குறாங்க.',
+                      fear='உலக பதற்றம், மார்க்கெட் பயம், தங்கத்துக்கு சப்போர்ட்.', calm='மார்க்கெட்ல பெருசா பயம் இல்ல, பாதுகாப்பு தேவை கம்மி.',
+                      influp='விலைவாசி இன்னும் ஏறுது, வட்டி உயர்வு பயம்.', infldown='விலைவாசி ஏத்தம் கொஞ்சம் குறையுது.',
+                      influpg='விலைவாசி ஏறுது, அது தங்கத்துக்கு சப்போர்ட்.', infllow='விலைவாசி ஏத்தம் கம்மியா இருக்கு.',
+                      credit='கடன் மார்க்கெட்ல டென்ஷன், தங்கமும் முதல்ல விழலாம்.'),
+               hol={(12, 25): 'கிறிஸ்துமஸ்', (1, 1): 'புது வருஷம்'}, closed='உலக தங்கம் மார்க்கெட் லீவு', closedCard='உலக மார்க்கெட் லீவு'),
+    'en': dict(why="Why? Here's the quick list.", dates='Key dates!', world='In world markets, ', but='But ',
+               money=['Big investors may move money to the dollar and bonds.', 'Money is coming into gold for safety.'],
+               moneyCard=['Money to dollar & bonds', 'Money into gold'],
+               r=dict(fed='The US Fed is still in rate-hike mood.', dollar='The dollar is very strong, and money is moving to it.',
+                      rates='US interest rates are still high, which weighs on gold.', ratesdown='US rates and the dollar are falling, good for gold.',
+                      etf='Money is flowing out of gold ETFs.', cb='Central banks are buying less gold.', buyers='Fewer people are buying gold.',
+                      cbbuy='ETFs and central banks are buying gold.', fear='World tension and market fear support gold.',
+                      calm='Little fear in markets, so less need for safety.', influp='Prices are still rising, so people fear rate hikes.',
+                      infldown='Price rises are easing a little.', influpg='Rising prices support gold.', infllow='Price rises are low.',
+                      credit='Credit markets are tense, and gold can dip first.'),
+               hol={(12, 25): 'Christmas', (1, 1): "New Year's Day"}, closed='world gold markets closed', closedCard='World markets closed'),
+}
+
+
+def key_dates(latest, now, lang, n):
+    """Next US data / Fed dates (grouped by time) and world gold-market holidays, soonest first, within 3 weeks."""
+    F, out = FLASH[lang], []
+    ev = [e for e in (latest.get('calendar') or {}).get('upcoming', []) if e.get('at') and 0 <= e.get('hoursAway', -1) <= 21 * 24]
+    for at in sorted({e['at'] for e in ev}):
+        grp = [e for e in ev if e['at'] == at]; t = datetime.fromisoformat(at.replace('Z', '+00:00')).astimezone(ms.IST)
+        card = ' + '.join(T[lang]['ev'].get(e.get('kind'), e.get('name', '')) for e in grp)
+        if lang == 'ta':
+            names = [ms.EVENT_TALK.get(e.get('kind'), e.get('name', '')) for e in grp]
+            names = names[:1] + [x.replace('அமெரிக்காவோட ', '') for x in names[1:]]
+            line = ms.talk(f"{ms.when(at, now)}, {', '.join(names)}.")
+        else:
+            names = [ms.EVENT_EN.get(e.get('kind'), e.get('name', '')) for e in grp]
+            names = names[:1] + [x.replace('US ', '') for x in names[1:]]
+            line = f"{ms.when_en(at, now)}, the {' and '.join(names)}."
+        out.append((t.date(), line, dict(icon='event', title=card, sub=t.strftime('%I:%M %p').lstrip('0') + ' IST',
+                                         mon=ms.MONTHS[t.month - 1] if lang == 'ta' else t.strftime('%b').upper(), day=str(t.day))))
+    for k in range(1, 15):
+        d = (now + timedelta(days=k)).date()
+        if (d.month, d.day) in F['hol']:
+            name = F['hol'][(d.month, d.day)]
+            line = (ms.talk(f"{ms.MONTHS[d.month - 1]} {ms.num(d.day)}, {name}, {F['closed']}.") if lang == 'ta'
+                    else f"{d.strftime('%B')} {d.day}: {name}, {F['closed']}.")
+            out.append((d, line, dict(icon='event', title=name, sub=F['closedCard'],
+                                      mon=ms.MONTHS[d.month - 1] if lang == 'ta' else d.strftime('%b').upper(), day=str(d.day))))
+    return [(line, card) for _, line, card in sorted(out, key=lambda x: x[0])[:n]]
+
+
+def flash_para(paras, roles, flash, role, items, lang):
+    """One paragraph of quick lines; each line after the intro gets its own card, numbered 1/n."""
+    body = [x for x in items if x[1]]
+    if not body: return
+    text, cues, idx, k = [], [], 0, 0
+    for line, card in items:
+        if card:
+            k += 1; cues.append(dict(card, s=idx, flash=f'{k}/{len(body)}'))
+        text.append(line); idx += len(sentences(line))
+    flash[len(paras)] = cues
+    paras.append((2, ' '.join(text))); roles.append(role)
+
+
 def build_v2(api, latest, now, lang, session, dialect, price, prev, ib, tn):
     """Hook, IBJA rate, Tamil Nadu board rate, the meter in a sentence, then either one reason (quiet day)
     or the world price move, three reasons and the next event (move day), then follow + disclaimer."""
@@ -502,28 +570,34 @@ def build_v2(api, latest, now, lang, session, dialect, price, prev, ib, tn):
     c22 = abs(ib['ch22_pavun'] / 8) / (ib['g22'] / 10) * 100 if ib else abs((latest.get('move') or {}).get('gold', {}).get('chg') or 0)
     mv = abs((api.get('moves') or {}).get('change') or 0)
     quiet = c22 < QUIET_PCT and mv < QUIET_METER
-    paras, roles = [(1, hook)], ['hook']
-    if ib: paras.append((1, ibja_para(lang, ib, now))); roles.append('ibja')
+    paras, roles, flash = [(1, hook)], ['hook'], {}
+    use_ib = ib and (lang != 'ta' or not tn)          # Tamil: Chennai board rate only (user, 19 Dec); IBJA only if it's missing
+    if use_ib: paras.append((1, ibja_para(lang, ib, now))); roles.append('ibja')
     if tn: paras.append((1, tn_para(lang, tn, now))); roles.append('tn')
-    elif ib: paras[-1] = (1, paras[-1][1] + (' கடை விலையில, ஜி எஸ் டி, சேதாரம் சேரும்.' if lang == 'ta' else ' Shop prices add GST and making charges.'))
-    if quiet:
-        main = ('முக்கிய காரணம், ' if lang == 'ta' else 'The main reason: ') + first if first else ''
-        paras.append((2, (lv + ' ' + main).strip())); roles.append('meter')
-    else:
+    elif use_ib: paras[-1] = (1, paras[-1][1] + (' கடை விலையில, ஜி எஸ் டி, சேதாரம் சேரும்.' if lang == 'ta' else ' Shop prices add GST and making charges.'))
+    paras.append((2, lv)); roles.append('meter')
+    # flash cards: why the rate is where it is (user: "money moves to dollar"), then the important dates
+    k = extra[0]; F = FLASH[lang]; items = [(F['why'], None)]
+    if k != 2: items.append((F['money'][0 if k <= 1 else 1], dict(icon='money_out' if k <= 1 else 'money_in', title=F['moneyCard'][0 if k <= 1 else 1], sub='')))
+    gm = (latest.get('move') or {}).get('gold') or {}
+    if not quiet and abs(gm.get('chg') or 0) >= 0.5:
         line, _ = move_line(lang, session, latest, now, price, prev)
-        paras.append((2, f'{lv} {line}')); roles.append('meter')
-        if reasons_txt: paras.append((2, reasons_txt)); roles.append('why')
-        ev = (data.get('ev') or {}).get('name')
-        nxt = ms.next_event(latest, now, lang)
-        if ev and nxt:
-            paras.append((3, ('அடுத்து கவனிக்க வேண்டியது, ' if lang == 'ta' else 'Next to watch: ') + nxt + '.')); roles.append('watch')
+        items.append((F['world'] + (line[0].lower() + line[1:] if lang == 'en' else line), dict(icon='price', title='price', sub='')))
+    for r, ic in list(zip(data['reasons'], data['icons']))[:3]:
+        items.append((F['r'][ic], dict(icon=ic, title=r, sub='')))
+    if data['good'] and not quiet:
+        g, rr = data['goodKind'] == 'good', F['r'][data['otherIcon']]
+        items.append((F['but'] + (rr[0].lower() + rr[1:] if lang == 'en' else rr),
+                      dict(icon=data['otherIcon'], title=data['good'], sub=V2[lang]['good'] if g else V2[lang]['warn'], cls='gr' if g else '')))
+    flash_para(paras, roles, flash, 'flashwhy', items, lang)
+    flash_para(paras, roles, flash, 'flashdates', [(F['dates'], None)] + key_dates(latest, now, lang, 3 if quiet else 4), lang)
     paras.append((4, follow)); roles.append('follow')
     if lang == 'ta' and dialect:
         paras = [(s_, ms.dialect_text(t, dialect)) for s_, t in paras]
         data['t'] = {a: ms.dialect_text(b, dialect) for a, b in data['t'].items()}
         data['reasons'] = [ms.dialect_text(r, dialect) for r in data['reasons']]
         data['good'] = ms.dialect_text(data['good'], dialect) if data['good'] else ''
-    data.update(roles=roles, quiet=quiet, tn=tn_card(lang, tn, now), mode='quiet' if quiet else 'move')
+    data.update(roles=roles, quiet=quiet, tn=tn_card(lang, tn, now), mode='quiet' if quiet else 'move', flash=flash)
     return paras, data, extra
 
 
@@ -572,10 +646,12 @@ def v2_spec(paras, data, lang):
         elif role == 'meter':
             secs.append(dict(pill=V['meter'], head=V['now'])); moods.append(-1 if k <= 1 else 0 if k == 2 else 1)
             cue(p, 0, 'level', t['levelWord'], V['world'])
-            if data.get('quiet'):
-                if data['reasons']: cue(p, 1, data['icons'][0], data['reasons'][0], 'முக்கிய காரணம்' if lang == 'ta' else 'Main reason')
-            else:
-                cues.append(dict(p=p, s=1, icon='price', title='price', sub='', cls=''))
+        elif role in ('flashwhy', 'flashdates'):
+            fl = 'ஃபிளாஷ் அப்டேட்' if lang == 'ta' else 'FLASH UPDATE'
+            head = ('ஏன் இந்த நிலைமை?' if lang == 'ta' else 'Why?') if role == 'flashwhy' else ('முக்கிய தேதிகள்' if lang == 'ta' else 'Key dates')
+            secs.append(dict(pill=fl, head=head)); moods.append(-1 if (role == 'flashwhy' and k <= 1) else 0)
+            for c in data['flash'].get(p, []):
+                cues.append(dict(c, p=p, cls=c.get('cls', '')))
         elif role == 'rate':
             u = data['ibja']['u']
             secs.append(dict(pill='IBJA · ' + ('இந்தியா' if lang == 'ta' else 'INDIA'), head='தங்கம் விலை' if lang == 'ta' else 'Gold rate')); moods.append(0)
