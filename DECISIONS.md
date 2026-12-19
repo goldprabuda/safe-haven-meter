@@ -75,6 +75,13 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   day, quoted with attribution; latest closing (PM) rate vs the closing before, per பவுன் (8 g) and per gram; silver
   per kg / per gram plus the world silver price. Said as "yesterday evening's IBJA rate" (5:30 AM video), with the
   GST + making-charges note. No IBJA = no rupee card that day; never a fallback to unofficial sites.
+- 19 Dec (later): **user: rates first; 1 g big, 10 g small; add the Tamil Nadu board rate; short video on quiet days.**
+  Board rate = MJDTA (The Jewellers and Diamond Traders Association, Madras), published ~9:30 AM and ~3:30 PM; 22K and
+  silver per gram, change vs its previous rate, read once a day from its public page with attribution. MJDTA says use
+  for valuation/pricing/transactions needs a licence from Logimax; quoting it in an educational video is none of those,
+  but written permission was recommended to the user. Quiet day = IBJA 22K gram move < 0.5% and meter move < 3 points:
+  hook, IBJA, board rate, meter in one line + main reason, follow + disclaimer (~45-50 s). Otherwise also the world
+  price move, three reasons and the next event. The "Asia market opening" line is gone (rates are the focus now).
 
 ---
 

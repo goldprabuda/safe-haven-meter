@@ -26,7 +26,7 @@ from mix import mix, duration, INTRO, OUTRO   # noqa: E402
 sys.path.insert(0, os.path.join(HERE, 'v2'))
 from timeline import timeline                 # noqa: E402
 sys.path.insert(0, HERE)
-import ibja                                   # noqa: E402
+import ibja, tnboard                          # noqa: E402
 
 SESSIONS = {'asia': ('Asia/Tokyo', 9, 0), 'europe': ('Europe/London', 8, 0), 'us': ('America/New_York', 8, 20)}
 PREV = {'europe': 'asia', 'us': 'europe'}
@@ -37,9 +37,9 @@ MUSIC = ('acoustic-guitar.mp3', 'simple-mornings.mp3')   # low days / normal and
 
 T = {
     'ta': dict(
-        kicker={'weekend': 'வார இறுதி', 'asia': 'ஆசிய ஓப்பன்', 'europe': 'ஐரோப்பா ஓப்பன்', 'us': 'அமெரிக்க ஓப்பன்'},
+        kicker={'weekend': 'வார இறுதி', 'asia': 'இன்றைய தங்கம்', 'europe': 'ஐரோப்பா ஓப்பன்', 'us': 'அமெரிக்க ஓப்பன்'},
         hookSub='தங்கம் இப்போ எப்படி?',
-        session={'weekend': 'வார இறுதி அப்டேட்!', 'asia': 'ஆசிய மார்க்கெட் இப்போ தான் திறக்குது!', 'europe': 'ஐரோப்பா மார்க்கெட் இப்போ தான் திறக்குது!',
+        session={'weekend': 'வார இறுதி அப்டேட்!', 'asia': '', 'europe': 'ஐரோப்பா மார்க்கெட் இப்போ தான் திறக்குது!',
                  'us': 'அமெரிக்க மார்க்கெட் இப்போ தான் திறக்குது!'},
         since={'europe': 'ஆசிய மார்க்கெட் ஆரம்பத்துல இருந்து', 'us': 'ஐரோப்பா மார்க்கெட் ஆரம்பத்துல இருந்து'},
         sinceLabel={'europe': 'ஆசிய ஓப்பன் முதல்', 'us': 'ஐரோப்பா ஓப்பன் முதல்'},
@@ -58,9 +58,9 @@ T = {
         brand=['கோல்ட் பொன் ஸ்டேட்டஸ', 'தங்கம்ம்ம்ம், தங்கம், தங்கம்'],
     ),
     'en': dict(
-        kicker={'weekend': 'Weekend', 'asia': 'Asia open', 'europe': 'Europe open', 'us': 'US open'},
+        kicker={'weekend': 'Weekend', 'asia': "Today's gold", 'europe': 'Europe open', 'us': 'US open'},
         hookSub="How's gold right now?",
-        session={'weekend': "Here's your weekend update.", 'asia': 'The Asian market is just opening.', 'europe': 'The European market is just opening.',
+        session={'weekend': "Here's your weekend update.", 'asia': '', 'europe': 'The European market is just opening.',
                  'us': 'The US market is just opening.'},
         since={'europe': 'Since the Asian open', 'us': 'Since the European open'},
         sinceLabel={'europe': 'since Asia open', 'us': 'since Europe open'},
@@ -238,9 +238,9 @@ def ib_card(lang, ib, now):
     if not ib: return None
     d = date.fromisoformat(ib['d'])
     day = f"{d.day} {ms.MONTHS[d.month - 1]}" if lang == 'ta' else d.strftime('%d %b').lstrip('0').upper()
-    u = (dict(pavun='பவுன்', gram='1 கிராம்', kg='கிலோ', world='உலக விலை', head=f'IBJA · {day} மாலை', silver='வெள்ளி · IBJA',
+    u = (dict(pavun='பவுன்', gram='1 கிராம்', g10='10 கிராம்', kg='கிலோ', world='உலக விலை', head=f'IBJA · {day} மாலை', silver='வெள்ளி · IBJA',
               note='GST, சேதாரம் சேர்க்கவில்லை') if lang == 'ta' else
-         dict(pavun='sovereign', gram='1 g', kg='kg', world='World price', head=f'IBJA · {day} CLOSING', silver='SILVER · IBJA',
+         dict(pavun='sovereign', gram='1 g', g10='10 g', kg='kg', world='World price', head=f'IBJA · {day} CLOSING', silver='SILVER · IBJA',
               note='Without GST & making charges'))
     return dict(ib, u=u)
 
@@ -251,7 +251,7 @@ def build(api, latest, now, lang, session, dialect, price, prev, ib=None):
     pub = ms.public_script(base, latest, now, lang).strip().split('\n')
     hook, level, why, close = pub[0], pub[1], pub[2], pub[-1]
     brand = 'இது கோல்ட் பொன் ஸ்டேட்டஸ்!' if lang == 'ta' else 'This is Gold Pon Status!'
-    hook = hook.replace(brand, f"{brand} {L['session'][session]}")
+    hook = hook.replace(brand, (brand + ' ' + L['session'][session]).strip())
     if L['ask_mark'] in hook:              # videos get to the point: no "want to know how things stand?" (first 3 s matter)
         hook = hook[:hook.index(L['ask_mark'])]
     i = level.find(L['price_mark'])
@@ -441,6 +441,104 @@ def make(paras, data, lang, level_word, out, fake, music):
     return mp4, total
 
 
+# ---------- v2 script: rates first, short on quiet days (user, 19 Dec afternoon) ----------
+QUIET_PCT, QUIET_METER = 0.5, 3.0     # 22K gram move under 0.5% and meter move under 3 points = quiet day: short video
+
+
+def tn_ref(lang, tn, now):
+    d = date.fromisoformat(tn['d']); days = (now.date() - d).days
+    part = {'Morning': ('காலை', 'morning'), 'Evening': ('மதியம்', 'afternoon')}.get(tn['slot'], ('', ''))
+    if lang == 'ta':
+        return (('இன்னைக்கு' if days == 0 else 'நேத்து' if days == 1 else KIZHAMAI[d.weekday()]) + ' ' + part[0]).strip()
+    return ('this ' + part[1] if days == 0 else ('yesterday ' if days == 1 else f'on {WEEKDAY[d.weekday()]} ') + part[1]).strip()
+
+
+def change_words(lang, c, vs_ta, vs_en):
+    c = int(round(c))
+    if lang == 'ta':
+        return f'{vs_ta} மாற்றம் இல்ல' if c == 0 else f"{vs_ta}, {ta_amount(abs(c))} ரூபாய் {'கூடுதல்' if c > 0 else 'குறைவு'}"
+    return f'the same as {vs_en}' if c == 0 else f"{abs(c):,} rupees {'more' if c > 0 else 'less'} than {vs_en}"
+
+
+def ibja_para(lang, ib, now):
+    g24, g22, c22 = round(ib['g24'] / 10), round(ib['g22'] / 10), (ib['ch22_pavun'] / 8)
+    if lang == 'ta':
+        return ms.talk(f"ஐ பி ஜே ஏ விலைப்படி, {ib_ref('ta', ib, now)}, {ms.num(24)} கேரட் ஒரு கிராம், {ta_amount(g24)} ரூபாய். "
+                       f"{ms.num(22)} கேரட் ஒரு கிராம், {ta_amount(g22)} ரூபாய், {change_words('ta', c22, 'முந்தின நாளை விட', '')}.")
+    return (f"As per IBJA, {ib_ref('en', ib, now)}, 24-carat gold was {g24:,} rupees a gram, and 22-carat {g22:,} rupees a gram, "
+            f"{change_words('en', c22, '', 'the day before')}.")
+
+
+def tn_para(lang, tn, now):
+    g22, ag = int(round(tn['g22'])), (int(round(tn['ag'])) if tn.get('ag') else None)
+    if lang == 'ta':
+        s = f"தமிழ்நாடு போர்டு ரேட், {tn_ref('ta', tn, now)}, {ms.num(22)} கேரட் ஒரு கிராம், {ta_amount(g22)} ரூபாய்"
+        s += f", {change_words('ta', tn['ch22'], 'முந்தைய ரேட்டை விட', '')}." if tn.get('ch22') is not None else '.'
+        if ag: s += f' வெள்ளி ஒரு கிராம், {ta_amount(ag)} ரூபாய்.'
+        return ms.talk(s + ' இதுல ஜி எஸ் டி, சேதாரம் சேரல.')
+    s = f"Tamil Nadu board rate, {tn_ref('en', tn, now)}: 22-carat gold {g22:,} rupees a gram"
+    s += f", {change_words('en', tn['ch22'], '', 'the previous rate')}." if tn.get('ch22') is not None else '.'
+    if ag: s += f' Silver {ag:,} rupees a gram.'
+    return s + ' GST and making charges are extra.'
+
+
+def build_v2(api, latest, now, lang, session, dialect, price, prev, ib, tn):
+    """Hook, IBJA rate, Tamil Nadu board rate, the meter in a sentence, then either one reason (quiet day)
+    or the world price move, three reasons and the next event (move day), then follow + disclaimer."""
+    L = T[lang]
+    _, data, extra = build(api, latest, now, lang, session, None, price, prev, ib)   # labels, reasons, event (no dialect yet)
+    base = ms.LANGS[lang][1](api, latest, now)
+    pub = ms.public_script(base, latest, now, lang).strip().split('\n')
+    hook, follow = pub[0], pub[-1][pub[-1].find(L['follow_mark']):]
+    brand = 'இது கோல்ட் பொன் ஸ்டேட்டஸ்!' if lang == 'ta' else 'This is Gold Pon Status!'
+    hook = hook.replace(brand, (brand + ' ' + L['session'][session]).strip())
+    if L['ask_mark'] in hook: hook = hook[:hook.index(L['ask_mark'])].strip()
+    lv = sentences(base.split('\n')[1])[0]
+    why = base.split('\n')[2]
+    o = V2[lang]['ords']; i = why.find(o[0])
+    reasons_txt = why[i:] if i >= 0 else ''
+    j = min([x for x in [reasons_txt.find(o[1]), reasons_txt.find(V2[lang]['other'])] if x > 0] or [len(reasons_txt)])
+    first = reasons_txt[len(o[0]):j].lstrip(' ,')
+    c22 = abs(ib['ch22_pavun'] / 8) / (ib['g22'] / 10) * 100 if ib else abs((latest.get('move') or {}).get('gold', {}).get('chg') or 0)
+    mv = abs((api.get('moves') or {}).get('change') or 0)
+    quiet = c22 < QUIET_PCT and mv < QUIET_METER
+    paras, roles = [(1, hook)], ['hook']
+    if ib: paras.append((1, ibja_para(lang, ib, now))); roles.append('ibja')
+    if tn: paras.append((1, tn_para(lang, tn, now))); roles.append('tn')
+    elif ib: paras[-1] = (1, paras[-1][1] + (' கடை விலையில, ஜி எஸ் டி, சேதாரம் சேரும்.' if lang == 'ta' else ' Shop prices add GST and making charges.'))
+    if quiet:
+        main = ('முக்கிய காரணம், ' if lang == 'ta' else 'The main reason: ') + first if first else ''
+        paras.append((2, (lv + ' ' + main).strip())); roles.append('meter')
+    else:
+        line, _ = move_line(lang, session, latest, now, price, prev)
+        paras.append((2, f'{lv} {line}')); roles.append('meter')
+        if reasons_txt: paras.append((2, reasons_txt)); roles.append('why')
+        ev = (data.get('ev') or {}).get('name')
+        nxt = ms.next_event(latest, now, lang)
+        if ev and nxt:
+            paras.append((3, ('அடுத்து கவனிக்க வேண்டியது, ' if lang == 'ta' else 'Next to watch: ') + nxt + '.')); roles.append('watch')
+    paras.append((4, follow)); roles.append('follow')
+    if lang == 'ta' and dialect:
+        paras = [(s_, ms.dialect_text(t, dialect)) for s_, t in paras]
+        data['t'] = {a: ms.dialect_text(b, dialect) for a, b in data['t'].items()}
+        data['reasons'] = [ms.dialect_text(r, dialect) for r in data['reasons']]
+        data['good'] = ms.dialect_text(data['good'], dialect) if data['good'] else ''
+    data.update(roles=roles, quiet=quiet, tn=tn_card(lang, tn, now), mode='quiet' if quiet else 'move')
+    return paras, data, extra
+
+
+def tn_card(lang, tn, now):
+    if not tn: return None
+    d = date.fromisoformat(tn['d'])
+    day = f"{d.day} {ms.MONTHS[d.month - 1]}" if lang == 'ta' else d.strftime('%d %b').lstrip('0').upper()
+    slot = {'Morning': ('காலை', 'MORNING'), 'Evening': ('மதியம்', 'AFTERNOON')}.get(tn['slot'], ('', ''))[0 if lang == 'ta' else 1]
+    u = (dict(head=f'MJDTA · {day} {slot}', g='1 கிராம்', g10='10 கிராம்', kg='1 கிலோ', silver='வெள்ளி',
+              note='சென்னை நகை வியாபாரிகள் சங்கம் · GST, சேதாரம் சேர்க்கவில்லை') if lang == 'ta' else
+         dict(head=f'MJDTA · {day} {slot}', g='1 g', g10='10 g', kg='1 kg', silver='Silver',
+              note='Chennai jewellers association · Without GST & making charges'))
+    return dict(tn, u=u)
+
+
 # ---------- v2 look: cards follow the speech (user, 19 Dec: kolam background, voice 1.2x, one video a day) ----------
 def sentences(text):
     return re.split(r'(?<=[.!?])\s+', text.strip())
@@ -463,6 +561,21 @@ def v2_spec(paras, data, lang):
             if se in V['sess']:
                 key = {'asia': ('ஆசிய', 'Asian'), 'weekend': ('வார', 'weekend')}[se][0 if lang == 'ta' else 1]
                 cue(p, at(p, key), se, *V['sess'][se])
+        elif role == 'ibja':
+            u = data['ibja']['u']
+            secs.append(dict(pill='IBJA · ' + ('இந்தியா' if lang == 'ta' else 'INDIA'), head='தங்கம் விலை' if lang == 'ta' else 'Gold rate')); moods.append(0)
+            cue(p, 0, 'rate', u['note'], u['head'])
+        elif role == 'tn':
+            u = data['tn']['u']
+            secs.append(dict(pill='MJDTA · ' + ('சென்னை' if lang == 'ta' else 'CHENNAI'), head='தமிழ்நாடு போர்டு ரேட்' if lang == 'ta' else 'Tamil Nadu board rate')); moods.append(0)
+            cue(p, 0, 'tn', u['note'], u['head'])
+        elif role == 'meter':
+            secs.append(dict(pill=V['meter'], head=V['now'])); moods.append(-1 if k <= 1 else 0 if k == 2 else 1)
+            cue(p, 0, 'level', t['levelWord'], V['world'])
+            if data.get('quiet'):
+                if data['reasons']: cue(p, 1, data['icons'][0], data['reasons'][0], 'முக்கிய காரணம்' if lang == 'ta' else 'Main reason')
+            else:
+                cues.append(dict(p=p, s=1, icon='price', title='price', sub='', cls=''))
         elif role == 'rate':
             u = data['ibja']['u']
             secs.append(dict(pill='IBJA · ' + ('இந்தியா' if lang == 'ta' else 'INDIA'), head='தங்கம் விலை' if lang == 'ta' else 'Gold rate')); moods.append(0)
@@ -476,7 +589,7 @@ def v2_spec(paras, data, lang):
             cues.append(dict(p=p, s=max(1, pi), icon='price', title='price', sub='', cls=''))
         elif role == 'why':
             secs.append(dict(pill=t['whySub'], head=t['why'])); moods.append(0)
-            cue(p, 0, 'why', t['why'], t['whySub'])
+            if not data.get('mode'): cue(p, 0, 'why', t['why'], t['whySub'])
             for j, (r, ic) in enumerate(zip(data['reasons'], data['icons'])):
                 cue(p, at(p, V['ords'][j]), ic, r, V['reason'].format(j + 1))
             if data['good']:
@@ -523,7 +636,7 @@ def make_v2(paras, data, lang, out, fake, music, theme='kolam', speed=1.2):
     return mp4, total
 
 
-def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None):
+def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=None):
     """Title + description for YouTube / Instagram (no trade calls; AI voice and not-advice notes)."""
     day = now.strftime('%d %b').lstrip('0')
     word = ms.LEVEL_WORD[lang][k]
@@ -544,11 +657,14 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None):
             return ('-' if x < 0 else '') + '₹' + (head + ',' + tail if head else tail)
         dd = date.fromisoformat(ib['d']).strftime('%d %b').lstrip('0')
         if lang == 'ta':
-            body.insert(1, f"IBJA ({dd} மாலை, GST/சேதாரம் இல்லாமல்): 22K பவுன் {f(ib['g22_pavun'])} ({'+' if ib['ch22_pavun'] >= 0 else ''}{f(ib['ch22_pavun'])}) · "
-                           f"24K பவுன் {f(ib['g24_pavun'])} · வெள்ளி கிலோ {f(ib['ag'])} ({'+' if ib['ch_ag_kg'] >= 0 else ''}{f(ib['ch_ag_kg'])})")
+            body.insert(1, f"IBJA ({dd} மாலை, GST/சேதாரம் இல்லாமல்): 24K {f(ib['g24'] / 10)}/கிராம் · 22K {f(ib['g22'] / 10)}/கிராம் "
+                           f"({'+' if ib['ch22_pavun'] >= 0 else ''}{f(ib['ch22_pavun'] / 8)}) · வெள்ளி {f(ib['ag'])}/கிலோ")
         else:
-            body.insert(1, f"IBJA ({dd} closing, without GST/making): 22K sovereign {f(ib['g22_pavun'])} ({'+' if ib['ch22_pavun'] >= 0 else ''}{f(ib['ch22_pavun'])}) · "
-                           f"24K sovereign {f(ib['g24_pavun'])} · Silver/kg {f(ib['ag'])} ({'+' if ib['ch_ag_kg'] >= 0 else ''}{f(ib['ch_ag_kg'])})")
+            body.insert(1, f"IBJA ({dd} closing, without GST/making): 24K {f(ib['g24'] / 10)}/g · 22K {f(ib['g22'] / 10)}/g "
+                           f"({'+' if ib['ch22_pavun'] >= 0 else ''}{f(ib['ch22_pavun'] / 8)}) · Silver {f(ib['ag'])}/kg")
+    if tn:
+        tl = f"MJDTA ({tn['d'][8:]}/{tn['d'][5:7]} {tn['slot']} {tn['time']}): 22K ₹{tn['g22']:,.0f}/g" + (f" ({tn['ch22']:+,.0f})" if tn.get('ch22') is not None else '') + (f" · Silver ₹{tn['ag']:,.0f}/g" if tn.get('ag') else '')
+        body.insert(2 if ib else 1, ('தமிழ்நாடு போர்டு ரேட் · ' if lang == 'ta' else 'Tamil Nadu board rate · ') + tl)
     return title + '\n\n' + '\n'.join(body)
 
 
@@ -572,7 +688,11 @@ if __name__ == '__main__':
             with urllib.request.urlopen(req, timeout=15) as r: ib['agWorld'] = float(json.load(r)['price'])
         except Exception as e:
             print('world silver price unavailable:', e)
-    paras, data, (k, chg, chg_label) = build(api, latest, now, lang, session, dialect, price, prev, ib)
+    tn = None if '--no-tn' in sys.argv else tnboard.latest(now.date())
+    if opt('look', 'v2') == 'v2':
+        paras, data, (k, chg, chg_label) = build_v2(api, latest, now, lang, session, dialect, price, prev, ib, tn)
+    else:
+        paras, data, (k, chg, chg_label) = build(api, latest, now, lang, session, dialect, price, prev, ib)
     music = None
     if opt('music-dir'):
         m = os.path.join(opt('music-dir'), MUSIC[0] if k <= 1 else MUSIC[1])
@@ -582,7 +702,7 @@ if __name__ == '__main__':
     else:
         mp4, total = make(paras, data, lang, data['t']['levelWord'].split(': ')[-1].replace('ஆர்வம் ', ''),
                           out, '--fake-voice' in sys.argv, music)
-    open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(post(api, latest, now, lang, session, k, price, chg, chg_label, ib))
+    open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(post(api, latest, now, lang, session, k, price, chg, chg_label, ib, tn))
     open(os.path.join(out, 'script.txt'), 'w', encoding='utf-8').write('\n'.join(t for _, t in paras) + '\n')
     if '--record' in sys.argv and pfile:
         prices = [e for e in prices if now_utc - datetime.fromisoformat(e['at']) < timedelta(days=4)]
