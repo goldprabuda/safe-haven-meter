@@ -1,0 +1,18 @@
+// node capture2.cjs <dir> [fromSec toSec step]  -> frames/NNNNN.jpg (30 fps) or stills at given seconds
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const [dir, mode, ...ts] = process.argv.slice(2);
+(async () => {
+  const D = fs.readFileSync(path.join(dir, 'data.json'), 'utf8'), TL = fs.readFileSync(path.join(dir, 'timeline.json'), 'utf8');
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  await p.addInitScript(`window.DATA = ${D}; window.TL = ${TL};`);
+  await p.goto('file://' + path.join(dir, 'v2.html'));
+  await p.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  await p.evaluate(() => fit());
+  const out = path.join(dir, mode === 'still' ? 'stills' : 'frames'); fs.mkdirSync(out, { recursive: true });
+  const times = mode === 'still' ? ts.map(Number) : [...Array(Math.ceil(JSON.parse(TL).dur * 30)).keys()].map(i => i / 30);
+  for (const [i, t] of times.entries()) {
+    await p.evaluate(ms => at(ms), t * 1000);
+    await p.screenshot({ path: path.join(out, (mode === 'still' ? `t${t}` : String(i).padStart(5, '0')) + '.jpg'), type: 'jpeg', quality: 88 });
+  }
+  await b.close(); console.log('frames', times.length);
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,155 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Catamaran';font-weight:800;src:url(../fonts/Catamaran-900.ttf)}
+@font-face{font-family:'Catamaran';font-weight:700;src:url(../fonts/Catamaran-700.ttf)}
+@font-face{font-family:'Poppins';font-weight:800;src:url(../fonts/Poppins-800.ttf)}
+@font-face{font-family:'Baloo Thambi 2';font-weight:800;src:url(../fonts/BalooThambi2-800.ttf)}
+@font-face{font-family:'Noto Serif Tamil';font-weight:800;src:url(../fonts/NotoSerifTamil-800.ttf)}
+@font-face{font-family:'DM Serif Display';font-weight:400;src:url(../fonts/DMSerifDisplay-400.ttf)}
+@font-face{font-family:'Space Grotesk';font-weight:700;src:url(../fonts/SpaceGrotesk-700.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+body{background:radial-gradient(900px 1000px at 50% 38%,#3a2a0e 0%,#1a1206 55%,#0a0704 100%);font-family:'Catamaran';position:relative}
+*{box-sizing:border-box}
+.a{position:absolute}
+.bk{border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.35),rgba(245,196,81,0) 70%)}
+.brand{top:150px;right:110px;display:flex;align-items:center;gap:12px;font:800 26px 'Poppins';letter-spacing:3px;color:#f5c451}
+.sec{top:200px;left:70px;right:110px}
+.sec .pill{display:inline-block;background:#f5c451;color:#2a1a05;font:800 28px 'Catamaran';padding:4px 18px;border-radius:10px;letter-spacing:1px}
+.sec .h{font:800 66px/1.15 'Noto Serif Tamil';color:#fff1d6;margin-top:8px;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+.card{left:140px;top:420px;width:760px;height:640px;background:#fffaf0;border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;text-align:center}
+.card svg.il{display:block;margin:40px auto 0}
+.card svg.il .s{fill:none;stroke:#263349;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.card svg.il .o{stroke:#e8743c}.card svg.il .g{stroke:#d4a017}.card svg.il .gr{stroke:#2e9e6a}.card svg.il .r{stroke:#d64b3c}
+.card .t{font:800 54px/1.2 'Noto Serif Tamil';color:#1d1b16;margin:18px 40px 0}
+.card .u{font:800 30px 'Catamaran';color:#e8743c;letter-spacing:2px;margin-top:8px}
+.card .u.gr{color:#2e9e6a}
+.card .big{font:400 150px/1 'DM Serif Display';color:#1d1b16;margin-top:70px}
+.card .chg{font:700 64px 'Space Grotesk';color:#d64b3c;margin-top:10px}
+.card .chg small{font:800 36px 'Catamaran';color:#6b5d45;margin-left:10px}
+.streak{left:-400px;top:0;width:220px;height:2600px;background:linear-gradient(90deg,transparent,rgba(255,236,200,.0) 20%,rgba(255,236,200,.85) 50%,rgba(232,116,60,.0) 80%,transparent);transform:rotate(25deg);transform-origin:0 0;mix-blend-mode:screen}
+.ponnu{left:280px;top:600px;width:520px;height:520px;transform-origin:50% 50%}
+.cap{top:1380px;left:60px;right:100px;text-align:center;white-space:nowrap;font:800 58px/1.2 'Baloo Thambi 2';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 24px rgba(0,0,0,.6)}
+.cap em{font-style:normal;color:#f5c451}
+.foot{top:1500px;left:90px;right:130px;text-align:center;font:700 24px 'Catamaran';color:rgba(255,241,214,.55)}
+</style></head><body>
+<script>
+const D = window.DATA, TL = window.TL, FPS = 30;
+const add = (h, parent = document.body) => { const t = document.createElement('template'); t.innerHTML = h.trim(); const e = t.content.firstChild; parent.append(e); return e; };
+const ms = s => Math.max(0, s * 1000);
+const show = (e, t0, t1, from = { opacity: 0, transform: 'scale(.92) translateY(30px)' }, dur = 350) => {
+  e.animate([from, { opacity: 1, transform: 'none' }], { delay: ms(t0), duration: dur, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' });
+  if (t1 != null) e.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.97)' }], { delay: ms(t1), duration: 220, fill: 'forwards' });
+};
+// background bokeh, slow drift
+[[120, 300, 260], [860, 520, 200], [200, 1250, 320], [900, 1500, 240], [520, 900, 420], [60, 760, 160]].forEach(([x, y, r], i) => {
+  const b = add(`<div class="a bk" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px"></div>`);
+  b.animate([{ transform: 'translate(0,0)', opacity: .6 }, { transform: `translate(${(i % 2 ? -1 : 1) * 60}px,${-80 + i * 10}px)`, opacity: 1 }, { transform: 'translate(0,0)', opacity: .6 }], { duration: 9000 + i * 1300, iterations: Infinity, easing: 'ease-in-out' });
+});
+const coin = sz => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f5c451" stroke="#8a5a12" stroke-width="4"/><text x="50" y="58" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="22" fill="#3a2408">பொன்</text></svg>`;
+add(`<div class="a brand">${coin(46)}GOLD PON STATUS</div>`);
+
+// section titles (one per paragraph)
+const SEC = [['GOLD PON STATUS', D.t.hook], ['ஆர்வம் மீட்டர்', 'தங்கம் இப்போ'], [D.t.whySub, D.t.why], [`${D.ev.day} ${D.ev.mon}`, D.t.watch], [D.t.close, D.t.follow]];
+TL.sections.forEach((s, i) => {
+  const e = add(`<div class="a sec"><span class="pill">${SEC[s.p][0]}</span><div class="h">${SEC[s.p][1]}</div></div>`);
+  const nx = TL.sections[i + 1];
+  show(e, s.t0, nx ? nx.t0 : null, { opacity: 0, transform: 'translateX(-60px)' });
+});
+
+// cards: line drawings that appear when the voice names them
+const P = (d, c = '') => `<path class="s ${c}" pathLength="1" d="${d}"/>`;
+const C = (cx, cy, r, c = '') => `<circle class="s ${c}" pathLength="1" cx="${cx}" cy="${cy}" r="${r}"/>`;
+const TX = (x, y, s, sz, col = '#263349', f = 'Space Grotesk') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="700" font-size="${sz}" fill="${col}">${s}</text>`;
+const lvA = Math.PI * (1 - D.level / 100);
+const IL = {
+  asia: P('M60 300 L540 300') + P('M180 300 A120 120 0 0 1 420 300', 'o') + [0, 30, 60, 90, 120, 150, 180].map(a => { const r = a * Math.PI / 180; return P(`M${300 + 150 * Math.cos(r)} ${300 - 150 * Math.sin(r)} L${300 + 190 * Math.cos(r)} ${300 - 190 * Math.sin(r)}`, 'o'); }).join('') +
+        P('M240 60 L240 20 M360 60 L360 20') + `<rect class="s" pathLength="1" x="200" y="60" width="200" height="80" rx="14"/>` + TX(300, 116, 'OPEN', 44, '#e8743c'),
+  level: P('M110 300 A190 190 0 0 1 490 300') + [0, 25, 50, 75, 100].map(v => { const a = Math.PI * (1 - v / 100); return P(`M${300 + 170 * Math.cos(a)} ${300 - 170 * Math.sin(a)} L${300 + 205 * Math.cos(a)} ${300 - 205 * Math.sin(a)}`); }).join('') +
+         `<g class="needle">${P('M300 300 L300 140', 'o')}</g>` + C(300, 300, 16, 'o') + TX(110, 345, '0', 30) + TX(490, 345, '100', 30),
+  money: `<rect class="s g" pathLength="1" x="70" y="170" width="150" height="90" rx="10"/>` + P('M95 170 L115 130 L175 130 L195 170', 'g') + P('M240 200 Q300 120 360 200', 'o') + P('M345 175 L362 202 L332 205', 'o') +
+         `<rect class="s gr" pathLength="1" x="380" y="140" width="170" height="110" rx="10"/>` + C(465, 195, 32, 'gr') + TX(465, 208, '$', 40, '#2e9e6a'),
+  why: P('M230 120 Q230 50 300 50 Q380 50 380 120 Q380 170 320 190 Q300 200 300 240 L300 255', 'o') + C(300, 300, 10, 'o') + P('M140 90 L160 110 M160 90 L140 110') + P('M450 230 L470 250 M470 230 L450 250'),
+  etf: `<rect class="s" pathLength="1" x="90" y="110" width="250" height="190" rx="18"/>` + TX(215, 90, 'ETF', 40) + P('M120 260 L160 210 L230 210 L270 260 Z', 'g') + P('M150 210 L180 170 L240 170', 'g') +
+       P('M350 200 L520 200', 'r') + P('M490 170 L525 200 L490 230', 'r') + C(450, 140, 22, 'g') + C(500, 110, 18, 'g'),
+  cb: P('M100 140 L300 50 L500 140 Z') + P('M120 300 L480 300 M110 325 L490 325') + [150, 230, 310, 390, 450].map(x => P(`M${x} 160 L${x} 290`)).join('') + P('M540 120 L540 280', 'r') + P('M510 250 L540 285 L570 250', 'r'),
+  fed: C(200, 120, 40, 'o') + C(400, 260, 40, 'o') + P('M420 80 L180 300', 'o') + P('M520 300 L520 120', 'r') + P('M490 150 L520 115 L550 150', 'r') + TX(90, 330, 'FED', 40),
+  infl: P('M70 90 L130 90 L180 250 L440 250 L480 130 L150 130') + C(210, 290, 22) + C(410, 290, 22) + `<rect class="s o" pathLength="1" x="250" y="40" width="120" height="70" rx="10" transform="rotate(-12 310 75)"/>` + TX(305, 92, '₹', 40, '#e8743c', 'Catamaran') +
+        P('M520 120 L520 280', 'gr') + P('M490 250 L520 285 L550 250', 'gr'),
+  event: `<rect class="s" pathLength="1" x="150" y="60" width="300" height="270" rx="24"/>` + P('M150 130 L450 130', 'o') + P('M220 40 L220 90 M380 40 L380 90') + TX(300, 115, D.ev.mon, 40, '#e8743c', 'Catamaran') + TX(300, 265, D.ev.day, 120, '#1d1b16', 'DM Serif Display') +
+         C(520, 250, 45, 'o') + P('M520 250 L520 222 M520 250 L540 262', 'o'),
+  holiday: `<rect class="s o" pathLength="1" x="80" y="150" width="200" height="170" rx="12"/>` + P('M80 210 L280 210 M180 150 L180 320', 'o') + P('M180 150 Q130 90 120 140 Q150 160 180 150 Q210 90 240 140 Q210 160 180 150', 'o') +
+           P('M320 250 L360 170 L400 290 L440 120 L480 240 L520 200'),
+  follow: P('M300 60 Q380 60 390 150 L400 240 L430 280 L170 280 L200 240 L210 150 Q220 60 300 60 Z', 'g') + P('M265 300 Q300 340 335 300', 'g') + P('M450 90 Q490 130 470 180 M130 90 Q90 130 110 180', 'o'),
+  sebi: P('M300 40 L450 90 L440 220 Q420 300 300 340 Q180 300 160 220 L150 90 Z') + P('M300 130 L300 250', 'o') + C(300, 100, 6, 'o'),
+};
+const TXT = {
+  asia: ['ஆசிய மார்க்கெட்', 'இப்போ திறக்குது'], level: [D.t.levelWord, 'உலக அளவில்'], money: ['பணம் வேற பக்கம்', 'பெரிய முதலீட்டாளர்கள்'],
+  why: ['ஏன்?', 'மூணு காரணம்'], etf: ['கோல்ட் ETF', 'பணம் வெளியே'], cb: ['மத்திய வங்கிகள்', 'வாங்குறது குறைவு'], fed: ['அமெரிக்க ஃபெட்', 'வட்டி உயர்வு மூட்'],
+  infl: ['விலைவாசி ஏத்தம்', 'கொஞ்சம் குறையுது · நல்ல விஷயம்', 'gr'], event: [D.ev.name, D.ev.time], holiday: ['வருஷ கடைசி லீவு', 'சின்ன நியூஸ், பெரிய ஆட்டம்'],
+  follow: [D.t.follow, 'தினமும் 3 அப்டேட்'], sebi: ['கல்விக்காக மட்டும்', 'செபி ரெஜிஸ்டர்டு அட்வைசர் இல்லை · AI குரல்'],
+};
+const streak = t => { const s = add('<div class="a streak"></div>'); s.animate([{ transform: 'rotate(25deg) translateX(0)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'rotate(25deg) translateX(1900px)', opacity: 0 }], { delay: ms(t), duration: 520, fill: 'both', easing: 'ease-in-out' }); };
+TL.cards.forEach(c => {
+  let inner;
+  if (c.kind === 'price') {
+    inner = `<div class="big">$${Math.round(D.gold).toLocaleString('en-US')}</div><div class="chg">${D.chg < 0 ? '▼' : '▲'} ${Math.abs(D.chg).toFixed(1)}%<small>${D.chgLabel}</small></div>
+      <svg class="il" width="600" height="170" viewBox="0 0 600 170" style="margin-top:10px">${P('M60 30 L170 70 L240 50 L330 110 L420 95 L540 150', 'r')}${P('M505 150 L542 152 L530 117', 'r')}</svg>`;
+  } else {
+    const [t, u, cls] = TXT[c.kind];
+    inner = `<svg class="il" width="600" height="360" viewBox="0 0 600 360">${IL[c.kind]}</svg><div class="t">${t}</div><div class="u ${cls || ''}">${u}</div>`;
+  }
+  const e = add(`<div class="a card">${inner}</div>`);
+  // cards swipe in from the right and out to the left, like a deck
+  e.animate([{ opacity: 0, transform: 'translateX(115%) rotate(5deg)' }, { opacity: 1, transform: 'none' }], { delay: ms(c.t0), duration: 340, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' });
+  e.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-115%) rotate(-5deg)' }], { delay: ms(c.t1 - 0.12), duration: 280, fill: 'forwards', easing: 'cubic-bezier(.6,0,.8,.4)' });
+  e.querySelectorAll('.s').forEach((p, i) => p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: ms(c.t0 + 0.15 + i * 0.04), duration: 800, fill: 'both', easing: 'ease-out' }));
+  e.querySelectorAll('text').forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { delay: ms(c.t0 + 0.5), duration: 300, fill: 'both' }));
+  const nd = e.querySelector('.needle');
+  if (nd) { nd.style.transformOrigin = '300px 300px'; nd.animate([{ transform: 'rotate(-90deg)' }, { transform: `rotate(${(90 - lvA * 180 / Math.PI)}deg)` }], { delay: ms(c.t0 + 0.4), duration: 1100, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  streak(c.t0);
+});
+
+// Ponnu: our coin mascot as the presenter; mouth follows the voice, eyes blink, face follows the mood
+const moodAt = p => (p === 0 || p === 4) ? 1 : p === 1 ? -1 : 0;
+const pn = add(`<div class="a ponnu"><div class="bob"><svg width="520" height="520" viewBox="0 0 200 200">
+  <defs><radialGradient id="pg" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f5c451"/><stop offset="1" stop-color="#b9821d"/></radialGradient></defs>
+  <circle cx="100" cy="100" r="92" fill="url(#pg)" stroke="#8a5a12" stroke-width="6"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(138,90,18,.4)" stroke-width="4"/>
+  <g id="bw" stroke="#3a2408" stroke-width="7" stroke-linecap="round" fill="none"><path d="M56 66 L86 58"/><path d="M144 66 L114 58"/></g>
+  <g id="bh" stroke="#3a2408" stroke-width="7" stroke-linecap="round" fill="none"><path d="M58 62 Q72 54 86 60"/><path d="M142 62 Q128 54 114 60"/></g>
+  <g id="eyes"><ellipse cx="74" cy="92" rx="11" ry="15" fill="#3a2408"/><ellipse cx="126" cy="92" rx="11" ry="15" fill="#3a2408"/><circle cx="78" cy="86" r="4" fill="#fff"/><circle cx="130" cy="86" r="4" fill="#fff"/></g>
+  <ellipse cx="54" cy="122" rx="13" ry="8" fill="#f08a5d" opacity=".45"/><ellipse cx="146" cy="122" rx="13" ry="8" fill="#f08a5d" opacity=".45"/>
+  <path id="mc" d="M74 126 Q100 132 126 126" stroke="#3a2408" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path id="mo" d="" fill="#3a2408"/><ellipse id="tg" cx="100" cy="132" rx="8" ry="3.5" fill="#e0675a"/>
+</svg></div></div>`);
+pn.querySelector('.bob').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-12px)' }, { transform: 'translateY(0)' }], { duration: 2200, iterations: Infinity, easing: 'ease-in-out' });
+const eyes = pn.querySelector('#eyes'); eyes.style.transformOrigin = '100px 92px';
+eyes.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(1)', offset: .93 }, { transform: 'scaleY(.08)', offset: .96 }, { transform: 'scaleY(1)' }], { duration: 3300, iterations: Infinity });
+const first = TL.cards[0].t0;
+pn.animate([{ transform: 'none' }, { transform: 'translate(0px, 350px) scale(.5)' }], { delay: ms(first - 0.45), duration: 450, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' });
+const MC = { '-1': 'M72 132 Q100 116 128 132', '0': 'M74 126 Q100 132 126 126', '1': 'M66 118 Q100 154 134 118' };
+const pOf = t => { let p = 0; TL.sections.forEach(s => { if (t >= s.t0) p = s.p; }); return p; };
+function face(t, frame) {
+  const m = moodAt(pOf(t)), e = TL.env[frame] || 0, talk = e > 0.42;
+  document.getElementById('bw').style.display = m < 0 ? '' : 'none';
+  document.getElementById('bh').style.display = m < 0 ? 'none' : '';
+  const mc = document.getElementById('mc'); mc.setAttribute('d', MC[m]); mc.style.display = talk ? 'none' : '';
+  const k = Math.min(1, (e - 0.42) / 0.45), w = (m < 0 ? 15 : 21) + 5 * k, h = 5 + 11 * k, y0 = m < 0 ? 126 : 122;   // talking mouth: a "D", not an "O"
+  ['mo', 'tg'].forEach(id => document.getElementById(id).style.display = talk ? '' : 'none');
+  document.getElementById('mo').setAttribute('d', `M${100 - w} ${y0} Q100 ${y0 + 2 * h} ${100 + w} ${y0} Z`);
+  document.getElementById('tg').setAttribute('cy', (y0 + h * 0.75).toFixed(1));
+}
+
+// captions: 2-3 words, one word in gold, popping in with the voice
+TL.caps.forEach(c => {
+  const h = c.words.map((w, i) => i === c.hi ? `<em>${w}</em>` : w).join(' ');
+  const e = add(`<div class="a cap">${h}</div>`);
+  e.animate([{ opacity: 0, transform: 'scale(1.14)' }, { opacity: 1, transform: 'none' }], { delay: ms(c.t0), duration: 120, fill: 'both', easing: 'ease-out' });
+  e.animate([{ opacity: 1 }, { opacity: 0 }], { delay: ms(c.t1), duration: 60, fill: 'forwards' });
+});
+add(`<div class="a foot">AI குரல் · கல்வி நோக்கத்துக்காக மட்டும் · Not SEBI-registered</div>`);
+
+window.fit = () => document.querySelectorAll('.cap').forEach(e => { if (e.scrollWidth > e.clientWidth) e.style.fontSize = Math.floor(58 * e.clientWidth / e.scrollWidth) + 'px'; });   // one line always
+window.at = t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); face(t / 1000, Math.round(t / 1000 * FPS));
+  return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); };
+</script></body></html>
