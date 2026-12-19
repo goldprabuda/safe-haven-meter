@@ -5,7 +5,7 @@ const [dir, mode, ...ts] = process.argv.slice(2);
   const D = fs.readFileSync(path.join(dir, 'data.json'), 'utf8'), TL = fs.readFileSync(path.join(dir, process.env.TLF || 'timeline.json'), 'utf8');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.addInitScript(`window.DATA = ${D}; window.TL = ${TL}; window.THEME = ${JSON.stringify(process.env.THEME || 'kolam')};`);
-  await p.goto('file://' + path.join(dir, 'v2.html'));
+  await p.goto('file://' + path.join(__dirname, 'v2.html'));
   await p.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   await p.evaluate(() => fit());
   const out = path.join(dir, (mode === 'still' ? 'stills' : 'frames') + (process.env.THEME ? '-' + process.env.THEME : '')); fs.mkdirSync(out, { recursive: true });

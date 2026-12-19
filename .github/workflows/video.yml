@@ -1,19 +1,14 @@
-# Gold Pon Status: Shorts/Reels video at each market-session open, sent to Telegram ready to post (agreed 19 Dec 2026).
-#   Asia   Tokyo 09:00  = 5:30 AM IST                      full update (~60 s, 4 slides)
-#   Europe London 08:00 = 1:30 PM IST (12:30 PM in summer)  short update (~30-40 s)
-#   US     COMEX 08:20 New York = 6:50 PM IST (5:50 PM in summer)
-# Each in Tamil (Iyer, Gemini voice Leda) and English. Public rules: no trade calls, AI voice labelled, disclaimer.
-# Two cron lines per Europe/US session cover summer and winter time; the gate step keeps only the right one.
+# Gold Pon Status: one Shorts/Reels video a day, sent to Telegram ready to post (user, 19 Dec 2026: one a day is enough,
+# the channel is about the safe-haven meter, which moves daily). Asia open, Tokyo 09:00 = 5:30 AM IST, Mon-Fri.
+# v2 look: kolam background, cards that follow the speech, Ponnu presenting, voice 1.2x. Tamil (Iyer, Gemini Leda) and English.
+# Public rules: no trade calls, AI voice labelled, disclaimer. Europe/US sessions remain available by hand (old slide look).
+# A run by hand on a weekend makes a "weekend update" (markets closed) instead of "Asia opening now".
 # Music: private Google Cloud Storage bucket in the gold-voice project (Pixabay tracks may not be published raw);
 # read with the same keyless sign-in as the voice. No bucket or no file = video without music.
 name: Video for Shorts / Reels
 on:
   schedule:
-    - cron: '44 23 * * 0-4'   # Asia open (Mon-Fri)
-    - cron: '44 6 * * 1-5'    # Europe open, London summer time
-    - cron: '44 7 * * 1-5'    # Europe open, London winter time
-    - cron: '52 11 * * 1-5'   # US open, New York summer time
-    - cron: '52 12 * * 1-5'   # US open, New York winter time
+    - cron: '44 23 * * 0-4'   # Asia open (Mon-Fri), the one video a day
   workflow_dispatch:
     inputs:
       session:
@@ -38,7 +33,7 @@ concurrency: { group: video, cancel-in-progress: false }
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -142,7 +137,8 @@ jobs:
               export TTS_PROMPT="Speak naturally and casually, like a friendly young woman chatting with friends about gold prices. Brisk, lively pace for a short social-media video, short natural pauses, a little excitement at the start. Not like a news reader."
               DIALECT=
             fi
-            python3 video/make_video.py "out/$L" --session="$SESSION" --lang="$L" $DIALECT --music-dir=music \
+            LOOK=v2; [ "$SESSION" = asia ] || LOOK=slides
+            python3 video/make_video.py "out/$L" --session="$SESSION" --lang="$L" $DIALECT --music-dir=music --look=$LOOK \
               --prices=session-prices.json $RECORD
             RECORD=   # the opening price is saved once per session
           done

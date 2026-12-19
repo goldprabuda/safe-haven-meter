@@ -64,6 +64,12 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   Car Rap Beat dropped (YouTube claim risk). Tracks live in a private Google Cloud Storage bucket in the gold-voice
   project (Pixabay licence: no raw redistribution), read with the keyless sign-in. Layout keeps text clear of the
   areas Shorts/Reels cover. Posting stays manual for now (YouTube API uploads stay private until Google audits the app).
+- 19 Dec (midday): **user: one video a day is enough** (the channel is about the safe-haven meter, which moves daily),
+  and the **v2 look in the kolam style, voice at 1.2x**. Schedule cut to the Asia open only (5:30 AM IST, Mon-Fri).
+  v2 (video/v2/, video/make_video.py --look=v2): cards with line drawings appear on the sentence that names them,
+  2-3 word captions with one gold word, section title top-left, Ponnu (our coin mascot) presents with a mouth that
+  follows the voice. Timing per paragraph from the voice clips, phrase ends snapped to real pauses. On weekends the
+  video says "weekend update" instead of "Asia opening". Green and blue backgrounds kept as options (THEME).
 
 ---
 

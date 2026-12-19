@@ -14,7 +14,7 @@ Usage: python3 video/make_video.py <out_dir> --session=asia|europe|us [--lang=ta
   --record      save this session's opening price in --prices (scheduled runs), for the next session's "since" line
   --fake-voice  tones instead of Gemini: layout and timing tests at no cost
 """
-import html, json, os, re, subprocess, sys, urllib.request
+import html, json, os, re, shutil, subprocess, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -23,6 +23,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'voice'))
 import make_script as ms                      # noqa: E402
 from mix import mix, duration, INTRO, OUTRO   # noqa: E402
+sys.path.insert(0, os.path.join(HERE, 'v2'))
+from timeline import timeline                 # noqa: E402
 
 SESSIONS = {'asia': ('Asia/Tokyo', 9, 0), 'europe': ('Europe/London', 8, 0), 'us': ('America/New_York', 8, 20)}
 PREV = {'europe': 'asia', 'us': 'europe'}
@@ -33,9 +35,9 @@ MUSIC = ('acoustic-guitar.mp3', 'simple-mornings.mp3')   # low days / normal and
 
 T = {
     'ta': dict(
-        kicker={'asia': 'ஆசிய ஓப்பன்', 'europe': 'ஐரோப்பா ஓப்பன்', 'us': 'அமெரிக்க ஓப்பன்'},
+        kicker={'weekend': 'வார இறுதி', 'asia': 'ஆசிய ஓப்பன்', 'europe': 'ஐரோப்பா ஓப்பன்', 'us': 'அமெரிக்க ஓப்பன்'},
         hookSub='தங்கம் இப்போ எப்படி?',
-        session={'asia': 'ஆசிய மார்க்கெட் இப்போ தான் திறக்குது!', 'europe': 'ஐரோப்பா மார்க்கெட் இப்போ தான் திறக்குது!',
+        session={'weekend': 'வார இறுதி அப்டேட்!', 'asia': 'ஆசிய மார்க்கெட் இப்போ தான் திறக்குது!', 'europe': 'ஐரோப்பா மார்க்கெட் இப்போ தான் திறக்குது!',
                  'us': 'அமெரிக்க மார்க்கெட் இப்போ தான் திறக்குது!'},
         since={'europe': 'ஆசிய மார்க்கெட் ஆரம்பத்துல இருந்து', 'us': 'ஐரோப்பா மார்க்கெட் ஆரம்பத்துல இருந்து'},
         sinceLabel={'europe': 'ஆசிய ஓப்பன் முதல்', 'us': 'ஐரோப்பா ஓப்பன் முதல்'},
@@ -44,7 +46,7 @@ T = {
         why='ஏன்?', whySub=['ஒரு காரணம்', 'ரெண்டு காரணம்', 'மூணு காரணம்'],
         watch='அடுத்து கவனிக்க', watchSub='இது தான் அடுத்த திசை',
         holiday='வருஷ கடைசி லீவ் நேரம்: சின்ன நியூஸிலும் பெரிய ஆட்டம்',
-        close='தினமும் 3 அப்டேட்', closeSub='ஆசியா · ஐரோப்பா · அமெரிக்கா ஓப்பனிங்கில்',
+        close='தினமும் காலை அப்டேட்', closeSub='ஆசிய மார்க்கெட் ஓப்பனிங்கில்',
         follow='ஃபாலோ பண்ணுங்க!',
         disc='AI குரல். கல்வி நோக்கத்துக்காக மட்டும், முதலீட்டு ஆலோசனை இல்ல. செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல.',
         follow_mark='தினமும் தங்கம் அப்டேட்டுக்கு', price_mark='விலையைப் பார்த்தா', ask_mark=' இப்போ நிலைமை',
@@ -54,9 +56,9 @@ T = {
         brand=['கோல்ட் பொன் ஸ்டேட்டஸ', 'தங்கம்ம்ம்ம், தங்கம், தங்கம்'],
     ),
     'en': dict(
-        kicker={'asia': 'Asia open', 'europe': 'Europe open', 'us': 'US open'},
+        kicker={'weekend': 'Weekend', 'asia': 'Asia open', 'europe': 'Europe open', 'us': 'US open'},
         hookSub="How's gold right now?",
-        session={'asia': 'The Asian market is just opening.', 'europe': 'The European market is just opening.',
+        session={'weekend': "Here's your weekend update.", 'asia': 'The Asian market is just opening.', 'europe': 'The European market is just opening.',
                  'us': 'The US market is just opening.'},
         since={'europe': 'Since the Asian open', 'us': 'Since the European open'},
         sinceLabel={'europe': 'since Asia open', 'us': 'since Europe open'},
@@ -65,7 +67,7 @@ T = {
         why='Why?', whySub=['One reason', 'Two reasons', 'Three reasons'],
         watch='What to watch', watchSub='This could set the next move',
         holiday='Year-end holidays: small news, big swings',
-        close='3 updates a day', closeSub='At the Asia, Europe & US opens',
+        close='Every morning', closeSub='At the Asian market open',
         follow='Follow for more!',
         disc='AI voice. For educational purposes only, not investment advice. Not a SEBI-registered advisor.',
         follow_mark='Follow Gold Pon Status', price_mark='Looking at the price', ask_mark=' Want to know where',
@@ -111,6 +113,17 @@ REASONS = {
         "there's tension in the credit market, and at times like that, gold can fall first too.": 'Credit market stress',
     },
 }
+REASON_ICON = ['fed', 'dollar', 'rates', 'ratesdown', 'etf', 'cb', 'buyers', 'cbbuy', 'fear', 'calm', 'influp', 'infldown', 'influpg', 'infllow', 'credit']
+V2 = {   # words on the v2 cards and section labels
+    'ta': dict(sess={'asia': ('ஆசிய மார்க்கெட்', 'இப்போ திறக்குது'), 'weekend': ('வார இறுதி', 'மார்க்கெட் லீவு · திங்கள் திறக்கும்')},
+               meter='ஆர்வம் மீட்டர்', now='தங்கம் இப்போ', world='உலக அளவில்', reason='காரணம் {}', good='ஆனா ஒரு நல்ல விஷயம்', warn='ஒரு சின்ன கவலை',
+               holiday=('வருஷ கடைசி லீவு', 'சின்ன நியூஸ், பெரிய ஆட்டம்'), daily='தினமும் காலை அப்டேட்', edu=('கல்விக்காக மட்டும்', 'செபி ரெஜிஸ்டர்டு அட்வைசர் இல்லை · AI குரல்'),
+               next='அடுத்து', sebi='செபி', ords=['முதல்ல', 'ரெண்டாவது', 'மூணாவது'], other='ஆனா ஒரு', bigInv='பெரிய முதலீட்டாளர்கள்'),
+    'en': dict(sess={'asia': ('Asian market', 'Opening now'), 'weekend': ('Weekend', 'Markets closed · open Monday')},
+               meter='INTEREST METER', now='Gold right now', world='worldwide', reason='Reason {}', good='One good thing', warn='One small worry',
+               holiday=('Year-end holidays', 'Small news, big swings'), daily='Every morning', edu=('Educational only', 'Not a SEBI-registered advisor · AI voice'),
+               next='NEXT', sebi='SEBI', ords=['First', 'Second', 'Third'], other='But one', bigInv='Big investors'),
+}
 KIZHAMAI = ['திங்கட்கிழமை', 'செவ்வாய்க்கிழமை', 'புதன்கிழமை', 'வியாழக்கிழமை', 'வெள்ளிக்கிழமை', 'சனிக்கிழமை', 'ஞாயிற்றுக்கிழமை']
 WEEKDAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
@@ -152,7 +165,7 @@ def r10(p):
 
 def move_line(lang, session, latest, now, price, prev):
     """The price sentence for this session, and (change %, label) for the slide."""
-    if session == 'asia':
+    if session in ('asia', 'weekend'):
         gm = (latest.get('move') or {}).get('gold')
         if gm and gm.get('refSettled') and gm.get('chg') is not None:
             c, d = gm['chg'], date.fromisoformat(gm['d'])
@@ -197,10 +210,11 @@ def build(api, latest, now, lang, session, dialect, price, prev):
     i = close.find(L['follow_mark'])
     watch, follow = close[:i].strip(), close[i:].strip()
 
-    paras = [(1, hook), (1, level)]
-    if session == 'asia': paras.append((2, why))
-    if watch: paras.append((3, watch))
-    paras.append((4, follow))
+    paras, roles = [(1, hook), (1, level)], ['hook', 'level']
+    if session in ('asia', 'weekend'): paras.append((2, why)); roles.append('why')
+    if watch: paras.append((3, watch)); roles.append('watch')
+    paras.append((4, follow)); roles.append('follow')
+    n_line = len(re.split(r'(?<=[.!?])\s+', line.strip()))
     if lang == 'ta' and dialect:
         paras = [(s, ms.dialect_text(t, dialect)) for s, t in paras]
 
@@ -211,6 +225,9 @@ def build(api, latest, now, lang, session, dialect, price, prev):
     reasons = [REASONS[lang][k] for pos, k in found if pos < cut][:3]
     other = [REASONS[lang][k] for pos, k in found if pos > cut][:1]
     kind = 'good' if w.find(L['good_mark']) >= 0 else 'warn'
+    keys = list(REASONS[lang])
+    icons = [REASON_ICON[keys.index(k)] for pos, k in found if pos < cut][:3]
+    other_icon = ([REASON_ICON[keys.index(k)] for pos, k in found if pos > cut] or [''])[0]
 
     m = api['meter']['value']; k = ms.level_index(m)
     ev = [e for e in (latest.get('calendar') or {}).get('upcoming', []) if e.get('at') and e.get('hoursAway', 0) >= 0]
@@ -222,7 +239,7 @@ def build(api, latest, now, lang, session, dialect, price, prev):
                    time=t.strftime('%I:%M %p').lstrip('0') + ' IST', name=' + '.join(names))
     if not evd:                                   # nothing on the calendar: the holiday line goes on the last slide
         paras = [(4 if s == 3 else s, t) for s, t in paras]
-    if session == 'asia' and not reasons:
+    if session in ('asia', 'weekend') and not reasons:
         print('::warning::no reason card matched the "why" paragraph; check REASONS in video/make_video.py')
     md = (now.month, now.day)
     labels = dict(hook=L['kicker'][session], hookSub=L['hookSub'],
@@ -238,7 +255,7 @@ def build(api, latest, now, lang, session, dialect, price, prev):
     data = dict(brand='GOLD PON STATUS', date=now.strftime('%d %b %Y').lstrip('0'), level=m, gold=price,
                 chg=None if chg is None else round(chg, 2), chgLabel=chg_label, t=labels, reasons=reasons,
                 good=other[0] if other else '', goodKind=kind, ev=evd,
-                slides=sorted({s for s, _ in paras}))
+                slides=sorted({s for s, _ in paras}), roles=roles, icons=icons, otherIcon=other_icon, nLine=n_line, k=k, session=session)
     return paras, data, (k, chg, chg_label)
 
 
@@ -286,13 +303,13 @@ def synth(paras, lang, out, fake):
     return files
 
 
-def join_voice(files, slides, out):
+def join_voice(files, slides, out, speed=1.0):
     """Paragraph clips joined with short pauses -> voice.wav; returns each paragraph's (start, length) in it."""
     trim = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08'
     ins, graph, labels, t, times = [], [], [], 0.0, []
     for i, f in enumerate(files):
         w = f.rsplit('.', 1)[0] + '.wav'                         # paragraph without the silence at its ends
-        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-af', f'aresample=48000,aformat=channel_layouts=mono,{trim},areverse,{trim},areverse', w])
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-af', f'aresample=48000,aformat=channel_layouts=mono,atempo={speed},{trim},areverse,{trim},areverse', w])
         if i:
             gap = GAP_S if slides[i] != slides[i - 1] else GAP_P
             graph.append(f'anullsrc=r=48000:cl=mono,atrim=0:{gap}[g{i}]'); labels.append(f'[g{i}]'); t += gap
@@ -372,6 +389,79 @@ def make(paras, data, lang, level_word, out, fake, music):
     return mp4, total
 
 
+# ---------- v2 look: cards follow the speech (user, 19 Dec: kolam background, voice 1.2x, one video a day) ----------
+def sentences(text):
+    return re.split(r'(?<=[.!?])\s+', text.strip())
+
+
+def v2_spec(paras, data, lang):
+    """Which card appears on which sentence, the section title of each paragraph and Ponnu's mood."""
+    V, t, k = V2[lang], data['t'], data['k']
+    cues, secs, moods = [], [], []
+
+    def at(p, *keys):
+        return next((i for i, sn in enumerate(sentences(paras[p][1])) if any(x in sn for x in keys)), None)
+
+    def cue(p, i, icon, title, sub='', cls=''):
+        if i is not None and title: cues.append(dict(p=p, s=i, icon=icon, title=title, sub=sub, cls=cls))
+    for p, role in enumerate(data['roles']):
+        if role == 'hook':
+            secs.append(dict(pill='GOLD PON STATUS', head=t['hook'])); moods.append(1)
+            se = data['session']
+            if se in V['sess']:
+                key = {'asia': ('ஆசிய', 'Asian'), 'weekend': ('வார', 'weekend')}[se][0 if lang == 'ta' else 1]
+                cue(p, at(p, key), se, *V['sess'][se])
+        elif role == 'level':
+            secs.append(dict(pill=V['meter'], head=V['now'])); moods.append(-1 if k <= 1 else 0 if k == 2 else 1)
+            n = len(sentences(paras[p][1])); pi = n - data['nLine']
+            cue(p, 0, 'level', t['levelWord'], V['world'])
+            if pi >= 2: cue(p, 1, 'money_out' if k <= 1 else 'money_mid' if k == 2 else 'money_in', t['levelSub'], V['bigInv'] if k != 2 else '')
+            cues.append(dict(p=p, s=max(1, pi), icon='price', title='price', sub='', cls=''))
+        elif role == 'why':
+            secs.append(dict(pill=t['whySub'], head=t['why'])); moods.append(0)
+            cue(p, 0, 'why', t['why'], t['whySub'])
+            for j, (r, ic) in enumerate(zip(data['reasons'], data['icons'])):
+                cue(p, at(p, V['ords'][j]), ic, r, V['reason'].format(j + 1))
+            if data['good']:
+                g = data['goodKind'] == 'good'
+                cue(p, at(p, V['other']), data['otherIcon'], data['good'], V['good'] if g else V['warn'], 'gr' if g else '')
+        elif role == 'watch':
+            ev = data['ev']
+            secs.append(dict(pill=f"{ev['day']} {ev['mon']}" if ev else V['next'], head=t['watch'])); moods.append(0)
+            if ev: cue(p, 0, 'event', ev['name'], ev['time'])
+            if t['holiday']: cue(p, at(p, 'லீவு', 'holiday', 'Holiday'), 'holiday', *V['holiday'])
+        else:
+            secs.append(dict(pill=V['daily'], head=t['follow'])); moods.append(1)
+            cue(p, 0, 'follow', t['follow'], V['daily'])
+            cue(p, at(p, V['sebi']), 'sebi', *V['edu'])
+    return cues, secs, moods
+
+
+def make_v2(paras, data, lang, out, fake, music, theme='kolam', speed=1.2):
+    out = os.path.abspath(out); os.makedirs(out, exist_ok=True)
+    files = synth(paras, lang, out, fake)
+    voice, times = join_voice(files, list(range(len(paras))), out, speed)
+    audio = os.path.join(out, 'audio.m4a')
+    total = mix(voice, music, audio) if music else voice_only(voice, audio)
+    clock = os.path.join(out, 'voice-clock.wav')      # the voice alone on the final clock: for timing and the mouth
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', voice, '-af', f'adelay={int(INTRO * 1000)}:all=1,apad=whole_dur={total:.3f}',
+         '-ac', '1', '-ar', '16000', clock])
+    windows = [(INTRO + a, INTRO + a + n) for a, n in times]
+    cues, secs, moods = v2_spec(paras, data, lang)
+    tl = timeline([t for _, t in paras], windows, clock, total, cues, secs, moods, lang)
+    json.dump(data, open(os.path.join(out, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump(tl, open(os.path.join(out, 'timeline.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    subprocess.run(['node', os.path.join(HERE, 'v2', 'capture2.cjs'), out, 'frames'], check=True, env=dict(os.environ, THEME=theme))
+    frames = os.path.join(out, f'frames-{theme}')
+    mp4 = os.path.join(out, 'video.mp4')
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(frames, '%05d.jpg'), '-i', audio,
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', f'{total:.3f}',
+         '-movflags', '+faststart', mp4])
+    shutil.rmtree(frames)
+    print('cards: ' + ', '.join(f"{c['icon']}@{c['t0']:.1f}" for c in tl['cards']))
+    return mp4, total
+
+
 def post(api, latest, now, lang, session, k, price, chg, chg_label):
     """Title + description for YouTube / Instagram (no trade calls; AI voice and not-advice notes)."""
     day = now.strftime('%d %b').lstrip('0')
@@ -383,7 +473,8 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label):
         title = f"தங்கம் · {T['ta']['kicker'][session]} · {day}: ஆர்வம் {word}! #shorts"
         body.insert(0, f'தங்கம் ${price:,.0f}{pc}')
     else:
-        title = f"Gold at the {T['en']['kicker'][session].replace(' open', '')} open, {day}: interest {word} #shorts"
+        title = (f"Gold weekend update, {day}: interest {word} #shorts" if session == 'weekend' else
+                 f"Gold at the {T['en']['kicker'][session].replace(' open', '')} open, {day}: interest {word} #shorts")
         body.insert(0, f'Gold ${price:,.0f}{pc}')
     return title + '\n\n' + '\n'.join(body)
 
@@ -400,13 +491,17 @@ if __name__ == '__main__':
     pfile = opt('prices'); prices = json.load(open(pfile)) if pfile and os.path.exists(pfile) else []
     price = float(opt('price') or 0) or live_gold(api)
     prev = previous_open(prices, session, now_utc)
+    if session == 'asia' and now.weekday() >= 5: session = 'weekend'      # markets shut: say so, don't say "opening now"
     paras, data, (k, chg, chg_label) = build(api, latest, now, lang, session, dialect, price, prev)
     music = None
     if opt('music-dir'):
         m = os.path.join(opt('music-dir'), MUSIC[0] if k <= 1 else MUSIC[1])
         music = m if os.path.exists(m) else None
-    mp4, total = make(paras, data, lang, data['t']['levelWord'].split(': ')[-1].replace('ஆர்வம் ', ''),
-                      out, '--fake-voice' in sys.argv, music)
+    if opt('look', 'v2') == 'v2':
+        mp4, total = make_v2(paras, data, lang, out, '--fake-voice' in sys.argv, music, opt('theme', 'kolam'), float(opt('speed', '1.2')))
+    else:
+        mp4, total = make(paras, data, lang, data['t']['levelWord'].split(': ')[-1].replace('ஆர்வம் ', ''),
+                          out, '--fake-voice' in sys.argv, music)
     open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(post(api, latest, now, lang, session, k, price, chg, chg_label))
     open(os.path.join(out, 'script.txt'), 'w', encoding='utf-8').write('\n'.join(t for _, t in paras) + '\n')
     if '--record' in sys.argv and pfile:

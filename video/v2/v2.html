@@ -81,9 +81,9 @@ const coin = sz => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><cir
 add(`<div class="a brand">${coin(46)}GOLD PON STATUS</div>`);
 
 // section titles (one per paragraph)
-const SEC = [['GOLD PON STATUS', D.t.hook], ['ஆர்வம் மீட்டர்', 'தங்கம் இப்போ'], [D.t.whySub, D.t.why], [`${D.ev.day} ${D.ev.mon}`, D.t.watch], [D.t.close, D.t.follow]];
+// section titles and card words come from video/make_video.py (both languages)
 TL.sections.forEach((s, i) => {
-  const e = add(`<div class="a sec"><span class="pill">${SEC[s.p][0]}</span><div class="h">${SEC[s.p][1]}</div></div>`);
+  const e = add(`<div class="a sec"><span class="pill">${s.pill}</span><div class="h">${s.head}</div></div>`);
   const nx = TL.sections[i + 1];
   show(e, s.t0, nx ? nx.t0 : null, { opacity: 0, transform: 'translateX(-60px)' });
 });
@@ -92,7 +92,7 @@ TL.sections.forEach((s, i) => {
 const P = (d, c = '') => `<path class="s ${c}" pathLength="1" d="${d}"/>`;
 const C = (cx, cy, r, c = '') => `<circle class="s ${c}" pathLength="1" cx="${cx}" cy="${cy}" r="${r}"/>`;
 const TX = (x, y, s, sz, col = '#263349', f = 'Space Grotesk') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="700" font-size="${sz}" fill="${col}">${s}</text>`;
-const lvA = Math.PI * (1 - D.level / 100);
+const lvA = Math.PI * (1 - D.level / 100), EV = D.ev || { mon: '', day: '' };
 const IL = {
   asia: P('M60 300 L540 300') + P('M180 300 A120 120 0 0 1 420 300', 'o') + [0, 30, 60, 90, 120, 150, 180].map(a => { const r = a * Math.PI / 180; return P(`M${300 + 150 * Math.cos(r)} ${300 - 150 * Math.sin(r)} L${300 + 190 * Math.cos(r)} ${300 - 190 * Math.sin(r)}`, 'o'); }).join('') +
         P('M240 60 L240 20 M360 60 L360 20') + `<rect class="s" pathLength="1" x="200" y="60" width="200" height="80" rx="14"/>` + TX(300, 116, 'OPEN', 44, '#e8743c'),
@@ -107,28 +107,40 @@ const IL = {
   fed: C(200, 120, 40, 'o') + C(400, 260, 40, 'o') + P('M420 80 L180 300', 'o') + P('M520 300 L520 120', 'r') + P('M490 150 L520 115 L550 150', 'r') + TX(90, 330, 'FED', 40),
   infl: P('M70 90 L130 90 L180 250 L440 250 L480 130 L150 130') + C(210, 290, 22) + C(410, 290, 22) + `<rect class="s o" pathLength="1" x="250" y="40" width="120" height="70" rx="10" transform="rotate(-12 310 75)"/>` + TX(305, 92, '₹', 40, '#e8743c', 'Catamaran') +
         P('M520 120 L520 280', 'gr') + P('M490 250 L520 285 L550 250', 'gr'),
-  event: `<rect class="s" pathLength="1" x="150" y="60" width="300" height="270" rx="24"/>` + P('M150 130 L450 130', 'o') + P('M220 40 L220 90 M380 40 L380 90') + TX(300, 115, D.ev.mon, 40, '#e8743c', 'Catamaran') + TX(300, 265, D.ev.day, 120, '#1d1b16', 'DM Serif Display') +
+  event: `<rect class="s" pathLength="1" x="150" y="60" width="300" height="270" rx="24"/>` + P('M150 130 L450 130', 'o') + P('M220 40 L220 90 M380 40 L380 90') + TX(300, 115, EV.mon, 40, '#e8743c', 'Catamaran') + TX(300, 265, EV.day, 120, '#1d1b16', 'DM Serif Display') +
          C(520, 250, 45, 'o') + P('M520 250 L520 222 M520 250 L540 262', 'o'),
   holiday: `<rect class="s o" pathLength="1" x="80" y="150" width="200" height="170" rx="12"/>` + P('M80 210 L280 210 M180 150 L180 320', 'o') + P('M180 150 Q130 90 120 140 Q150 160 180 150 Q210 90 240 140 Q210 160 180 150', 'o') +
            P('M320 250 L360 170 L400 290 L440 120 L480 240 L520 200'),
   follow: P('M300 60 Q380 60 390 150 L400 240 L430 280 L170 280 L200 240 L210 150 Q220 60 300 60 Z', 'g') + P('M265 300 Q300 340 335 300', 'g') + P('M450 90 Q490 130 470 180 M130 90 Q90 130 110 180', 'o'),
   sebi: P('M300 40 L450 90 L440 220 Q420 300 300 340 Q180 300 160 220 L150 90 Z') + P('M300 130 L300 250', 'o') + C(300, 100, 6, 'o'),
 };
-const TXT = {
-  asia: ['ஆசிய மார்க்கெட்', 'இப்போ திறக்குது'], level: [D.t.levelWord, 'உலக அளவில்'], money: ['பணம் வேற பக்கம்', 'பெரிய முதலீட்டாளர்கள்'],
-  why: ['ஏன்?', 'மூணு காரணம்'], etf: ['கோல்ட் ETF', 'பணம் வெளியே'], cb: ['மத்திய வங்கிகள்', 'வாங்குறது குறைவு'], fed: ['அமெரிக்க ஃபெட்', 'வட்டி உயர்வு மூட்'],
-  infl: ['விலைவாசி ஏத்தம்', 'கொஞ்சம் குறையுது · நல்ல விஷயம்', 'gr'], event: [D.ev.name, D.ev.time], holiday: ['வருஷ கடைசி லீவு', 'சின்ன நியூஸ், பெரிய ஆட்டம்'],
-  follow: [D.t.follow, 'தினமும் 3 அப்டேட்'], sebi: ['கல்விக்காக மட்டும்', 'செபி ரெஜிஸ்டர்டு அட்வைசர் இல்லை · AI குரல்'],
-};
+const CART = P('M70 90 L130 90 L180 250 L440 250 L480 130 L150 130') + C(210, 290, 22) + C(410, 290, 22) + `<rect class="s o" pathLength="1" x="250" y="40" width="120" height="70" rx="10" transform="rotate(-12 310 75)"/>` + TX(305, 92, '₹', 40, '#e8743c', 'Catamaran');
+const UP = c => P('M520 300 L520 120', c) + P('M490 150 L520 115 L550 150', c), DOWN = c => P('M520 120 L520 280', c) + P('M490 250 L520 285 L550 250', c);
+const BANK = P('M100 140 L300 50 L500 140 Z') + P('M120 300 L480 300 M110 325 L490 325') + [150, 230, 310, 390, 450].map(x => P(`M${x} 160 L${x} 290`)).join('');
+const PCT = c => C(200, 120, 40, c) + C(400, 260, 40, c) + P('M420 80 L180 300', c);
+Object.assign(IL, {
+  weekend: P('M60 300 L540 300') + P('M180 300 A120 120 0 0 1 420 300', 'g') + P('M240 60 L240 20 M360 60 L360 20') + `<rect class="s" pathLength="1" x="190" y="60" width="220" height="80" rx="14"/>` + TX(300, 116, 'CLOSED', 40, '#d64b3c'),
+  money_out: IL.money, money_in: IL.money.replace('M240 200 Q300 120 360 200', 'M360 200 Q300 120 240 200').replace('M345 175 L362 202 L332 205', 'M255 175 L238 202 L268 205'),
+  money_mid: P('M300 60 L300 300 M200 300 L400 300') + P('M120 120 L480 120', 'o') + P('M120 120 L80 220 L160 220 Z', 'g') + P('M480 120 L440 220 L520 220 Z', 'gr'),
+  infldown: CART + DOWN('gr'), influp: CART + UP('r'), influpg: CART + UP('gr'), infllow: CART + P('M500 200 L560 200', 'gr'),
+  cbbuy: BANK + UP('gr'), rates: PCT('o') + UP('r'), ratesdown: PCT('o') + DOWN('gr'),
+  dollar: C(260, 190, 110, 'gr') + TX(260, 225, '$', 110, '#2e9e6a') + UP('r'),
+  buyers: C(200, 120, 40) + P('M130 290 Q130 190 200 190 Q270 190 270 290') + C(360, 120, 40) + P('M290 290 Q290 190 360 190 Q430 190 430 290') + DOWN('r'),
+  fear: C(260, 190, 140) + P('M120 190 L400 190 M260 50 Q180 190 260 330 Q340 190 260 50') + P('M470 70 L430 180 L490 180 L450 300', 'o'),
+  calm: P('M60 200 Q130 170 200 200 Q270 230 340 200 Q410 170 480 200') + P('M430 90 L470 130 L540 60', 'gr'),
+  credit: `<rect class="s" pathLength="1" x="110" y="100" width="380" height="220" rx="22"/>` + P('M110 160 L490 160') + P('M300 100 L270 180 L320 230 L290 320', 'r'),
+});
 const streak = t => { const s = add('<div class="a streak"></div>'); s.animate([{ transform: 'rotate(25deg) translateX(0)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'rotate(25deg) translateX(1900px)', opacity: 0 }], { delay: ms(t), duration: 520, fill: 'both', easing: 'ease-in-out' }); };
 TL.cards.forEach(c => {
   let inner;
-  if (c.kind === 'price') {
-    inner = `<div class="big">$${Math.round(D.gold).toLocaleString('en-US')}</div><div class="chg">${D.chg < 0 ? '▼' : '▲'} ${Math.abs(D.chg).toFixed(1)}%<small>${D.chgLabel}</small></div>
-      <svg class="il" width="600" height="170" viewBox="0 0 600 170" style="margin-top:10px">${P('M60 30 L170 70 L240 50 L330 110 L420 95 L540 150', 'r')}${P('M505 150 L542 152 L530 117', 'r')}</svg>`;
+  if (c.icon === 'price') {
+    const dn = (D.chg || 0) < 0, col = dn ? '#d64b3c' : '#2e9e6a';
+    const chg = D.chg == null ? '' : `<div class="chg" style="color:${col}">${dn ? '▼' : '▲'} ${Math.abs(D.chg).toFixed(1)}%<small>${D.chgLabel}</small></div>`;
+    const ln = dn ? P('M60 30 L170 70 L240 50 L330 110 L420 95 L540 150', 'r') + P('M505 150 L542 152 L530 117', 'r') : P('M60 150 L170 110 L240 130 L330 70 L420 85 L540 30', 'gr') + P('M505 30 L542 28 L530 63', 'gr');
+    inner = `<div class="big">$${Math.round(D.gold).toLocaleString('en-US')}</div>${chg}<svg class="il" width="600" height="170" viewBox="0 0 600 170" style="margin-top:10px">${ln}</svg>`;
   } else {
-    const [t, u, cls] = TXT[c.kind];
-    inner = `<svg class="il" width="600" height="360" viewBox="0 0 600 360">${IL[c.kind]}</svg><div class="t">${t}</div><div class="u ${cls || ''}">${u}</div>`;
+    const [t, u, cls] = [c.title, c.sub, c.cls];
+    inner = `<svg class="il" width="600" height="360" viewBox="0 0 600 360">${IL[c.icon] || IL.why}</svg><div class="t" style="font-size:${t.length > 24 ? 40 : t.length > 16 ? 46 : 54}px">${t}</div><div class="u ${cls || ''}">${u}</div>`;
   }
   const e = add(`<div class="a card">${inner}</div>`);
   // cards swipe in from the right and out to the left, like a deck
@@ -142,7 +154,7 @@ TL.cards.forEach(c => {
 });
 
 // Ponnu: our coin mascot as the presenter; mouth follows the voice, eyes blink, face follows the mood
-const moodAt = p => (p === 0 || p === 4) ? 1 : p === 1 ? -1 : 0;
+const moodAt = t => { let m = 1; (TL.moods || []).forEach(x => { if (t >= x.t0) m = x.m; }); return m; };
 const pn = add(`<div class="a ponnu"><div class="bob"><svg width="520" height="520" viewBox="0 0 200 200">
   <defs><radialGradient id="pg" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f5c451"/><stop offset="1" stop-color="#b9821d"/></radialGradient></defs>
   <circle cx="100" cy="100" r="92" fill="url(#pg)" stroke="#8a5a12" stroke-width="6"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(138,90,18,.4)" stroke-width="4"/>
@@ -159,9 +171,8 @@ eyes.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(1)', offset: .93 
 const first = TL.cards[0].t0;
 pn.animate([{ transform: 'none' }, { transform: 'translate(0px, 350px) scale(.5)' }], { delay: ms(first - 0.45), duration: 450, fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)' });
 const MC = { '-1': 'M72 132 Q100 116 128 132', '0': 'M74 126 Q100 132 126 126', '1': 'M66 118 Q100 154 134 118' };
-const pOf = t => { let p = 0; TL.sections.forEach(s => { if (t >= s.t0) p = s.p; }); return p; };
 function face(t, frame) {
-  const m = moodAt(pOf(t)), e = TL.env[frame] || 0, talk = e > 0.42;
+  const m = moodAt(t), e = TL.env[frame] || 0, talk = e > 0.42;
   document.getElementById('bw').style.display = m < 0 ? '' : 'none';
   document.getElementById('bh').style.display = m < 0 ? 'none' : '';
   const mc = document.getElementById('mc'); mc.setAttribute('d', MC[m]); mc.style.display = talk ? 'none' : '';
@@ -176,7 +187,7 @@ TL.caps.forEach(c => {
   const h = c.words.map((w, i) => i === c.hi ? `<em>${w}</em>` : w).join(' ');
   const e = add(`<div class="a cap">${h}</div>`);
   e.animate([{ opacity: 0, transform: 'scale(1.14)' }, { opacity: 1, transform: 'none' }], { delay: ms(c.t0), duration: 120, fill: 'both', easing: 'ease-out' });
-  e.animate([{ opacity: 1 }, { opacity: 0 }], { delay: ms(c.t1), duration: 60, fill: 'forwards' });
+  e.animate([{ opacity: 1 }, { opacity: 0 }], { delay: ms(c.t1), duration: 1, fill: 'forwards' });   // hard cut: two captions never overlap
 });
 add(`<div class="a foot">AI குரல் · கல்வி நோக்கத்துக்காக மட்டும் · Not SEBI-registered</div>`);
 
