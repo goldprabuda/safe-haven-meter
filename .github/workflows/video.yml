@@ -158,9 +158,10 @@ jobs:
           set -euo pipefail
           for d in out/*/; do
             f="${d}video.mp4"; CAP=$(head -c 1000 "${d}post.txt"); sent=0
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)   # Telegram sometimes reads 0 s without it
             for i in 1 2 3; do
               if curl -sS --fail-with-body --max-time 180 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
-                   --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "video=@${f};type=video/mp4" -F width=1080 -F height=1920 \
+                   --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "video=@${f};type=video/mp4" -F width=1080 -F height=1920 -F "duration=${DUR}" \
                    -F supports_streaming=true --form-string "caption=${CAP}" -o resp.json; then
                 jq -c --arg f "$f" '{file: $f, ok, message_id: .result.message_id, seconds: .result.video.duration}' resp.json; sent=1; break
               fi
