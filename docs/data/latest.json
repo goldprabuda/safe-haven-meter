@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T21:22:32.455Z",
+ "generatedAt": "2026-12-20T05:07:34.652Z",
  "meter": 43.8,
  "coverage": 1,
  "zone": {
@@ -2293,14 +2293,14 @@
   ]
  },
  "silver": {
-  "ratio": 86.04080011015914,
-  "chg20": 0.37247025964860825,
-  "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
+  "ratio": 85.2569579162109,
+  "chg20": -0.4113719342996376,
+  "text": "Ratio falling: silver is outperforming (industrial or reflation demand); silver offers higher beta."
  },
  "market": {
   "gold": {
    "price": 3657.75,
-   "at": "2026-12-19T21:22:00Z",
+   "at": "2026-12-20T05:06:00Z",
    "trend": {
     "price": 3677.89990234375,
     "asOf": "2026-12-18",
@@ -2313,13 +2313,13 @@
   },
   "silver": {
    "price": 42.906502,
-   "at": "2026-12-19T21:21:59Z",
+   "at": "2026-12-20T05:06:00Z",
    "trend": {
-    "price": 42.74599838256836,
+    "price": 43.138999938964844,
     "asOf": "2026-12-18",
-    "sma50": 48.652379837036136,
-    "sma200": 63.57913976669312,
-    "ret20": 4.169607753182802,
+    "sma50": 48.66023986816406,
+    "sma200": 63.5811047744751,
+    "ret20": 5.127330569943744,
     "state": "down",
     "points": 540
    }
@@ -2527,7 +2527,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 88.1
+    "hoursAway": 80.4
    },
    {
     "kind": "pce",
@@ -2537,7 +2537,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 88.1
+    "hoursAway": 80.4
    },
    {
     "kind": "jobs",
@@ -2546,7 +2546,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 472.1
+    "hoursAway": 464.4
    },
    {
     "kind": "cpi",
@@ -2555,7 +2555,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 592.1
+    "hoursAway": 584.4
    },
    {
     "kind": "fomc",
@@ -2564,7 +2564,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 933.6
+    "hoursAway": 925.9
    },
    {
     "kind": "gdp",
@@ -2574,7 +2574,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 952.1
+    "hoursAway": 944.4
    },
    {
     "kind": "pce",
@@ -2584,7 +2584,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 952.1
+    "hoursAway": 944.4
    }
   ],
   "refreshSoon": false
@@ -2605,8 +2605,8 @@
    "d": "2026-12-18",
    "prev": 43.321998596191406,
    "prevD": "2026-12-17",
-   "now": 42.74599838256836,
-   "chg": -1.33,
+   "now": 43.138999938964844,
+   "chg": -0.42,
    "sessions": 1,
    "refSettled": true
   },
@@ -2647,8 +2647,8 @@
     "kind": "pct",
     "d": "2026-12-18",
     "prev": 89.66000366210938,
-    "now": 90.0199966430664,
-    "chg": 0.4,
+    "now": 87.80000305175781,
+    "chg": -2.07,
     "effect": null
    },
    {
@@ -2679,16 +2679,16 @@
   "short": "Gold −1.5% this session, with fear easing (VIX −3.0)",
   "headlines": [
    {
-    "title": "Gold Beat Treasuries on Price. At $3,450, the Crown Slips",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcXc4X2J5RG1kZy1lN1EtdTFYa29jdHhWeURpN3B4SW1XaG1UMjRCQzJYNzFFN3NROTJRZzhKRS0yTGJwd1RjZ0EwbG84S0tTMmRyXy1faUVPbVB1MFV2Zzc3bi1YTUNKU1dyOFl0Vl82T3p2VE9UWDR0WldsSGVPMks3VDc4Wi0zWDRLVzlGMHk4eDgyUjhZ?oc=5",
-    "source": "Modern Diplomacy",
-    "at": "2026-12-19T19:25:44.000Z"
+    "title": "Her Late Husband Paid $23,305 for Five Gold Bars in 2005. The 74-Year-Old Widow Found Them in His Safe Deposit Box Worth $184,527, and the Gain From His Lifetime Will Never Be Taxed",
+    "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxOX193NVRkVXEzVEZINE9iZld4WHlDN19DdXFTaUF1Q081aG1BTm5fOEt2VVF2cUpBTnJFYjIyRTk4bExUMXNxYWdWdlRSY0gwdl9Tc3FfS3FmYVVQck9EOFpxcDVWWjNtMS1RcWFxdHZLV1gyX1BXLVR5WXZTOTRNVDNYUHl3ZzhXZ24xRHV6ejdOTjlrcUdaTzlrcGNZU2dKSzVpMkxCNEYyNlJjdUNTN2VPU1QzbVVPdzNVTDlCVWI4eEtzQzJVLU9lR3pSemkwN3BJNXFxR1ZIbzRLWWlUUjE4NjdPaGNPTm1jdXUxWEw5UzNSdWdFSEI4ZHBpSDUtT255azJMYzdKT2gwN1JBbTVxdFNuUGw0T0NJQkxyMzd6MDdMRWFMOURDLV9HZnRFRk9SeFY4X3pxZEplV3ZIWTJZTkE0OE1IWFE?oc=5",
+    "source": "24/7 Wall St.",
+    "at": "2026-12-20T04:23:00.000Z"
    },
    {
-    "title": "Gold price drops by Tk 3,149 a bhari",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcHRxOHdqTWItYVNVaks5ampDYjJPSTJCZ0Z5YjJSek9ZMk9HakdIOUxOQUhYb0NBRGNQZHlCZUZXaEpEVHBMbWdqcXdzNUtqbHh1X2swMElpQWtDczdXNTFNZkhwT1VTalJGeHRWN2l0VUdKckpQWmlUak1aSTlvNFBldjB6N0o4T1NhTUh5WkFkWUVFelhF?oc=5",
-    "source": "New Age BD",
-    "at": "2026-12-19T18:00:00.000Z"
+    "title": "Wall Street tips gold price comeback towards record highs",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBOQXBkVllJQmp3cTAwQTJXOUZ0aTFKYklFOU5veDlfeThkRGNvb0xlS2FFb28wamFwQWk5aVlPSk9nckhqUktJQjBWbXZ3VGh4cmJXVWxmUjRmZlpaT2xWVFVDTHozZkc0bllucHd2dWNIdUVBTWQ5LXZn?oc=5",
+    "source": "Mining.com.au",
+    "at": "2026-12-20T01:22:08.000Z"
    }
   ]
  },
@@ -3239,8 +3239,8 @@
   "centralBanks": {
    "month": "2026-11",
    "net": -64.8,
-   "countries": 22,
-   "usualCountries": 65,
+   "countries": 23,
+   "usualCountries": 66,
    "partial": true,
    "sum12": 216.1,
    "sum12Rank": 15,
@@ -3356,12 +3356,12 @@
      "v": -64.8
     }
    ],
-   "fetchedAt": "2026-12-19T05:16:38.257Z"
+   "fetchedAt": "2026-12-20T05:06:18.005Z"
   },
   "lines": [
    "COMEX speculators: neutral (rank 48/100, net long 29.3% of open interest, 2026-12-16). After this level since 2008: gold +1.9% over the next 3 months, higher 56% of the time (any time: +2.3%, 59%).",
    "Gold ETF (GLD): outflows (rank 13/100 for the 20-day change). After this level since 2008: gold +2.5% over the next 3 months, higher 62% of the time (any time: +2.2%, 60%).",
-   "Central banks reported net selling of 65 t in Nov 2026 (22 of about 65 countries so far); last 12 months +216 t (rank 15/100 against the last 10 years). Buyers: Czechia +1.7. Sellers: Turkey −66.5."
+   "Central banks reported net selling of 65 t in Nov 2026 (23 of about 66 countries so far); last 12 months +216 t (rank 15/100 against the last 10 years). Buyers: Czechia +1.7. Sellers: Turkey −66.5."
   ],
   "short": "Positioning: speculators neutral (48), ETF outflows, central banks −65 t in Nov (12m +216 t)",
   "comex": {
@@ -3557,7 +3557,7 @@
    {
     "bank": "Bank of America",
     "published": "2026-12-03",
-    "ageDays": 16,
+    "ageDays": 17,
     "stale": false,
     "points": [
      {
@@ -3576,7 +3576,7 @@
    {
     "bank": "Citi",
     "published": "2026-12-03",
-    "ageDays": 16,
+    "ageDays": 17,
     "stale": false,
     "points": [
      {
@@ -3613,7 +3613,7 @@
    {
     "bank": "UBS",
     "published": "2026-12-01",
-    "ageDays": 18,
+    "ageDays": 19,
     "stale": false,
     "points": [
      {
@@ -3644,7 +3644,7 @@
    {
     "bank": "J.P. Morgan",
     "published": "2026-11-27",
-    "ageDays": 22,
+    "ageDays": 23,
     "stale": false,
     "points": [
      {
@@ -3663,7 +3663,7 @@
    {
     "bank": "Commerzbank",
     "published": "2026-11-24",
-    "ageDays": 25,
+    "ageDays": 26,
     "stale": false,
     "points": [
      {
@@ -3682,7 +3682,7 @@
    {
     "bank": "Morgan Stanley",
     "published": "2026-11-19",
-    "ageDays": 30,
+    "ageDays": 31,
     "stale": false,
     "points": [
      {
@@ -3707,7 +3707,7 @@
    {
     "bank": "Goldman Sachs",
     "published": "2026-11-16",
-    "ageDays": 33,
+    "ageDays": 34,
     "stale": false,
     "points": [
      {
@@ -3732,7 +3732,7 @@
    {
     "bank": "HSBC",
     "published": "2026-10-01",
-    "ageDays": 79,
+    "ageDays": 80,
     "stale": true,
     "points": [
      {
