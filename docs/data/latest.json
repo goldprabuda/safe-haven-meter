@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T05:07:34.652Z",
+ "generatedAt": "2026-12-20T12:24:09.883Z",
  "meter": 43.8,
  "coverage": 1,
  "zone": {
@@ -2300,7 +2300,7 @@
  "market": {
   "gold": {
    "price": 3657.75,
-   "at": "2026-12-20T05:06:00Z",
+   "at": "2026-12-20T12:23:01Z",
    "trend": {
     "price": 3677.89990234375,
     "asOf": "2026-12-18",
@@ -2313,7 +2313,7 @@
   },
   "silver": {
    "price": 42.906502,
-   "at": "2026-12-20T05:06:00Z",
+   "at": "2026-12-20T12:23:00Z",
    "trend": {
     "price": 43.138999938964844,
     "asOf": "2026-12-18",
@@ -2527,7 +2527,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 80.4
+    "hoursAway": 73.1
    },
    {
     "kind": "pce",
@@ -2537,7 +2537,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 80.4
+    "hoursAway": 73.1
    },
    {
     "kind": "jobs",
@@ -2546,7 +2546,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 464.4
+    "hoursAway": 457.1
    },
    {
     "kind": "cpi",
@@ -2555,7 +2555,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 584.4
+    "hoursAway": 577.1
    },
    {
     "kind": "fomc",
@@ -2564,7 +2564,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 925.9
+    "hoursAway": 918.6
    },
    {
     "kind": "gdp",
@@ -2574,7 +2574,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 944.4
+    "hoursAway": 937.1
    },
    {
     "kind": "pce",
@@ -2584,7 +2584,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 944.4
+    "hoursAway": 937.1
    }
   ],
   "refreshSoon": false
@@ -2679,16 +2679,16 @@
   "short": "Gold −1.5% this session, with fear easing (VIX −3.0)",
   "headlines": [
    {
-    "title": "Her Late Husband Paid $23,305 for Five Gold Bars in 2005. The 74-Year-Old Widow Found Them in His Safe Deposit Box Worth $184,527, and the Gain From His Lifetime Will Never Be Taxed",
-    "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxOX193NVRkVXEzVEZINE9iZld4WHlDN19DdXFTaUF1Q081aG1BTm5fOEt2VVF2cUpBTnJFYjIyRTk4bExUMXNxYWdWdlRSY0gwdl9Tc3FfS3FmYVVQck9EOFpxcDVWWjNtMS1RcWFxdHZLV1gyX1BXLVR5WXZTOTRNVDNYUHl3ZzhXZ24xRHV6ejdOTjlrcUdaTzlrcGNZU2dKSzVpMkxCNEYyNlJjdUNTN2VPU1QzbVVPdzNVTDlCVWI4eEtzQzJVLU9lR3pSemkwN3BJNXFxR1ZIbzRLWWlUUjE4NjdPaGNPTm1jdXUxWEw5UzNSdWdFSEI4ZHBpSDUtT255azJMYzdKT2gwN1JBbTVxdFNuUGw0T0NJQkxyMzd6MDdMRWFMOURDLV9HZnRFRk9SeFY4X3pxZEplV3ZIWTJZTkE0OE1IWFE?oc=5",
-    "source": "24/7 Wall St.",
-    "at": "2026-12-20T04:23:00.000Z"
+    "title": "Local Gold Falls EGP 120 in a Week as Dollar Surges",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBMeXA5VENub2NmdnlZc3dvbXJKTmFSNGwyU1BwVVRpa0g5UkNJbXV3V01nWnc5bV9mRWNQQnI5MUlHM0dBcUhGZXpkYkcyRmpTODd5M1pOZmJfUXQyaW9fM0NJR3lncXN5Ry1XVDVpSXl5RlRxOXRB?oc=5",
+    "source": "Sada Elbalad English",
+    "at": "2026-12-20T11:48:07.000Z"
    },
    {
-    "title": "Wall Street tips gold price comeback towards record highs",
-    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBOQXBkVllJQmp3cTAwQTJXOUZ0aTFKYklFOU5veDlfeThkRGNvb0xlS2FFb28wamFwQWk5aVlPSk9nckhqUktJQjBWbXZ3VGh4cmJXVWxmUjRmZlpaT2xWVFVDTHozZkc0bllucHd2dWNIdUVBTWQ5LXZn?oc=5",
-    "source": "Mining.com.au",
-    "at": "2026-12-20T01:22:08.000Z"
+    "title": "What to Make of the Rise in China’s Gold Buying",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQVS10VUxNX3lJZi10WFRZbEFEX1lUWUtOMzdaQVVyeXp0cHFKanNDT04ycktvSlh0ZzNSSmg4Zmo1MFladlVhU3VlY2dvMVFVYUpRMHI2YWFNZVgzcFFTSjhhd1BSbGZXdDR3TnNGYTBHMkRqREVjSFJR?oc=5",
+    "source": "Robin J Brooks | Substack",
+    "at": "2026-12-20T10:01:47.000Z"
    }
   ]
  },
