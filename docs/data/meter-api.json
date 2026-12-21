@@ -1,12 +1,12 @@
 {
  "schemaVersion": "1.0",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-20T21:39:32.788Z",
- "generatedUnix": 1797802772,
+ "generatedAt": "2026-12-21T03:29:04.896Z",
+ "generatedUnix": 1797823744,
  "dataDate": "2026-12-17",
  "provisional": false,
  "meter": {
-  "value": 43.8,
+  "value": 43.9,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
@@ -40,22 +40,22 @@
    "gateMult": 1
   },
   "flows": {
-   "score": 25.3,
+   "score": 26,
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 25.3,
+   "beforeGate": 26,
    "gateMult": 1
   }
  },
  "contributions": {
-  "total": -6.2,
+  "total": -6.1,
   "byForce": {
    "fear": -1.16,
    "inflation": 0.66,
    "headwind": -1.97,
-   "flows": -3.71
+   "flows": -3.6
   },
   "byInput": {
    "gpr_threat": -0.79,
@@ -72,7 +72,7 @@
    "real_yield": 2.53,
    "dollar": -3.3,
    "cot_gold": -0.08,
-   "gld_flow": -1.86,
+   "gld_flow": -1.75,
    "cb_buying": -1.77
   }
  },
@@ -143,9 +143,9 @@
   },
   "to": {
    "dataDate": "2026-12-17",
-   "meter": 43.8
+   "meter": 43.9
   },
-  "change": -1.4,
+  "change": -1.2,
   "provisional": false,
   "top": [
    {
@@ -175,16 +175,16 @@
     "echo": false
    },
    {
-    "id": "gld_flow",
-    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
-    "force": "flows",
-    "pts": -0.18,
+    "id": "vix",
+    "label": "Equity fear (VIX)",
+    "force": "fear",
+    "pts": -0.17,
     "score": {
-     "from": 16.4,
-     "to": 12.8
+     "from": 87.6,
+     "to": 76
     },
     "rawChg": null,
-    "rawUnit": "%",
+    "rawUnit": null,
     "echo": false
    }
   ],
@@ -437,8 +437,8 @@
    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
    "force": "flows",
    "weight": 0.5,
-   "score": 12.8,
-   "asOf": "2026-12-17",
+   "score": 15,
+   "asOf": "2026-12-18",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -456,7 +456,7 @@
    "score": 14.6,
    "asOf": "2026-11-30",
    "stale": false,
-   "value": 216.1,
+   "value": 213,
    "unit": "t",
    "transform": {
     "kind": "level"
@@ -901,13 +901,13 @@
   },
   {
    "dd": "2026-12-17",
-   "meter": 43.8,
-   "chg": -1.4,
+   "meter": 43.9,
+   "chg": -1.2,
    "regime": "t",
    "fear": 47.1,
    "headwind": 56.6,
    "inflation": 45.6,
-   "flows": 25.3,
+   "flows": 26,
    "gold": 3734.60009765625,
    "goldChg": 2.63,
    "goldSettled": true,
@@ -917,14 +917,14 @@
   }
  ],
  "market": {
-  "gold": 3657.75,
-  "goldAt": "2026-12-20T21:39:02Z",
+  "gold": 3647.139893,
+  "goldAt": "2026-12-21T03:28:33Z",
   "goldTrend": "down",
-  "silverRatio": 85.26
+  "silverRatio": 85.1
  },
  "nextEvent": {
   "name": "US GDP",
   "at": "2026-12-23T13:30:00.000Z",
-  "hoursAway": 63.8
+  "hoursAway": 58
  }
 }
