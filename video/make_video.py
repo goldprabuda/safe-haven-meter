@@ -699,6 +699,8 @@ def make_v2(paras, data, lang, out, fake, music, theme='kolam', speed=1.2):
                          ('சி பி ஐ', 'CPI'), ('ஈ டி எஃப்', 'ETF')]:
         shown = [t.replace(spoken, seen) for t in shown]
     tl = timeline(shown, windows, clock, total, cues, secs, moods, lang)
+    data['foot'] = ('AI குரல் · கல்வி நோக்கத்துக்காக மட்டும் · Not SEBI-registered' if lang == 'ta'
+                    else 'AI voice · Educational purposes only · Not a SEBI-registered advisor')
     json.dump(data, open(os.path.join(out, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(tl, open(os.path.join(out, 'timeline.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     subprocess.run(['node', os.path.join(HERE, 'v2', 'capture2.cjs'), out, 'frames'], check=True, env=dict(os.environ, THEME=theme))

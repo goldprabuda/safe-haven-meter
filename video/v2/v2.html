@@ -218,7 +218,7 @@ TL.caps.forEach(c => {
   e.animate([{ opacity: 0, transform: 'scale(1.14)' }, { opacity: 1, transform: 'none' }], { delay: ms(c.t0), duration: 120, fill: 'both', easing: 'ease-out' });
   e.animate([{ opacity: 1 }, { opacity: 0 }], { delay: ms(c.t1), duration: 1, fill: 'forwards' });   // hard cut: two captions never overlap
 });
-add(`<div class="a foot">AI குரல் · கல்வி நோக்கத்துக்காக மட்டும் · Not SEBI-registered</div>`);
+add(`<div class="a foot">${DATA.foot || 'AI குரல் · கல்வி நோக்கத்துக்காக மட்டும் · Not SEBI-registered'}</div>`);   // footer in the video's own language
 
 window.fit = () => document.querySelectorAll('.cap').forEach(e => { if (e.scrollWidth > e.clientWidth) e.style.fontSize = Math.floor(58 * e.clientWidth / e.scrollWidth) + 'px'; });   // one line always
 window.at = t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); face(t / 1000, Math.round(t / 1000 * FPS));
