@@ -718,7 +718,7 @@ def sms_text(lang, data, latest, now, ib, tn):
     R = lambda n: f"₹{int(round(n)):,}"
     sg = lambda c: '' if c is None else f" ({'+' if c >= 0 else '-'}{R(abs(c))})"
     day = f"{now.day} {'டிச' if lang == 'ta' else now.strftime('%b')}"
-    old = lambda t: '' if t['d'] == now.date().isoformat() else f" ({tn_ref(lang, t, now)})"   # say when, if not today
+    old = lambda t: '' if t['d'] == now.date().isoformat() else f" ({tn_ref(lang, t, now).removeprefix('on ')})"   # say when, if not today
     lines = []
     if lang == 'ta':
         lines.append(f'தங்கம் இன்று ({day})')
