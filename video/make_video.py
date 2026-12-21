@@ -712,6 +712,31 @@ def make_v2(paras, data, lang, out, fake, music, theme='kolam', speed=1.2):
     return mp4, total
 
 
+def sms_text(lang, data, latest, now, ib, tn):
+    """Short message to forward (SMS / WhatsApp), added 21 Dec at the user's request: rate, interest level, top reason,
+    next key date, the GST note and the educational line. Plain +/- so it reads the same on every phone."""
+    R = lambda n: f"₹{int(round(n)):,}"
+    sg = lambda c: '' if c is None else f" ({'+' if c >= 0 else '-'}{R(abs(c))})"
+    day = f"{now.day} {'டிச' if lang == 'ta' else now.strftime('%b')}"
+    old = lambda t: '' if t['d'] == now.date().isoformat() else f" ({tn_ref(lang, t, now)})"   # say when, if not today
+    lines = []
+    if lang == 'ta':
+        lines.append(f'தங்கம் இன்று ({day})')
+        if tn: lines.append(f"சென்னை 22K {R(tn['g22'])}/கிராம்{sg(tn.get('ch22'))}" + (f" · வெள்ளி {R(tn['ag'])}/கிராம்" if tn.get('ag') else '') + old(tn))
+        elif ib: lines.append(f"IBJA ({ib_ref('ta', ib, now)}) 22K {R(ib['g22'] / 10)}/கிராம்{sg(ib['ch22_pavun'] / 8)} · 24K {R(ib['g24'] / 10)}/கிராம்")
+        lines.append(f"உலக ஆர்வம்: {ms.LEVEL_WORD['ta'][data['k']]}" + (f" · காரணம்: {data['reasons'][0]}" if data['reasons'] else ''))
+    else:
+        lines.append(f'Gold today ({day})')
+        if ib: lines.append(f"IBJA ({date.fromisoformat(ib['d']).strftime('%a')} close) 24K {R(ib['g24'] / 10)}/g · 22K {R(ib['g22'] / 10)}/g{sg(ib['ch22_pavun'] / 8)}")
+        if tn: lines.append(f"Chennai 22K {R(tn['g22'])}/g{sg(tn.get('ch22'))}" + (f" · Silver {R(tn['ag'])}/g" if tn.get('ag') else '') + old(tn))
+        lines.append(f"World interest: {ms.LEVEL_WORD['en'][data['k']]}" + (f" · Why: {data['reasons'][0]}" if data['reasons'] else ''))
+    kd = key_dates(latest, now, lang, 1)
+    if kd:
+        c = kd[0][1]; lines.append(('அடுத்து: ' if lang == 'ta' else 'Next: ') + f"{c['day']} {c['mon'].title() if lang == 'en' else c['mon']} · {c['title']}" + (f" · {c['sub']}" if 'IST' in c['sub'] else ''))
+    lines.append('GST, சேதாரம் தனி · கல்விக்காக மட்டும் · Gold Pon Status' if lang == 'ta' else 'GST & making extra · Educational only · Gold Pon Status')
+    return '\n'.join(lines)
+
+
 def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=None):
     """Title + description for YouTube / Instagram (no trade calls; AI voice and not-advice notes)."""
     day = now.strftime('%d %b').lstrip('0')
@@ -726,7 +751,7 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=
         title = (f"Gold weekend update, {day}: interest {word} #shorts" if session == 'weekend' else
                  f"Gold at the {T['en']['kicker'][session].replace(' open', '')} open, {day}: interest {word} #shorts")
         body.insert(0, f'Gold ${price:,.0f}{pc}')
-    if ib:   # India rates for the description (also helps search: "gold rate today")
+    if ib and not (lang == 'ta' and tn):   # India rates for the description (Tamil: Chennai board rate only, like the video)
         def f(x):        # Indian grouping: 1,47,330
             n = str(int(round(abs(x)))); head, tail = n[:-3], n[-3:]
             head = ','.join([head[max(0, i - 2):i] for i in range(len(head), 0, -2)][::-1])
@@ -779,6 +804,7 @@ if __name__ == '__main__':
         mp4, total = make(paras, data, lang, data['t']['levelWord'].split(': ')[-1].replace('ஆர்வம் ', ''),
                           out, '--fake-voice' in sys.argv, music)
     open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(post(api, latest, now, lang, session, k, price, chg, chg_label, ib, tn))
+    if opt('look', 'v2') == 'v2': open(os.path.join(out, 'sms.txt'), 'w', encoding='utf-8').write(sms_text(lang, data, latest, now, ib, tn))
     open(os.path.join(out, 'script.txt'), 'w', encoding='utf-8').write('\n'.join(t for _, t in paras) + '\n')
     if '--record' in sys.argv and pfile:
         prices = [e for e in prices if now_utc - datetime.fromisoformat(e['at']) < timedelta(days=4)]
