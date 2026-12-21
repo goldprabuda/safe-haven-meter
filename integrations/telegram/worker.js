@@ -5,6 +5,10 @@
 //   /signal  what the meter currently tells your bots (DollarDesk EA)
 //   /help    list the commands
 //
+// Daily video timer: a Cron Trigger "15 4 * * mon-fri" (Cloudflare cron is UTC, so 9:45 AM IST, Mon-Fri) refreshes the
+// meter, then starts the Gold Pon Status video (video.yml), which waits for today's Chennai board rate. If GitHub refuses,
+// a message comes to your chat. Added 21 Dec 2026: GitHub's own schedule started the video 2.5 h late.
+//
 // Only chats listed in ALLOWED_CHAT_ID get an answer; everyone else is ignored.
 // Secrets (Worker > Settings > Variables and Secrets):
 //   TELEGRAM_TOKEN   the bot token (same bot as your alerts)
@@ -27,6 +31,10 @@ const HELP = [
 ].join('\n');
 
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(dailyVideo(env));
+  },
+
   async fetch(request, env) {
     if (request.method !== 'POST') return new Response('Gold meter bot is running.');
     if (!env.WEBHOOK_SECRET || request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) {
@@ -117,9 +125,8 @@ async function signalText() {
   ].filter(Boolean).join('\n');
 }
 
-async function startRun(env) {
-  if (!env.GITHUB_TOKEN) return 'GITHUB_TOKEN is not set on the Worker, so /run is off. /meter still works.';
-  const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
+async function dispatch(env, workflow, inputs) {
+  return fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -128,12 +135,35 @@ async function startRun(env) {
       'User-Agent': 'gold-meter-telegram-bot',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ ref: 'main', inputs: { summary: 'true' } }),
+    body: JSON.stringify({ ref: 'main', inputs }),
   });
+}
+
+async function startRun(env) {
+  if (!env.GITHUB_TOKEN) return 'GITHUB_TOKEN is not set on the Worker, so /run is off. /meter still works.';
+  const res = await dispatch(env, WORKFLOW, { summary: 'true' });
   if (res.status === 204) return 'Started a fresh run. The new reading will arrive here in about a minute (GitHub sometimes needs 2-3).';
+  return trouble(res);
+}
+
+async function trouble(res) {
   if (res.status === 401) return 'GitHub rejected the token (expired or wrong). Make a new one and update GITHUB_TOKEN on the Worker.';
   if (res.status === 403 || res.status === 404) return 'The token can\'t start this workflow. It needs access to safe-haven-meter with "Actions: Read and write".';
   return `GitHub answered HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`;
+}
+
+// 9:45 AM IST, Mon-Fri: fresh meter reading first (the video waits for it), then the daily video.
+async function dailyVideo(env) {
+  const chat = String(env.ALLOWED_CHAT_ID ?? '').split(',')[0].trim();
+  const tell = text => (env.TELEGRAM_TOKEN && chat ? send(env, chat, text) : null);
+  if (!env.GITHUB_TOKEN) return tell('Daily video timer: GITHUB_TOKEN is not set on the Worker, so today\'s video did not start.');
+  try {
+    await dispatch(env, WORKFLOW, {});
+    const res = await dispatch(env, 'video.yml', { session: 'asia', languages: 'Tamil and English', music: true, auto: true });
+    if (res.status !== 204) await tell(`Daily video did not start. ${await trouble(res)} A backup run tries at about 11:15 AM.`);
+  } catch (e) {
+    await tell(`Daily video did not start (${e}). A backup run tries at about 11:15 AM.`);
+  }
 }
 
 async function send(env, chatId, text) {

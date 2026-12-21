@@ -87,6 +87,13 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   English keeps IBJA + board rate. After the meter line, a numbered flash run (1/n): where money is moving, the world
   price move on busy days, three reasons, the counterpoint on busy days; then key dates (US data/Fed within 3 weeks and
   world gold-market holidays, 25 Dec / 1 Jan), 3-4 cards. Flash cards swipe faster (220 ms).
+- 21 Dec: **user: daily SMS text, and the video at 9:45 AM IST from a Cloudflare timer.** GitHub's schedule started the
+  21 Dec video 2.5 h late (8:09 AM), before the 9:30 AM board rate, so it used Saturday's rate. Now the Telegram bot
+  Worker has a Cron Trigger `15 4 * * mon-fri` (UTC = 9:45 AM IST): it refreshes the meter, then starts `video.yml` with
+  `auto`. The job waits up to 30 min for today's MJDTA rate (else uses the last one, labelled with its day), skips
+  25 Dec / 1 Jan and skips if a "Daily video" run already succeeded today. A GitHub cron at 11:14 AM IST is the backup.
+  If GitHub refuses the start (e.g. token expired), the Worker messages the chat. Each language also gets a short SMS
+  (`sms.txt`) sent to Telegram after its video. The English video's bottom disclaimer is now in English.
 
 ---
 
