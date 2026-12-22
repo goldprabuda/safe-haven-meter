@@ -127,6 +127,7 @@ V2 = {   # words on the v2 cards and section labels
                next='NEXT', sebi='SEBI', ords=['First', 'Second', 'Third'], other='But one', bigInv='Big investors'),
 }
 KIZHAMAI = ['திங்கட்கிழமை', 'செவ்வாய்க்கிழமை', 'புதன்கிழமை', 'வியாழக்கிழமை', 'வெள்ளிக்கிழமை', 'சனிக்கிழமை', 'ஞாயிற்றுக்கிழமை']
+KIZH_ACC = ['திங்களை', 'செவ்வாயை', 'புதனை', 'வியாழனை', 'வெள்ளியை', 'சனியை', 'ஞாயிறை']   # 'than Monday' etc., for the thumbnail
 WEEKDAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 
@@ -172,6 +173,17 @@ def move_line(lang, session, latest, now, price, prev):
         if gm and gm.get('refSettled') and gm.get('chg') is not None:
             c, d = gm['chg'], date.fromisoformat(gm['d'])
             days = (now.date() - d).days
+            if days == 0 and gm.get('prevD'):   # the move is still running today: say "since <last close>", not "yesterday" (22 Dec fix)
+                pd = date.fromisoformat(gm['prevD']); pdays = (now.date() - pd).days
+                if lang == 'ta':
+                    ref = ('நேத்து' if pdays <= 1 else KIZHAMAI[pd.weekday()]) + ' க்ளோஸை விட'
+                    s = (f"{ref}, தங்கம் {ta_pct(c)} {'ஏறியிருக்கு' if c > 0 else 'இறங்கியிருக்கு'}." if abs(c) >= 0.2
+                         else f'{ref}, தங்கம் பெருசா நகரல.') + f' இப்போ {ms.dollars(price)} கிட்ட இருக்கு.'
+                    return ms.talk(s), (c, ref)
+                ref = f"since {'yesterday' if pdays <= 1 else WEEKDAY[pd.weekday()]}'s close"
+                s = (f"{ref[0].upper() + ref[1:]}, gold is {'up' if c > 0 else 'down'} {abs(c):.1f} percent." if abs(c) >= 0.2
+                     else f'{ref[0].upper() + ref[1:]}, gold has hardly moved.') + f" Right now it's near {r10(price):,} dollars."
+                return s, (c, ref)
             if lang == 'ta':
                 ref = 'நேத்து' if days <= 1 else KIZHAMAI[d.weekday()]
                 s = (f"{ref} தங்கம் {ta_pct(c)} {'ஏறிச்சு' if c > 0 else 'இறங்கிச்சு'}." if abs(c) >= 0.2 else f'{ref} தங்கம் பெருசா நகரல.') + \
@@ -739,6 +751,32 @@ def sms_text(lang, data, latest, now, ib, tn):
     return '\n'.join(lines)
 
 
+def thumb_data(lang, data, latest, now, ib, tn, price):
+    """Daily thumbnail / Reel cover (added 22 Dec at the user's request): today's gold rate per gram (Chennai board rate,
+    else IBJA), 8 g, the world gold price in $ with its last settled move, and the world-interest level."""
+    ta = lang == 'ta'
+    t = dict(lang=lang, k=data['k'], level=ms.LEVEL_WORD[lang][data['k']], levelLabel='உலக ஆர்வம்' if ta else 'World interest',
+             date=f"{now.day} {ms.MONTHS[now.month - 1]} · {KIZHAMAI[now.weekday()]}" if ta else f"{now.strftime('%a')} {now.day} {now.strftime('%b')}",
+             title='இன்றைய தங்கம் விலை' if ta else 'Gold rate today',
+             foot='கல்விக்காக மட்டும் · Not SEBI-registered · AI குரல்' if ta else 'Educational only · Not SEBI-registered · AI voice')
+    common = dict(unit='/கி' if ta else '/g', flatWord='மாற்றம் இல்லை' if ta else 'No change',
+                  chWord='முந்தைய ரேட்டை விட' if ta else 'vs last rate', secLb='1 பவுன் (8 கி)' if ta else '8 g (1 sovereign)')
+    if tn:
+        when = '' if tn['d'] == now.date().isoformat() else f" ({tn_ref(lang, tn, now).removeprefix('on ')})"
+        t['hero'] = dict(common, src='MJDTA', g=tn['g22'], ch=tn.get('ch22'),
+                         lb=('சென்னை · 22 கேரட் · 1 கிராம்' if ta else 'Chennai · 22K · 1 gram') + when)
+    elif ib:
+        t['hero'] = dict(common, src='IBJA', g=ib['g22'] / 10, ch=ib['ch22_pavun'] / 8,
+                         lb=('22 கேரட் · 1 கிராம் · ' if ta else '22K · 1 gram · ') + ib_ref(lang, ib, now).removeprefix('on '))
+    t['world'] = dict(lb='உலக தங்கம் · 1 அவுன்ஸ்' if ta else 'World gold · per ounce', p=price)
+    gm = (latest.get('move') or {}).get('gold') or {}
+    if gm.get('refSettled') and gm.get('chg') is not None:   # move from the last settled close (prevD) to the latest price
+        d = date.fromisoformat(gm.get('prevD') or gm['d']); days = (now.date() - d).days
+        t['world'].update(chg=round(gm['chg'], 1),
+                          ref=('நேற்றை விட' if days <= 1 else KIZH_ACC[d.weekday()] + ' விட') if ta else ('vs yesterday' if days <= 1 else f'vs {WEEKDAY[d.weekday()][:3]}'))
+    return t
+
+
 def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=None):
     """Title + description for YouTube / Instagram (no trade calls; AI voice and not-advice notes)."""
     day = now.strftime('%d %b').lstrip('0')
@@ -806,7 +844,13 @@ if __name__ == '__main__':
         mp4, total = make(paras, data, lang, data['t']['levelWord'].split(': ')[-1].replace('ஆர்வம் ', ''),
                           out, '--fake-voice' in sys.argv, music)
     open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(post(api, latest, now, lang, session, k, price, chg, chg_label, ib, tn))
-    if opt('look', 'v2') == 'v2': open(os.path.join(out, 'sms.txt'), 'w', encoding='utf-8').write(sms_text(lang, data, latest, now, ib, tn))
+    if opt('look', 'v2') == 'v2':
+        open(os.path.join(out, 'sms.txt'), 'w', encoding='utf-8').write(sms_text(lang, data, latest, now, ib, tn))
+        try:   # a thumbnail problem must never stop the video
+            json.dump(thumb_data(lang, data, latest, now, ib, tn, price), open(os.path.join(out, 'thumb.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+            subprocess.run(['node', os.path.join(HERE, 'v2', 'thumb.cjs'), out], check=True, timeout=180)
+        except Exception as e:
+            print('thumbnail not made:', e)
     open(os.path.join(out, 'script.txt'), 'w', encoding='utf-8').write('\n'.join(t for _, t in paras) + '\n')
     if '--record' in sys.argv and pfile:
         prices = [e for e in prices if now_utc - datetime.fromisoformat(e['at']) < timedelta(days=4)]

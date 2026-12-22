@@ -94,6 +94,12 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   25 Dec / 1 Jan and skips if a "Daily video" run already succeeded today. A GitHub cron at 11:14 AM IST is the backup.
   If GitHub refuses the start (e.g. token expired), the Worker messages the chat. Each language also gets a short SMS
   (`sms.txt`) sent to Telegram after its video. The English video's bottom disclaimer is now in English.
+- 22 Dec: **user: a daily thumbnail with today's gold rate and the world gold rate in $.** `video/v2/thumb.html` +
+  `thumb.cjs` make a 1080x1920 cover per language (kolam look): Chennai 22K per gram big (IBJA if the board rate is
+  missing), change vs the last rate, 8 g (1 pavun), world gold $/oz with its move vs the last settled close, the
+  world-interest level, the educational / not-SEBI / AI-voice line. Everything sits inside the middle 3:4, which is all
+  Instagram's grid shows. Sent to Telegram as a file (full quality) after each video. Same day: the spoken world-price
+  line said "yesterday gold fell x%" when the move was still running today; it now says "since yesterday's close".
 
 ---
 

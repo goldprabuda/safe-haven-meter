@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Daily thumbnail / Reel cover, 1080x1920 (added 22 Dec 2026 at the user's request: today's gold rate + world gold in $).
+     Instagram's grid shows only the middle 3:4 (y 240-1680), so everything that matters sits inside it.
+     Data: window.THUMB, written by make_video.py (thumb.json); rendered by thumb.cjs. -->
+<style>
+@font-face{font-family:'Catamaran';font-weight:800;src:url(../fonts/Catamaran-900.ttf)}
+@font-face{font-family:'Catamaran';font-weight:700;src:url(../fonts/Catamaran-700.ttf)}
+@font-face{font-family:'Poppins';font-weight:800;src:url(../fonts/Poppins-800.ttf)}
+@font-face{font-family:'Poppins';font-weight:600;src:url(../fonts/Poppins-600.ttf)}
+@font-face{font-family:'Noto Serif Tamil';font-weight:800;src:url(../fonts/NotoSerifTamil-800.ttf)}
+@font-face{font-family:'DM Serif Display';font-weight:400;src:url(../fonts/DMSerifDisplay-400.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:radial-gradient(1200px 1000px at 50% 38%,#7a1424 0%,#4a0b16 52%,#240509 100%);font-family:'Catamaran';color:#fff;position:relative}
+.a{position:absolute}
+.kol path{fill:none;stroke:rgba(245,196,81,.15);stroke-width:4}.kol circle{fill:rgba(245,196,81,.26)}
+.bk{border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.28),rgba(245,196,81,0) 70%)}
+.brand{top:262px;left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:14px;font:800 30px 'Poppins';letter-spacing:4px;color:#f5c451}
+.date{top:336px;left:0;width:1080px;text-align:center}
+.date span{display:inline-block;background:#f5c451;color:#3a0a12;font:800 38px 'Catamaran';padding:6px 34px 2px;border-radius:40px}
+.title{top:410px;left:40px;width:1000px;text-align:center;color:#fff3c4;line-height:1.15;white-space:nowrap}
+.ta .title{font:800 86px 'Noto Serif Tamil'}
+.en .title{font:400 116px 'DM Serif Display'}
+.hero{top:575px;left:60px;width:960px;height:500px;background:#fff8e7;border-radius:46px;box-shadow:0 24px 60px rgba(0,0,0,.45);color:#3a0a12;text-align:center}
+.hero .lb{margin-top:34px;font:700 42px 'Catamaran';color:#8a5a12}
+.hero .src{display:inline-block;margin-left:12px;font:800 24px 'Poppins';letter-spacing:2px;background:#3a0a12;color:#f5c451;padding:4px 14px;border-radius:12px;vertical-align:6px}
+.hero .big{font:800 184px 'Poppins';line-height:1;letter-spacing:-4px;margin:6px 30px 0;white-space:nowrap}
+.hero .big small{font:600 52px 'Poppins';letter-spacing:0;color:#8a5a12;margin-left:6px}
+.chg{display:inline-flex;align-items:center;gap:10px;font:800 46px 'Poppins';padding:6px 26px;border-radius:40px}
+.chg.dn{background:#fde3df;color:#b8321f}.chg.up{background:#ddf3e4;color:#1d7a43}.chg.flat{background:#efe6d2;color:#6b5320}
+.chg em{font:700 34px 'Catamaran';font-style:normal;opacity:.85}
+.hero .sec{position:absolute;left:60px;right:60px;bottom:20px;border-top:3px dashed rgba(138,90,18,.35);padding-top:12px;display:flex;justify-content:space-between;align-items:baseline}
+.hero .sec b{font:700 44px 'Catamaran';color:#8a5a12}.hero .sec i{font:800 56px 'Poppins';font-style:normal}
+.world{top:1110px;left:60px;width:960px;height:290px;background:rgba(20,4,8,.55);border:3px solid rgba(245,196,81,.6);border-radius:40px;padding:26px 50px}
+.world .lb{font:700 42px 'Catamaran';color:#f5c451}
+.world .row{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px}
+.world .px{font:800 156px 'Poppins';color:#ffd76a;letter-spacing:-3px;line-height:1.05;white-space:nowrap;max-width:600px;overflow:hidden}
+.world .px small{font:600 44px 'Poppins';color:#f5c451;letter-spacing:0;margin-left:4px}
+.world .mv{font:800 50px 'Poppins';text-align:right;line-height:1.1}
+.world .mv em{display:block;font:700 34px 'Catamaran';font-style:normal;color:#f3dfb0}
+.mv.dn{color:#ff8a7a}.mv.up{color:#6fe3a1}.mv.flat{color:#f3dfb0}
+.meter{top:1432px;left:300px;width:720px;height:190px;background:rgba(245,196,81,.12);border:3px solid rgba(245,196,81,.45);border-radius:34px;padding:20px 34px}
+.meter .lb{font:700 36px 'Catamaran';color:#f5c451}
+.meter .w{font:800 58px 'Catamaran';color:#fff3c4;line-height:1.15;white-space:nowrap;width:470px}
+.en .meter .w{font:800 54px 'Poppins'}
+.segs{position:absolute;right:34px;top:30px;display:flex;gap:8px;align-items:flex-end}
+.segs i{display:block;width:26px;border-radius:6px;background:rgba(245,196,81,.25)}
+.segs i.on{background:#f5c451;box-shadow:0 0 18px rgba(245,196,81,.8)}
+.ponnu{top:1410px;left:50px;width:240px;height:240px}
+.foot{top:1636px;left:0;width:1080px;text-align:center;font:700 28px 'Catamaran';color:rgba(245,196,81,.85)}
+</style></head>
+<body><script>
+const T = window.THUMB || { lang: 'en', date: 'Tue 22 Dec', title: 'Gold rate today', k: 1, level: 'very low', levelLabel: 'World interest',
+  hero: { lb: 'Chennai · 22K · 1 gram', src: 'MJDTA', g: 11540, ch: -105, chWord: 'vs last rate', secLb: '8 g (1 sovereign)' },
+  world: { lb: 'World gold · per ounce', p: 4312, chg: -0.4, ref: 'yesterday' }, foot: 'Educational only · Not SEBI-registered' };
+document.body.classList.add(T.lang);
+const add = h => { document.body.insertAdjacentHTML('beforeend', h); return document.body.lastElementChild; };
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+// pulli kolam behind everything (same pattern as the video), temple border top and bottom
+(() => { const n = 7, g = 130; let p = '', c = '';
+  for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) { const x = q * g + 40, y = r * g + 40, h = g / 2; c += `<circle cx="${x}" cy="${y}" r="7"/>`;
+    if ((r + q) % 2 === 0) p += `<path d="M${x} ${y - h} Q${x + h} ${y - h} ${x + h} ${y} Q${x + h} ${y + h} ${x} ${y + h} Q${x - h} ${y + h} ${x - h} ${y} Q${x - h} ${y - h} ${x} ${y - h}Z"/>`; }
+  const W = (n - 1) * g + 80; p += `<path d="M${W / 2} 0 A${W / 2 - 4} ${W / 2 - 4} 0 1 1 ${W / 2 - .1} 0"/>`;
+  add(`<svg class="a kol" style="left:${540 - W / 2}px;top:${960 - W / 2}px" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${p}${c}</svg>`);
+  const fr = y => { let s = ''; for (let x = 0; x < 1080; x += 60) s += `<path d="M${x} 40 L${x} 22 Q${x + 30} -6 ${x + 60} 22 L${x + 60} 40"/><circle cx="${x + 30}" cy="26" r="5" fill="#f5c451" stroke="none"/>`;
+    add(`<svg class="a" style="left:0;top:${y}px" width="1080" height="46" viewBox="0 0 1080 46"><g fill="none" stroke="#d4a73c" stroke-width="3">${s}</g><line x1="0" y1="43" x2="1080" y2="43" stroke="#d4a73c" stroke-width="3"/></svg>`); };
+  fr(150); fr(1724);
+  [[120, 330, 260], [900, 560, 220], [180, 1300, 300], [930, 1520, 240]].forEach(([x, y, r]) => add(`<div class="a bk" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px"></div>`));
+})();
+const coin = sz => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f5c451" stroke="#8a5a12" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="#8a5a12" stroke-width="3" opacity=".5"/></svg>`;
+add(`<div class="a brand">${coin(52)}GOLD PON STATUS</div>`);
+add(`<div class="a date"><span>${T.date}</span></div>`);
+add(`<div class="a title">${T.title}</div>`);
+const dir = c => c == null ? '' : c > 0 ? 'up' : c < 0 ? 'dn' : 'flat';
+if (T.hero) {
+  const h = T.hero, d = dir(h.ch);
+  const chg = h.ch == null ? '' : `<div class="chg ${d}">${d === 'up' ? '▲' : d === 'dn' ? '▼' : '='} ${h.ch ? inr(Math.abs(h.ch)) : h.flatWord}<em>${h.ch ? h.chWord : ''}</em></div>`;
+  add(`<div class="a hero"><div class="lb">${h.lb}<span class="src">${h.src}</span></div>
+    <div class="big">${inr(h.g)}<small>${h.unit || ''}</small></div>${chg}
+    <div class="sec"><b>${h.secLb}</b><i>${inr(h.g * 8)}</i></div></div>`);
+}
+const w = T.world, wd = dir(w.chg);
+add(`<div class="a world"><div class="lb">${w.lb}</div><div class="row">
+  <div class="px">$${Math.round(w.p).toLocaleString('en-US')}</div>
+  ${w.chg == null ? '' : `<div class="mv ${wd}">${wd === 'up' ? '▲' : wd === 'dn' ? '▼' : '='} ${Math.abs(w.chg).toFixed(1)}%<em>${w.ref}</em></div>`}</div></div>`);
+add(`<div class="a ponnu"><svg width="240" height="240" viewBox="0 0 200 200">
+  <defs><radialGradient id="pg" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f5c451"/><stop offset="1" stop-color="#b9821d"/></radialGradient></defs>
+  <circle cx="100" cy="100" r="92" fill="url(#pg)" stroke="#8a5a12" stroke-width="6"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(138,90,18,.4)" stroke-width="4"/>
+  <g stroke="#3a2408" stroke-width="7" stroke-linecap="round" fill="none"><path d="M58 62 Q72 54 86 60"/><path d="M142 62 Q128 54 114 60"/></g>
+  <ellipse cx="74" cy="92" rx="11" ry="15" fill="#3a2408"/><ellipse cx="126" cy="92" rx="11" ry="15" fill="#3a2408"/><circle cx="78" cy="86" r="4" fill="#fff"/><circle cx="130" cy="86" r="4" fill="#fff"/>
+  <ellipse cx="54" cy="122" rx="13" ry="8" fill="#f08a5d" opacity=".45"/><ellipse cx="146" cy="122" rx="13" ry="8" fill="#f08a5d" opacity=".45"/>
+  <path d="M70 122 Q100 148 130 122" stroke="#3a2408" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>`);
+const segs = [0, 1, 2, 3, 4].map(i => `<i class="${i === T.k ? 'on' : ''}" style="height:${34 + i * 16}px"></i>`).join('');
+add(`<div class="a meter"><div class="lb">${T.levelLabel}</div><div class="w">${T.level}</div><div class="segs">${segs}</div></div>`);
+add(`<div class="a foot">${T.foot}</div>`);
+// shrink the title or the big number if a long value would overflow
+// fit only after the web fonts are in, or the widths are measured with the fallback font
+document.fonts.ready.then(() => ['.title', '.hero .big', '.meter .w', '.world .px'].forEach(s => { const e = document.querySelector(s); if (!e) return;
+  let f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && f > 24) { f -= 4; e.style.fontSize = f + 'px'; } })).then(() => { window.FITTED = true; });
+</script></body></html>

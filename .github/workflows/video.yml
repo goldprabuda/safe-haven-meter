@@ -190,6 +190,7 @@ jobs:
             out/*/post.txt
             out/*/script.txt
             out/*/sms.txt
+            out/*/thumb.jpg
           retention-days: 1
       - if: steps.gate.outputs.run == 'true'
         name: Send to Telegram (video + ready-to-paste title and description)
@@ -207,6 +208,12 @@ jobs:
               echo "attempt $i failed: $(jq -c '{error_code, description}' resp.json 2>/dev/null || true)"; sleep $((i * 20))
             done
             [ "$sent" = 1 ] || exit 1
+            if [ -s "${d}thumb.jpg" ]; then   # thumbnail / Reel cover, sent as a file so Telegram keeps the full 1080x1920
+              L=$(basename "$d"); DAY=$(TZ=Asia/Kolkata date +%Y-%m-%d)
+              curl -sS --max-time 60 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendDocument" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+                -F "document=@${d}thumb.jpg;filename=gold-pon-${L}-${DAY}.jpg;type=image/jpeg" \
+                --form-string "caption=Thumbnail / cover (${L})" -o /dev/null -w "thumb: HTTP %{http_code}\n" || true
+            fi
             if [ -s "${d}sms.txt" ]; then   # the short message to forward, as its own Telegram text (easy to copy)
               curl -sS --max-time 30 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
                 --form-string "text=$(cat "${d}sms.txt")" -o /dev/null -w "sms: HTTP %{http_code}\n" || true
