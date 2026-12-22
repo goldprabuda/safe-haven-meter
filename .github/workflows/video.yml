@@ -164,7 +164,7 @@ jobs:
           GOOGLE_PROJECT: ${{ vars.GCP_PROJECT || 'gold-voice' }}
           SESSION: ${{ steps.gate.outputs.session }}
           LANGS: ${{ steps.gate.outputs.langs }}
-          RECORD: ${{ github.event_name == 'schedule' && '--record' || '' }}
+          RECORD: ${{ steps.gate.outputs.daily == 'true' && '--record' || '' }}
         run: |
           set -euo pipefail
           for L in $LANGS; do
@@ -212,7 +212,7 @@ jobs:
                 --form-string "text=$(cat "${d}sms.txt")" -o /dev/null -w "sms: HTTP %{http_code}\n" || true
             fi
           done
-      - if: steps.gate.outputs.run == 'true' && github.event_name == 'schedule'
+      - if: steps.gate.outputs.run == 'true' && steps.gate.outputs.daily == 'true'
         name: Save this session's opening price
         uses: actions/cache/save@v4
         with:
