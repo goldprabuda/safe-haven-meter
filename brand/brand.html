@@ -64,14 +64,23 @@ B.innerHTML = `<div class="bokeh">${bk}</div>
     <div><div class="name">Gold Pon Status<small>தினமும் தங்க நிலவரம்</small></div>
       <div class="tag">Daily gold update in one minute · Tamil &amp; English</div></div></div>
     <div class="chips"><span class="chip">தினமும் · Daily</span><span class="chip">AI voice</span><span class="chip">கல்விக்காக மட்டும் · Educational only</span><span class="chip">Not SEBI-registered</span></div></div>`;
+// small English "goldponstatus" curving along the inside of the ring, left side (reads upward) and right side (reads downward),
+// letter tops toward the rim, like the edge text on a coin (user, 22 Dec)
+function rim(text = 'goldponstatus', R = 478, size = 36) {
+  const P = d => [540 + R * Math.cos(d * Math.PI / 180), 540 + R * Math.sin(d * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
+  const arc = (id, a, b) => `<path id="${id}" d="M ${P(a)} A ${R} ${R} 0 0 1 ${P(b)}" fill="none"/>`;
+  const t = id => `<text font-family="Poppins" font-weight="600" font-size="${size}" letter-spacing="7" fill="#f5c451" fill-opacity=".92"
+    style="filter:drop-shadow(0 0 6px rgba(245,196,81,.45))"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${text}</textPath></text>`;
+  return `<svg style="position:absolute;left:0;top:0" width="1080" height="1080" viewBox="0 0 1080 1080"><defs>${arc('rimL', 135, 225)}${arc('rimR', -45, 45)}</defs>${t('rimL')}${t('rimR')}</svg>`;
+}
 // Tamil logo: தங்கம் (top) · பொன் coin + meter (middle) · நிலை (bottom); everything inside the round crop
 document.getElementById('logota').innerHTML = `<div class="ring"></div>
   <div class="gt" style="top:118px;font-size:128px;line-height:1.3">தங்கம்</div>
   <div style="position:absolute;left:150px;top:170px">${mark(780, 62, 0.45)}</div>
-  <div class="gt" style="top:748px;font-size:168px;line-height:1.3">நிலை</div>`;
+  <div class="gt" style="top:748px;font-size:168px;line-height:1.3">நிலை</div>${rim()}`;
 // short version for very small sizes: பொன் coin + meter, நிலை under it
 document.getElementById('logota2').innerHTML = `<div class="ring"></div>
   <div style="position:absolute;left:90px;top:10px">${mark(900, 62, 0.45)}</div>
-  <div class="gt" style="top:712px;font-size:190px;line-height:1.3">நிலை</div>`;
+  <div class="gt" style="top:712px;font-size:190px;line-height:1.3">நிலை</div>${rim()}`;
 window.show = id => ['logo', 'banner', 'logota', 'logota2'].forEach(x => document.getElementById(x).classList.toggle('on', x === id));
 </script></body></html>
