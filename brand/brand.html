@@ -1,7 +1,13 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-  /* Gold Pon Status: logo (800x800) and YouTube banner (2560x1440). Same "gold glow" look as the slides. */
+  /* Gold Pon Status: logo (800x800) and YouTube banner (2560x1440). Same "gold glow" look as the slides.
+     22 Dec: Tamil logos (1080x1080, circle-safe) at the user's request: "தங்கம் பொன் நிலை", and a short "பொன் நிலை". */
+  @font-face { font-family: 'Catamaran'; font-weight: 900; src: url(../video/fonts/Catamaran-900.ttf); }
+  @font-face { font-family: 'Catamaran'; font-weight: 700; src: url(../video/fonts/Catamaran-700.ttf); }
+  @font-face { font-family: 'Poppins'; font-weight: 800; src: url(../video/fonts/Poppins-800.ttf); }
+  @font-face { font-family: 'Noto Serif Tamil'; font-weight: 800; src: url(../video/fonts/NotoSerifTamil-800.ttf); }
+  @font-face { font-family: 'Baloo Thambi 2'; font-weight: 800; src: url(../video/fonts/BalooThambi2-800.ttf); }
   * { box-sizing: border-box; margin: 0; }
   body { background: #0b0805; font-family: 'Catamaran', 'Noto Sans Tamil', 'Poppins', sans-serif; color: #fff7e6; }
   .glow { background:
@@ -10,6 +16,11 @@
       radial-gradient(90% 80% at 50% 55%, #1c130a, #0b0805 72%); }
   #logo { width: 800px; height: 800px; position: relative; overflow: hidden; display: none; }
   #banner { width: 2560px; height: 1440px; position: relative; overflow: hidden; display: none; }
+  #logota, #logota2 { width: 1080px; height: 1080px; position: relative; overflow: hidden; display: none; }
+  .gt { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: 'Noto Serif Tamil'; font-weight: 800;
+        background: linear-gradient(180deg, #fff3c4 0%, #ffdf8a 40%, #f5c451 62%, #b8862b 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 22px rgba(245,196,81,.45)) drop-shadow(0 4px 2px rgba(0,0,0,.55)); }
+  .ring { position: absolute; inset: 14px; border-radius: 50%; border: 6px solid rgba(245,196,81,.55); box-shadow: inset 0 0 0 14px rgba(245,196,81,.07); }
   .on { display: block !important; }
   .bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,223,138,.5), rgba(255,223,138,0) 70%); }
   .safe { position: absolute; left: 507px; top: 508px; width: 1546px; height: 423px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; }
@@ -23,9 +34,11 @@
 <body>
 <div id="logo" class="glow"></div>
 <div id="banner" class="glow"></div>
+<div id="logota" class="glow"></div>
+<div id="logota2" class="glow"></div>
 <script>
 // gauge mark: gold arc with a marker, and a பொன் coin in the middle
-function mark(size, val = 62) {
+function mark(size, val = 62, k = 0.40) {   // k: size of பொன் in the coin
   const cx = size / 2, cy = size * 0.60, r = size * 0.38, a = Math.PI * (1 - val / 100), w = size * 0.075;
   const coinR = size * 0.23;
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs>
@@ -37,7 +50,7 @@ function mark(size, val = 62) {
     <circle cx="${cx + r * Math.cos(a)}" cy="${cy - r * Math.sin(a)}" r="${w * 0.62}" fill="#fff7e6" stroke="#f5c451" stroke-width="${w * 0.18}" filter="url(#f${size})"/>
     <circle cx="${cx}" cy="${cy - coinR * 0.35}" r="${coinR}" fill="url(#c${size})" filter="url(#f${size})"/>
     <circle cx="${cx}" cy="${cy - coinR * 0.35}" r="${coinR * 0.84}" fill="none" stroke="rgba(90,60,15,.55)" stroke-width="${size * 0.008}"/>
-    <text x="${cx}" y="${cy - coinR * 0.35 + coinR * 0.16}" text-anchor="middle" font-family="Catamaran" font-weight="900" font-size="${coinR * 0.40}" fill="#3a2408">பொன்</text>
+    <text x="${cx}" y="${cy - coinR * 0.35 + coinR * 0.06}" text-anchor="middle" font-family="Catamaran" font-weight="900" dominant-baseline="middle" font-size="${coinR * k}" fill="#3a2408">பொன்</text>
   </svg>`;
 }
 const L = document.getElementById('logo');
@@ -51,5 +64,14 @@ B.innerHTML = `<div class="bokeh">${bk}</div>
     <div><div class="name">Gold Pon Status<small>தினமும் தங்க நிலவரம்</small></div>
       <div class="tag">Daily gold update in one minute · Tamil &amp; English</div></div></div>
     <div class="chips"><span class="chip">தினமும் · Daily</span><span class="chip">AI voice</span><span class="chip">கல்விக்காக மட்டும் · Educational only</span><span class="chip">Not SEBI-registered</span></div></div>`;
-window.show = id => ['logo', 'banner'].forEach(x => document.getElementById(x).classList.toggle('on', x === id));
+// Tamil logo: தங்கம் (top) · பொன் coin + meter (middle) · நிலை (bottom); everything inside the round crop
+document.getElementById('logota').innerHTML = `<div class="ring"></div>
+  <div class="gt" style="top:118px;font-size:128px;line-height:1.3">தங்கம்</div>
+  <div style="position:absolute;left:150px;top:170px">${mark(780, 62, 0.45)}</div>
+  <div class="gt" style="top:748px;font-size:168px;line-height:1.3">நிலை</div>`;
+// short version for very small sizes: பொன் coin + meter, நிலை under it
+document.getElementById('logota2').innerHTML = `<div class="ring"></div>
+  <div style="position:absolute;left:90px;top:10px">${mark(900, 62, 0.45)}</div>
+  <div class="gt" style="top:712px;font-size:190px;line-height:1.3">நிலை</div>`;
+window.show = id => ['logo', 'banner', 'logota', 'logota2'].forEach(x => document.getElementById(x).classList.toggle('on', x === id));
 </script></body></html>
