@@ -20,6 +20,14 @@
   .gt { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: 'Noto Serif Tamil'; font-weight: 800;
         background: linear-gradient(180deg, #fff3c4 0%, #ffdf8a 40%, #f5c451 62%, #b8862b 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
         filter: drop-shadow(0 0 22px rgba(245,196,81,.45)) drop-shadow(0 4px 2px rgba(0,0,0,.55)); }
+  /* colour themes for the Tamil logos (user, 22 Dec): maroon, royal blue, royal green, each with a pulli kolam behind */
+  .t-maroon { background: radial-gradient(72% 72% at 50% 45%, #7e1226 0%, #5c0a1a 55%, #2c040c 100%) !important; }
+  .t-blue   { background: radial-gradient(72% 72% at 50% 45%, #1f48c4 0%, #12318e 55%, #071a52 100%) !important; }
+  .t-green  { background: radial-gradient(72% 72% at 50% 45%, #0c7a4c 0%, #075a37 55%, #022c1b 100%) !important; }
+  .kolam { position: absolute; left: 0; top: 0; }
+  .kolam path { fill: none; stroke: rgba(245,196,81,.17); stroke-width: 4; }
+  .kolam circle { fill: rgba(245,196,81,.30); }
+  .halo { position: absolute; inset: 0; background: radial-gradient(30% 30% at 50% 48%, rgba(245,196,81,.10), rgba(245,196,81,0) 70%); }
   .ring { position: absolute; inset: 14px; border-radius: 50%; border: 6px solid rgba(245,196,81,.55); box-shadow: inset 0 0 0 14px rgba(245,196,81,.07); }
   .on { display: block !important; }
   .bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,223,138,.5), rgba(255,223,138,0) 70%); }
@@ -73,14 +81,29 @@ function rim(text = 'goldponstatus', R = 478, size = 36) {
     style="filter:drop-shadow(0 0 6px rgba(245,196,81,.45))"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${text}</textPath></text>`;
   return `<svg style="position:absolute;left:0;top:0" width="1080" height="1080" viewBox="0 0 1080 1080"><defs>${arc('rimL', 135, 225)}${arc('rimR', -45, 45)}</defs>${t('rimL')}${t('rimR')}</svg>`;
 }
+// pulli kolam: a grid of dots with petal loops between them, inside a circle (same pattern family as the video)
+function kolam() {
+  const n = 7, g = 150, o = 540 - (n - 1) * g / 2; let p = '', c = '';
+  for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) {
+    const x = o + q * g, y = o + r * g, h = g / 2; c += `<circle cx="${x}" cy="${y}" r="7"/>`;
+    if ((r + q) % 2 === 0) p += `<path d="M${x} ${y - h} Q${x + h} ${y - h} ${x + h} ${y} Q${x + h} ${y + h} ${x} ${y + h} Q${x - h} ${y + h} ${x - h} ${y} Q${x - h} ${y - h} ${x} ${y - h}Z"/>`;
+    else p += `<path d="M${x - h * .55} ${y} Q${x} ${y - h * .9} ${x + h * .55} ${y} Q${x} ${y + h * .9} ${x - h * .55} ${y}Z"/>`;
+  }
+  return `<svg class="kolam" width="1080" height="1080" viewBox="0 0 1080 1080">${p}${c}<circle cx="540" cy="540" r="470" style="fill:none;stroke:rgba(245,196,81,.17);stroke-width:4"/></svg>`;
+}
+const BACK = `${kolam()}<div class="halo"></div>`;
 // Tamil logo: தங்கம் (top) · பொன் coin + meter (middle) · நிலை (bottom); everything inside the round crop
-document.getElementById('logota').innerHTML = `<div class="ring"></div>
+document.getElementById('logota').innerHTML = `${BACK}<div class="ring"></div>
   <div class="gt" style="top:118px;font-size:128px;line-height:1.3">தங்கம்</div>
   <div style="position:absolute;left:150px;top:170px">${mark(780, 62, 0.45)}</div>
   <div class="gt" style="top:748px;font-size:168px;line-height:1.3">நிலை</div>${rim()}`;
 // short version for very small sizes: பொன் coin + meter, நிலை under it
-document.getElementById('logota2').innerHTML = `<div class="ring"></div>
+document.getElementById('logota2').innerHTML = `${BACK}<div class="ring"></div>
   <div style="position:absolute;left:90px;top:10px">${mark(900, 62, 0.45)}</div>
   <div class="gt" style="top:712px;font-size:190px;line-height:1.3">நிலை</div>${rim()}`;
-window.show = id => ['logo', 'banner', 'logota', 'logota2'].forEach(x => document.getElementById(x).classList.toggle('on', x === id));
+window.show = (id, theme) => {   // theme: maroon | blue | green (Tamil logos); none = the original dark gold
+  ['logota', 'logota2'].forEach(x => { const e = document.getElementById(x); e.classList.remove('t-maroon', 't-blue', 't-green'); if (theme) e.classList.add('t-' + theme);
+    e.querySelectorAll('.kolam,.halo').forEach(k => k.style.display = theme ? '' : 'none'); });
+  showOnly(id); };
+const showOnly = id => ['logo', 'banner', 'logota', 'logota2'].forEach(x => document.getElementById(x).classList.toggle('on', x === id));
 </script></body></html>
