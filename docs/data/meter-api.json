@@ -1,12 +1,12 @@
 {
  "schemaVersion": "1.0",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-22T17:57:35.682Z",
- "generatedUnix": 1797962255,
- "dataDate": "2026-12-18",
+ "generatedAt": "2026-12-22T22:57:32.312Z",
+ "generatedUnix": 1797980252,
+ "dataDate": "2026-12-21",
  "provisional": false,
  "meter": {
-  "value": 44.2,
+  "value": 41.1,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
@@ -22,21 +22,21 @@
    "gateMult": 0.25
   },
   "inflation": {
-   "score": 48.7,
+   "score": 53.8,
    "weight": 0.15,
    "effect": -1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 48.7,
+   "beforeGate": 53.8,
    "gateMult": 1
   },
   "headwind": {
-   "score": 58,
+   "score": 65.8,
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
    "coverage": 1,
-   "beforeGate": 58,
+   "beforeGate": 65.8,
    "gateMult": 1
   },
   "flows": {
@@ -50,11 +50,11 @@
   }
  },
  "contributions": {
-  "total": -5.8,
+  "total": -8.9,
   "byForce": {
    "fear": -0.37,
-   "inflation": 0.19,
-   "headwind": -2.41,
+   "inflation": -0.57,
+   "headwind": -4.73,
    "flows": -3.21
   },
   "byInput": {
@@ -64,12 +64,12 @@
    "ovx": -0.1,
    "vix": -0.09,
    "gvz": 0.44,
-   "breakeven": 1.69,
+   "breakeven": 0.93,
    "cpi": -1.14,
    "core_cpi": -0.36,
-   "fed_path": -2.63,
-   "y2_chg": 1.02,
-   "real_yield": 2.4,
+   "fed_path": -2.79,
+   "y2_chg": -0.13,
+   "real_yield": 1.4,
    "dollar": -3.21,
    "cot_gold": -0.08,
    "gld_flow": -1.35,
@@ -78,8 +78,8 @@
  },
  "regime": {
   "key": "tightening",
-  "fedPath": 0.39,
-  "y2Trend60": 0.1,
+  "fedPath": 0.41,
+  "y2Trend60": 0.01,
   "fedPathDefinition": "2y Treasury yield minus 3-month T-bill (FRED DGS2 - DGS3MO), percentage points",
   "thresholds": {
    "tighten": {
@@ -134,62 +134,65 @@
  },
  "flags": [
   "fed_tightening",
-  "liquidity_stress"
+  "liquidity_stress",
+  "echo"
  ],
  "moves": {
   "from": {
-   "dataDate": "2026-12-17",
-   "meter": 45.3
+   "dataDate": "2026-12-18",
+   "meter": 43.7
   },
   "to": {
-   "dataDate": "2026-12-18",
-   "meter": 44.2
+   "dataDate": "2026-12-21",
+   "meter": 41.1
   },
-  "change": -1.1,
+  "change": -2.5,
   "provisional": false,
   "top": [
    {
     "id": "breakeven",
     "label": "10y breakeven inflation, 20-day change (5-day smoothed)",
     "force": "inflation",
-    "pts": -0.81,
+    "pts": -1.23,
     "score": {
-     "from": 8.3,
-     "to": 21.8
+     "from": 14,
+     "to": 34.5
     },
     "rawChg": 0.01,
     "rawUnit": "pp",
-    "echo": false
+    "echo": true
    },
    {
     "id": "y2_chg",
     "label": "2y Treasury yield, 20-day change (5-day smoothed)",
     "force": "headwind",
-    "pts": -0.57,
+    "pts": -1.15,
     "score": {
-     "from": 23.5,
-     "to": 33
+     "from": 33,
+     "to": 52.2
     },
-    "rawChg": 0,
+    "rawChg": 0.05,
     "rawUnit": "pp",
     "echo": false
    },
    {
-    "id": "gld_flow",
-    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
-    "force": "flows",
-    "pts": 0.51,
+    "id": "real_yield",
+    "label": "10y real yield (TIPS), 20-day change (5-day smoothed)",
+    "force": "headwind",
+    "pts": -1,
     "score": {
-     "from": 12.8,
-     "to": 22.9
+     "from": 23.3,
+     "to": 34.4
     },
-    "rawChg": null,
-    "rawUnit": "%",
+    "rawChg": 0.03,
+    "rawUnit": "pp",
     "echo": false
    }
   ],
-  "echoInputs": [],
-  "echoPts": 0,
+  "echoInputs": [
+   "breakeven"
+  ],
+  "echoPts": -1.2,
   "regimeChanged": null,
   "gateChanged": false
  },
@@ -300,10 +303,10 @@
    "label": "2y Treasury yield, 60-day change",
    "force": "gate",
    "weight": 1,
-   "score": 53.3,
-   "asOf": "2026-12-18",
+   "score": 45.7,
+   "asOf": "2026-12-21",
    "stale": false,
-   "value": 0.1,
+   "value": 0.01,
    "unit": "pp",
    "transform": {
     "kind": "chg",
@@ -315,10 +318,10 @@
    "label": "10y breakeven inflation, 20-day change (5-day smoothed)",
    "force": "inflation",
    "weight": 0.4,
-   "score": 21.8,
-   "asOf": "2026-12-21",
+   "score": 34.5,
+   "asOf": "2026-12-22",
    "stale": false,
-   "value": -0.066,
+   "value": -0.034,
    "unit": "pp",
    "transform": {
     "kind": "chg",
@@ -361,10 +364,10 @@
    "label": "2y yield minus 3-month T-bill (hikes priced if well above 0)",
    "force": "headwind",
    "weight": 0.25,
-   "score": 85,
-   "asOf": "2026-12-18",
+   "score": 87.2,
+   "asOf": "2026-12-21",
    "stale": false,
-   "value": 0.39,
+   "value": 0.41,
    "unit": "pp",
    "transform": {
     "kind": "level"
@@ -375,10 +378,10 @@
    "label": "2y Treasury yield, 20-day change (5-day smoothed)",
    "force": "headwind",
    "weight": 0.2,
-   "score": 33,
-   "asOf": "2026-12-18",
+   "score": 52.2,
+   "asOf": "2026-12-21",
    "stale": false,
-   "value": -0.07,
+   "value": 0.008,
    "unit": "pp",
    "transform": {
     "kind": "chg",
@@ -391,10 +394,10 @@
    "label": "10y real yield (TIPS), 20-day change (5-day smoothed)",
    "force": "headwind",
    "weight": 0.3,
-   "score": 23.3,
-   "asOf": "2026-12-18",
+   "score": 34.4,
+   "asOf": "2026-12-21",
    "stale": false,
-   "value": -0.084,
+   "value": -0.038,
    "unit": "pp",
    "transform": {
     "kind": "chg",
@@ -465,24 +468,9 @@
  ],
  "days": [
   {
-   "dd": "2026-11-05",
-   "meter": 53.7,
-   "chg": null,
-   "regime": "t",
-   "fear": 48.9,
-   "headwind": 30,
-   "inflation": 45.9,
-   "flows": 33.2,
-   "gold": 4113.5,
-   "goldChg": 0.99,
-   "goldSettled": true,
-   "prov": 0,
-   "first": null
-  },
-  {
    "dd": "2026-11-06",
    "meter": 53.7,
-   "chg": 0.1,
+   "chg": null,
    "regime": "t",
    "fear": 48.8,
    "headwind": 30.7,
@@ -901,30 +889,45 @@
   },
   {
    "dd": "2026-12-18",
-   "meter": 44.2,
-   "chg": -1.1,
+   "meter": 43.7,
+   "chg": -1.6,
    "regime": "t",
-   "fear": 49.1,
-   "headwind": 58,
-   "inflation": 48.7,
-   "flows": 28.6,
+   "fear": 47.8,
+   "headwind": 58.3,
+   "inflation": 45.6,
+   "flows": 26,
    "gold": 3677.89990234375,
    "goldChg": -1.52,
    "goldSettled": true,
    "prov": 0,
-   "first": 44.3,
+   "first": 44.3
+  },
+  {
+   "dd": "2026-12-21",
+   "meter": 41.1,
+   "chg": -2.5,
+   "regime": "t",
+   "fear": 49.1,
+   "headwind": 65.8,
+   "inflation": 53.8,
+   "flows": 28.6,
+   "gold": 3635.89990234375,
+   "goldChg": -1.14,
+   "goldSettled": true,
+   "prov": 0,
+   "first": null,
    "live": 1
   }
  ],
  "market": {
-  "gold": 3588.800049,
-  "goldAt": "2026-12-22T17:56:36Z",
+  "gold": 3599.600098,
+  "goldAt": "2026-12-22T22:57:07Z",
   "goldTrend": "down",
-  "silverRatio": 87.34
+  "silverRatio": 86.59
  },
  "nextEvent": {
   "name": "US GDP",
   "at": "2026-12-23T13:30:00.000Z",
-  "hoursAway": 19.5
+  "hoursAway": 14.5
  }
 }
