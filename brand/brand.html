@@ -23,6 +23,7 @@
   /* colour themes for the Tamil logos (user, 22 Dec): maroon, royal blue, royal green, each with a pulli kolam behind */
   .t-maroon { background: radial-gradient(72% 72% at 50% 45%, #7e1226 0%, #5c0a1a 55%, #2c040c 100%) !important; }
   .t-blue   { background: radial-gradient(72% 72% at 50% 45%, #1f48c4 0%, #12318e 55%, #071a52 100%) !important; }
+  .t-navy   { background: radial-gradient(72% 72% at 50% 45%, #242a46 0%, #181d31 55%, #0d0f1a 100%) !important; }   /* user's colour: #181d31 / #121523 */
   .t-green  { background: radial-gradient(72% 72% at 50% 45%, #0c7a4c 0%, #075a37 55%, #022c1b 100%) !important; }
   .kolam { position: absolute; left: 0; top: 0; }
   .kolam path { fill: none; stroke: rgba(245,196,81,.17); stroke-width: 4; }
@@ -101,8 +102,8 @@ document.getElementById('logota').innerHTML = `${BACK}<div class="ring"></div>
 document.getElementById('logota2').innerHTML = `${BACK}<div class="ring"></div>
   <div style="position:absolute;left:90px;top:10px">${mark(900, 62, 0.45)}</div>
   <div class="gt" style="top:712px;font-size:190px;line-height:1.3">நிலை</div>${rim()}`;
-window.show = (id, theme) => {   // theme: maroon | blue | green (Tamil logos); none = the original dark gold
-  ['logota', 'logota2'].forEach(x => { const e = document.getElementById(x); e.classList.remove('t-maroon', 't-blue', 't-green'); if (theme) e.classList.add('t-' + theme);
+window.show = (id, theme) => {   // theme: maroon | blue | green | navy (Tamil logos); none = the original dark gold
+  ['logota', 'logota2'].forEach(x => { const e = document.getElementById(x); e.classList.remove('t-maroon', 't-blue', 't-green', 't-navy'); if (theme) e.classList.add('t-' + theme);
     e.querySelectorAll('.kolam,.halo').forEach(k => k.style.display = theme ? '' : 'none'); });
   showOnly(id); };
 const showOnly = id => ['logo', 'banner', 'logota', 'logota2'].forEach(x => document.getElementById(x).classList.toggle('on', x === id));
