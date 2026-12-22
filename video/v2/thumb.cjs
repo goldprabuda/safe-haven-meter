@@ -1,4 +1,4 @@
-// Daily thumbnail / Reel cover: node thumb.cjs <out dir>  (reads <out>/thumb.json, writes <out>/thumb.jpg, 1080x1920)
+// Daily thumbnail / Reel cover: node thumb.cjs <out dir>  (reads <out>/thumb.json, writes <out>/thumb.png, 1080x1920, about 1 MB)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 
@@ -12,6 +12,6 @@ const fs = require('fs'), path = require('path');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => window.FITTED === true, null, { timeout: 30000 });
   await page.waitForTimeout(100);
-  await page.screenshot({ path: path.join(out, 'thumb.jpg'), type: 'jpeg', quality: 92 });
+  await page.screenshot({ path: path.join(out, 'thumb.png'), type: 'png' });   // PNG: every phone gallery and upload picker takes it
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });

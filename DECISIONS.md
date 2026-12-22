@@ -98,7 +98,7 @@ correlation between a reading and gold's move over the next 20 trading days (-1 
   `thumb.cjs` make a 1080x1920 cover per language (kolam look): Chennai 22K per gram big (IBJA if the board rate is
   missing), change vs the last rate, 8 g (1 pavun), world gold $/oz with its move vs the last settled close, the
   world-interest level, the educational / not-SEBI / AI-voice line. Everything sits inside the middle 3:4, which is all
-  Instagram's grid shows. Sent to Telegram as a file (full quality) after each video. Same day: the spoken world-price
+  Instagram's grid shows. Sent to Telegram after each video as a normal photo (PNG; the user got "File is not an image" with the JPEG file). Same day: the spoken world-price
   line said "yesterday gold fell x%" when the move was still running today; it now says "since yesterday's close".
 
 ---
