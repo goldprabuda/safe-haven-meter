@@ -1,12 +1,12 @@
 {
  "schemaVersion": "1.0",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-21T21:50:19.149Z",
- "generatedUnix": 1797889819,
+ "generatedAt": "2026-12-22T03:16:51.651Z",
+ "generatedUnix": 1797909411,
  "dataDate": "2026-12-18",
  "provisional": false,
  "meter": {
-  "value": 44.3,
+  "value": 44.2,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
@@ -22,12 +22,12 @@
    "gateMult": 0.25
   },
   "inflation": {
-   "score": 45.6,
+   "score": 48.7,
    "weight": 0.15,
    "effect": -1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 45.6,
+   "beforeGate": 48.7,
    "gateMult": 1
   },
   "headwind": {
@@ -40,22 +40,22 @@
    "gateMult": 1
   },
   "flows": {
-   "score": 26,
+   "score": 28.6,
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 26,
+   "beforeGate": 28.6,
    "gateMult": 1
   }
  },
  "contributions": {
-  "total": -5.7,
+  "total": -5.8,
   "byForce": {
    "fear": -0.36,
-   "inflation": 0.66,
+   "inflation": 0.19,
    "headwind": -2.44,
-   "flows": -3.6
+   "flows": -3.21
   },
   "byInput": {
    "gpr_threat": -0.02,
@@ -64,7 +64,7 @@
    "ovx": -0.13,
    "vix": 0,
    "gvz": 0.39,
-   "breakeven": 2.16,
+   "breakeven": 1.69,
    "cpi": -1.14,
    "core_cpi": -0.36,
    "fed_path": -2.63,
@@ -72,7 +72,7 @@
    "real_yield": 2.4,
    "dollar": -3.24,
    "cot_gold": -0.08,
-   "gld_flow": -1.75,
+   "gld_flow": -1.35,
    "cb_buying": -1.77
   }
  },
@@ -143,11 +143,24 @@
   },
   "to": {
    "dataDate": "2026-12-18",
-   "meter": 44.3
+   "meter": 44.2
   },
-  "change": -1,
+  "change": -1.1,
   "provisional": false,
   "top": [
+   {
+    "id": "breakeven",
+    "label": "10y breakeven inflation, 20-day change (5-day smoothed)",
+    "force": "inflation",
+    "pts": -0.81,
+    "score": {
+     "from": 8.3,
+     "to": 21.8
+    },
+    "rawChg": 0.01,
+    "rawUnit": "pp",
+    "echo": false
+   },
    {
     "id": "y2_chg",
     "label": "2y Treasury yield, 20-day change (5-day smoothed)",
@@ -162,29 +175,16 @@
     "echo": false
    },
    {
-    "id": "vix",
-    "label": "Equity fear (VIX)",
-    "force": "fear",
-    "pts": -0.39,
+    "id": "gld_flow",
+    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
+    "force": "flows",
+    "pts": 0.51,
     "score": {
-     "from": 76,
-     "to": 50
+     "from": 12.8,
+     "to": 22.9
     },
     "rawChg": null,
-    "rawUnit": null,
-    "echo": false
-   },
-   {
-    "id": "breakeven",
-    "label": "10y breakeven inflation, 20-day change (5-day smoothed)",
-    "force": "inflation",
-    "pts": -0.34,
-    "score": {
-     "from": 8.3,
-     "to": 14
-    },
-    "rawChg": 0.01,
-    "rawUnit": "pp",
+    "rawUnit": "%",
     "echo": false
    }
   ],
@@ -315,10 +315,10 @@
    "label": "10y breakeven inflation, 20-day change (5-day smoothed)",
    "force": "inflation",
    "weight": 0.4,
-   "score": 14,
-   "asOf": "2026-12-18",
+   "score": 21.8,
+   "asOf": "2026-12-21",
    "stale": false,
-   "value": -0.098,
+   "value": -0.066,
    "unit": "pp",
    "transform": {
     "kind": "chg",
@@ -437,8 +437,8 @@
    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
    "force": "flows",
    "weight": 0.5,
-   "score": 15,
-   "asOf": "2026-12-18",
+   "score": 22.9,
+   "asOf": "2026-12-21",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -901,30 +901,30 @@
   },
   {
    "dd": "2026-12-18",
-   "meter": 44.3,
-   "chg": -1,
+   "meter": 44.2,
+   "chg": -1.1,
    "regime": "t",
    "fear": 49.1,
    "headwind": 58.1,
-   "inflation": 45.6,
-   "flows": 26,
+   "inflation": 48.7,
+   "flows": 28.6,
    "gold": 3677.89990234375,
    "goldChg": -1.52,
    "goldSettled": true,
    "prov": 0,
-   "first": null,
+   "first": 44.3,
    "live": 1
   }
  ],
  "market": {
-  "gold": 3616.600098,
-  "goldAt": "2026-12-21T21:49:35Z",
+  "gold": 3616.709961,
+  "goldAt": "2026-12-22T03:16:05Z",
   "goldTrend": "down",
-  "silverRatio": 86.16
+  "silverRatio": 86.35
  },
  "nextEvent": {
   "name": "US GDP",
   "at": "2026-12-23T13:30:00.000Z",
-  "hoursAway": 39.7
+  "hoursAway": 34.2
  }
 }
