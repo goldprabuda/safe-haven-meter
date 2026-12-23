@@ -664,6 +664,10 @@ def v2_spec(paras, data, lang):
             secs.append(dict(pill=fl, head=head)); moods.append(-1 if (role == 'flashwhy' and k <= 1) else 0)
             for c in data['flash'].get(p, []):
                 cues.append(dict(c, p=p, cls=c.get('cls', '')))
+        elif role == 'news':
+            n = data['news'][p]
+            secs.append(dict(pill=n['pill'], head=n['head'])); moods.append(n.get('mood', 0))
+            for c in n['cues']: cues.append(dict(c, p=p, cls=c.get('cls', ''), sub=c.get('sub', '')))
         elif role == 'rate':
             u = data['ibja']['u']
             secs.append(dict(pill='IBJA · ' + ('இந்தியா' if lang == 'ta' else 'INDIA'), head='தங்கம் விலை' if lang == 'ta' else 'Gold rate')); moods.append(0)
@@ -809,6 +813,23 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=
     return title + '\n\n' + '\n'.join(body)
 
 
+def news_paras(spec, data, lang, latest, now, price):
+    """News special (user, 23 Dec: US data, its impact and what may come next). The script is hand-written per event in
+    video/news/<file>.json: paras of [line, card]; {world} becomes the live gold sentence. Scenarios only, no trade calls."""
+    gm = (latest.get('move') or {}).get('gold') or {}
+    if gm.get('prev'): gm['chg'] = (price / gm['prev'] - 1) * 100      # same live price for the sentence and the thumbnail
+    paras, data['news'] = [], []
+    for p in spec['paras']:
+        text, cues, idx = [], [], 0
+        for line, card in p['items']:
+            if '{world}' in line: line = line.replace('{world}', move_line(lang, 'asia', latest, now, price, None)[0])
+            if card: cues.append(dict(card, s=idx))
+            text.append(line); idx += len(sentences(line))
+        paras.append((1, ' '.join(text))); data['news'].append(dict(pill=p['pill'], head=p['head'], mood=p.get('mood', 0), cues=cues))
+    data['roles'] = ['news'] * len(paras)
+    return paras
+
+
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     opt = lambda k, d=None: next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith(f'--{k}=')), d)
@@ -832,6 +853,8 @@ if __name__ == '__main__':
     tn = None if '--no-tn' in sys.argv else tnboard.latest(now.date())
     if opt('look', 'v2') == 'v2':
         paras, data, (k, chg, chg_label) = build_v2(api, latest, now, lang, session, dialect, price, prev, ib, tn)
+        news = json.load(open(opt('news'), encoding='utf-8'))[lang] if opt('news') else None
+        if news: paras = news_paras(news, data, lang, latest, now, price)
     else:
         paras, data, (k, chg, chg_label) = build(api, latest, now, lang, session, dialect, price, prev, ib)
     music = None
@@ -843,11 +866,11 @@ if __name__ == '__main__':
     else:
         mp4, total = make(paras, data, lang, data['t']['levelWord'].split(': ')[-1].replace('ஆர்வம் ', ''),
                           out, '--fake-voice' in sys.argv, music)
-    open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(post(api, latest, now, lang, session, k, price, chg, chg_label, ib, tn))
+    open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(news['post'] if opt('news') else post(api, latest, now, lang, session, k, price, chg, chg_label, ib, tn))
     if opt('look', 'v2') == 'v2':
-        open(os.path.join(out, 'sms.txt'), 'w', encoding='utf-8').write(sms_text(lang, data, latest, now, ib, tn))
+        open(os.path.join(out, 'sms.txt'), 'w', encoding='utf-8').write(news['sms'] if news else sms_text(lang, data, latest, now, ib, tn))
         try:   # a thumbnail problem must never stop the video
-            json.dump(dict(thumb_data(lang, data, latest, now, ib, tn, price), theme=opt('theme', 'kolam')), open(os.path.join(out, 'thumb.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+            json.dump(dict(thumb_data(lang, data, latest, now, ib, tn, price), theme=opt('theme', 'kolam'), **(news['thumb'] if news else {})), open(os.path.join(out, 'thumb.json'), 'w', encoding='utf-8'), ensure_ascii=False)
             subprocess.run(['node', os.path.join(HERE, 'v2', 'thumb.cjs'), out], check=True, timeout=180)
         except Exception as e:
             print('thumbnail not made:', e)

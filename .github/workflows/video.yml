@@ -9,7 +9,7 @@
 # Music: private Google Cloud Storage bucket in the gold-voice project (Pixabay tracks may not be published raw);
 # read with the same keyless sign-in as the voice. No bucket or no file = video without music.
 name: Video for Shorts / Reels
-run-name: ${{ (inputs.auto || github.event_name == 'schedule') && 'Daily video' || 'Video by hand' }}
+run-name: ${{ (inputs.auto || github.event_name == 'schedule') && 'Daily video' || inputs.news && 'News video' || 'Video by hand' }}
 on:
   schedule:
     - cron: '44 5 * * 1-5'    # backup only, 11:14 AM IST: runs if the 9:45 AM Cloudflare start did not happen
@@ -34,6 +34,10 @@ on:
         type: choice
         options: [kolam, navy, royal]
         default: kolam
+      news:
+        description: News special, a script file in video/news (e.g. 2026-12-23-us-data.json); empty = the normal video
+        type: string
+        default: ''
       auto:
         description: Daily automatic run (set by the Cloudflare timer; skips holidays and days already done, waits for the board rate)
         type: boolean
@@ -170,6 +174,7 @@ jobs:
           SESSION: ${{ steps.gate.outputs.session }}
           LANGS: ${{ steps.gate.outputs.langs }}
           THEME: ${{ inputs.theme || 'kolam' }}
+          NEWS: ${{ inputs.news }}
           RECORD: ${{ steps.gate.outputs.daily == 'true' && '--record' || '' }}
         run: |
           set -euo pipefail
@@ -182,7 +187,7 @@ jobs:
               DIALECT=
             fi
             LOOK=v2; [ "$SESSION" = asia ] || LOOK=slides
-            python3 video/make_video.py "out/$L" --session="$SESSION" --lang="$L" $DIALECT --music-dir=music --look=$LOOK --theme="$THEME" \
+            python3 video/make_video.py "out/$L" --session="$SESSION" --lang="$L" $DIALECT --music-dir=music --look=$LOOK --theme="$THEME" ${NEWS:+"--news=video/news/$NEWS"} \
               --prices=session-prices.json $RECORD
             RECORD=   # the opening price is saved once per session
           done

@@ -75,7 +75,9 @@ add(`<div class="a brand">${coin(52)}GOLD PON STATUS</div>`);
 add(`<div class="a date"><span>${T.date}</span></div>`);
 add(`<div class="a title">${T.title}</div>`);
 const dir = c => c == null ? '' : c > 0 ? 'up' : c < 0 ? 'dn' : 'flat';
-if (T.hero) {
+if (T.rows) {   // news special: three figures instead of the gold rate
+  add(`<div class="a hero" style="padding:34px 50px;display:flex;flex-direction:column;justify-content:space-around">${T.rows.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;text-align:left"><div><div style="font:800 46px 'Catamaran'">${r.k}</div><div style="font:700 34px 'Catamaran';color:#8a5a12">${r.s}</div></div><div style="font:800 96px 'Poppins';letter-spacing:-2px">${r.v}</div></div>`).join('')}</div>`);
+} else if (T.hero) {
   const h = T.hero, d = dir(h.ch);
   const chg = h.ch == null ? '' : `<div class="chg ${d}">${d === 'up' ? '▲' : d === 'dn' ? '▼' : '='} ${h.ch ? inr(Math.abs(h.ch)) : h.flatWord}<em>${h.ch ? h.chWord : ''}</em></div>`;
   add(`<div class="a hero"><div class="lb">${h.lb}<span class="src">${h.src}</span></div>
@@ -94,7 +96,7 @@ add(`<div class="a ponnu"><svg width="240" height="240" viewBox="0 0 200 200">
   <ellipse cx="54" cy="122" rx="13" ry="8" fill="#f08a5d" opacity=".45"/><ellipse cx="146" cy="122" rx="13" ry="8" fill="#f08a5d" opacity=".45"/>
   <path d="M70 122 Q100 148 130 122" stroke="#3a2408" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>`);
 const segs = [0, 1, 2, 3, 4].map(i => `<i class="${i === T.k ? 'on' : ''}" style="height:${34 + i * 16}px"></i>`).join('');
-add(`<div class="a meter"><div class="lb">${T.levelLabel}</div><div class="w">${T.level}</div><div class="segs">${segs}</div></div>`);
+add(`<div class="a meter"><div class="lb">${T.levelLabel}</div><div class="w">${T.level}</div>${T.rows ? '' : `<div class="segs">${segs}</div>`}</div>`);
 add(`<div class="a foot">${T.foot}</div>`);
 // shrink the title or the big number if a long value would overflow
 // fit only after the web fonts are in, or the widths are measured with the fallback font

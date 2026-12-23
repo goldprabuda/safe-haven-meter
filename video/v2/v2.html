@@ -164,6 +164,8 @@ TL.cards.forEach(c => {
     const bars = `<svg class="il" width="600" height="120" viewBox="0 0 600 120" style="margin-top:30px">${P('M200 100 L230 50 L370 50 L400 100 Z')}${P('M250 50 L270 15 L330 15 L350 50')}</svg>`;
     inner = `${bars}<div class="rh" style="margin-top:6px">${c.sub}</div><div class="sv">${R(I.ag)}<span class="pu"> / ${I.u.kg}</span></div>
       <div class="rc">${CH(I.ch_ag_kg)} · ${I.u.gram} ${'₹' + I.ag_g.toFixed(0)}</div>${I.agWorld ? `<div class="rw">${I.u.world} $${I.agWorld.toFixed(2)} / oz</div>` : ''}<div class="rf">${c.title}</div>`;
+  } else if (c.icon === 'num') {   // news special: one big figure (label, value, forecast)
+    inner = `<div class="rh" style="font-size:36px;margin:70px 40px 0">${c.title}</div><div class="big" style="margin-top:60px;font-size:${String(c.v).length > 6 ? 130 : 180}px">${c.v}</div><div class="u ${c.cls || ''}" style="font-size:38px;margin:50px 40px 0;letter-spacing:0">${c.sub || ''}</div>`;
   } else if (c.icon === 'price') {
     const dn = (D.chg || 0) < 0, col = dn ? '#d64b3c' : '#2e9e6a';
     const chg = D.chg == null ? '' : `<div class="chg" style="color:${col}">${dn ? '▼' : '▲'} ${Math.abs(D.chg).toFixed(1)}%<small>${D.chgLabel}</small></div>`;
