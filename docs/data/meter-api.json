@@ -1,12 +1,12 @@
 {
  "schemaVersion": "1.0",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-22T22:57:32.312Z",
- "generatedUnix": 1797980252,
+ "generatedAt": "2026-12-23T03:16:59.272Z",
+ "generatedUnix": 1797995819,
  "dataDate": "2026-12-21",
  "provisional": false,
  "meter": {
-  "value": 41.1,
+  "value": 41.7,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
@@ -40,22 +40,22 @@
    "gateMult": 1
   },
   "flows": {
-   "score": 28.6,
+   "score": 32.3,
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 28.6,
+   "beforeGate": 32.3,
    "gateMult": 1
   }
  },
  "contributions": {
-  "total": -8.9,
+  "total": -8.3,
   "byForce": {
    "fear": -0.37,
    "inflation": -0.57,
    "headwind": -4.73,
-   "flows": -3.21
+   "flows": -2.65
   },
   "byInput": {
    "gpr_threat": -0.02,
@@ -72,8 +72,8 @@
    "real_yield": 1.4,
    "dollar": -3.21,
    "cot_gold": -0.08,
-   "gld_flow": -1.35,
-   "cb_buying": -1.77
+   "gld_flow": -0.84,
+   "cb_buying": -1.73
   }
  },
  "regime": {
@@ -144,9 +144,9 @@
   },
   "to": {
    "dataDate": "2026-12-21",
-   "meter": 41.1
+   "meter": 41.7
   },
-  "change": -2.5,
+  "change": -2,
   "provisional": false,
   "top": [
    {
@@ -190,9 +190,10 @@
    }
   ],
   "echoInputs": [
-   "breakeven"
+   "breakeven",
+   "gld_flow"
   ],
-  "echoPts": -1.2,
+  "echoPts": -0.3,
   "regimeChanged": null,
   "gateChanged": false
  },
@@ -440,8 +441,8 @@
    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
    "force": "flows",
    "weight": 0.5,
-   "score": 22.9,
-   "asOf": "2026-12-21",
+   "score": 33.2,
+   "asOf": "2026-12-22",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -456,10 +457,10 @@
    "label": "Central-bank gold buying, 12-month total (t)",
    "force": "flows",
    "weight": 0.5,
-   "score": 14.6,
+   "score": 15.4,
    "asOf": "2026-11-30",
    "stale": false,
-   "value": 213,
+   "value": 223.2,
    "unit": "t",
    "transform": {
     "kind": "level"
@@ -680,12 +681,12 @@
   {
    "dd": "2026-11-30",
    "meter": 40.8,
-   "chg": -3.8,
+   "chg": -3.7,
    "regime": "t",
    "fear": 53,
    "headwind": 77,
    "inflation": 40,
-   "flows": 24.8,
+   "flows": 25,
    "gold": 3665.800048828125,
    "goldChg": 0.72,
    "goldSettled": true,
@@ -700,7 +701,7 @@
    "fear": 52.6,
    "headwind": 84,
    "inflation": 40.2,
-   "flows": 23.6,
+   "flows": 23.9,
    "gold": 3627.699951171875,
    "goldChg": -1.04,
    "goldSettled": true,
@@ -715,7 +716,7 @@
    "fear": 53.2,
    "headwind": 89.1,
    "inflation": 40.6,
-   "flows": 24,
+   "flows": 24.3,
    "gold": 3679.5,
    "goldChg": 1.43,
    "goldSettled": true,
@@ -724,13 +725,13 @@
   },
   {
    "dd": "2026-12-03",
-   "meter": 35.4,
+   "meter": 35.5,
    "chg": -1.6,
    "regime": "t",
    "fear": 51.8,
    "headwind": 92.7,
    "inflation": 41.3,
-   "flows": 25,
+   "flows": 25.3,
    "gold": 3770.89990234375,
    "goldChg": 2.48,
    "goldSettled": true,
@@ -745,7 +746,7 @@
    "fear": 51.4,
    "headwind": 93.3,
    "inflation": 41.7,
-   "flows": 25.7,
+   "flows": 26,
    "gold": 3783.300048828125,
    "goldChg": 0.33,
    "goldSettled": true,
@@ -754,13 +755,13 @@
   },
   {
    "dd": "2026-12-07",
-   "meter": 35.9,
+   "meter": 36,
    "chg": 0.8,
    "regime": "t",
    "fear": 53.5,
    "headwind": 93.5,
    "inflation": 42.1,
-   "flows": 26,
+   "flows": 26.3,
    "gold": 3784.800048828125,
    "goldChg": 0.04,
    "goldSettled": true,
@@ -775,7 +776,7 @@
    "fear": 54.3,
    "headwind": 94.1,
    "inflation": 42.7,
-   "flows": 28.9,
+   "flows": 29.1,
    "gold": 3797.10009765625,
    "goldChg": 0.32,
    "goldSettled": true,
@@ -784,13 +785,13 @@
   },
   {
    "dd": "2026-12-09",
-   "meter": 35.7,
+   "meter": 35.8,
    "chg": -0.7,
    "regime": "t",
    "fear": 51.2,
    "headwind": 92.2,
    "inflation": 42.8,
-   "flows": 28.9,
+   "flows": 29.1,
    "gold": 3801.800048828125,
    "goldChg": 0.12,
    "goldSettled": true,
@@ -805,7 +806,7 @@
    "fear": 51.3,
    "headwind": 89.8,
    "inflation": 43.8,
-   "flows": 29.1,
+   "flows": 29.4,
    "gold": 3745.800048828125,
    "goldChg": -1.47,
    "goldSettled": true,
@@ -820,7 +821,7 @@
    "fear": 51.2,
    "headwind": 83.4,
    "inflation": 43.9,
-   "flows": 28.9,
+   "flows": 29.1,
    "gold": 3743.699951171875,
    "goldChg": -0.06,
    "goldSettled": true,
@@ -829,13 +830,13 @@
   },
   {
    "dd": "2026-12-14",
-   "meter": 41.5,
+   "meter": 41.6,
    "chg": 3.3,
    "regime": "t",
    "fear": 50,
    "headwind": 71.5,
    "inflation": 43.4,
-   "flows": 30,
+   "flows": 30.2,
    "gold": 3689.60009765625,
    "goldChg": -1.45,
    "goldSettled": true,
@@ -844,13 +845,13 @@
   },
   {
    "dd": "2026-12-15",
-   "meter": 45.1,
+   "meter": 45.2,
    "chg": 3.6,
    "regime": "t",
    "fear": 50.8,
    "headwind": 60.1,
    "inflation": 43.2,
-   "flows": 28.9,
+   "flows": 29.2,
    "gold": 3738.10009765625,
    "goldChg": 1.31,
    "goldSettled": true,
@@ -859,13 +860,13 @@
   },
   {
    "dd": "2026-12-16",
-   "meter": 46.4,
+   "meter": 46.5,
    "chg": 1.3,
    "regime": "t",
    "fear": 50.9,
    "headwind": 54.7,
    "inflation": 43.1,
-   "flows": 26.4,
+   "flows": 26.7,
    "gold": 3638.800048828125,
    "goldChg": -2.66,
    "goldSettled": true,
@@ -880,7 +881,7 @@
    "fear": 49.8,
    "headwind": 56.4,
    "inflation": 43.3,
-   "flows": 25.3,
+   "flows": 25.5,
    "gold": 3734.60009765625,
    "goldChg": 2.63,
    "goldSettled": true,
@@ -895,7 +896,7 @@
    "fear": 47.8,
    "headwind": 58.3,
    "inflation": 45.6,
-   "flows": 26,
+   "flows": 26.3,
    "gold": 3677.89990234375,
    "goldChg": -1.52,
    "goldSettled": true,
@@ -904,30 +905,30 @@
   },
   {
    "dd": "2026-12-21",
-   "meter": 41.1,
-   "chg": -2.5,
+   "meter": 41.7,
+   "chg": -2,
    "regime": "t",
    "fear": 49.1,
    "headwind": 65.8,
    "inflation": 53.8,
-   "flows": 28.6,
+   "flows": 32.3,
    "gold": 3635.89990234375,
    "goldChg": -1.14,
    "goldSettled": true,
    "prov": 0,
-   "first": null,
+   "first": 41.1,
    "live": 1
   }
  ],
  "market": {
-  "gold": 3599.600098,
-  "goldAt": "2026-12-22T22:57:07Z",
+  "gold": 3605.840088,
+  "goldAt": "2026-12-23T03:16:37Z",
   "goldTrend": "down",
-  "silverRatio": 86.59
+  "silverRatio": 86.86
  },
  "nextEvent": {
   "name": "US GDP",
   "at": "2026-12-23T13:30:00.000Z",
-  "hoursAway": 14.5
+  "hoursAway": 10.2
  }
 }
