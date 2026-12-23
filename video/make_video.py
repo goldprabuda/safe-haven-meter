@@ -816,8 +816,6 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=
 def news_paras(spec, data, lang, latest, now, price):
     """News special (user, 23 Dec: US data, its impact and what may come next). The script is hand-written per event in
     video/news/<file>.json: paras of [line, card]; {world} becomes the live gold sentence. Scenarios only, no trade calls."""
-    gm = (latest.get('move') or {}).get('gold') or {}
-    if gm.get('prev'): gm['chg'] = (price / gm['prev'] - 1) * 100      # same live price for the sentence and the thumbnail
     paras, data['news'] = [], []
     for p in spec['paras']:
         text, cues, idx = [], [], 0
@@ -852,6 +850,9 @@ if __name__ == '__main__':
             print('world silver price unavailable:', e)
     tn = None if '--no-tn' in sys.argv else tnboard.latest(now.date())
     if opt('look', 'v2') == 'v2':
+        if opt('news'):   # one live move everywhere: sentence, price card and thumbnail
+            gm = (latest.get('move') or {}).get('gold') or {}
+            if gm.get('prev'): gm['chg'] = (price / gm['prev'] - 1) * 100
         paras, data, (k, chg, chg_label) = build_v2(api, latest, now, lang, session, dialect, price, prev, ib, tn)
         news = json.load(open(opt('news'), encoding='utf-8'))[lang] if opt('news') else None
         if news: paras = news_paras(news, data, lang, latest, now, price)
