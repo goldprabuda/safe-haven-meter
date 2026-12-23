@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[42,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",0,0.5,[],\"neutral\",\"steady\",\"2026-11\",27,\"2026-12-16\",\"2026-12-08\",[\"-\",\"-\",\"-\",\"down\",\"-\"],49,54,66,32,\"2026-12-23\",[\"2026-12-21\",\"2026-12-21\",\"2026-12-15\",\"2026-12-22\",\"2026-12-22\",\"2026-12-22\",\"2026-12-22\",\"2026-12-21\",\"2026-12-22\",\"2026-11-01\",\"2026-11-01\",\"2026-12-21\",\"2026-12-21\",\"2026-12-21\",\"2026-12-23\",\"2026-12-16\",\"2026-12-22\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[39,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",0,1,[],\"neutral\",\"steady\",\"2026-11\",27,\"2026-12-21\",\"2026-12-08\",[\"-\",\"-\",\"-\",\"down\",\"-\"],50,60,72,31,\"2026-12-23\",[\"2026-12-21\",\"2026-12-21\",\"2026-12-22\",\"2026-12-22\",\"2026-12-22\",\"2026-12-22\",\"2026-12-22\",\"2026-12-22\",\"2026-12-23\",\"2026-11-01\",\"2026-11-01\",\"2026-12-22\",\"2026-12-22\",\"2026-12-22\",\"2026-12-23\",\"2026-12-21\",\"2026-12-22\",\"2026-11-30\"],[\"liquidity\",\"oil\"]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -25,12 +25,29 @@
   "move:2026-12-18:down:1": "2026-12-18T13:17:43.202Z",
   "cot:2026-12-16": "2026-12-18T22:24:39.466Z",
   "event:gdp-2026-12-23": "2026-12-22T17:57:34.279Z",
-  "event:pce-2026-12-23": "2026-12-22T17:57:34.279Z"
+  "event:pce-2026-12-23": "2026-12-22T17:57:34.279Z",
+  "oil": "2026-12-23T22:50:25.326Z",
+  "cot:2026-12-21": "2026-12-23T22:50:25.326Z"
  },
  "active": [
-  "liquidity"
+  "liquidity",
+  "oil"
  ],
  "log": [
+  {
+   "at": "2026-12-23T22:50:26.251Z",
+   "key": "oil",
+   "title": "Brent +11.7% in 5 sessions",
+   "body": "Brent at $93.05. Oil shocks feed inflation fears first, then Fed hawkishness.\nSince 2008: gold was higher 20 trading days later in 42% of 60 cases (average -0.7%; any day: 55%).",
+   "level": "high"
+  },
+  {
+   "at": "2026-12-23T22:50:26.251Z",
+   "key": "cot:2026-12-21",
+   "title": "COMEX week to 2026-12-21: little change",
+   "body": "Little change: neither gold nor open interest moved much. Open interest +1.5% to 371k contracts; gold -0.1% (2026-12-16 to 2026-12-21).\nAfter weeks like this since 2008: gold +0.7% over the next month, higher 54% of the time (any week: +0.7%, 55%).\nHedge funds (managed money): net +105.7k (week −1.3k)\nOther large traders: net +64.2k (week +2.5k)\nSmall traders: net +22.4k (week +0.6k)\nBanks / swap dealers: net −191.3k (week −1.1k)\nMiners and refiners: net −0.9k (week −0.7k)\nLargest 4 traders hold 20.7% of longs and 38% of shorts.\nPositions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.",
+   "level": "info"
+  },
   {
    "at": "2026-12-22T17:57:35.674Z",
    "key": "event:gdp-2026-12-23",
@@ -305,5 +322,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-23T17:52:08.936Z"
+ "updatedAt": "2026-12-23T22:50:26.260Z"
 }
