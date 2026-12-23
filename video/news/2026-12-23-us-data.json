@@ -1,0 +1,360 @@
+{
+ "ta": {
+  "thumb": {
+   "title": "அமெரிக்க டேட்டா · தங்கம்",
+   "rows": [
+    {
+     "k": "கோர் PCE பணவீக்கம்",
+     "s": "எதிர்பார்ப்பு 3.3%",
+     "v": "3.4%"
+    },
+    {
+     "k": "மாத ஏற்றம்",
+     "s": "எதிர்பார்ப்பு 0.2%",
+     "v": "0.2%"
+    },
+    {
+     "k": "GDP வளர்ச்சி",
+     "s": "மாற்றம் இல்லை",
+     "v": "4.3%"
+    }
+   ],
+   "levelLabel": "தங்கத்துக்கு என்ன?",
+   "level": "லேசான அழுத்தம்"
+  },
+  "paras": [
+   {
+    "pill": "ஃபிளாஷ் அப்டேட்",
+    "head": "அமெரிக்க டேட்டா",
+    "mood": 1,
+    "items": [
+     [
+      "அமெரிக்க டேட்டா வந்தாச்சு! தங்கத்துக்கு என்ன ஆகும்?",
+      null
+     ]
+    ]
+   },
+   {
+    "pill": "23 டிசம்பர்",
+    "head": "என்ன வந்தது?",
+    "mood": 0,
+    "items": [
+     [
+      "கோர் பணவீக்கம், ஒரு வருஷத்துல மூணு புள்ளி நாலு சதவீதம். எதிர்பார்த்தது மூணு புள்ளி மூணு, அதை விட கொஞ்சம் கூட.",
+      {
+       "icon": "num",
+       "v": "3.4%",
+       "title": "கோர் PCE பணவீக்கம் · 1 வருஷம்",
+       "sub": "எதிர்பார்ப்பு 3.3%",
+       "cls": ""
+      }
+     ],
+     [
+      "மாசத்துக்கு, புள்ளி ரெண்டு சதவீதம், எதிர்பார்த்த மாதிரியே.",
+      {
+       "icon": "num",
+       "v": "0.2%",
+       "title": "கோர் PCE · நவம்பர் மாதம்",
+       "sub": "எதிர்பார்த்த மாதிரி",
+       "cls": "gr"
+      }
+     ],
+     [
+      "ஜி டி பி வளர்ச்சி, நாலு புள்ளி மூணு சதவீதம், மாற்றம் இல்லை.",
+      {
+       "icon": "num",
+       "v": "4.3%",
+       "title": "அமெரிக்க GDP · ஜூலை-செப்டம்பர்",
+       "sub": "மாற்றம் இல்லை",
+       "cls": "gr"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "தாக்கம்",
+    "head": "தங்கத்துக்கு என்ன?",
+    "mood": -1,
+    "items": [
+     [
+      "விலைவாசி இன்னும் குறையல, அதனால அமெரிக்க வட்டி உயர்வு பயம் தொடருது.",
+      {
+       "icon": "fed",
+       "title": "வட்டி உயர்வு பயம் தொடருது",
+       "sub": "",
+       "cls": ""
+      }
+     ],
+     [
+      "வட்டி ஏறினா, பணம் டாலர் பக்கம் போகலாம், அது தங்கத்துக்கு அழுத்தம்.",
+      {
+       "icon": "dollar",
+       "title": "பணம் டாலர் பக்கம் போகலாம்",
+       "sub": "தங்கத்துக்கு அழுத்தம்",
+       "cls": ""
+      }
+     ],
+     [
+      "ஆனா டேட்டா வந்த முதல் சில நிமிஷத்துல, தங்கம் பெருசா நகரல.",
+      {
+       "icon": "calm",
+       "title": "முதல் ரியாக்ஷன் அமைதி",
+       "sub": "",
+       "cls": ""
+      }
+     ],
+     [
+      "{world}",
+      {
+       "icon": "price",
+       "title": "price",
+       "sub": "",
+       "cls": ""
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "அடுத்து",
+    "head": "இனி என்ன ஆகலாம்?",
+    "mood": 0,
+    "items": [
+     [
+      "டாலர் இன்னும் ஏறினா, தங்கம் இறங்கலாம்.",
+      {
+       "icon": "dollar",
+       "title": "டாலர் ஏறினா",
+       "sub": "தங்கம் இறங்கலாம்",
+       "cls": ""
+      }
+     ],
+     [
+      "டாலர் இறங்கினா, தங்கம் மீண்டு வரலாம்.",
+      {
+       "icon": "ratesdown",
+       "title": "டாலர் இறங்கினா",
+       "sub": "தங்கம் ஏறலாம்",
+       "cls": "gr"
+      }
+     ],
+     [
+      "ஜனவரி எட்டு, அமெரிக்க வேலைவாய்ப்பு ரிப்போர்ட், அது தான் அடுத்த பெரிய டேட்டா.",
+      {
+       "icon": "event",
+       "title": "அமெரிக்க வேலைவாய்ப்பு",
+       "sub": "7:00 PM IST",
+       "mon": "ஜனவரி",
+       "day": "8"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "தினமும் காலை அப்டேட்",
+    "head": "ஃபாலோ பண்ணுங்கோ!",
+    "mood": 1,
+    "items": [
+     [
+      "தினமும் தங்கம் அப்டேட்டுக்கு, கோல்ட் பொன் ஸ்டேட்டஸ் ஃபாலோ பண்ணுங்கோ!",
+      {
+       "icon": "follow",
+       "title": "ஃபாலோ பண்ணுங்கோ!",
+       "sub": "தினமும் காலை அப்டேட்",
+       "cls": ""
+      }
+     ],
+     [
+      "இது கல்விக்காக மட்டும் தான், செபி பதிவு பெற்ற ஆலோசனை இல்லை.",
+      {
+       "icon": "sebi",
+       "title": "கல்விக்காக மட்டும்",
+       "sub": "Not SEBI-registered · AI குரல்",
+       "cls": ""
+      }
+     ]
+    ]
+   }
+  ],
+  "post": "அமெரிக்க பணவீக்கம் 3.4% 😮 தங்கம் விலை என்ன ஆகும்? | 23 டிசம்பர்\n\n🇺🇸 கோர் PCE பணவீக்கம்: 3.4% (எதிர்பார்ப்பு 3.3%)\n🇺🇸 மாத ஏற்றம்: 0.2% (எதிர்பார்த்த மாதிரி)\n🇺🇸 GDP: 4.3% (மாற்றம் இல்லை)\n\nடாலர் ஏறினா தங்கத்துக்கு அழுத்தம், இறங்கினா மீண்டு வரலாம். அடுத்த பெரிய டேட்டா: 8 ஜனவரி, வேலைவாய்ப்பு.\n\nData: US BEA. கல்விக்காக மட்டும் · Not SEBI-registered · AI குரல்\n#தங்கம்விலை #goldratetoday #goldprice #usinflation #goldponstatus",
+  "sms": "அமெரிக்க டேட்டா (23 டிச)\nகோர் PCE பணவீக்கம் 3.4% (எதிர்பார்ப்பு 3.3%) · GDP 4.3%\nதங்கத்துக்கு லேசான அழுத்தம்: வட்டி உயர்வு பயம் தொடருது\nஅடுத்து: 8 ஜனவரி · அமெரிக்க வேலைவாய்ப்பு · 7:00 PM IST\nகல்விக்காக மட்டும் · Gold Pon Status"
+ },
+ "en": {
+  "thumb": {
+   "title": "US data vs gold",
+   "rows": [
+    {
+     "k": "Core PCE inflation",
+     "s": "Expected 3.3%",
+     "v": "3.4%"
+    },
+    {
+     "k": "Monthly rise",
+     "s": "Expected 0.2%",
+     "v": "0.2%"
+    },
+    {
+     "k": "GDP growth",
+     "s": "Unchanged",
+     "v": "4.3%"
+    }
+   ],
+   "levelLabel": "What it means for gold",
+   "level": "Mild pressure"
+  },
+  "paras": [
+   {
+    "pill": "FLASH UPDATE",
+    "head": "US data is out",
+    "mood": 1,
+    "items": [
+     [
+      "The US data is out! What does it mean for gold?",
+      null
+     ]
+    ]
+   },
+   {
+    "pill": "23 DEC",
+    "head": "What came out?",
+    "mood": 0,
+    "items": [
+     [
+      "Core inflation is 3.4 percent over a year. The forecast was 3.3, so it is a little hotter.",
+      {
+       "icon": "num",
+       "v": "3.4%",
+       "title": "Core PCE inflation · 1 year",
+       "sub": "Expected 3.3%",
+       "cls": ""
+      }
+     ],
+     [
+      "For the month, it rose 0.2 percent, just as expected.",
+      {
+       "icon": "num",
+       "v": "0.2%",
+       "title": "Core PCE · November",
+       "sub": "As expected",
+       "cls": "gr"
+      }
+     ],
+     [
+      "GDP growth is 4.3 percent, unchanged.",
+      {
+       "icon": "num",
+       "v": "4.3%",
+       "title": "US GDP · July to September",
+       "sub": "Unchanged",
+       "cls": "gr"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "IMPACT",
+    "head": "What about gold?",
+    "mood": -1,
+    "items": [
+     [
+      "Prices are not cooling yet, so the fear of US rate hikes stays.",
+      {
+       "icon": "fed",
+       "title": "Rate-hike fear stays",
+       "sub": "",
+       "cls": ""
+      }
+     ],
+     [
+      "Higher rates can pull money to the dollar, and that weighs on gold.",
+      {
+       "icon": "dollar",
+       "title": "Money may move to the dollar",
+       "sub": "Pressure on gold",
+       "cls": ""
+      }
+     ],
+     [
+      "But in the first few minutes after the data, gold hardly moved.",
+      {
+       "icon": "calm",
+       "title": "Quiet first reaction",
+       "sub": "",
+       "cls": ""
+      }
+     ],
+     [
+      "{world}",
+      {
+       "icon": "price",
+       "title": "price",
+       "sub": "",
+       "cls": ""
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "NEXT",
+    "head": "What could happen next?",
+    "mood": 0,
+    "items": [
+     [
+      "If the dollar keeps rising, gold could slip.",
+      {
+       "icon": "dollar",
+       "title": "If the dollar rises",
+       "sub": "Gold could slip",
+       "cls": ""
+      }
+     ],
+     [
+      "If the dollar falls, gold could recover.",
+      {
+       "icon": "ratesdown",
+       "title": "If the dollar falls",
+       "sub": "Gold could recover",
+       "cls": "gr"
+      }
+     ],
+     [
+      "January 8, the US jobs report, is the next big data.",
+      {
+       "icon": "event",
+       "title": "US jobs report",
+       "sub": "7:00 PM IST",
+       "mon": "JAN",
+       "day": "8"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "EVERY MORNING",
+    "head": "Follow for more!",
+    "mood": 1,
+    "items": [
+     [
+      "Follow Gold Pon Status for your daily gold update!",
+      {
+       "icon": "follow",
+       "title": "Follow for more!",
+       "sub": "Every morning",
+       "cls": ""
+      }
+     ],
+     [
+      "This is for education only, not SEBI-registered advice.",
+      {
+       "icon": "sebi",
+       "title": "Educational only",
+       "sub": "Not SEBI-registered · AI voice",
+       "cls": ""
+      }
+     ]
+    ]
+   }
+  ],
+  "post": "US Inflation 3.4%: What Happens to Gold Now? | 23 Dec\n\n🇺🇸 Core PCE inflation: 3.4% (expected 3.3%)\n🇺🇸 Monthly rise: 0.2% (as expected)\n🇺🇸 GDP: 4.3% (unchanged)\n\nA rising dollar would weigh on gold; a falling dollar could help it recover. Next big data: US jobs report, 8 January.\n\nData: US BEA. Educational only · Not SEBI-registered · AI voice\n#goldratetoday #goldprice #usinflation #pce #goldponstatus",
+  "sms": "US data (23 Dec)\nCore PCE inflation 3.4% (expected 3.3%) · GDP 4.3%\nMild pressure on gold: rate-hike fear stays\nNext: 8 Jan · US jobs report · 7:00 PM IST\nEducational only · Gold Pon Status"
+ }
+}
