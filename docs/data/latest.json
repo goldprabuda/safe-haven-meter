@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T12:45:41.372Z",
+ "generatedAt": "2026-12-23T13:32:37.854Z",
  "meter": 41.7,
  "coverage": 1,
  "zone": {
@@ -2293,38 +2293,38 @@
   ]
  },
  "silver": {
-  "ratio": 87.24504248390807,
-  "chg20": -1.0351985319756238,
+  "ratio": 87.18350358270617,
+  "chg20": -1.0967374331775233,
   "text": "Ratio falling: silver is outperforming (industrial or reflation demand); silver offers higher beta."
  },
  "market": {
   "gold": {
-   "price": 3600.909912,
-   "at": "2026-12-23T12:45:08Z",
+   "price": 3601.169922,
+   "at": "2026-12-23T13:32:08Z",
    "trend": {
-    "price": 3610.199951171875,
+    "price": 3615.5,
     "asOf": "2026-12-23",
-    "sma50": 3848.6039990234376,
-    "sma200": 4280.3569921875,
-    "ret20": 2.104188622555414,
+    "sma50": 3848.71,
+    "sma200": 4280.383492431641,
+    "ret20": 2.2540853575215625,
     "state": "down",
     "points": 543
    }
   },
   "silver": {
-   "price": 41.316002,
-   "at": "2026-12-23T12:45:07Z",
+   "price": 41.376999,
+   "at": "2026-12-23T13:32:07Z",
    "trend": {
-    "price": 41.380001068115234,
+    "price": 41.470001220703125,
     "asOf": "2026-12-23",
-    "sma50": 47.64097991943359,
-    "sma200": 62.909649772644045,
-    "ret20": 3.3156970723349666,
+    "sma50": 47.64277992248535,
+    "sma200": 62.910099773406984,
+    "ret20": 3.5404053435099225,
     "state": "down",
     "points": 543
    }
   },
-  "goldInr10g": 106869,
+  "goldInr10g": 106877,
   "corePceYoY": {
    "value": 3.26,
    "asOf": "2026-10-01"
@@ -2341,7 +2341,7 @@
   },
   "fedUpper": {
    "value": 4.25,
-   "asOf": "2026-12-22",
+   "asOf": "2026-12-23",
    "label": "Fed funds ceiling"
   },
   "y2": {
@@ -2514,7 +2514,7 @@
   3677.89990234375,
   3635.89990234375,
   3607.300048828125,
-  3610.199951171875
+  3615.5
  ],
  "events": [],
  "calendar": {
@@ -2527,7 +2527,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
     "id": "gdp-2026-12-23",
-    "hoursAway": 0.7
+    "hoursAway": 0
    },
    {
     "kind": "pce",
@@ -2537,7 +2537,7 @@
     "at": "2026-12-23T13:30:00.000Z",
     "detail": "Personal Income and Outlays, November 2026",
     "id": "pce-2026-12-23",
-    "hoursAway": 0.7
+    "hoursAway": 0
    },
    {
     "kind": "jobs",
@@ -2546,7 +2546,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 384.7
+    "hoursAway": 384
    },
    {
     "kind": "cpi",
@@ -2555,7 +2555,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 504.7
+    "hoursAway": 504
    },
    {
     "kind": "fomc",
@@ -2564,7 +2564,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 846.2
+    "hoursAway": 845.5
    },
    {
     "kind": "gdp",
@@ -2574,7 +2574,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 864.7
+    "hoursAway": 864
    },
    {
     "kind": "pce",
@@ -2584,7 +2584,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 864.7
+    "hoursAway": 864
    },
    {
     "kind": "jobs",
@@ -2593,7 +2593,7 @@
     "time": "08:30",
     "id": "jobs-2027-02-05",
     "at": "2027-02-05T13:30:00.000Z",
-    "hoursAway": 1056.7
+    "hoursAway": 1056
    }
   ],
   "refreshSoon": false
@@ -2604,8 +2604,8 @@
    "d": "2026-12-23",
    "prev": 3607.300048828125,
    "prevD": "2026-12-22",
-   "now": 3610.199951171875,
-   "chg": 0.08,
+   "now": 3615.5,
+   "chg": 0.23,
    "sessions": 1,
    "refSettled": true,
    "kind": "pct"
@@ -2614,8 +2614,8 @@
    "d": "2026-12-23",
    "prev": 40.97700119018555,
    "prevD": "2026-12-22",
-   "now": 41.380001068115234,
-   "chg": 0.98,
+   "now": 41.470001220703125,
+   "chg": 1.2,
    "sessions": 1,
    "refSettled": true
   },
@@ -2626,8 +2626,8 @@
     "kind": "pct",
     "d": "2026-12-23",
     "prev": 106.16000366210938,
-    "now": 106.34700012207031,
-    "chg": 0.18,
+    "now": 106.33599853515625,
+    "chg": 0.17,
     "effect": null
    },
    {
@@ -2644,8 +2644,8 @@
     "kind": "pts",
     "d": "2026-12-23",
     "prev": 17,
-    "now": 17.25,
-    "chg": 0.3,
+    "now": 17.1299991607666,
+    "chg": 0.1,
     "effect": null
    },
    {
@@ -2654,8 +2654,8 @@
     "kind": "pct",
     "d": "2026-12-23",
     "prev": 93.9000015258789,
-    "now": 89.04000091552734,
-    "chg": -5.18,
+    "now": 89.0999984741211,
+    "chg": -5.11,
     "effect": "down"
    },
    {
@@ -2677,15 +2677,16 @@
   "dir": "up",
   "withIt": [],
   "against": [
-   "Oil drop (−5.2%)"
+   "Oil drop (−5.1%)"
   ],
   "notes": [
-   "Positioning before the US GDP (in 1 h)",
+   "After the US GDP (0 h ago)",
+   "After the US PCE inflation (0 h ago)",
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
-  "summary": "Quiet session: gold +0.1%.",
-  "short": "Gold +0.1% this session",
+  "summary": "Quiet session: gold +0.2%.",
+  "short": "Gold +0.2% this session",
   "headlines": []
  },
  "moves": {
@@ -3635,7 +3636,7 @@
       "col": "2027-Q4",
       "value": 5000,
       "kind": "end",
-      "vsNow": 38.9
+      "vsNow": 38.8
      },
      {
       "col": "2027-avg",
@@ -3698,13 +3699,13 @@
       "col": "2027-Q3",
       "value": 5000,
       "kind": "above",
-      "vsNow": 38.9
+      "vsNow": 38.8
      },
      {
       "col": "2027-Q4",
       "value": 5000,
       "kind": "above",
-      "vsNow": 38.9
+      "vsNow": 38.8
      }
     ],
     "note": "Gold its top commodity pick for 2027; back above $5,000 in H2 2027. (A quarterly path ending at $5,250 in Q4 2027 appears only on compilation sites, so it is not used.)",
@@ -3770,7 +3771,7 @@
       "title": "Gold will reach $6,300 by year-end 2026 - J.P. Morgan (Kitco)",
       "url": "https://www.kitco.com/news/article/2026-02-25/gold-price-will-rise-22-above-current-level-reach-6300-year-end-2026-jp"
      },
-     "errorPct": 75
+     "errorPct": 74.9
     },
     {
      "bank": "Bank of America",
@@ -3781,7 +3782,7 @@
       "title": "Bank of America calls for $5,000 gold in 2026 (Kitco)",
       "url": "https://www.kitco.com/news/article/2025-10-14/bank-america-calls-5000-gold-and-65-silver-2026"
      },
-     "errorPct": 38.9
+     "errorPct": 38.8
     },
     {
      "bank": "Morgan Stanley",
@@ -3933,8 +3934,6 @@
  ],
  "pending": [
   "liquidity",
-  "event:gdp-2026-12-23",
-  "event:pce-2026-12-23",
   "cot:2026-12-16",
   "cb:2026-11"
  ]
