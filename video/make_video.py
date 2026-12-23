@@ -847,7 +847,7 @@ if __name__ == '__main__':
     if opt('look', 'v2') == 'v2':
         open(os.path.join(out, 'sms.txt'), 'w', encoding='utf-8').write(sms_text(lang, data, latest, now, ib, tn))
         try:   # a thumbnail problem must never stop the video
-            json.dump(thumb_data(lang, data, latest, now, ib, tn, price), open(os.path.join(out, 'thumb.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+            json.dump(dict(thumb_data(lang, data, latest, now, ib, tn, price), theme=opt('theme', 'kolam')), open(os.path.join(out, 'thumb.json'), 'w', encoding='utf-8'), ensure_ascii=False)
             subprocess.run(['node', os.path.join(HERE, 'v2', 'thumb.cjs'), out], check=True, timeout=180)
         except Exception as e:
             print('thumbnail not made:', e)

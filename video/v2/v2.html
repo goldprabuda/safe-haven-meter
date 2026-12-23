@@ -12,6 +12,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
 body{background:#0a0704;font-family:'Catamaran';position:relative}
 /* one background per session: kolam (Asia open), green (Europe open), blue (US open); cards, Ponnu and captions stay the same */
 body.kolam{background:radial-gradient(1200px 1000px at 50% 35%,#7a1424 0%,#4a0b16 52%,#240509 100%)}
+/* the kolam look in the user's navy (#181d31, 23 Dec) and in the logo's brighter royal blue */
+body.navy{background:radial-gradient(1200px 1000px at 50% 35%,#242a46 0%,#181d31 52%,#0d0f1a 100%)}
+body.royal{background:radial-gradient(1200px 1000px at 50% 35%,#1f48c4 0%,#12318e 52%,#071a52 100%)}
 body.green{background:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px) 0 0/100% 96px,radial-gradient(900px 800px at 85% 8%,rgba(245,196,81,.16),transparent 70%),radial-gradient(1300px 1200px at 30% 55%,#114232 0%,#0a2219 50%,#05100b 100%)}
 body.blue{background:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px) 0 0/100% 80px,linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px) 0 0/80px 100%,radial-gradient(1100px 900px at 80% 8%,#1e4290 0%,#0b1736 55%,#060c1d 100%)}
 .kol path{fill:none;stroke:rgba(245,196,81,.24);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}.kol circle{fill:rgba(245,196,81,.38)}
@@ -60,7 +63,7 @@ const show = (e, t0, t1, from = { opacity: 0, transform: 'scale(.92) translateY(
   if (t1 != null) e.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.97)' }], { delay: ms(t1), duration: 220, fill: 'forwards' });
 };
 const TH = window.THEME || 'kolam'; document.body.classList.add(TH);
-if (TH === 'kolam') {   // pulli kolam drawn behind everything, temple border top and bottom
+if (['kolam', 'navy', 'royal'].includes(TH)) {   // pulli kolam drawn behind everything, temple border top and bottom
   const n = 7, g = 130; let p = '', c = '';
   for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) { const x = q * g + 40, y = r * g + 40, h = g / 2; c += `<circle cx="${x}" cy="${y}" r="7"/>`;
     if ((r + q) % 2 === 0) p += `<path pathLength="1" d="M${x} ${y - h} Q${x + h} ${y - h} ${x + h} ${y} Q${x + h} ${y + h} ${x} ${y + h} Q${x - h} ${y + h} ${x - h} ${y} Q${x - h} ${y - h} ${x} ${y - h}Z"/>`; }

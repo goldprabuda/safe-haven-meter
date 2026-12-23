@@ -29,6 +29,11 @@ on:
         description: Music under the voice
         type: boolean
         default: true
+      theme:
+        description: Background colour (kolam = maroon, navy = the user's dark blue, royal = bright royal blue)
+        type: choice
+        options: [kolam, navy, royal]
+        default: kolam
       auto:
         description: Daily automatic run (set by the Cloudflare timer; skips holidays and days already done, waits for the board rate)
         type: boolean
@@ -164,6 +169,7 @@ jobs:
           GOOGLE_PROJECT: ${{ vars.GCP_PROJECT || 'gold-voice' }}
           SESSION: ${{ steps.gate.outputs.session }}
           LANGS: ${{ steps.gate.outputs.langs }}
+          THEME: ${{ inputs.theme || 'kolam' }}
           RECORD: ${{ steps.gate.outputs.daily == 'true' && '--record' || '' }}
         run: |
           set -euo pipefail
@@ -176,7 +182,7 @@ jobs:
               DIALECT=
             fi
             LOOK=v2; [ "$SESSION" = asia ] || LOOK=slides
-            python3 video/make_video.py "out/$L" --session="$SESSION" --lang="$L" $DIALECT --music-dir=music --look=$LOOK \
+            python3 video/make_video.py "out/$L" --session="$SESSION" --lang="$L" $DIALECT --music-dir=music --look=$LOOK --theme="$THEME" \
               --prices=session-prices.json $RECORD
             RECORD=   # the opening price is saved once per session
           done

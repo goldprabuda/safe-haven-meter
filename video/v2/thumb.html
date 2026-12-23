@@ -13,6 +13,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{background:radial-gradient(1200px 1000px at 50% 38%,#7a1424 0%,#4a0b16 52%,#240509 100%);font-family:'Catamaran';color:#fff;position:relative}
+body.navy{background:radial-gradient(1200px 1000px at 50% 35%,#242a46 0%,#181d31 52%,#0d0f1a 100%)}
+body.royal{background:radial-gradient(1200px 1000px at 50% 35%,#1f48c4 0%,#12318e 52%,#071a52 100%)}
 .a{position:absolute}
 .kol path{fill:none;stroke:rgba(245,196,81,.15);stroke-width:4}.kol circle{fill:rgba(245,196,81,.26)}
 .bk{border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.28),rgba(245,196,81,0) 70%)}
@@ -23,7 +25,7 @@ body{background:radial-gradient(1200px 1000px at 50% 38%,#7a1424 0%,#4a0b16 52%,
 .ta .title{font:800 86px 'Noto Serif Tamil'}
 .en .title{font:400 116px 'DM Serif Display'}
 .hero{top:575px;left:60px;width:960px;height:500px;background:#fff8e7;border-radius:46px;box-shadow:0 24px 60px rgba(0,0,0,.45);color:#3a0a12;text-align:center}
-.hero .lb{margin-top:34px;font:700 42px 'Catamaran';color:#8a5a12}
+.hero .lb{white-space:nowrap;margin:34px 30px 0;font:700 42px 'Catamaran';color:#8a5a12}
 .hero .src{display:inline-block;margin-left:12px;font:800 24px 'Poppins';letter-spacing:2px;background:#3a0a12;color:#f5c451;padding:4px 14px;border-radius:12px;vertical-align:6px}
 .hero .big{font:800 184px 'Poppins';line-height:1;letter-spacing:-4px;margin:6px 30px 0;white-space:nowrap}
 .hero .big small{font:600 52px 'Poppins';letter-spacing:0;color:#8a5a12;margin-left:6px}
@@ -54,7 +56,7 @@ body{background:radial-gradient(1200px 1000px at 50% 38%,#7a1424 0%,#4a0b16 52%,
 const T = window.THUMB || { lang: 'en', date: 'Tue 22 Dec', title: 'Gold rate today', k: 1, level: 'very low', levelLabel: 'World interest',
   hero: { lb: 'Chennai · 22K · 1 gram', src: 'MJDTA', g: 11540, ch: -105, chWord: 'vs last rate', secLb: '8 g (1 sovereign)' },
   world: { lb: 'World gold · per ounce', p: 4312, chg: -0.4, ref: 'yesterday' }, foot: 'Educational only · Not SEBI-registered' };
-document.body.classList.add(T.lang);
+document.body.classList.add(T.lang, T.theme || 'kolam');
 const add = h => { document.body.insertAdjacentHTML('beforeend', h); return document.body.lastElementChild; };
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 // pulli kolam behind everything (same pattern as the video), temple border top and bottom
@@ -96,6 +98,6 @@ add(`<div class="a meter"><div class="lb">${T.levelLabel}</div><div class="w">${
 add(`<div class="a foot">${T.foot}</div>`);
 // shrink the title or the big number if a long value would overflow
 // fit only after the web fonts are in, or the widths are measured with the fallback font
-document.fonts.ready.then(() => ['.title', '.hero .big', '.meter .w', '.world .px'].forEach(s => { const e = document.querySelector(s); if (!e) return;
+document.fonts.ready.then(() => ['.title', '.hero .lb', '.hero .big', '.meter .w', '.world .px'].forEach(s => { const e = document.querySelector(s); if (!e) return;
   let f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && f > 24) { f -= 4; e.style.fontSize = f + 'px'; } })).then(() => { window.FITTED = true; });
 </script></body></html>
