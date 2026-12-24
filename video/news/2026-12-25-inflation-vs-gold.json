@@ -1,0 +1,714 @@
+{
+ "ta": {
+  "page": "real",
+  "spark": [
+   -0.11,
+   0.05,
+   0.03,
+   -0.06,
+   -0.09,
+   -0.42,
+   -0.58,
+   -0.57,
+   -0.37,
+   -0.35,
+   -0.71,
+   -0.8,
+   -0.62,
+   -0.52,
+   -0.62,
+   -0.54,
+   -0.33,
+   -0.33,
+   -0.11,
+   0.05,
+   0.07,
+   0.24,
+   0.15,
+   0.15,
+   0.12,
+   0.2,
+   0.24,
+   0.19,
+   0.23,
+   0.26,
+   0.33,
+   0.47,
+   0.6,
+   0.51,
+   0.7,
+   0.61,
+   0.66,
+   0.66,
+   0.74,
+   0.74,
+   0.74,
+   0.74,
+   0.65,
+   0.79,
+   0.77,
+   0.58,
+   0.53,
+   0.5,
+   0.51,
+   0.42,
+   0.38,
+   0.4,
+   0.38,
+   0.66,
+   0.72,
+   0.69,
+   0.6,
+   0.89,
+   0.92,
+   0.79,
+   0.93,
+   0.9,
+   0.94,
+   1.1,
+   1.08,
+   1.1,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19
+  ],
+  "paras": [
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "hero",
+     "title": "விலைவாசி ஏறினா<br><mark>தங்கம் இறங்குமா?</mark>"
+    },
+    "items": [
+     [
+      "அமெரிக்காவுல விலைவாசி ஏறினா, தங்கம் விலை இறங்குமா? வாங்கோ, கணக்கு போட்டு பாக்கலாம்!",
+      null
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "bill",
+     "title": "விலைவாசி உயர்வுன்னா?",
+     "shop": "மளிகை பில்",
+     "same": "அதே சாமான் · எடுத்துக்காட்டு",
+     "last": "போன வருஷம்",
+     "now": "இந்த வருஷம்"
+    },
+    "items": [
+     [
+      "போன வருஷம், ஐநூறு ரூபாய் மளிகை பில்.",
+      {
+       "icon": "beat",
+       "beat": "last",
+       "title": "last"
+      }
+     ],
+     [
+      "அதே சாமான், இந்த வருஷம் ஐநூத்தி பதினேழு ரூபாய்.",
+      {
+       "icon": "beat",
+       "beat": "now",
+       "title": "now"
+      }
+     ],
+     [
+      "இது தான், மூணு புள்ளி நாலு சதவீத விலைவாசி உயர்வு.",
+      {
+       "icon": "beat",
+       "beat": "pct",
+       "title": "pct"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "notes",
+     "title": "நிறைய பேர் நினைக்கறது",
+     "notes": [
+      [
+       "விலைவாசி",
+       "▲"
+      ],
+      [
+       "வட்டி",
+       "▲"
+      ],
+      [
+       "தங்கம்",
+       "▼ ?"
+      ]
+     ]
+    },
+    "items": [
+     [
+      "விலைவாசி ஏறினா, வட்டி ஏறும்.",
+      {
+       "icon": "beat",
+       "beat": "n1",
+       "title": "n1"
+      }
+     ],
+     [
+      "வட்டி ஏறினா, தங்கம் இறங்கும்.",
+      {
+       "icon": "beat",
+       "beat": "n2",
+       "title": "n2"
+      }
+     ],
+     [
+      "இப்படி தான், நிறைய பேர் நினைக்கறா.",
+      {
+       "icon": "beat",
+       "beat": "n3",
+       "title": "n3"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "stacks",
+     "title": "விலைவாசி<br>எதிர்பார்த்ததை விட கூட<br><mark>82 தடவை</mark>",
+     "up": "தடவை ஏறிச்சு",
+     "down": "தடவை இறங்கிச்சு",
+     "src": "2013–2026 · அமெரிக்க CPI, PCE வெளியான நாள் · Cleveland Fed estimate, Yahoo Finance"
+    },
+    "items": [
+     [
+      "ரெண்டாயிரத்து பதிமூணுல இருந்து, விலைவாசி எதிர்பார்த்ததை விட கூட வந்தது, எண்பத்தி ரெண்டு தடவை.",
+      null
+     ],
+     [
+      "அன்னைக்கு தங்கம் ஏறினது, நாப்பத்தி மூணு தடவை!",
+      {
+       "icon": "beat",
+       "beat": "up",
+       "title": "up"
+      }
+     ],
+     [
+      "இறங்கினது, முப்பத்தி ஒன்பது தடவை!",
+      {
+       "icon": "beat",
+       "beat": "down",
+       "title": "down"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "toss",
+     "title": "கிட்டத்தட்ட<br><mark>பாதிக்கு பாதி!</mark>"
+    },
+    "items": [
+     [
+      "கிட்டத்தட்ட பாதிக்கு பாதி! காசு சுண்டி விடற மாதிரி தான்.",
+      null
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "phone",
+     "title": "இந்த வாரம் நடந்தது",
+     "name": "உலக தங்கம்",
+     "sub": "23–24 டிசம்பர்",
+     "data": "டேட்டா",
+     "from": "23 டிச, 6 PM",
+     "to": "24 டிச, 7 PM",
+     "src": "COMEX gold futures · Yahoo Finance"
+    },
+    "items": [
+     [
+      "இந்த வாரமும் அதே கதை தான்.",
+      null
+     ],
+     [
+      "டேட்டா வந்ததும், தங்கம் கொஞ்சம் இறங்கிச்சு.",
+      {
+       "icon": "beat",
+       "beat": "dip",
+       "title": "dip"
+      }
+     ],
+     [
+      "ஆனா அடுத்த நாள், ஒண்ணு புள்ளி ரெண்டு சதவீதம் ஏறிச்சு!",
+      {
+       "icon": "beat",
+       "beat": "up",
+       "title": "up"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "news",
+     "title": "ஒரு முக்கிய காரணம்",
+     "mast": "தினசரி செய்தி",
+     "sample": "எடுத்துக்காட்டு",
+     "day": "டேட்டாவுக்கு முன்னாடி",
+     "head": "ஜனவரில வட்டி உயருமா?",
+     "cap": "மார்க்கெட் முன்னாடியே எதிர்பார்த்தது",
+     "old": "பழைய செய்தி!"
+    },
+    "items": [
+     [
+      "ஒரு முக்கிய காரணம், வட்டி உயர்வை மார்க்கெட் முன்னாடியே எதிர்பார்த்தது.",
+      null
+     ],
+     [
+      "பழைய செய்திக்கு, விலை பெருசா நகராது.",
+      {
+       "icon": "beat",
+       "beat": "old",
+       "title": "old"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "lesson",
+     "no": "செய்தி",
+     "yes": "ஆச்சரியம்!",
+     "follow": "ஃபாலோ பண்ணுங்கோ!"
+    },
+    "items": [
+     [
+      "செய்தி இல்ல, ஆச்சரியம் தான் விலையை நகர்த்தும்!",
+      null
+     ],
+     [
+      "தினமும் தங்கம் அப்டேட்டுக்கு, கோல்ட் பொன் ஸ்டேட்டஸ் ஃபாலோ பண்ணுங்கோ!",
+      {
+       "icon": "beat",
+       "beat": "follow",
+       "title": "follow"
+      }
+     ],
+     [
+      "இது கல்விக்காக மட்டும், செபி பதிவு பெற்ற ஆலோசனை இல்லை.",
+      null
+     ]
+    ]
+   }
+  ],
+  "thumb": {
+   "page": "real",
+   "title": "விலைவாசி ஏறினா<br><mark>தங்கம் இறங்குமா?</mark>",
+   "up": "தடவை ஏறிச்சு",
+   "down": "தடவை இறங்கிச்சு",
+   "foot": "82 தடவை · 2013–2026 · கல்விக்காக மட்டும்"
+  },
+  "post": "விலைவாசி ஏறினா தங்கம் இறங்குமா? 82 தடவை பார்த்தோம்! | Gold vs Inflation\n\nஅமெரிக்க விலைவாசி எதிர்பார்த்ததை விட கூட வந்த 82 நாட்கள்ல: தங்கம் 43 தடவை ஏறிச்சு, 39 தடவை இறங்கிச்சு. கிட்டத்தட்ட பாதிக்கு பாதி!\n\nபாடம்: செய்தி இல்ல, ஆச்சரியம் தான் விலையை நகர்த்தும்.\n\n2013–2026, அமெரிக்க CPI & PCE. மூலம்: Cleveland Fed estimate, Yahoo Finance, US BEA.\nகல்விக்காக மட்டும் · Not SEBI-registered · AI குரல்\n#தங்கம்விலை #gold #inflation #goldprice #goldponstatus",
+  "sms": "விலைவாசி ஏறினா தங்கம் இறங்குமா?\n82 தடவை பார்த்தோம்: 43 தடவை ஏறிச்சு, 39 தடவை இறங்கிச்சு. பாதிக்கு பாதி!\nசெய்தி இல்ல, ஆச்சரியம் தான் விலையை நகர்த்தும்.\nகல்விக்காக மட்டும் · Gold Pon Status"
+ },
+ "en": {
+  "page": "real",
+  "spark": [
+   -0.11,
+   0.05,
+   0.03,
+   -0.06,
+   -0.09,
+   -0.42,
+   -0.58,
+   -0.57,
+   -0.37,
+   -0.35,
+   -0.71,
+   -0.8,
+   -0.62,
+   -0.52,
+   -0.62,
+   -0.54,
+   -0.33,
+   -0.33,
+   -0.11,
+   0.05,
+   0.07,
+   0.24,
+   0.15,
+   0.15,
+   0.12,
+   0.2,
+   0.24,
+   0.19,
+   0.23,
+   0.26,
+   0.33,
+   0.47,
+   0.6,
+   0.51,
+   0.7,
+   0.61,
+   0.66,
+   0.66,
+   0.74,
+   0.74,
+   0.74,
+   0.74,
+   0.65,
+   0.79,
+   0.77,
+   0.58,
+   0.53,
+   0.5,
+   0.51,
+   0.42,
+   0.38,
+   0.4,
+   0.38,
+   0.66,
+   0.72,
+   0.69,
+   0.6,
+   0.89,
+   0.92,
+   0.79,
+   0.93,
+   0.9,
+   0.94,
+   1.1,
+   1.08,
+   1.1,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19,
+   1.19
+  ],
+  "paras": [
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "hero",
+     "title": "Prices go up.<br><mark>Does gold fall?</mark>"
+    },
+    "items": [
+     [
+      "When US inflation goes up, does gold fall? Let's count and see!",
+      null
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "bill",
+     "title": "What is inflation?",
+     "shop": "GROCERY BILL",
+     "same": "Same basket · example",
+     "last": "Last year",
+     "now": "This year"
+    },
+    "items": [
+     [
+      "Last year, your grocery bill was 500 rupees.",
+      {
+       "icon": "beat",
+       "beat": "last",
+       "title": "last"
+      }
+     ],
+     [
+      "The same basket now costs 517.",
+      {
+       "icon": "beat",
+       "beat": "now",
+       "title": "now"
+      }
+     ],
+     [
+      "That is 3.4 percent inflation.",
+      {
+       "icon": "beat",
+       "beat": "pct",
+       "title": "pct"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "notes",
+     "title": "What many people think",
+     "notes": [
+      [
+       "Inflation",
+       "▲"
+      ],
+      [
+       "Interest",
+       "▲"
+      ],
+      [
+       "Gold",
+       "▼ ?"
+      ]
+     ]
+    },
+    "items": [
+     [
+      "Inflation goes up, so interest rates go up.",
+      {
+       "icon": "beat",
+       "beat": "n1",
+       "title": "n1"
+      }
+     ],
+     [
+      "Rates go up, so gold must fall.",
+      {
+       "icon": "beat",
+       "beat": "n2",
+       "title": "n2"
+      }
+     ],
+     [
+      "That is what many people think.",
+      {
+       "icon": "beat",
+       "beat": "n3",
+       "title": "n3"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "stacks",
+     "title": "Inflation came in<br>higher than expected<br><mark>82 times</mark>",
+     "up": "times gold rose",
+     "down": "times gold fell",
+     "src": "2013–2026 · US CPI and PCE release days · Cleveland Fed estimate, Yahoo Finance"
+    },
+    "items": [
+     [
+      "Since 2013, US inflation came in higher than expected 82 times.",
+      null
+     ],
+     [
+      "On those days, gold rose 43 times!",
+      {
+       "icon": "beat",
+       "beat": "up",
+       "title": "up"
+      }
+     ],
+     [
+      "And it fell 39 times!",
+      {
+       "icon": "beat",
+       "beat": "down",
+       "title": "down"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "toss",
+     "title": "Almost<br><mark>half and half!</mark>"
+    },
+    "items": [
+     [
+      "Almost half and half! Just like tossing a coin.",
+      null
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "phone",
+     "title": "What happened this week",
+     "name": "World gold",
+     "sub": "23–24 December",
+     "data": "US data",
+     "from": "23 Dec, 6 PM",
+     "to": "24 Dec, 7 PM",
+     "src": "COMEX gold futures · Yahoo Finance"
+    },
+    "items": [
+     [
+      "This week was the same story.",
+      null
+     ],
+     [
+      "After the data, gold slipped a little.",
+      {
+       "icon": "beat",
+       "beat": "dip",
+       "title": "dip"
+      }
+     ],
+     [
+      "But by the next day, it was up 1.2 percent!",
+      {
+       "icon": "beat",
+       "beat": "up",
+       "title": "up"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "news",
+     "title": "One big reason",
+     "mast": "The Daily Page",
+     "sample": "Example",
+     "day": "Before the data",
+     "head": "Will rates rise in January?",
+     "cap": "already expected by the market",
+     "old": "OLD NEWS!"
+    },
+    "items": [
+     [
+      "One big reason: the market already expected a rate hike.",
+      null
+     ],
+     [
+      "Old news does not move prices much.",
+      {
+       "icon": "beat",
+       "beat": "old",
+       "title": "old"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "",
+    "head": "",
+    "scene": {
+     "scene": "lesson",
+     "no": "News",
+     "yes": "Surprise!",
+     "follow": "Follow for more!"
+    },
+    "items": [
+     [
+      "It is not the news, it is the surprise that moves prices!",
+      null
+     ],
+     [
+      "Follow Gold Pon Status for your daily gold update!",
+      {
+       "icon": "beat",
+       "beat": "follow",
+       "title": "follow"
+      }
+     ],
+     [
+      "This is for education only, not SEBI-registered advice.",
+      null
+     ]
+    ]
+   }
+  ],
+  "thumb": {
+   "page": "real",
+   "title": "Prices go up.<br><mark>Does gold fall?</mark>",
+   "up": "times it rose",
+   "down": "times it fell",
+   "foot": "82 times · 2013–2026 · Educational only"
+  },
+  "post": "Inflation Went Up. Did Gold Fall? We Counted 82 Times!\n\nOn 82 days when US inflation came in higher than expected, gold rose 43 times and fell 39 times. Almost half and half!\n\nThe lesson: it is not the news, it is the surprise that moves prices.\n\n2013-2026, US CPI and PCE. Sources: Cleveland Fed estimate, Yahoo Finance, US BEA.\nEducational only · Not SEBI-registered · AI voice\n#gold #inflation #goldprice #learnfinance #goldponstatus",
+  "sms": "Inflation went up. Did gold fall?\nWe counted 82 times: gold rose 43 times, fell 39 times. Half and half!\nIt is not the news, it is the surprise that moves prices.\nEducational only · Gold Pon Status"
+ }
+}

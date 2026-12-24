@@ -430,3 +430,7 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
   both-halves rule. Side finding, not the main test: hot + confirmed (35 days) was followed by a weak month in both halves
   (−0.76% and −0.56% vs about +0.7% normally, p = 0.07). On hot days gold itself rose 52% of the time. By the nowcast,
   23 Dec was no surprise at all (core PCE monthly −0.005 points from the estimate). Re-run in about a year.
+- 25 Dec: **user: a different template altogether, realistic, easy to see the core message.** `video/real/`: photo-like scenes modelled
+  and rendered by us (`props.py`, Blender's bpy; images kept in `props/`), one idea per screen, no kolam or Ponnu. A news special picks it
+  with `"page": "real"`; each paragraph names a `scene` (hero, bill, notes, stacks, toss, phone, news, lesson). First use: "Inflation went
+  up. Did gold fall?" (43 up, 39 down of 82, from `backtest/dataday_study.py`). Everyday examples are marked "example".

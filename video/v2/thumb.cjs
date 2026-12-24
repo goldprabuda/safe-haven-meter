@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.addInitScript(t => { window.THUMB = t; }, T);
-  await page.goto('file://' + path.join(__dirname, 'thumb.html'));
+  await page.goto('file://' + path.join(__dirname, T.page === 'real' ? '../real/thumb.html' : 'thumb.html'));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => window.FITTED === true, null, { timeout: 30000 });
   await page.waitForTimeout(100);

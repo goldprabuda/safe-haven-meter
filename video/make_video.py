@@ -719,7 +719,7 @@ def make_v2(paras, data, lang, out, fake, music, theme='kolam', speed=1.2):
                     else 'AI voice · Educational purposes only · Not a SEBI-registered advisor')
     json.dump(data, open(os.path.join(out, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(tl, open(os.path.join(out, 'timeline.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    subprocess.run(['node', os.path.join(HERE, 'v2', 'capture2.cjs'), out, 'frames'], check=True, env=dict(os.environ, THEME=theme))
+    subprocess.run(['node', os.path.join(HERE, 'v2', 'capture2.cjs'), out, 'frames'], check=True, env=dict(os.environ, THEME=theme, PAGE='real' if data.get('page') == 'real' else ''))
     frames = os.path.join(out, f'frames-{theme}')
     mp4 = os.path.join(out, 'video.mp4')
     run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(frames, '%05d.jpg'), '-i', audio,
@@ -830,6 +830,7 @@ def news_paras(spec, data, lang, latest, now, price):
             text.append(line); idx += len(sentences(line))
         paras.append((1, ' '.join(text))); data['news'].append(dict(pill=p['pill'], head=p['head'], mood=p.get('mood', 0), cues=cues))
     data['roles'] = ['news'] * len(paras)
+    data.update(page=spec.get('page'), scenes=[p.get('scene') for p in spec['paras']], spark=spec.get('spark'), lang=lang)   # page 'real': video/real/real.html
     return paras
 
 

@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- The "real" look (25 Dec 2026, user: "different templates altogether, more realistic, easy to see the core"): photo-like
+     scenes made in props.py, one idea per screen. Same contract as v2.html: window.DATA, window.TL, fit(), at(ms).
+     DATA.scenes[i] = {scene, title, ...texts} per paragraph; TL.cards carry "beat" names = the moment a thing appears. -->
+<style>
+@font-face{font-family:'Cat';font-weight:900;src:url(../fonts/Catamaran-900.ttf)}@font-face{font-family:'Cat';font-weight:700;src:url(../fonts/Catamaran-700.ttf)}
+@font-face{font-family:'Pop';font-weight:800;src:url(../fonts/Poppins-800.ttf)}@font-face{font-family:'Pop';font-weight:600;src:url(../fonts/Poppins-600.ttf)}
+@font-face{font-family:'Serif';font-weight:800;src:url(../fonts/NotoSerifTamil-800.ttf)}@font-face{font-family:'DM';src:url(../fonts/DMSerifDisplay-400.ttf)}
+@font-face{font-family:'Baloo';font-weight:800;src:url(../fonts/BalooThambi2-800.ttf)}@font-face{font-family:'Mono';font-weight:500;src:url(../fonts/SpaceGrotesk-500.ttf)}@font-face{font-family:'Mono';font-weight:700;src:url(../fonts/SpaceGrotesk-700.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#2a1d14}
+body{font-family:'Cat';color:#1c1611;position:relative}
+.scene,.plate,.plate img{position:absolute;left:0;top:0;width:1080px;height:1920px}.scene{overflow:hidden;opacity:0}.a{position:absolute}
+.blur img{filter:blur(16px) brightness(.62)}
+h1{position:absolute;left:60px;width:960px;text-align:center;font:900 92px/1.16 'Cat';letter-spacing:-1px}.en h1{font:800 82px/1.12 'Pop';letter-spacing:-2px}
+h1 mark{background:linear-gradient(transparent 12%,#ffd84a 12%,#ffd84a 88%,transparent 88%);color:inherit;padding:0 14px;border-radius:6px}h1.lt{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}h1.lt mark{color:#1c1611;text-shadow:none}
+.cap{position:absolute;left:60px;width:960px;top:1520px;text-align:center;opacity:0}.cap span{display:inline-block;white-space:nowrap;background:#fffdf6;color:#1c1611;font:900 58px/1.2 'Cat';padding:12px 34px 6px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.en .cap span{font:800 50px/1.2 'Pop';padding:14px 34px}.cap b{color:#b3261e;font-weight:inherit}
+.brand{top:70px;left:0;width:1080px;text-align:center;z-index:9}.brand span{font:800 25px 'Pop';letter-spacing:4px;color:#fff;background:rgba(28,18,10,.72);padding:10px 24px;border-radius:30px}
+.foot{top:1822px;left:0;width:1080px;text-align:center;z-index:9;font:700 27px 'Cat';color:#fff;text-shadow:0 2px 8px #000}
+.paper{background:#fbf7ec;box-shadow:0 26px 50px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.3)}
+.bill{left:200px;top:745px;width:680px;height:700px;transform:rotate(-1.6deg);padding:44px 54px;font-family:'Mono','Cat';background:linear-gradient(90deg,#efe9da,#fdfaf2 12%,#fdfaf2 86%,#ece5d5);clip-path:polygon(0 0,100% 0,100% 97%,96% 100%,92% 97%,88% 100%,84% 97%,80% 100%,76% 97%,72% 100%,68% 97%,64% 100%,60% 97%,56% 100%,52% 97%,48% 100%,44% 97%,40% 100%,36% 97%,32% 100%,28% 97%,24% 100%,20% 97%,16% 100%,12% 97%,8% 100%,4% 97%,0 100%)}
+.billshadow{left:206px;top:770px;width:680px;height:690px;transform:rotate(-1.6deg);background:rgba(0,0,0,.5);filter:blur(22px)}
+.bill .h{text-align:center;font:900 50px 'Cat';border-bottom:4px dashed #8a8271;padding-bottom:12px}.bill .s{font:700 29px 'Cat';color:#6b6454;text-align:center;margin:10px 0 20px}
+.bill .r{display:flex;justify-content:space-between;align-items:baseline;font:700 44px 'Cat';margin-top:22px}.bill .r b{font:700 80px 'Mono'}
+.stamp{right:170px;top:1235px;border:9px solid #b3261e;color:#b3261e;font:800 84px 'Pop';padding:4px 26px;border-radius:16px;background:rgba(251,247,236,.6)}
+.note{width:440px;height:300px;padding:34px 24px;text-align:center;font:800 60px/1.15 'Baloo';box-shadow:0 24px 34px rgba(0,0,0,.45);background:linear-gradient(165deg,#ffe76b,#ffd93b)}.note small{display:block;font:800 74px/1 'Pop';margin-top:16px}
+.tag{font:800 118px/1 'Pop';text-align:center;width:380px}.tag small{display:block;white-space:nowrap;font:900 41px/1.1 'Cat';margin-top:8px}.up{color:#166b3a}.dn{color:#a3261e}
+.src{white-space:nowrap;left:60px;width:960px;top:1735px;text-align:center;font:700 25px 'Cat';color:#fff;text-shadow:0 2px 8px #000}
+.phone{left:230px;top:520px;width:620px;height:950px;border-radius:76px;background:#0c0d10;padding:18px;box-shadow:0 40px 70px rgba(0,0,0,.65),inset 0 0 0 4px #595d66,inset 0 0 0 9px #17181c;transform:rotate(1.2deg)}
+.scr{position:relative;width:584px;height:914px;border-radius:60px;overflow:hidden;background:#fff;padding:78px 38px 0}.scr:before{content:'';position:absolute;top:20px;left:212px;width:160px;height:38px;border-radius:20px;background:#0c0d10}
+.scr .n{font:900 44px 'Cat'}.scr .s{font:700 28px 'Cat';color:#6d727c}.scr .v{font:800 104px/1.15 'Pop';letter-spacing:-3px}
+.news{left:120px;top:560px;width:840px;height:880px;padding:36px 50px;transform:rotate(-2.2deg);background:linear-gradient(100deg,#e4dcc6,#f3ecd9 40%,#e9e1cc);color:#231d15}
+.news .m{text-align:center;font:800 64px 'Serif';border-bottom:6px double #231d15;padding-bottom:10px}.en .news .m{font:400 72px 'DM'}.news .d{display:flex;justify-content:space-between;font:700 25px 'Cat';padding:8px 0;border-bottom:2px solid #231d15}
+.news .t{font:800 66px/1.25 'Serif';margin-top:24px;text-align:center}.en .news .t{font:400 78px/1.06 'DM'}.news .ph{margin-top:22px;height:250px;display:flex;align-items:center;justify-content:center;gap:28px;background:#cfc5ab}
+.news .ph b{font:800 170px/1 'Pop';letter-spacing:-6px}.news .ph i{font:900 38px/1.2 'Cat';font-style:normal;max-width:330px}.news .l{height:12px;background:#b9b097;margin-top:16px;border-radius:3px}
+.old{left:auto;right:70px;white-space:nowrap;top:1290px;transform:rotate(-9deg);border:9px solid #b3261e;color:#b3261e;font:900 66px 'Cat';padding:6px 28px 0;border-radius:14px;background:rgba(243,236,217,.85)}
+.lesson{left:100px;top:500px;width:880px;text-align:center}.lesson .x{font:900 92px/1.15 'Cat';color:#40382f;position:relative;display:inline-block}.lesson .x i{position:absolute;left:-12px;right:-12px;top:50%;height:12px;background:#b3261e;border-radius:6px;transform-origin:left}
+.lesson .y{font:900 132px/1.15 'Cat';margin-top:10px}.en .lesson .x{font:800 84px 'Pop'}.en .lesson .y{font:800 124px 'Pop'}.lesson .y mark{background:#ffd84a;padding:0 24px;border-radius:12px;color:inherit}
+</style></head><body><script>
+const D = window.DATA, TL = window.TL, P = '../real/props/'; document.body.classList.add(D.lang);
+const add = (h, to = document.body) => { to.insertAdjacentHTML('beforeend', h); return to.lastElementChild; };
+const A = (e, k, t, d, ease = 'cubic-bezier(.2,.8,.25,1)') => e.animate(k, { delay: Math.max(0, t) * 1000, duration: d * 1000, fill: 'both', easing: ease });
+const rise = (e, t, tr = '') => A(e, [{ opacity: 0, transform: `translateY(70px) ${tr}` }, { opacity: 1, transform: `translateY(0) ${tr}` }], t, .45);
+const stamp = (e, t, r = -8) => A(e, [{ opacity: 0, transform: `rotate(${r}deg) scale(2.4)` }, { opacity: 1, transform: `rotate(${r}deg) scale(.94)`, offset: .75 }, { opacity: 1, transform: `rotate(${r}deg) scale(1)` }], t, .3, 'ease-in');
+const ticks = [];                                                     // functions of time: counters and the spinning coin
+const S = TL.sections.map((s, i) => ({ ...D.scenes[i], t0: i ? s.t0 : 0, t1: TL.sections[i + 1]?.t0 ?? TL.dur + 1 }));
+const beat = (i, name, dflt) => TL.cards.find(c => c.p === i && c.beat === name)?.t0 ?? S[i].t0 + dflt;
+const img = (n, x = '') => `<img src="${P}${n}.jpg" ${x}>`;
+const title = (s, top, cls = '') => `<h1 class="${cls}" style="top:${top}px">${s.title}</h1>`;
+const MAKE = {
+  hero: (s, e, i) => { add(title(s, 215), e); },
+  bill: (s, e, i) => {
+    add(title(s, 160, 'lt'), e); const sh = add('<div class="a billshadow"></div>', e), b = add(`<div class="a bill"><div class="h">${s.shop}</div><div class="s">${s.same}</div><div class="r r1"><span>${s.last}</span><b>₹500</b></div><div class="r r2"><span>${s.now}</span><b style="color:#b3261e">₹517</b></div></div>`, e);
+    A(b, [{ transform: 'translateY(900px) rotate(4deg)' }, { transform: 'translateY(0) rotate(-1.6deg)' }], s.t0 + .1, .6); A(sh, [{ opacity: 0 }, { opacity: 1 }], s.t0 + .5, .3);
+    A(b.querySelector('.r1'), [{ opacity: 0 }, { opacity: 1 }], beat(i, 'last', .5), .25); A(b.querySelector('.r2'), [{ opacity: 0 }, { opacity: 1 }], beat(i, 'now', 3), .25);
+    stamp(add('<div class="a stamp">+3.4%</div>', e), beat(i, 'pct', 5)); },
+  notes: (s, e, i) => { add(title(s, 200, 'lt'), e);
+    [[90, 640, -4], [550, 800, 3], [230, 1100, -2]].forEach(([x, y, r], k) => { const n = add(`<div class="a note" style="left:${x}px;top:${y}px;${k === 2 ? 'width:620px;background:linear-gradient(165deg,#ffb3a6,#ff9584)' : ''}">${s.notes[k][0]}<small>${s.notes[k][1]}</small></div>`, e);
+      A(n, [{ opacity: 0, transform: `rotate(${r + 14}deg) scale(1.5)` }, { opacity: 1, transform: `rotate(${r}deg) scale(1)` }], beat(i, 'n' + (k + 1), .4 + k * 1.4), .3); }); },
+  stacks: (s, e, i) => { const pl = e.querySelector('.plate'); const up = beat(i, 'up', 4), dn = beat(i, 'down', 7);
+    [['L', up, 43, 0, 540, 440, 300], ['R', dn, 39, 540, 0, 550, 780]].forEach(([id, t, n, l, r, top, cx]) => {
+      const im = add(img('stacks1', `style="clip-path:inset(1720px ${540 - l}px 0 ${l}px)"`), pl);
+      A(im, [{ clipPath: `inset(1700px ${l ? 0 : 540}px 0 ${l}px)` }, { clipPath: `inset(${top}px ${l ? 0 : 540}px 0 ${l}px)` }], t, 1.5, `steps(${n})`);
+      const g = add(`<div class="a tag ${l ? 'dn' : 'up'}" style="left:${cx - 190}px;top:${top - 205}px"><span>0</span><small>${l ? s.down : s.up}</small></div>`, pl), v = g.firstElementChild;
+      A(g, [{ opacity: 0, transform: `translateY(${1250}px)` }, { opacity: 1, transform: 'translateY(1150px)', offset: .06 }, { opacity: 1, transform: 'translateY(0)' }], t, 1.5, 'linear');
+      ticks.push(T => { v.textContent = Math.round(n * Math.min(1, Math.max(0, (T - t) / 1.5))); }); });
+    const big = add(`<h1 style="top:560px">${s.title}</h1>`, e); A(big, [{ opacity: 1 }, { opacity: 0 }], up - .35, .25); add(`<div class="a src">${s.src}</div>`, e); },
+  toss: (s, e, i) => { add(title(s, 210, 'lt'), e); const c = [...Array(20).keys()].map(k => add(`<img class="a" src="${P}spin${String(k).padStart(2, '0')}.png" style="left:290px;top:0;width:500px;height:500px;opacity:0">`, e));
+    const len = Math.min(2.6, s.t1 - s.t0 - .3);
+    ticks.push(T => { const x = Math.min(1, Math.max(0, (T - s.t0) / len)), y = 960 - 330 * 4 * x * (1 - x), f = Math.round(x * 100) % 20; c.forEach((q, k) => { q.style.opacity = k === f ? 1 : 0; q.style.top = y + 'px'; }); }); },
+  phone: (s, e, i) => { add(title(s, 180, 'lt'), e); const V = D.spark, lo = -1, hi = 1.4, W = 508, H = 390, X = k => k / (V.length - 1) * W, Y = v => H - (v - lo) / (hi - lo) * H, k0 = 4;
+    const ph = add(`<div class="a phone"><div class="scr"><div class="n">${s.name}</div><div class="s">${s.sub}</div><div class="v"></div><svg width="${W}" height="${H + 70}" style="margin-top:22px;overflow:visible"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#c9ccd3" stroke-width="3" stroke-dasharray="8 8"/><line x1="${X(k0)}" x2="${X(k0)}" y1="0" y2="${H}" stroke="#1c1611" stroke-width="4"/><text x="${X(k0) + 14}" y="24" font-family="Cat" font-weight="900" font-size="30">${s.data}</text><path fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle r="13"/><text x="0" y="${H + 54}" font-family="Cat" font-weight="700" font-size="28" fill="#6d727c">${s.from}</text><text x="${W}" y="${H + 54}" text-anchor="end" font-family="Cat" font-weight="700" font-size="28" fill="#6d727c">${s.to}</text></svg></div></div>`, e);
+    A(ph, [{ transform: 'translateY(1300px) rotate(8deg)' }, { transform: 'translateY(0) rotate(1.2deg)' }], s.t0, .6);
+    const pa = ph.querySelector('path'), ci = ph.querySelector('circle'), val = ph.querySelector('.v'), dip = beat(i, 'dip', 2), up = beat(i, 'up', 4), low = V.indexOf(Math.min(...V.slice(0, 20)));
+    ticks.push(T => { const k = T < dip ? k0 * Math.max(0, Math.min(1, (T - s.t0 - .5) / Math.max(.3, dip - s.t0 - .6))) : T < up ? k0 + (low - k0) * Math.min(1, (T - dip) / 1.1) : low + (V.length - 1 - low) * Math.min(1, (T - up) / 1.7);
+      const a = Math.floor(k), v = V[a] + ((V[a + 1] ?? V[a]) - V[a]) * (k - a), col = v < -.05 ? '#c3281e' : v > .05 ? '#12813f' : '#3b3f47';
+      pa.setAttribute('d', 'M' + V.slice(0, a + 1).map((q, j) => `${X(j).toFixed(1)} ${Y(q).toFixed(1)}`).concat(`${X(k).toFixed(1)} ${Y(v).toFixed(1)}`).join(' L')); pa.setAttribute('stroke', col); ci.setAttribute('cx', X(k)); ci.setAttribute('cy', Y(v)); ci.setAttribute('fill', col);
+      val.style.color = col; val.textContent = `${v > .04 ? '+' : v < -.04 ? '−' : ''}${Math.abs(v).toFixed(1)}%`; }); add(`<div class="a src">${s.src}</div>`, e); },
+  news: (s, e, i) => { add(title(s, 180, 'lt'), e); const n = add(`<div class="a news paper"><div class="m">${s.mast}</div><div class="d"><span>${s.sample}</span><span>${s.day}</span></div><div class="t">${s.head}</div><div class="ph"><b>84%</b><i>${s.cap}</i></div><div class="l"></div><div class="l" style="width:92%"></div><div class="l" style="width:70%"></div></div>`, e);
+    A(n, [{ transform: 'translateY(1300px) rotate(10deg)' }, { transform: 'translateY(0) rotate(-2.2deg)' }], s.t0 + .05, .55); stamp(add(`<div class="a old">${s.old}</div>`, e), beat(i, 'old', 3), -9); },
+  lesson: (s, e, i) => { const l = add(`<div class="a lesson"><div class="x">${s.no}<i></i></div><div class="y"><mark>${s.yes}</mark></div></div>`, e); l.style.top = '230px';
+    A(l.querySelector('i'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], s.t0 + .5, .3); rise(l.querySelector('.y'), s.t0 + .8); const f = add(`<div class="a" style="left:150px;width:780px;top:1330px;text-align:center;background:#c3281e;color:#fff;border-radius:20px;white-space:nowrap;font:900 52px/1.2 'Cat';padding:20px 10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.5)">${s.follow}</div>`, e); rise(f, beat(i, 'follow', 3)); },
+};
+const PLATE = { hero: 'hero', bill: 'bill', notes: 'desk', stacks: 'stacks0', toss: 'stacks1', phone: 'desk', news: 'desk', lesson: 'hero' };
+S.forEach((s, i) => { const e = add(`<div class="scene"><div class="plate ${s.scene === 'toss' ? 'blur' : ''}">${img(PLATE[s.scene])}</div></div>`), last = i === S.length - 1;
+  const L = s.t1 - s.t0 + .3; if (i) A(e, [{ opacity: 0 }, { opacity: 1 }], s.t0 - .12, .25, 'linear'); else e.style.opacity = 1;       // later scenes sit on top
+  A(e.querySelector('.plate'), i % 2 ? [{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }] : [{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }], s.t0, L, 'linear');
+  e.style.transformOrigin = '50% 60%'; MAKE[s.scene](s, e, i); });
+add('<div class="a brand"><span>GOLD PON STATUS</span></div>'); add(`<div class="a foot">${D.foot || ''}</div>`);
+TL.caps.forEach(c => { const e = add(`<div class="cap" style="z-index:8"><span>${c.words.map((w, k) => k === c.hi ? `<b>${w}</b>` : w).join(' ')}</span></div>`); A(e, [{ opacity: 0 }, { opacity: 1 }], c.t0, .001, 'linear'); A(e, [{ opacity: 1 }, { opacity: 0 }], c.t1, .001, 'linear').effect.updateTiming({ fill: 'forwards' }); });
+window.fit = async () => { document.querySelectorAll('h1').forEach(e => { e.style.whiteSpace = 'nowrap'; e.style.display = 'inline-block'; e.style.width = 'auto'; const w = e.offsetWidth; e.style.width = '960px'; e.style.display = 'block'; if (w > 950) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * 940 / w) + 'px'; });
+  document.querySelectorAll('.src').forEach(e => { if (e.scrollWidth > 962) e.style.fontSize = Math.floor(25 * 950 / e.scrollWidth) + 'px'; }); document.querySelectorAll('.cap span').forEach(e => { if (e.offsetWidth > 960) e.style.fontSize = Math.floor(56 * 940 / e.offsetWidth) + 'px'; }); await Promise.all([...document.images].map(i => i.decode())); };
+window.at = t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); ticks.forEach(f => f(t / 1000)); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); };
+</script></body></html>
