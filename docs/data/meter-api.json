@@ -1,12 +1,12 @@
 {
  "schemaVersion": "1.0",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-23T22:50:26.260Z",
- "generatedUnix": 1798066226,
+ "generatedAt": "2026-12-24T03:11:03.106Z",
+ "generatedUnix": 1798081863,
  "dataDate": "2026-12-22",
  "provisional": false,
  "meter": {
-  "value": 39.1,
+  "value": 39.6,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
@@ -40,22 +40,22 @@
    "gateMult": 1
   },
   "flows": {
-   "score": 31.3,
+   "score": 34.1,
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 31.3,
+   "beforeGate": 34.1,
    "gateMult": 1
   }
  },
  "contributions": {
-  "total": -10.9,
+  "total": -10.4,
   "byForce": {
    "fear": -0.05,
    "inflation": -1.49,
    "headwind": -6.51,
-   "flows": -2.81
+   "flows": -2.39
   },
   "byInput": {
    "gpr_threat": -0.02,
@@ -72,7 +72,7 @@
    "real_yield": 0.36,
    "dollar": -3.12,
    "cot_gold": -0.24,
-   "gld_flow": -0.84,
+   "gld_flow": -0.42,
    "cb_buying": -1.73
   }
  },
@@ -144,9 +144,9 @@
   },
   "to": {
    "dataDate": "2026-12-22",
-   "meter": 39.1
+   "meter": 39.6
   },
-  "change": -3.1,
+  "change": -2.7,
   "provisional": false,
   "top": [
    {
@@ -176,24 +176,25 @@
     "echo": false
    },
    {
-    "id": "y2_chg",
-    "label": "2y Treasury yield, 20-day change (5-day smoothed)",
-    "force": "headwind",
-    "pts": -0.92,
+    "id": "gld_flow",
+    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
+    "force": "flows",
+    "pts": 0.93,
     "score": {
-     "from": 52.2,
-     "to": 67.6
+     "from": 22.9,
+     "to": 41.6
     },
-    "rawChg": -0.01,
-    "rawUnit": "pp",
+    "rawChg": null,
+    "rawUnit": "%",
     "echo": true
    }
   ],
   "echoInputs": [
    "breakeven",
-   "y2_chg"
+   "y2_chg",
+   "gld_flow"
   ],
-  "echoPts": -2.6,
+  "echoPts": -1.7,
   "regimeChanged": null,
   "gateChanged": false
  },
@@ -441,8 +442,8 @@
    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
    "force": "flows",
    "weight": 0.5,
-   "score": 33.2,
-   "asOf": "2026-12-22",
+   "score": 41.6,
+   "asOf": "2026-12-23",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -905,30 +906,30 @@
   },
   {
    "dd": "2026-12-22",
-   "meter": 39.1,
-   "chg": -3.1,
+   "meter": 39.6,
+   "chg": -2.7,
    "regime": "t",
    "fear": 49.9,
    "headwind": 71.7,
    "inflation": 60,
-   "flows": 31.3,
+   "flows": 34.1,
    "gold": 3607.300048828125,
    "goldChg": -0.79,
    "goldSettled": true,
    "prov": 0,
-   "first": null,
+   "first": 39.1,
    "live": 1
   }
  ],
  "market": {
-  "gold": 3625.790039,
-  "goldAt": "2026-12-23T22:50:09Z",
+  "gold": 3630.860107,
+  "goldAt": "2026-12-24T03:10:39Z",
   "goldTrend": "down",
-  "silverRatio": 86.11
+  "silverRatio": 85.68
  },
  "nextEvent": {
   "name": "US jobs report",
   "at": "2027-01-08T13:30:00.000Z",
-  "hoursAway": 374.7
+  "hoursAway": 370.3
  }
 }
