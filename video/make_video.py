@@ -859,6 +859,7 @@ if __name__ == '__main__':
             gm = (latest.get('move') or {}).get('gold') or {}
             if gm.get('prev'): gm['chg'] = (price / gm['prev'] - 1) * 100
         paras, data, (k, chg, chg_label) = build_v2(api, latest, now, lang, session, dialect, price, prev, ib, tn)
+        data['kolamDay'] = now.date().isoformat()   # a new kolam every day (video and thumbnail)
         news = json.load(open(opt('news'), encoding='utf-8'))[lang] if opt('news') else None
         if news: paras = news_paras(news, data, lang, latest, now, price)
     else:
@@ -876,7 +877,7 @@ if __name__ == '__main__':
     if opt('look', 'v2') == 'v2':
         open(os.path.join(out, 'sms.txt'), 'w', encoding='utf-8').write(news['sms'] if news else sms_text(lang, data, latest, now, ib, tn))
         try:   # a thumbnail problem must never stop the video
-            json.dump(dict(thumb_data(lang, data, latest, now, ib, tn, price), theme=opt('theme', 'kolam'), **(news['thumb'] if news else {})), open(os.path.join(out, 'thumb.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+            json.dump(dict(thumb_data(lang, data, latest, now, ib, tn, price), theme=opt('theme', 'kolam'), kolamDay=now.date().isoformat(), **(news['thumb'] if news else {})), open(os.path.join(out, 'thumb.json'), 'w', encoding='utf-8'), ensure_ascii=False)
             subprocess.run(['node', os.path.join(HERE, 'v2', 'thumb.cjs'), out], check=True, timeout=180)
         except Exception as e:
             print('thumbnail not made:', e)

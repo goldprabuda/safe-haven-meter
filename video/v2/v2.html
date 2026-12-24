@@ -18,6 +18,7 @@ body.royal{background:radial-gradient(1200px 1000px at 50% 35%,#1f48c4 0%,#12318
 body.green{background:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px) 0 0/100% 96px,radial-gradient(900px 800px at 85% 8%,rgba(245,196,81,.16),transparent 70%),radial-gradient(1300px 1200px at 30% 55%,#114232 0%,#0a2219 50%,#05100b 100%)}
 body.blue{background:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px) 0 0/100% 80px,linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px) 0 0/80px 100%,radial-gradient(1100px 900px at 80% 8%,#1e4290 0%,#0b1736 55%,#060c1d 100%)}
 .kol path{fill:none;stroke:rgba(245,196,81,.24);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}.kol circle{fill:rgba(245,196,81,.38)}
+.kol.day path{stroke:#f5c451;stroke-width:9;stroke-opacity:.9}.kol.day circle{fill:#fff3c4;r:10px}
 .bk.green{background:radial-gradient(circle,rgba(61,220,151,.22),rgba(61,220,151,0) 70%)}
 .bk.blue{background:radial-gradient(circle,rgba(150,185,255,.26),rgba(150,185,255,0) 70%)}
 .sweep{top:0;left:-50%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent)}
@@ -54,6 +55,7 @@ body.blue{background:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px)
 .cap em{font-style:normal;color:#f5c451}
 .foot{top:1500px;left:90px;right:130px;text-align:center;font:700 24px 'Catamaran';color:rgba(255,241,214,.55)}
 </style></head><body>
+<script src="daykolam.js"></script>
 <script>
 const D = window.DATA, TL = window.TL, FPS = 30;
 const add = (h, parent = document.body) => { const t = document.createElement('template'); t.innerHTML = h.trim(); const e = t.content.firstChild; parent.append(e); return e; };
@@ -64,12 +66,11 @@ const show = (e, t0, t1, from = { opacity: 0, transform: 'scale(.92) translateY(
 };
 const TH = window.THEME || 'kolam'; document.body.classList.add(TH);
 if (['kolam', 'navy', 'royal'].includes(TH)) {   // pulli kolam drawn behind everything, temple border top and bottom
-  const n = 7, g = 130; let p = '', c = '';
-  for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) { const x = q * g + 40, y = r * g + 40, h = g / 2; c += `<circle cx="${x}" cy="${y}" r="7"/>`;
-    if ((r + q) % 2 === 0) p += `<path pathLength="1" d="M${x} ${y - h} Q${x + h} ${y - h} ${x + h} ${y} Q${x + h} ${y + h} ${x} ${y + h} Q${x - h} ${y + h} ${x - h} ${y} Q${x - h} ${y - h} ${x} ${y - h}Z"/>`; }
-  const W = (n - 1) * g + 80; p += `<path pathLength="1" d="M${W / 2} 0 A${W / 2 - 4} ${W / 2 - 4} 0 1 1 ${W / 2 - .1} 0"/>`;
-  const k = add(`<svg class="a kol" style="left:${540 - W / 2}px;top:${760 - W / 2}px" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${p}${c}</svg>`);
-  k.querySelectorAll('path').forEach((e, i) => e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 100 + i * 60, duration: 1400, fill: 'both', easing: 'ease-in-out' }));
+  // the day's own kolam (daykolam.js): large and faint behind, and one small bright one beside Ponnu
+  const dk = dayKolam(D.kolamDay || new Date().toISOString().slice(0, 10)), W = 900;
+  const k = add(kolamSvg(dk, W, 'kol', `left:${540 - W / 2}px;top:${760 - W / 2}px`));
+  add(kolamSvg(dk, 270, 'kol day', 'left:62px;top:1078px')).querySelectorAll('path').forEach((e, i) => e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 200 + i * 150, duration: 3200, fill: 'both', easing: 'ease-in-out' }));
+  k.querySelectorAll('path').forEach((e, i) => e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 100 + i * 60, duration: 2400, fill: 'both', easing: 'ease-in-out' }));
   k.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 240000, iterations: Infinity });
   const fr = y => { let s = ''; for (let x = 0; x < 1080; x += 60) s += `<path d="M${x} 40 L${x} 22 Q${x + 30} -6 ${x + 60} 22 L${x + 60} 40"/><circle cx="${x + 30}" cy="26" r="5" fill="#f5c451" stroke="none"/>`;
     add(`<svg class="a" style="left:0;top:${y}px" width="1080" height="46" viewBox="0 0 1080 46"><g fill="none" stroke="#d4a73c" stroke-width="3">${s}</g><line x1="0" y1="43" x2="1080" y2="43" stroke="#d4a73c" stroke-width="3"/></svg>`); };

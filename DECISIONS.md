@@ -412,3 +412,6 @@ node backtest/build.mjs        # daily meter, all variants
 python3 backtest/split.py      # split test of rule changes
 python3 backtest/analyze.py    # results.json + docs/backtest.html
 ```
+- 24 Dec: **user: a new small kolam in the background every day.** `video/v2/daykolam.js` draws a sikku kolam (dots with
+  lines looping round them) from the date: small and bright beside Ponnu, large and faint behind, and in the thumbnail's
+  corner. No design repeats within 365 days (checked for 10 years). Daily colour is now navy (used 23-24 Dec, "good").

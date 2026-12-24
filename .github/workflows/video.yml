@@ -32,8 +32,8 @@ on:
       theme:
         description: Background colour (kolam = maroon, navy = the user's dark blue, royal = bright royal blue)
         type: choice
-        options: [kolam, navy, royal]
-        default: kolam
+        options: [navy, kolam, royal]
+        default: navy
       news:
         description: News special, a script file in video/news (e.g. 2026-12-23-us-data.json); empty = the normal video
         type: string
@@ -173,7 +173,7 @@ jobs:
           GOOGLE_PROJECT: ${{ vars.GCP_PROJECT || 'gold-voice' }}
           SESSION: ${{ steps.gate.outputs.session }}
           LANGS: ${{ steps.gate.outputs.langs }}
-          THEME: ${{ inputs.theme || 'kolam' }}
+          THEME: ${{ inputs.theme || 'navy' }}
           NEWS: ${{ inputs.news }}
           RECORD: ${{ steps.gate.outputs.daily == 'true' && '--record' || '' }}
         run: |

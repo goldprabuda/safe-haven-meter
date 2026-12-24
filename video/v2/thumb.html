@@ -17,6 +17,7 @@ body.navy{background:radial-gradient(1200px 1000px at 50% 35%,#242a46 0%,#181d31
 body.royal{background:radial-gradient(1200px 1000px at 50% 35%,#1f48c4 0%,#12318e 52%,#071a52 100%)}
 .a{position:absolute}
 .kol path{fill:none;stroke:rgba(245,196,81,.15);stroke-width:4}.kol circle{fill:rgba(245,196,81,.26)}
+.kol.day path{stroke:#f5c451;stroke-width:10}.kol.day circle{fill:#fff3c4;r:11px}
 .bk{border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.28),rgba(245,196,81,0) 70%)}
 .brand{top:262px;left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:14px;font:800 30px 'Poppins';letter-spacing:4px;color:#f5c451}
 .date{top:336px;left:0;width:1080px;text-align:center}
@@ -36,7 +37,7 @@ body.royal{background:radial-gradient(1200px 1000px at 50% 35%,#1f48c4 0%,#12318
 .hero .sec b{font:700 44px 'Catamaran';color:#8a5a12}.hero .sec i{font:800 56px 'Poppins';font-style:normal}
 .world{top:1110px;left:60px;width:960px;height:290px;background:rgba(20,4,8,.55);border:3px solid rgba(245,196,81,.6);border-radius:40px;padding:26px 50px}
 .world .lb{font:700 42px 'Catamaran';color:#f5c451}
-.world .row{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px}
+.world .row{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
 .world .px{font:800 156px 'Poppins';color:#ffd76a;letter-spacing:-3px;line-height:1.05;white-space:nowrap;max-width:600px;overflow:hidden}
 .world .px small{font:600 44px 'Poppins';color:#f5c451;letter-spacing:0;margin-left:4px}
 .world .mv{font:800 50px 'Poppins';text-align:right;line-height:1.1}
@@ -52,7 +53,8 @@ body.royal{background:radial-gradient(1200px 1000px at 50% 35%,#1f48c4 0%,#12318
 .ponnu{top:1410px;left:50px;width:240px;height:240px}
 .foot{top:1636px;left:0;width:1080px;text-align:center;font:700 28px 'Catamaran';color:rgba(245,196,81,.85)}
 </style></head>
-<body><script>
+<body><script src="daykolam.js"></script>
+<script>
 const T = window.THUMB || { lang: 'en', date: 'Tue 22 Dec', title: 'Gold rate today', k: 1, level: 'very low', levelLabel: 'World interest',
   hero: { lb: 'Chennai · 22K · 1 gram', src: 'MJDTA', g: 11540, ch: -105, chWord: 'vs last rate', secLb: '8 g (1 sovereign)' },
   world: { lb: 'World gold · per ounce', p: 4312, chg: -0.4, ref: 'yesterday' }, foot: 'Educational only · Not SEBI-registered' };
@@ -60,11 +62,9 @@ document.body.classList.add(T.lang, T.theme || 'kolam');
 const add = h => { document.body.insertAdjacentHTML('beforeend', h); return document.body.lastElementChild; };
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 // pulli kolam behind everything (same pattern as the video), temple border top and bottom
-(() => { const n = 7, g = 130; let p = '', c = '';
-  for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) { const x = q * g + 40, y = r * g + 40, h = g / 2; c += `<circle cx="${x}" cy="${y}" r="7"/>`;
-    if ((r + q) % 2 === 0) p += `<path d="M${x} ${y - h} Q${x + h} ${y - h} ${x + h} ${y} Q${x + h} ${y + h} ${x} ${y + h} Q${x - h} ${y + h} ${x - h} ${y} Q${x - h} ${y - h} ${x} ${y - h}Z"/>`; }
-  const W = (n - 1) * g + 80; p += `<path d="M${W / 2} 0 A${W / 2 - 4} ${W / 2 - 4} 0 1 1 ${W / 2 - .1} 0"/>`;
-  add(`<svg class="a kol" style="left:${540 - W / 2}px;top:${960 - W / 2}px" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${p}${c}</svg>`);
+(() => { const dk = dayKolam(T.kolamDay || new Date().toISOString().slice(0, 10));   // the day's own kolam, as in the video
+  add(kolamSvg(dk, 900, 'kol', 'left:90px;top:510px'));
+  add(kolamSvg(dk, 150, 'kol day', 'left:66px;top:256px'));
   const fr = y => { let s = ''; for (let x = 0; x < 1080; x += 60) s += `<path d="M${x} 40 L${x} 22 Q${x + 30} -6 ${x + 60} 22 L${x + 60} 40"/><circle cx="${x + 30}" cy="26" r="5" fill="#f5c451" stroke="none"/>`;
     add(`<svg class="a" style="left:0;top:${y}px" width="1080" height="46" viewBox="0 0 1080 46"><g fill="none" stroke="#d4a73c" stroke-width="3">${s}</g><line x1="0" y1="43" x2="1080" y2="43" stroke="#d4a73c" stroke-width="3"/></svg>`); };
   fr(150); fr(1724);
