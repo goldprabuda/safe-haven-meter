@@ -424,3 +424,9 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
   of them a rule can be split-tested before it may touch the score. Forecasts are typed into `config/expectations.json` before the
   release (no free licensed feed); without one the card shows actual vs previous. The base for reactions is the median of the 30 minutes
   before, because one stray dollar tick at 13:25 UTC on 23 Dec would have turned "ignored" into "partly confirmed".
+- 25 Dec: **"Bad inflation news the market ignores" tested on 314 CPI and PCE days since Aug 2013: not proven, score unchanged.**
+  `backtest/dataday_study.py`, rules fixed first; expected = Cleveland Fed nowcast (free, real-time). Hot + ignored (47 days): gold +0.84%
+  over 5 days vs +0.17% on any day, but all of it came after May 2020 (+1.48%, 27 days); before that −0.02% (20 days). It fails the
+  both-halves rule. Side finding, not the main test: hot + confirmed (35 days) was followed by a weak month in both halves
+  (−0.76% and −0.56% vs about +0.7% normally, p = 0.07). On hot days gold itself rose 52% of the time. By the nowcast,
+  23 Dec was no surprise at all (core PCE monthly −0.005 points from the estimate). Re-run in about a year.
