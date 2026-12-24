@@ -30,5 +30,6 @@ Chennai (MJDTA) rate only; English shows IBJA and Chennai. Logos in `brand/`. No
 3. Send the pinned comment, Instagram caption and correct title to Telegram each day?
 4. Written permission from MJDTA for the board rate; Cloudflare timer steps; hide the bot panel on the public dashboard.
 
-## Next idea from the main chat
-"Inflation went up, so why did gold rise?" (US data of 23 Dec). Agree the message in the main chat first, then make the video.
+## Link with the main chat
+Before every video: `git pull`, then read `video/BRIEF.md`. The main chat writes the agreed facts and message there; the live numbers come
+from `docs/data/latest.json`. Questions about why gold moves go back to the main chat.
