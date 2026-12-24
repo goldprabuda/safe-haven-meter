@@ -42,6 +42,6 @@ add('<div class="plate"><img src="props/stacks0.jpg"><img src="props/stacks1.jpg
 add('<div class="a" style="inset:0;background:linear-gradient(rgba(20,12,6,.88) 0,rgba(20,12,6,.72) 30%,rgba(20,12,6,0) 46%,rgba(20,12,6,0) 76%,rgba(20,12,6,.8) 100%)"></div>');
 add(`<h1 class="lt">${T.title}</h1>`);
 add(`<div class="a tag" style="left:110px;top:1270px">43<small>${T.up}</small></div><div class="a tag" style="left:570px;top:1270px">39<small>${T.down}</small></div>`);
-add(`<div class="a" style="left:0;width:1080px;top:1610px;text-align:center;color:#ffd84a;font:700 32px 'Cat'">${T.foot}</div>`);
+add(`<div class="a" style="left:0;width:1080px;top:1610px;text-align:center;color:#ffd84a;font:700 34px 'Cat'"><span style="background:rgba(20,12,6,.88);padding:8px 26px 2px;border-radius:24px">${T.foot}</span></div>`);
 document.fonts.ready.then(() => { const e = document.querySelector('h1'); e.style.whiteSpace = 'nowrap'; e.style.width = 'auto'; e.style.display = 'inline-block'; const w = e.offsetWidth; e.style.width = '960px'; e.style.display = 'block'; if (w > 950) e.style.fontSize = '', e.style.setProperty('font-size', Math.floor(parseFloat(getComputedStyle(e).fontSize) * 940 / w) + 'px', 'important'); }).then(() => Promise.all([...document.images].map(i => i.decode()))).then(() => { window.FITTED = true; });
 </script></body></html>
