@@ -1,12 +1,12 @@
 {
  "schemaVersion": "1.1",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-24T18:28:44.456Z",
- "generatedUnix": 1798136924,
+ "generatedAt": "2026-12-24T22:46:26.509Z",
+ "generatedUnix": 1798152386,
  "dataDate": "2026-12-22",
  "provisional": false,
  "meter": {
-  "value": 38.9,
+  "value": 38.1,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
@@ -22,12 +22,12 @@
    "gateMult": 0.25
   },
   "inflation": {
-   "score": 60,
+   "score": 65.8,
    "weight": 0.15,
    "effect": -1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 60,
+   "beforeGate": 65.8,
    "gateMult": 1
   },
   "headwind": {
@@ -50,10 +50,10 @@
   }
  },
  "contributions": {
-  "total": -11.1,
+  "total": -11.9,
   "byForce": {
    "fear": -0.63,
-   "inflation": -1.49,
+   "inflation": -2.36,
    "headwind": -6.54,
    "flows": -2.39
   },
@@ -64,7 +64,7 @@
    "ovx": -0.12,
    "vix": -0.47,
    "gvz": 0.37,
-   "breakeven": 0.01,
+   "breakeven": -0.86,
    "cpi": -1.14,
    "core_cpi": -0.36,
    "fed_path": -2.69,
@@ -144,21 +144,21 @@
   },
   "to": {
    "dataDate": "2026-12-22",
-   "meter": 38.9
+   "meter": 38.1
   },
-  "change": -3.3,
+  "change": -4.2,
   "provisional": false,
   "top": [
    {
     "id": "breakeven",
     "label": "10y breakeven inflation, 20-day change (5-day smoothed)",
     "force": "inflation",
-    "pts": -1.68,
+    "pts": -2.55,
     "score": {
      "from": 21.8,
-     "to": 49.9
+     "to": 64.4
     },
-    "rawChg": 0.01,
+    "rawChg": 0,
     "rawUnit": "pp",
     "echo": true
    },
@@ -194,7 +194,7 @@
    "y2_chg",
    "gld_flow"
   ],
-  "echoPts": -1.7,
+  "echoPts": -2.5,
   "regimeChanged": null,
   "gateChanged": false
  },
@@ -320,10 +320,10 @@
    "label": "10y breakeven inflation, 20-day change (5-day smoothed)",
    "force": "inflation",
    "weight": 0.4,
-   "score": 49.9,
-   "asOf": "2026-12-23",
+   "score": 64.4,
+   "asOf": "2026-12-24",
    "stale": false,
-   "value": 0,
+   "value": 0.022,
    "unit": "pp",
    "transform": {
     "kind": "chg",
@@ -906,12 +906,12 @@
   },
   {
    "dd": "2026-12-22",
-   "meter": 38.9,
-   "chg": -3.3,
+   "meter": 38.1,
+   "chg": -4.2,
    "regime": "t",
    "fear": 48.4,
    "headwind": 71.8,
-   "inflation": 60,
+   "inflation": 65.8,
    "flows": 34.1,
    "gold": 3607.300048828125,
    "goldChg": -0.79,
@@ -922,10 +922,10 @@
   }
  ],
  "market": {
-  "gold": 3636.449951,
-  "goldAt": "2026-12-24T18:28:10Z",
+  "gold": 3636.98999,
+  "goldAt": "2026-12-24T22:45:41Z",
   "goldTrend": "down",
-  "silverRatio": 85.32
+  "silverRatio": 85.3
  },
  "dataDay": {
   "id": "pce-2026-12-23",
@@ -1023,6 +1023,6 @@
  "nextEvent": {
   "name": "US jobs report",
   "at": "2027-01-08T13:30:00.000Z",
-  "hoursAway": 355
+  "hoursAway": 350.7
  }
 }
