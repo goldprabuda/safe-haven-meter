@@ -99,6 +99,7 @@ The meter has no same-day data. `dataDate` is the date of the 2-year Treasury yi
 | `market.goldAt` | ISO time | Time of that price |
 | `market.goldTrend` | string | `up`, `down`, `mixed` or `unknown` (price vs 50- and 200-day averages of COMEX closes) |
 | `market.silverRatio` | number | Gold/silver ratio |
+| `dataDay` | object or null | Since 1.1. Last big US release (information only, not scored): `items` (actual, expected, previous), `tilt` (hot, cool, inline, mixed, unknown), `growth`, `pricedInBp` (basis points priced for the next Fed meeting, before and after), `reaction2h` and `reaction24h` (gold %, dollar %, 10y and expected Fed rate in bp), `reaction2h.verdict` (confirmed, partly, ignored, opposite, split, up, down, calm, nodata), `notes`, `summary` |
 | `nextEvent` | object or null | Next big US release: `name`, `at` (ISO), `hoursAway` |
 
 How `days[]` is built: past rows use each input's newest observation dated on or before that day, the same rule as the live reading, so the last row's `chg` equals `moves.change`. Data revised later (FRED revisions, late reports) changes past rows; `first` and the log keep what was first published.

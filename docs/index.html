@@ -154,6 +154,9 @@ td .lab small { color: var(--faint); font: 400 11px var(--mono) }
 .fctop { display: flex; justify-content: space-between; gap: 8px; align-items: baseline } .fcname { font-weight: 700; font-size: 14px } .fcdate { font: 600 12px/1.2 var(--mono); color: var(--muted) } .fcstale { color: var(--warn) }
 .fcfigs { font: 600 13px/1.45 var(--mono) } .fcnote { font-size: 12.5px; line-height: 1.45; color: var(--muted) }
 .fctrack { display: grid; gap: 5px; padding: 10px 12px; border: 1px dashed var(--faint); border-radius: 8px }
+table.dd { width: 100%; border-collapse: collapse; font-size: 15px } table.dd th, table.dd td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+table.dd .lift { color: var(--lift); font-weight: 600 } table.dd .weigh { color: var(--weigh); font-weight: 600 }
+table.dd th { font-weight: 500; color: var(--muted) } table.dd th:first-child, table.dd td:first-child { text-align: left; white-space: normal }
 @media (max-width: 760px) { .movegrid { grid-template-columns: 1fr } }
 .movebig { font: 800 40px/1 var(--display) } .movebig.lift { color: var(--lift-ink) } .movebig.weigh { color: var(--weigh-ink) }
 .movenotes { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 3px }
@@ -272,6 +275,13 @@ table.days th.r, table.days td.r { text-align: right } table.days td { font-vari
     <h2 id="h-move">Why gold is moving</h2>
     <details class="x"><summary><span class="head" id="moveHead"></span><span class="chev">Drivers and news</span></summary>
       <div class="inner movegrid"><div id="moveMain"></div><div id="moveTbl"></div></div></details>
+  </section>
+
+  <section class="panel" aria-labelledby="h-dd" id="ddPanel" hidden>
+    <h2 id="h-dd">Last big US data</h2>
+    <details class="x"><summary><span class="head" id="ddHead"></span><span class="chev">Figures and reaction</span></summary>
+      <div class="inner"><div style="overflow-x:auto"><table class="dd" id="ddFig"></table></div><div style="overflow-x:auto;margin-top:14px"><table class="dd" id="ddReact"></table></div>
+      <ul class="movenotes" id="ddNotes"></ul><div class="sub" id="ddFoot"></div></div></details>
   </section>
 
   <section class="panel" aria-labelledby="h-hist">
@@ -634,6 +644,28 @@ function movePanel(L) {
     el('div', { class: 'sub', style: 'margin-top:6px', text: 'Brass = helps gold today, indigo = weighs on it, plain = too small to matter.' + (MV.drivers.some(d => d.stale) ? ' * = from an earlier run this session.' : '') }));
 }
 
+// Last big US release (latest.json -> dataDay): actual vs expected, priced in, and whether the market confirmed it.
+function dataDayPanel(L) {
+  const R = L.dataDay, P = $('ddPanel');
+  if (!R) { P.hidden = true; return; }
+  P.hidden = false;
+  const sg = (v, d = 1) => (v == null ? '–' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`);
+  const f = (v, u) => (v == null ? '–' : u === 'k' ? `${sg(v, 0)}k` : `${v.toFixed(1)}%`);
+  const row = (tag, cells) => el('tr', {}, cells.map(c => el(tag, typeof c === 'object' ? c : { text: c })));
+  $('ddHead').replaceChildren(el('span', { class: 'hl', text: R.summary }));
+  const cls = x => (x.exp == null || x.v == null || Math.abs(x.v - x.exp) + 1e-9 < x.min ? '' : Math.sign(x.v - x.exp) * x.tilt > 0 ? 'weigh' : 'lift');
+  $('ddFig').replaceChildren(row('th', ['Figure', 'Actual', 'Expected', 'Previous']),
+    ...R.items.map(x => row('td', [x.label, { text: f(x.v, x.unit), class: cls(x) }, f(x.exp, x.unit), f(x.prev, x.unit)])),
+    ...(R.growth || []).map(g => row('td', [g.key === 'gdpnow' ? g.label : `${g.label}, ${new Date(g.period + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })}`, { text: `${sg(g.v)}%`, class: g.weak ? 'lift' : '' }, '–', `${sg(g.prev)}%`])));
+  const col = (r, k, d, u) => (r?.[k] == null ? '–' : (Math.abs(r[k]) < .5 / 10 ** d ? `0${u}` : `${sg(r[k], d)}${u}`));
+  $('ddReact').replaceChildren(...(R.r2h ? [row('th', ['Since the release', '2 hours', '1 day']),
+    row('td', ['Gold', col(R.r2h, 'gold', 1, '%'), col(R.r24h, 'gold', 1, '%')]), row('td', ['Dollar index', col(R.r2h, 'dollar', 2, '%'), col(R.r24h, 'dollar', 2, '%')]),
+    row('td', ['10-year US yield', col(R.r2h, 'y10', 0, 'bp'), col(R.r24h, 'y10', 0, 'bp')]),
+    row('td', ['Fed rate expected', col(R.r2h, 'rate', 1, 'bp'), col(R.r24h, 'rate', 1, 'bp')])] : [row('td', ['The reaction check runs 2 hours after the release.'])]));
+  $('ddNotes').replaceChildren(...(R.notes || []).map(n => el('li', { text: n })));
+  $('ddFoot').textContent = `Brass = helps gold, indigo = weighs on it, plain = as expected or no forecast. ${R.expSource ? `Forecasts: ${R.expSource}. ` : ''}Information only: not part of the meter.`;
+}
+
 // What moved the meter (latest.json -> moves): change since the previous data day, input by input.
 const SHORTN = { real_yield: 'Real yield', y2_chg: '2y yield', dollar: 'Dollar', fed_path: 'Fed path', breakeven: 'Breakeven', cpi: 'CPI', core_cpi: 'Core CPI',
   gpr_threat: 'War threats', gpr_acts: 'War acts', vix: 'VIX', oil_shock: 'Oil', cot_gold: 'Speculators', gld_flow: 'Gold ETF', cb_buying: 'Central banks' };
@@ -694,6 +726,7 @@ function whoBlock(PS, C) {
     kids.push(el('div', { class: C.row }, [
       el('div', { class: C.top }, [el('span', { class: C.title, text: `COMEX week to ${d(CX.week)}` }), el('span', { class: C.label, text: CX.reading.label })]),
       el('div', { class: C.sub, text: `Open interest ${sg(CX.oiChg)}% to ${(CX.oi / 1000).toFixed(0)}k contracts; gold ${sg(CX.goldChg ?? 0)}% (${d(CX.prevWeek)} to ${d(CX.week)}). ${CX.reading.text.charAt(0).toUpperCase() + CX.reading.text.slice(1)}.` }),
+      CX.shorts ? el('div', { class: C.sub, text: CX.shorts.text }) : null,
       CX.reading.pastText ? el('div', { class: C.past, text: CX.reading.pastText }) : null,
       tbl,
       el('div', { class: C.sub, text: `Largest 4 traders: ${CX.top4.long}% of longs, ${CX.top4.short}% of shorts. Banks and miners mostly hedge, so their shorts are not bets against gold. CFTC data for Tuesday, published Friday.` })]));
@@ -827,7 +860,7 @@ function render({ latest: L, history: H, signal: S }) {
   $('regimeLine').replaceChildren(R ? el('span', {}, [el('span', { class: 'chip ' + (R.key === 'tightening' ? 'weigh' : R.key === 'easing' ? 'lift' : ''), text: R.label }), ' ', R.text]) : '');
   $('flags').replaceChildren(...[...L.read.flags.filter(f => F[f] !== null).map(f => el('span', { class: 'chip ' + (F[f]?.[1] || ''), text: F[f]?.[0] || f })),
     L.gate?.score != null ? el('span', { class: 'chip', text: `Credit stress rank ${Math.round(L.gate.score)} (gate at ${L.gate.threshold})` }) : null].filter(Boolean));
-  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S); movePanel(L); movedPanel(L); daysTable(L);
+  gaugeRows(L.gauges, L.gate, L.regime); chain(L); comingUp(L); market(L); ledger(L); sideNotes(L); bots(S); movePanel(L); dataDayPanel(L); movedPanel(L); daysTable(L);
   { const FC = L.forecasts, P = $('fcPanel'); if (!FC?.banks?.length) P.hidden = true; else { P.hidden = false;
     const e27 = FC.columns.find(c => c.col === '2027-Q4');
     $('fcHead').replaceChildren(el('span', { class: 'hbig' }, [el('span', { class: 'movebig lift', text: e27?.n ? usd(e27.median, 0) : '–' }),

@@ -148,9 +148,9 @@ function regimeLine(history, regime) {
 // Conditions (war spike, credit stress, tug-of-war ...) alert once when they START and once
 // when they CLEAR, not again while they last. Zone and Fed-regime changes are already one-off
 // events. ALERTS.flapHours stops the same message repeating if a value hovers at a threshold.
-const isEvent = key => key.startsWith('zone:') || key.startsWith('regime:') || key.startsWith('move:') || key.startsWith('cb:') || key.startsWith('cot:');
+const isEvent = key => key.startsWith('zone:') || key.startsWith('regime:') || key.startsWith('move:') || key.startsWith('cb:') || key.startsWith('cot:') || key.startsWith('data:');
 // one-off keys that fire once ever, and how many days to remember them
-const ONCE = { 'move:': 7, 'cb:': 150, 'cot:': 30 };
+const ONCE = { 'move:': 7, 'cb:': 150, 'cot:': 30, 'data:': 30 };
 const onceKind = key => Object.keys(ONCE).find(p => key.startsWith(p));
 export const CLEAR_TEXT = {
   war_threats: ['War threats back to normal', 'The geopolitical risk index (war threats) is back below 2 standard deviations above normal.'],

@@ -74,10 +74,16 @@ export function comexWeek(rows, gold, history = null) {
     const net = b.g[G.key].long - b.g[G.key].short, prev = a.g[G.key].long - a.g[G.key].short;
     return { key: G.key, label: G.label, note: G.note, net, change: net - prev, long: b.g[G.key].long, short: b.g[G.key].short };
   });
+  // Could a rally be short covering? Only if funds hold many shorts, and shorts are falling while gold rises.
+  const sh = rows.map(r => r.g.mm.short), S = b.g.mm.short, back = rows.slice(-6, -1), hi = back.length ? Math.max(...back.map(r => r.g.mm.short)) : S;
+  const rank = round(sh.filter(x => x <= S).length / sh.length * 100, 0), kk = v => `${Math.round(v / 1000)}k`;
+  const fuel = rank >= 70 ? 'high' : rank >= 40 ? 'medium' : 'low';
+  const shorts = { long: b.g.mm.long, short: S, rank, change: S - a.g.mm.short, peak5: hi, fuel,
+    text: `Hedge funds hold ${kk(b.g.mm.long)} long and ${kk(S)} short contracts. Shorts rank ${rank}/100 for the last 2 years${hi > S * 1.1 ? `, already down from ${kk(hi)} in recent weeks` : ''}: ${fuel} fuel for short covering.` };
   const oi13 = rows.slice(-13).map(r => ({ d: r.d, oi: r.oi }));
   const [label, text] = READINGS[key];
   const pastText = past?.n ? `After weeks like this since 2008: gold ${past.fwd20 > 0 ? '+' : '−'}${Math.abs(past.fwd20).toFixed(1)}% over the next month, higher ${past.up20}% of the time (any week: ${base.fwd20 > 0 ? '+' : '−'}${Math.abs(base.fwd20).toFixed(1)}%, ${base.up20}%).` : '';
-  return { week: b.d, prevWeek: a.d, oi: b.oi, oiChg, goldChg, reading: { key, label, text, past, pastText }, groups, top4: b.top4, traders: b.traders, oi13,
+  return { week: b.d, prevWeek: a.d, oi: b.oi, oiChg, goldChg, reading: { key, label, text, past, pastText }, groups, shorts, top4: b.top4, traders: b.traders, oi13,
     summary: `COMEX week to ${b.d}: ${label.toLowerCase()} (open interest ${oiChg > 0 ? '+' : ''}${oiChg}%, gold ${goldChg > 0 ? '+' : ''}${goldChg ?? '–'}%)` };
 }
 
@@ -87,6 +93,7 @@ export function comexDigest(c) {
   if (c.reading.pastText) lines.push(c.reading.pastText);
   lines.push(...c.groups.map(g => `${g.label}: net ${fmtK(g.net)} (week ${fmtK(g.change)})`));
   lines.push(`Largest 4 traders hold ${c.top4.long}% of longs and ${c.top4.short}% of shorts.`);
+  if (c.shorts) lines.push(c.shorts.text);
   lines.push('Positions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.');
   return lines.join('\n');
 }

@@ -9,6 +9,7 @@ import { explainMove, parseNewsRss } from '../src/move.mjs';
 import { summarize } from '../src/centralbanks.mjs';
 import { positioning } from '../src/positioning.mjs';
 import { readWeek, comexWeek, parseCot } from '../src/comex.mjs';
+import { figure, periodOf, tiltOf, rateContract, pricedBp, before, judge, dataDays } from '../src/dataday.mjs';
 import { bankForecasts } from '../src/forecasts.mjs';
 import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
@@ -395,4 +396,58 @@ test('meter-api.json carries a schema version and the point-in-time row is compa
   assert.equal(row.dd, api.dataDate);
   assert.ok(JSON.stringify(row).length < 2500, 'one short line per day');
   assert.equal(api.inputs.find(i => i.id === 'gld_flow').value, null, 'licensed input: rank only');
+});
+
+test('data day: the right month is read, or nothing', () => {
+  assert.equal(periodOf({ kind: 'pce', date: '2026-12-23', detail: 'Personal Income and Outlays, November 2026' }), '2026-11-01');
+  assert.equal(periodOf({ kind: 'gdp', date: '2026-12-23', detail: 'GDP (Third Estimate), 3rd Quarter 2026' }), '2026-07-01');
+  assert.equal(periodOf({ kind: 'jobs', date: '2027-01-08' }), '2026-12-01');
+  const s = S([['2026-09-01', 130.977], ['2026-10-01', 131.387], ['2026-11-01', 131.71]]);
+  assert.deepEqual(figure(s, 'mom', '2026-11-01'), { v: 0.2, prev: 0.3 });
+  assert.equal(figure(s, 'mom', '2026-12-01'), null, 'an old figure is never shown as the new one');
+});
+
+test('data day: surprise direction, for inflation and for unemployment', () => {
+  const it = (v, exp, tilt = 1, min = 0.1) => ({ v, exp, tilt, min });
+  assert.equal(tiltOf([it(3.4, 3.3), it(0.2, 0.2)]), 'hot');
+  assert.equal(tiltOf([it(4.8, 4.6, -1)]), 'cool');
+  assert.equal(tiltOf([it(3.4, 3.3), it(0.1, 0.3)]), 'mixed');
+  assert.equal(tiltOf([it(3.3, 3.3)]), 'inline');
+  assert.equal(tiltOf([it(3.4, null)]), 'unknown');
+});
+
+test('data day: how much of a Fed move is priced in', () => {
+  const M = ['2026-12-09', '2027-01-27', '2027-03-17', '2027-04-28'];
+  assert.deepEqual(rateContract('2027-01-27', M), { symbol: 'ZQG27.CBT', inMonth: false });   // no February meeting: use February
+  assert.deepEqual(rateContract('2027-03-17', M), { symbol: 'ZQH27.CBT', inMonth: true });
+  assert.equal(pricedBp(95.65, 4.14, '2027-01-27', false), 21);
+  assert.equal(pricedBp(100 - (17 * 4 + 14 * 4.25) / 31, 4, '2027-03-17', true), 25);
+});
+
+test('data day: one odd tick before the release does not decide the reaction', () => {
+  const t = 1e12, b = [35, 30, 25, 20, 15, 10, 5].map((m, i) => ({ t: t - m * 6e4, v: i === 6 ? 105.9 : 106.35 }));
+  assert.equal(before(b, t), 106.35);
+  assert.equal(judge('hot', { dollar: 0.05, y10: 0, rate: 0.5 }).key, 'ignored');
+  assert.equal(judge('hot', { dollar: 0.4, y10: 5, rate: 4 }).key, 'confirmed');
+  assert.equal(judge('hot', { dollar: 0.4, y10: 0, rate: 0 }).key, 'partly');
+  assert.equal(judge('cool', { dollar: 0.4, y10: 0, rate: 0 }).key, 'opposite');
+  assert.equal(judge('hot', { dollar: 0.4, y10: null, rate: null }).key, 'nodata');
+});
+
+test('data day: a record keeps its first figures and waits 2 hours for the reaction', async () => {
+  const at = '2026-12-23T13:30:00.000Z', t = Date.parse(at), ev = [{ id: 'gdp-2026-12-23', kind: 'gdp', name: 'US GDP', date: '2026-12-23', at, detail: '3rd Quarter 2026' }];
+  const mk = v => async () => S([['2026-04-01', 2.2], ['2026-07-01', v]]);
+  const bars = async () => Array.from({ length: 60 }, (_, i) => ({ t: t - 36e5 + i * 3e5, v: 100 }));
+  const one = await dataDays({ past: ev, fomc: ['2027-01-27'], fred: mk(4.3), bars, now: t + 36e5 });
+  assert.equal(one[0].items[0].v, 4.3); assert.equal(one[0].r2h, null);
+  const two = await dataDays({ past: ev, fomc: ['2027-01-27'], fred: mk(9.9), bars, stored: one, now: t + 3 * 36e5 });
+  assert.equal(two[0].items[0].v, 4.3, 'a later revision does not rewrite it');
+  assert.equal(two[0].r2h.gold, 0); assert.equal(two.length, 1);
+});
+
+test('short-covering check: few shorts means low fuel', () => {
+  const g = short => Object.fromEntries(['mm', 'other', 'small', 'swap', 'prod'].map(k => [k, { long: 120000, short }]));
+  const rows = [40, 38, 36, 34, 32, 24].map((x, i) => ({ d: `2026-1${i < 3 ? 1 : 2}-0${(i % 3) + 1}`, oi: 350000, top4: {}, g: g(x * 1000) }));
+  const c = comexWeek(rows, S([['2026-11-01', 100], ['2026-12-03', 101]]));
+  assert.equal(c.shorts.short, 24000); assert.equal(c.shorts.fuel, 'low'); assert.equal(c.shorts.peak5, 40000);
 });

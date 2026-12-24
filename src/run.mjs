@@ -6,12 +6,13 @@ import { loadFactors, loadDisplay, scoreAt, zoneOf, trend, tradeRead, botPolicy,
   contributions, meterMoves, dataDateOf, snapshot } from './engine.mjs';
 import { buildApi, pitRow, API_VERSION } from './api.mjs';
 import { evaluate, applyTransitions, deliver } from './alerts.mjs';
-import { spot, yahoo, gprEvents } from './sources.mjs';
+import { spot, yahoo, gprEvents, fred } from './sources.mjs';
 import { upcomingEvents } from './calendar.mjs';
 import { sessionMoves, goldHeadlines, explainMove } from './move.mjs';
 import { cbGold } from './centralbanks.mjs';
 import { positioning } from './positioning.mjs';
 import { cotDetail, comexWeek } from './comex.mjs';
+import { dataDays, dataDayAlert } from './dataday.mjs';
 import { bankForecasts } from './forecasts.mjs';
 import { clean, iso, round, transform, addDays } from './lib.mjs';
 
@@ -91,6 +92,13 @@ try {
   if (m && Math.abs(m.gold.chg) >= 1) { try { headlines = await goldHeadlines(); } catch (e) { log(`headlines unavailable: ${e.message}`); } }
   move = explainMove(m, { regime: live.regime, calendar, factors: live.factors, goldTrend, headlines });
 } catch (e) { log(`move explainer failed: ${e.message}`); }
+// Last big US release: actual vs expected, priced in, and did the market confirm it? (information only, not scored)
+const ddPath = 'docs/data/data-days.json';
+let dataLog = await readJson(ddPath, []), dataDay = null;
+try {
+  dataLog = await dataDays({ past: calendar.past, fomc: calendar.fomc, stored: dataLog, expectations: await readJson('config/expectations.json', {}), fred, log });
+  const L = dataLog.at(-1); if (L && Date.now() - Date.parse(L.at) < 21 * 864e5) dataDay = L;
+} catch (e) { log(`data-day card failed: ${e.message}`); }
 const tilt = silverTilt(prices.XAU_F, prices.XAG_F, live.meter);
 // Day by day and "what moved the meter", keyed by DATA date (the date of the 2y yield a reading uses).
 // Past rows are rebuilt the way a live run sees data: each input's newest observation dated on or
@@ -134,6 +142,9 @@ let moves = null;
 
 // ---- 3. Alerts ----
 const { zone, hits, unknown } = evaluate({ live, data, display, read, shadowRead, prevState: state, calendar, history: backtest, move, positioning: pos });
+// one message per release, once the 2-hour check is done (not for releases older than 12 hours)
+if (dataDay?.r2h && Date.now() - Date.parse(dataDay.at) < 12 * 36e5 && (dataDay.items.some(x => x.v != null) || dataDay.kinds.includes('fomc')))
+  hits.push({ key: `data:${dataDay.id}`, title: `${dataDay.name}: ${dataDay.r2h.verdict.text.toLowerCase()}`, body: dataDayAlert(dataDay), level: 'info' });
 let sentLog = state.log ?? [];
 let alertsFired = false;
 let sent = state.sent ?? {};
@@ -162,6 +173,7 @@ if (args.has('--summary') || args.has('--test')) {
     `${zone.label} | ${REGIME_TEXT[live.regime].label} | read: ${read.bias}`,
     read.text,
     move ? move.short : null,
+    dataDay && Date.now() - Date.parse(dataDay.at) < 3 * 864e5 ? dataDay.summary : null,
     pos.short,
     pos.comex?.summary ?? null,
     forecasts?.short ?? null,
@@ -227,6 +239,7 @@ const latest = {
   events,
   calendar: { upcoming: calendar.upcoming.slice(0, 8), refreshSoon: calendar.refreshSoon },
   move,
+  dataDay,
   moves: moves && { ...moves, all: undefined },
   days: days.slice(-30),
   positioning: pos,
@@ -262,7 +275,7 @@ const signal = {
 const fingerprint = JSON.stringify([
   Math.round(latest.meter * 2) / 2, zone.key, live.regime, read.bias, read.flags, shadowRead.bias, move?.tier ?? 0,
   Math.round((move?.gold?.chg ?? 0) * 2) / 2, (move?.headlines ?? []).map(h => h.title),   // keep the "why" panel fresh
-  pos.cot?.key, pos.gld?.key, pos.centralBanks?.month, pos.centralBanks?.countries, pos.comex?.week, forecasts?.updated,
+  pos.cot?.key, pos.gld?.key, pos.centralBanks?.month, pos.centralBanks?.countries, pos.comex?.week, forecasts?.updated, dataDay?.summary,
   (move?.drivers ?? []).map(d => (d.chg == null ? 'x' : d.effect ?? '-')),                 // data back, or a driver flips
   ...Object.values(latest.gauges).map(g => Math.round(g.score ?? -1)),
   history.at(-1)?.d, latest.factors.map(f => f.asOf),
@@ -277,6 +290,7 @@ if (heartbeatMin && state.fingerprint === fingerprint && minsSince < heartbeatMi
 
 await writeFile('docs/data/latest.json', JSON.stringify(latest, null, 1));
 await writeFile('docs/data/signal.json', JSON.stringify(signal, null, 1));
+await writeFile(ddPath, JSON.stringify(dataLog, null, 1));
 await writeFile('docs/data/history.json', JSON.stringify(history));
 // Shadow log: one row per day (last reading of the day wins), so live and trial rules can be
 // compared on new data. Append-only apart from today's row.

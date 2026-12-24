@@ -296,6 +296,7 @@ function whoBlock(PS, C) {
     kids.push(el('div', { class: C.row }, [
       el('div', { class: C.top }, [el('span', { class: C.title, text: `COMEX week to ${d(CX.week)}` }), el('span', { class: C.label, text: CX.reading.label })]),
       el('div', { class: C.sub, text: `Open interest ${sg(CX.oiChg)}% to ${(CX.oi / 1000).toFixed(0)}k contracts; gold ${sg(CX.goldChg ?? 0)}% (${d(CX.prevWeek)} to ${d(CX.week)}). ${CX.reading.text.charAt(0).toUpperCase() + CX.reading.text.slice(1)}.` }),
+      CX.shorts ? el('div', { class: C.sub, text: CX.shorts.text }) : null,
       CX.reading.pastText ? el('div', { class: C.past, text: CX.reading.pastText }) : null,
       tbl,
       el('div', { class: C.sub, text: `Largest 4 traders: ${CX.top4.long}% of longs, ${CX.top4.short}% of shorts. Banks and miners mostly hedge, so their shorts are not bets against gold. CFTC data for Tuesday, published Friday.` })]));

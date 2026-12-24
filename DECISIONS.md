@@ -415,3 +415,12 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
 - 24 Dec: **user: a new small kolam in the background every day.** `video/v2/daykolam.js` draws a sikku kolam (dots with
   lines looping round them) from the date: small and bright beside Ponnu, large and faint behind, and in the thumbnail's
   corner. No design repeats within 365 days (checked for 10 years). Daily colour is now navy (used 23-24 Dec, "good").
+- 25 Dec: **user: "proceed with all suggestions" after gold rose on hot inflation (23 Dec).** Core PCE was 3.4% vs 3.3% expected, yet
+  gold gained 1.2% in a day. What the meter could not see: the monthly pace slowed, growth data was weak the same evening, 84% of a
+  January hike was already priced in, and the dollar and yields did not react. Added `src/dataday.mjs` and a dashboard panel, all four as
+  **information, not score**: (1) actual / expected / previous with growth beside inflation, (2) priced-in share from Fed funds futures
+  (matched CME FedWatch: 84-86% vs 85%), (3) a 2-hour and 1-day reaction check with one Telegram message per release, (4) hedge-fund longs
+  and shorts separately, with a "fuel for short covering" reading. Every release is kept in `docs/data/data-days.json`, so after enough
+  of them a rule can be split-tested before it may touch the score. Forecasts are typed into `config/expectations.json` before the
+  release (no free licensed feed); without one the card shows actual vs previous. The base for reactions is the median of the 30 minutes
+  before, because one stray dollar tick at 13:25 UTC on 23 Dec would have turned "ignored" into "partly confirmed".

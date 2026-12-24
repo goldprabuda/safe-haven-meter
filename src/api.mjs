@@ -5,7 +5,7 @@ import { GAUGES, FACTORS, GATES } from '../config/factors.mjs';
 import { dataDateOf, isProvisional } from './engine.mjs';
 import { round } from './lib.mjs';
 
-export const API_VERSION = '1.0';
+export const API_VERSION = '1.1';   // 1.1: dataDay added
 export const MODEL_VERSION = '2026-12-15';   // last scoring change that passed the split test (DECISIONS.md)
 
 export function buildApi({ latest, live, read, policy, moves, days, contrib, tilt, goldTrend, nextEvent, shadowRead, shadowPol }) {
@@ -58,6 +58,9 @@ export function buildApi({ latest, live, read, policy, moves, days, contrib, til
     days: days.slice(-30),
     market: { gold: latest.market?.gold?.price ?? null, goldAt: latest.market?.gold?.at ?? null, goldTrend: goldTrend?.state ?? null,
       silverRatio: round(tilt?.ratio, 2) },
+    // last big US release (information only, not part of the score)
+    dataDay: latest.dataDay ? (({ id, at, name, tilt, items, growth, priced, r2h, r24h, notes, summary }) => ({ id, at, name, tilt, items: items.map(({ key, v, exp, prev, unit }) => ({ key, actual: v, expected: exp, previous: prev, unit })),
+      growth, pricedInBp: priced, reaction2h: r2h && { ...r2h, verdict: r2h.verdict.key }, reaction24h: r24h, notes, summary }))(latest.dataDay) : null,
     nextEvent: nextEvent ? { name: nextEvent.name, at: nextEvent.at, hoursAway: nextEvent.hoursAway } : null,
   };
 }

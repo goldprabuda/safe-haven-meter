@@ -1,0 +1,4 @@
+{
+  "_note": "What economists expected before each big US release. No free, licensed feed exists, so these are entered by hand (from public previews) before the release, never after seeing the result. Missing = the card shows actual vs previous only. Keys: event id from the calendar; item keys: see READINGS in src/dataday.mjs.",
+  "pce-2026-12-23": { "items": { "core_yoy": 3.3, "core_mom": 0.2, "head_yoy": 3.7 }, "source": "FXStreet and Admiral Markets previews, 23 Dec 2026" }
+}
