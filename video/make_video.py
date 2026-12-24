@@ -795,6 +795,11 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=
         title = (f"Gold weekend update, {day}: interest {word} #shorts" if session == 'weekend' else
                  f"Gold at the {T['en']['kicker'][session].replace(' open', '')} open, {day}: interest {word} #shorts")
         body.insert(0, f'Gold ${price:,.0f}{pc}')
+    if tn and session == 'asia' and tn['d'] == now.date().isoformat():   # daily title: today's rate + the words people search for
+        c = tn.get('ch22'); mv = f" ({'▲' if c > 0 else '▼'}₹{abs(c):,.0f})" if c else ''
+        title = (f"இன்றைய தங்கம் விலை ₹{tn['g22']:,.0f}{mv} | Chennai Gold Rate Today {day} #shorts" if lang == 'ta' else
+                 f"Gold Rate Today {day}: Chennai 22K ₹{tn['g22']:,.0f}/g{mv} #shorts")
+    elif lang == 'en' and session == 'asia': title = f'Gold Rate Today {day}: world interest {word} #shorts'
     if ib and not (lang == 'ta' and tn):   # India rates for the description (Tamil: Chennai board rate only, like the video)
         def f(x):        # Indian grouping: 1,47,330
             n = str(int(round(abs(x)))); head, tail = n[:-3], n[-3:]
