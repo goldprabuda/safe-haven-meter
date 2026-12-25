@@ -29,7 +29,7 @@ SCENES=[
 ]
 TRAILER = [
  dict(SCENES[0], end=T('எப்படி?','How?')),
- dict(scene='count',title=T('இதே மாதிரி <mark>எத்தனை தடவை?</mark>','How many times <mark>has this happened?</mark>'),n=82,sub=T('தடவை, 2013 முதல்.<br>எல்லாத்தையும் கணக்கு போட்டோம்','times since 2013.<br>We checked them all')),
+ dict(scene='count',title=T('இதே மாதிரி <mark>எத்தனை தடவை?</mark>','How many times <mark>has this happened?</mark>'),n=82,sub=T('தடவை, 2013 முதல்.<br>எல்லாத்தையும் பார்த்தோம்','times since 2013.<br>We checked them all')),
  dict(scene='guess',title=T('காரணம் <mark>என்ன?</mark>','What is <mark>the reason?</mark>'),notes=[T('டாலரா?','The dollar?'),T('வட்டியா?','Interest rates?'),T('வேற ஏதாவதா?','Something else?')]),
  dict(scene='soon',title=T('பதில், <mark>முழு வீடியோல!</mark>','The answer is in <mark>the full video</mark>'),soon=T('சீக்கிரமே வருது','Coming soon'),btn=T('மறக்காம பாருங்கோ','Don’t miss it')),
 ]
