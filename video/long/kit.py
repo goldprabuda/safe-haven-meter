@@ -8,13 +8,32 @@ lesson.py holds:  N, PROP, NAME                       number, 3D background, sho
   COVER = dict(title=, big=, sub=, cls=|tone=)
   TITLE, ABOUT, SOURCE, PIN, SHORT_T, SHORT_IG            texts for YouTube and Instagram
 """
-import importlib.util, os
+import importlib.util, json, os
 from types import SimpleNamespace as NS
 from common import pick
+PTS = lambda k: json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'price_lines.json')))[k][0]      # stored price lines (Yahoo closes)
 STEPS = ['அமெரிக்க டேட்டா', 'ஃபெட்', 'வட்டியும் டாலரும்', 'உலக தங்கம்', 'சென்னை ரேட்']
 OK = 'கல்விக்காக மட்டும். நாங்க SEBI பதிவு பெற்ற ஆலோசகர் இல்ல. இது AI குரல்.'
 SAY_OK = 'இது கல்விக்காக மட்டும். நாங்க செபி பதிவு பெற்ற ஆலோசகர் இல்ல. இது ஏஐ குரல். நன்றி!'
+PAST = ' · எங்க கணக்கு · பழைய கணக்கு, கணிப்பு இல்ல'
 ON_PROP = ('cards', 'slip', 'ask', 'cover2')
+
+
+# ---- short names for the screens, used by the lesson files (from kit import *)
+def _s(scene, title, **k): return dict(scene=scene, title=title, **k)
+def cards(title, *c, **k): return _s('cards', title, cards=[list(x) for x in c], **k)          # (small line, big line[, tone d m g y r])   beats c1..
+def nums(title, *n, **k): return _s('nums', title, nums=[list(x) for x in n], **k)             # (label, number[, note, up|dn])             n1.. (v1..) end
+def bars(title, *r, **k): return _s('bars', title, rows=[list(x) for x in r], **k)             # (label, value, text[, up|dn|gy])           b1..
+def line(title, lines, tags=(), **k): return _s('line', title, lines=lines, tags=[list(x) for x in tags], **k)      # go, done, t1..
+def slip(title, head, rows, total=None, **k): return _s('slip', title, head=head, rows=[list(x) for x in rows], total=total, **k)   # r1.. total
+def flow(title, *st, **k): return _s('flow', title, steps=[list(x) for x in st], **k)          # (icon, text[, 1|-1])                       s1.. end
+def tally(title, *g, **k): return _s('tally', title, groups=list(g), **k)                      # dict(name, n, up, res[, cls, silver])       g1 r1 ..
+def meter(title, lo, hi, mid, label, *marks, **k): return _s('meter', title, min=lo, max=hi, mid=mid, midLabel=label, marks=[list(m) for m in marks], **k)   # mid v1..
+def fits(hi=0, title='நம்ம வழில <mark>இது எங்க?</mark>', **k): return _s('fits', title, hi=hi, **k)      # hi go; with side= and into=: side hi go
+def notes(title, *n, **k): return _s('guess', title, notes=[list(x) if isinstance(x, tuple) else x for x in n], **k)     # (word[, small, icon])   g1..
+def table(title, head, *r, **k): return _s('compare', title, head=list(head), rows=[list(x) for x in r], **k)            # (label, a, cls, b, cls)   r1..
+def check(title, *it, **k): return _s('check', title, items=[list(x) for x in it], **k)         # (line, small line)                          k1..
+def bal(title, left, right, up, down): return _s('balance', title, left=left, right=right, up=up, down=down)            # a up flip
 
 
 def load(folder):
