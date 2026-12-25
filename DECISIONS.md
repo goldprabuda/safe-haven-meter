@@ -444,3 +444,8 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
   Instagram does not recommend Reels over 3 minutes to new people; own ending that points to YouTube) and trailer.mp4 (0:34, asks and does
   not answer; posted first). Voice clips are made once (`voice_only`), then reused with `voice_run`; checked files are sent with `send_run`.
   Subtitles and cards are timed by matching the ends of phrases to the real pauses (`align`), because long clips drift otherwise.
+- 25 Dec: **wiring check of everything (user: "check the codes and see all are perfectly wired").** 38 tests pass, all scripts and workflows parse,
+  the three dashboard pages load without errors. Found and fixed: (1) the "a day later" reaction took an 8-hour-old price when the feed had a hole
+  (24 Dec), now the first price within 3 hours after it (`near`, `wait` in `src/dataday.mjs`; PCE 23 Dec corrected from +1.2% to +0.9%);
+  (2) GitHub starts the 30-minute meter schedule only about 4-6 times a day (median 5.3 h between weekday runs), and the video backup came at
+  6:20 PM instead of 11:15 AM on 22-24 Dec: the Cloudflare worker now has a second timer for the meter. **Both timers need the user's Cloudflare setup.**

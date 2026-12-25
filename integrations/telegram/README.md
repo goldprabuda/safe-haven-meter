@@ -54,6 +54,8 @@ help - List commands
 **7. Daily video timer (9:45 AM IST, Mon–Fri).** The same Worker starts the daily Gold Pon Status video, after the Chennai board rate is out.
 - Worker → **Settings → Triggers → Cron Triggers → Add** → enter `15 4 * * mon-fri` → **Add**. Cloudflare uses UTC, so 04:15 is 9:45 AM IST. Use `mon-fri` in letters: in Cloudflare's numbers, 1 is Sunday.
 - It uses the same `GITHUB_TOKEN` (step 1). If GitHub refuses (for example, the token expired), the bot messages you, and a backup GitHub run tries at about 11:15 AM.
+- **Add a second trigger for the meter: `8,38 * * * mon-fri`.** It refreshes the reading every 30 minutes. GitHub's own 30-minute schedule really starts only about 4–6 times a day (measured in December 2026: 5.3 hours between runs), so alerts and the data-day card can be hours late without it.
+- If the Worker was set up before 25 Dec 2026, paste the current `worker.js` first (**Edit code → paste → Deploy**): the old one would start the video on every trigger.
 - To pause it, delete the cron trigger. Videos by hand (GitHub → Actions → *Video for Shorts / Reels* → Run workflow) keep working.
 
 ## Good to know
@@ -61,4 +63,4 @@ help - List commands
 - **Alerts are unaffected.** Your alerts and the gold pipeline only *send* through the bot, so connecting the Worker changes nothing for them. It does stop `getUpdates` from working for this bot. If you ever need it, for example to look up a chat id, open `https://api.telegram.org/bot<TOKEN>/deleteWebhook`, and redo step 4 afterwards.
 - **`/run` uses GitHub's queue.** It usually starts within a minute, but can take 2–3 at busy times.
 - **When the token expires** (step 1), `/run` replies that GitHub rejected it. Make a new token and update `GITHUB_TOKEN` on the Worker. `/meter` and `/signal` keep working without it.
-- **Cost:** Cloudflare's free plan allows 100,000 requests a day; this uses a handful. The daily timer is one Cron Trigger; the free plan allows several.
+- **Cost:** Cloudflare's free plan allows 100,000 requests a day; this uses a handful. The two timers are two Cron Triggers; the free plan allows several.

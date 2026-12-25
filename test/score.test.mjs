@@ -9,7 +9,7 @@ import { explainMove, parseNewsRss } from '../src/move.mjs';
 import { summarize } from '../src/centralbanks.mjs';
 import { positioning } from '../src/positioning.mjs';
 import { readWeek, comexWeek, parseCot } from '../src/comex.mjs';
-import { figure, periodOf, tiltOf, rateContract, pricedBp, before, judge, dataDays } from '../src/dataday.mjs';
+import { figure, periodOf, tiltOf, rateContract, pricedBp, before, judge, dataDays, near, wait } from '../src/dataday.mjs';
 import { bankForecasts } from '../src/forecasts.mjs';
 import { etToUtc, parseFomc } from '../src/calendar.mjs';
 
@@ -432,6 +432,14 @@ test('data day: one odd tick before the release does not decide the reaction', (
   assert.equal(judge('hot', { dollar: 0.4, y10: 0, rate: 0 }).key, 'partly');
   assert.equal(judge('cool', { dollar: 0.4, y10: 0, rate: 0 }).key, 'opposite');
   assert.equal(judge('hot', { dollar: 0.4, y10: null, rate: null }).key, 'nodata');
+});
+
+test('data day: a hole in the price feed does not pass an old price off as "a day later"', () => {
+  const t = 1e12, h = 36e5, old = { t: t - 8 * h, v: 101.2 }, next = { t: t + 1 * h, v: 100.9 };
+  assert.equal(near([old, next], t, 5760), 100.9, 'first price after the hole');
+  assert.equal(near([old, { t: t - 6e5, v: 100.5 }, next], t, 5760), 100.5, 'a fresh price before it wins');
+  assert.equal(wait([old], t, t + 5 * 6e4), true); assert.equal(near([old], t, 5760), 101.2, 'weekend: the last price');
+  assert.equal(wait([old], t, t + 4 * h), false);
 });
 
 test('data day: a record keeps its first figures and waits 2 hours for the reaction', async () => {

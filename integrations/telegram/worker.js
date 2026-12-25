@@ -8,6 +8,7 @@
 // Daily video timer: a Cron Trigger "15 4 * * mon-fri" (Cloudflare cron is UTC, so 9:45 AM IST, Mon-Fri) refreshes the
 // meter, then starts the Gold Pon Status video (video.yml), which waits for today's Chennai board rate. If GitHub refuses,
 // a message comes to your chat. Added 21 Dec 2026: GitHub's own schedule started the video 2.5 h late.
+// Meter timer (25 Dec 2026): a second Cron Trigger "8,38 * * * mon-fri" refreshes the meter every 30 minutes.
 //
 // Only chats listed in ALLOWED_CHAT_ID get an answer; everyone else is ignored.
 // Secrets (Worker > Settings > Variables and Secrets):
@@ -32,7 +33,8 @@ const HELP = [
 
 export default {
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(dailyVideo(env));
+    // two timers: the daily video (15 4 * * mon-fri); any other one, e.g. "8,38 * * * mon-fri", only refreshes the meter
+    ctx.waitUntil(controller.cron.startsWith('15 4 ') ? dailyVideo(env) : refreshMeter(env));
   },
 
   async fetch(request, env) {
@@ -153,6 +155,13 @@ async function trouble(res) {
 }
 
 // 9:45 AM IST, Mon-Fri: fresh meter reading first (the video waits for it), then the daily video.
+// GitHub's own 30-minute schedule really starts about 4-6 times a day (measured 29 Nov - 25 Dec 2026: 5.3 h between runs), so this timer
+// asks for the run. Silent: a failure shows in /meter as an old "Updated" time.
+async function refreshMeter(env) {
+  if (!env.GITHUB_TOKEN) return;
+  try { await dispatch(env, WORKFLOW, {}); } catch { /* the next one comes in 30 minutes */ }
+}
+
 async function dailyVideo(env) {
   const chat = String(env.ALLOWED_CHAT_ID ?? '').split(',')[0].trim();
   const tell = text => (env.TELEGRAM_TOKEN && chat ? send(env, chat, text) : null);

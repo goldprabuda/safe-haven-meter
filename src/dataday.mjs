@@ -81,6 +81,10 @@ const median = xs => { const s = [...xs].sort((a, b) => a - b), k = s.length >> 
 // before = median of the 30 minutes up to the release (one odd tick must not decide it); at = last bar, not too old.
 export const before = (bars, t) => { const w = bars.filter(b => b.t >= t - 35 * 6e4 && b.t <= t - 5 * 6e4).map(b => b.v); return w.length ? median(w) : null; };
 export const at = (bars, t, maxAgeMin = 90) => { const w = bars.filter(b => b.t <= t); const b = w[w.length - 1]; return b && t - b.t <= maxAgeMin * 6e4 ? b.v : null; };
+// near = the price at a given time when the feed has holes (24 Dec 2026: nothing from 04:45 to 14:30 UTC): a fresh bar before it, else the
+// first bar within 3 hours after it, else (weekend) the last one before it. wait = a later bar may still come, so do not record yet.
+export const near = (bars, t, maxAgeMin) => at(bars, t) ?? bars.find(b => b.t > t && b.t - t <= 180 * 6e4)?.v ?? at(bars, t, maxAgeMin);
+export const wait = (bars, t, now) => at(bars, t) == null && !bars.some(b => b.t > t) && now < t + 185 * 6e4;
 export const T = { dollar: 0.2, y10: 3, rate: 3, gold: 0.4 };         // smallest 2-hour moves that count (%, bp, bp, %)
 export function judge(tilt, r) {
   const d = [[r.dollar, T.dollar], [r.y10, T.y10], [r.rate, T.rate]].filter(([v]) => v != null).map(([v, m]) => (v >= m ? 1 : v <= -m ? -1 : 0));
@@ -157,11 +161,11 @@ export async function dataDays({ past = [], fomc = [], stored = [], expectations
       const [G, D, Y, Z] = await Promise.all([get('GC=F'), get('DX-Y.NYB'), get('^TNX'), rc ? get(rc.symbol) : []]);
       const g0 = before(G, t), d0 = before(D, t), y0 = before(Y, t) ?? at(Y, t, 60 * 24), z0 = before(Z, t) ?? at(Z, t, 60 * 12);
       const dff = await series('DFF'), known = dff.filter(p => p.d < r.date), r0 = known[known.length - 1]?.v ?? null;
-      const move = (T1, age, yAge) => { const g = at(G, T1, age), d = at(D, T1, age), y = at(Y, T1, yAge), z = at(Z, T1, Math.max(age, 240));
+      const move = (T1, age, yAge, pick = at) => { const g = pick(G, T1, age), d = pick(D, T1, age), y = pick(Y, T1, yAge), z = pick(Z, T1, Math.max(age, 240));
         return { gold: g && g0 ? round(pct(g, g0), 1) : null, dollar: d && d0 ? round(pct(d, d0), 2) : null, y10: y && y0 ? round((y - y0) * 100, 1) : null, rate: z && z0 ? round((z0 - z) * 100, 1) : null, z }; };
       if (due2) { const { z, ...m } = move(t + 120 * 6e4, 90, 90);
         if (m.gold != null) { r.r2h = { ...m, verdict: judge(r.tilt, m) }; if (rc) r.priced = { meeting, before: pricedBp(z0, r0, meeting, rc.inMonth), after: pricedBp(z, r0, meeting, rc.inMonth) }; } }
-      if (due24) { const { z, ...m } = move(t + 1440 * 6e4, 24 * 60 * 4, 24 * 60 * 4); if (m.gold != null) r.r24h = m; }   // over a weekend: the last price before it
+      if (due24 && !wait(G, t + 1440 * 6e4, now)) { const { z, ...m } = move(t + 1440 * 6e4, 24 * 60 * 4, 24 * 60 * 4, near); if (m.gold != null) r.r24h = m; }   // over a weekend: the last price before it
     }
     if (r.r2h && r.r2h.verdict.key !== 'nodata') r.r2h.verdict = judge(r.tilt, r.r2h);      // figures can arrive after the 2-hour check
     r.notes = notesOf(r); r.summary = headline(r);
