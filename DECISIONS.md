@@ -449,3 +449,12 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
   (24 Dec), now the first price within 3 hours after it (`near`, `wait` in `src/dataday.mjs`; PCE 23 Dec corrected from +1.2% to +0.9%);
   (2) GitHub starts the 30-minute meter schedule only about 4-6 times a day (median 5.3 h between weekday runs), and the video backup came at
   6:20 PM instead of 11:15 AM on 22-24 Dec: the Cloudflare worker now has a second timer for the meter. **Both timers need the user's Cloudflare setup.**
+- 25 Dec: **Lesson series "தங்கம் பாடம்" (What Moves Gold), planned at the user's request: 12 lessons on US data, then 12 on other factors.** Plan, map, calendar
+  and the Tamil script of lesson 1 are in the Claude Doc "Gold and silver education series: video plan". First post 2 Jan 2027; jobs lesson before 8 Jan.
+  Own measurement for it: `backtest/release_moves.py` (typical gold swing in the hour of the release against a normal hour: Fed over 4x, jobs about 2.2x,
+  CPI about 1.9x, everything else 1.1-1.2x). Middle values, because Yahoo's highs and lows differ a little between downloads.
+- 25 Dec: **voice cost checked.** We use `gemini-2.5-flash-tts` at $10 per 1M audio tokens = 11 hours of speech; about 165 minutes a month (daily videos,
+  two lessons a week in two languages) is about $2.60. The $18 is the 2027 price per 1M tokens of the newer 3.8 Flash model, not a monthly fee.
+  Google retires the 2.5 model on **15 June 2027**: switch `TTS_MODEL` (and re-check the voice) before then. The user has not decided on AI or own voice.
+- 25 Dec: **YouTube does not pay channels whose AI persona presents itself as a human expert on finance** (support.google.com/youtube/answer/1311392).
+  The daily script still says "I am an expert in gold prediction": asked the user to replace it.
