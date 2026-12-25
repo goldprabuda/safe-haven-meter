@@ -13,7 +13,9 @@ from timeline import silences
 
 OPT = lambda k, d=None: next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith(f'--{k}=')), d)
 OUT = os.path.abspath(sys.argv[1]); LANG = OPT('lang', 'ta'); TOPIC = os.path.join(HERE, OPT('topic', 'inflation-twice')); FAKE = '--fake-voice' in sys.argv
-sys.path.insert(0, TOPIC); import plan, screens, texts; from script import CH
+sys.path[:0] = [TOPIC, HERE]
+if os.path.exists(os.path.join(TOPIC, 'lesson.py')): from kit import load; plan, screens, texts, CH = load(TOPIC)      # one-file lesson, see kit.py
+else: import plan, screens, texts; from script import CH
 LINES = {c[0]: c[3 if LANG == 'ta' else 4] for c in CH}; TITLES = {c[0]: c[1 if LANG == 'ta' else 2] for c in CH}
 FOOT = {'ta': 'கல்விக்காக மட்டும் · SEBI பதிவு பெற்ற ஆலோசகர் இல்ல · AI குரல்', 'en': 'Education only · Not SEBI-registered · AI voice'}[LANG]
 SHORT = getattr(plan, 'TRAILER_NAME', 'trailer'); EXTRA = []          # what the short vertical file is called: trailer or short

@@ -1,0 +1,29 @@
+# Renders the 3D backgrounds of the lesson videos (one job per object). Run by hand; pick names from video/long/props_lessons.py.
+name: Lesson backgrounds (3D)
+on:
+  workflow_dispatch:
+    inputs:
+      names: { description: 'JSON list of object names', required: true, default: '["helmet"]' }
+      scale: { description: 'Size in % of 1920x1080', default: '75' }
+      samples: { description: 'Quality (samples)', default: '72' }
+permissions: { contents: read }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { name: '${{ fromJSON(inputs.names) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 > /dev/null
+          pip install -q bpy==5.3.1 pillow
+      - env: { NAME: '${{ matrix.name }}', SCALE: '${{ inputs.scale }}', SAMPLES: '${{ inputs.samples }}' }
+        run: |
+          python video/long/props_lessons.py out "$SCALE" "$SAMPLES" "$NAME" | grep -E "done|rror"
+          python -c "
+          import glob; from PIL import Image
+          for f in glob.glob('out/*.png'): Image.open(f).convert('RGB').resize((1080, 1920) if '_tall' in f else (1920, 1080), Image.LANCZOS).save(f[:-3] + 'jpg', quality=88)"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'prop-${{ matrix.name }}', path: out/*.jpg, retention-days: 3 }
