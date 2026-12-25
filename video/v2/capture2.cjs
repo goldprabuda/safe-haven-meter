@@ -10,7 +10,9 @@ const [dir, mode, ...ts] = process.argv.slice(2);
   await p.evaluate(() => fit());
   const out = path.join(dir, (mode === 'still' ? 'stills' : 'frames') + (process.env.THEME ? '-' + process.env.THEME : '')); fs.mkdirSync(out, { recursive: true });
   const times = mode === 'still' ? ts.map(Number) : [...Array(Math.ceil(Math.min(JSON.parse(TL).dur, Number(process.env.MAXS || 9999)) * 30)).keys()].map(i => i / 30);
+  const [si, sn] = (process.env.SHARD || '0/1').split('/').map(Number);              // SHARD=k/n: the k-th of n stretches, for several browsers side by side
   for (const [i, t] of times.entries()) {
+    if (Math.floor(i * sn / times.length) !== si) continue;
     await p.evaluate(ms => at(ms), t * 1000);
     await p.screenshot({ path: path.join(out, (mode === 'still' ? `t${t}` : String(i).padStart(5, '0')) + '.jpg'), type: 'jpeg', quality: 88 });
   }

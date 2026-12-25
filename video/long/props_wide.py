@@ -1,5 +1,5 @@
 """Widescreen (1920x1080) versions of our own 3D scenes for the full-length videos (25 Dec 2026).
-Run: python props_wide.py <out dir> [scale %] [samples] [scene ...]     Scenes: hero desk bill stacks0 stacks1 umbrella
+Run: python props_wide.py <out dir> [scale %] [samples] [scene ...]     Scenes: hero desk bill stacks0 stacks1 umbrella umbrella_tall
 The left half stays quiet on purpose: titles and cards sit there."""
 import sys, os, math, random, json
 ARG = sys.argv[:]; sys.argv = [ARG[0], ARG[1], *(ARG[2:4] or ['100', '96']), 'none']
@@ -53,7 +53,7 @@ if want('stacks0') or want('stacks1'):
     if want('stacks1'): shoot('stacks1')
     for c in cs: c.hide_render = True
     if want('stacks0'): shoot('stacks0')
-if want('umbrella'):
+if want('umbrella') or want('umbrella_tall'):
     wide(); room(wall=(.55, .60, .66)); lights(1.0); N = 8; R = 2.5; H = 1.25; V, F = [], []; rings, per = 14, 12; S = N * per     # canopy: panels sag between the ribs, scalloped edge
     for j in range(rings + 1):
         u = j / rings
@@ -76,5 +76,8 @@ if want('umbrella'):
     e.rotation_euler = (math.radians(62), 0, math.radians(-38)); bpy.context.view_layer.update()
     low = min((e.matrix_world @ Vector(v)).z for v in V); e.location = (2.9, .6, -low + .01); g = goldmat(); me = coin_mesh(g)
     for x, y in ((-.4, -1.3), (.4, -1.9)): coin(me, (x, y, .05), (0, 0, x), .6)
-    wcam((0, -12, 4.6), (0, .3, 1.95), 38, f=(2.6, -1, 1.5), stop=.6); shoot('umbrella')
+    wcam((0, -12, 4.6), (0, .3, 1.95), 38, f=(2.6, -1, 1.5), stop=.6)
+    if want('umbrella'): shoot('umbrella')
+    if want('umbrella_tall'):          # 1080x1920 for the Instagram cut: umbrella in the lower half, quiet wall above
+        e.location.x = .25; s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = 1080, 1920; cam((0, -15, 5.6), (0, .3, 3.55), 62, (0, -1, 1.5)); shoot('umbrella_tall')
 json.dump(POS, open(os.path.join(P.OUT, 'pos.json'), 'w')) if POS else None

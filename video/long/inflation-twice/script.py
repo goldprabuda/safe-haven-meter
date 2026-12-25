@@ -94,7 +94,7 @@ CH = [
  "But remember, this is the past. It does not mean the next time will be the same."]),
 ("chennai","நம்ம ஊர் ரேட்டுக்கு எப்படி வரும்?","How it reaches the Chennai rate",
 ["இது நம்ம ஊர் ரேட்டுக்கு எப்படி வரும்? உலக தங்கத்துக்கு விலை, டாலர்ல. நமக்கு, ரூபாய்ல. அதனால தங்கம் விலையும், டாலர் விலையும் சேர்ந்து தான், நம்ம ரேட்.",
- "டிசம்பர் இருபத்தி நாலு. முந்தின நாள் சாயந்திரத்தை விட, உலக தங்கம் கிட்டத்தட்ட ஒரு சதவீதம் ஏறிச்சு. டாலர் விலை பெருசா மாறல. சென்னைல 22 கேரட் ஒரு கிராம், எண்பது ரூபாய் ஏறி, பதினோராயிரத்து அறுநூத்தி நாப்பது ரூபாய்."],
+ "டிசம்பர் இருபத்தி நாலு. முந்தின நாள் சாயந்திரத்தை விட, உலக தங்கம் கிட்டத்தட்ட ஒரு சதவீதம் ஏறிச்சு. டாலர் விலை பெருசா மாறல. சென்னைல இருபத்தி ரெண்டு கேரட் ஒரு கிராம், எண்பது ரூபாய் ஏறி, பதினோராயிரத்து அறுநூத்தி நாப்பது ரூபாய்."],
 ["How does this reach our local rate? World gold is priced in dollars. We pay in rupees. So our rate depends on both the gold price and the dollar price.",
  "By the morning of December 24, world gold was up about 1 percent from the evening before. The dollar price in rupees hardly changed. In Chennai, 22 carat gold went up 80 rupees, to 11,640 rupees a gram."]),
 ("checks","அடுத்த தடவை, இந்த 3 விஷயம் பாருங்கோ","Next time, check these 3 things",

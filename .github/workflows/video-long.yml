@@ -1,0 +1,112 @@
+# Full-length video, by hand only (user, 25 Dec 2026: "not a Short, a video for our YouTube channel, and another file for Instagram").
+# video/long/make_long.py: youtube.mp4 (1920x1080, all chapters) + instagram.mp4 (1080x1920, under 3 minutes), same voice clips.
+# First run with "voice only" to hear and time the voice; then give that run's number as voice_run, so the voice is not paid or changed again.
+# Public rules as always: no trade calls, AI voice labelled, disclaimer. Music comes from the private bucket (may not be published raw).
+name: Full video (YouTube + Instagram)
+run-name: Full video ${{ inputs.topic }} (${{ inputs.language }})${{ inputs.voice_only && ', voice only' || '' }}
+on:
+  workflow_dispatch:
+    inputs:
+      topic: { description: Folder in video/long, type: string, default: inflation-twice }
+      language: { description: Language, type: choice, options: [ta, en], default: ta }
+      voice_only: { description: Only make the voice, type: boolean, default: false }
+      voice_run: { description: Run number whose voice to reuse (empty = new voice), type: string, default: '' }
+      telegram: { description: Send to Telegram, type: boolean, default: true }
+permissions: { contents: read, actions: read, id-token: write }
+concurrency: { group: video-long, cancel-in-progress: false }
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MUSIC_BUCKET: ${{ vars.MUSIC_BUCKET || 'gold-voice-music-715939416760' }}
+      TOPIC: ${{ inputs.topic }}
+      L: ${{ inputs.language }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools (ffmpeg, fonts, browser)
+        env: { VOICE_ONLY: "${{ inputs.voice_only }}" }
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          [ "$VOICE_ONLY" = true ] && exit 0
+          mkdir -p ~/.fonts && cp video/fonts/*.ttf ~/.fonts/ && fc-cache -f > /dev/null
+          npm i --silent --prefix "$RUNNER_TEMP/pw" playwright@1.49.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - id: gauth
+        name: Sign in to Google without a key
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER || 'projects/715939416760/locations/global/workloadIdentityPools/github/providers/safe-haven-meter' }}
+          service_account: ${{ vars.GCP_SA || 'gold-voice@gold-voice.iam.gserviceaccount.com' }}
+          token_format: access_token
+      - if: inputs.voice_run != ''
+        name: Reuse the voice of an earlier run
+        uses: actions/download-artifact@v4
+        with: { name: "voice-${{ inputs.language }}", path: out/voice, run-id: "${{ inputs.voice_run }}", github-token: "${{ github.token }}" }
+      - if: ${{ !inputs.voice_only }}
+        name: Music from the private bucket
+        env: { TOKEN: "${{ steps.gauth.outputs.access_token }}" }
+        run: |
+          mkdir -p music
+          for f in acoustic-guitar.mp3 simple-mornings.mp3; do
+            code=$(curl -sS --max-time 60 -o "music/$f" -w '%{http_code}' -H "Authorization: Bearer $TOKEN" \
+                   "https://storage.googleapis.com/storage/v1/b/${MUSIC_BUCKET}/o/${f}?alt=media" || echo 000)
+            if [ "$code" = 200 ]; then echo "$f: ok"; else rm -f "music/$f"; echo "::warning::music $f not available (HTTP $code), video without it"; fi
+          done
+      - name: Make the files
+        env:
+          GOOGLE_OAUTH_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GOOGLE_PROJECT: ${{ vars.GCP_PROJECT || 'gold-voice' }}
+          VOICE_ONLY: ${{ inputs.voice_only && '--voice-only' || '' }}
+        run: |
+          set -euo pipefail
+          if [ "$L" = ta ]; then
+            export TTS_PROMPT="Speak in Tamil like a warm, friendly young woman from a Tamil Brahmin (Iyer) family, explaining a story about gold prices to friends. Natural, gentle Iyer Tamil accent and rhythm. Clear, lively and unhurried, with a short natural pause after every number and every question. Respectful, not exaggerated, not like a news reader."
+          else
+            export TTS_PROMPT="Speak naturally, like a friendly young woman explaining a story about gold prices to friends. Clear, lively and unhurried, with a short natural pause after every number and every question. Not like a news reader."
+          fi
+          python3 video/long/make_long.py out --topic="$TOPIC" --lang="$L" --music-dir=music --shards="$(nproc)" $VOICE_ONLY
+      - if: inputs.voice_run == ''
+        name: Keep the voice clips for a week
+        uses: actions/upload-artifact@v4
+        with: { name: "voice-${{ inputs.language }}", path: out/voice/*.ogg, retention-days: 7 }
+      - if: ${{ !inputs.voice_only }}
+        name: Keep the finished files for three days
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-video-${{ inputs.language }}
+          path: |
+            out/*.mp4
+            out/*.jpg
+            out/*.txt
+          retention-days: 3
+          compression-level: 0
+      - if: ${{ !inputs.voice_only && inputs.telegram }}
+        name: Send to Telegram (videos, covers, texts to paste)
+        run: |
+          set -euo pipefail
+          api="https://api.telegram.org/bot${TELEGRAM_TOKEN}"; bad=0
+          msg() { curl -sS --max-time 30 "$api/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=$1" -o /dev/null -w "text: HTTP %{http_code}\n" || true; }
+          for n in youtube instagram; do
+            f="out/$n.mp4"; [ -s "$f" ] || continue
+            if [ $n = youtube ]; then W=1920; H=1080; else W=1080; H=1920; fi
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+            if [ "$(stat -c %s "$f")" -gt 49000000 ]; then      # Telegram bots may send 50 MB at most: a smaller copy for the phone
+              br=$(( 46000000 * 8 / DUR / 1000 - 165 )); echo "$n too big for Telegram, copy at ${br} kbit/s"
+              ffmpeg -y -loglevel error -i "$f" -c:v libx264 -preset medium -b:v ${br}k -maxrate $((br*2))k -bufsize $((br*4))k -c:a copy -movflags +faststart "$RUNNER_TEMP/$n.mp4"; f="$RUNNER_TEMP/$n.mp4"
+            fi
+            sent=0
+            for i in 1 2 3; do
+              if curl -sS --fail-with-body --max-time 300 "$api/sendVideo" --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "video=@${f};type=video/mp4" -F width=$W -F height=$H -F "duration=${DUR}" \
+                   -F supports_streaming=true --form-string "caption=${n^^} file" -o resp.json; then jq -c '{ok, seconds: .result.video.duration}' resp.json; sent=1; break; fi
+              echo "attempt $i failed: $(jq -c '{error_code, description}' resp.json 2>/dev/null || true)"; sleep $((i * 20))
+            done
+            [ $sent = 1 ] || bad=1
+            curl -sS --max-time 60 "$api/sendPhoto" --form-string "chat_id=${TELEGRAM_CHAT_ID}" -F "photo=@out/$n-thumbnail.jpg;type=image/jpeg" --form-string "caption=${n^^} thumbnail / cover" -o /dev/null -w "thumb: HTTP %{http_code}\n" || true
+            for t in out/$n-*.txt; do [ -s "$t" ] && msg "$(cat "$t")"; done
+          done
+          exit $bad
