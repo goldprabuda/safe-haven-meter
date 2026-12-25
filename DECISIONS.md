@@ -438,4 +438,9 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
   13 chapters. Plan and both scripts are in a Claude Doc (user edits the Tamil there; the Doc wins over `video/long/inflation-twice/script.py`).
   New look `video/long/` (1920x1080, `long.html`, `props_wide.py`; capture2.cjs takes `PAGE=long VW=1920 VH=1080`). Both days are measured at the
   same clock time, 8 PM IST the next evening, because the feed has no gold price from 10:15 AM to 8 PM IST on 24 Dec. Fixed while checking:
-  the draft said the rupee fell on 24 Dec; it hardly moved. Not voiced or rendered until the user approves the script.
+  the draft said the rupee fell on 24 Dec; it hardly moved.
+  **Approved 25 Dec 11:09 IST:** Tamil first, "a file for YouTube and another for Instagram", then "prepare the trailer as well".
+  `video/long/make_long.py` + workflow `video-long.yml` make three files from one voice: youtube.mp4 (6:33), instagram.mp4 (2:49, because
+  Instagram does not recommend Reels over 3 minutes to new people; own ending that points to YouTube) and trailer.mp4 (0:34, asks and does
+  not answer; posted first). Voice clips are made once (`voice_only`), then reused with `voice_run`; checked files are sent with `send_run`.
+  Subtitles and cards are timed by matching the ends of phrases to the real pauses (`align`), because long clips drift otherwise.

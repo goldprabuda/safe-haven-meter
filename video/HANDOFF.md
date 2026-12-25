@@ -33,3 +33,9 @@ Chennai (MJDTA) rate only; English shows IBJA and Chennai. Logos in `brand/`. No
 ## Link with the main chat
 Before every video: `git pull`, then read `video/BRIEF.md`. The main chat writes the agreed facts and message there; the live numbers come
 from `docs/data/latest.json`. Questions about why gold moves go back to the main chat.
+
+## Full-length videos (25 Dec 2026)
+`video/long/`: `long.html` (screens, wide and tall), `props_wide.py` (3D backgrounds), `make_long.py` (voice, timing, three files), one folder per topic
+(`script.py` spoken lines, `screens.py` screen texts, `plan.py` cue words, `texts.py` titles and captions). Workflow "Full video (YouTube + Instagram)":
+1) run with voice_only; 2) check locally with `make_long.py <out> --no-video` and look at stills; 3) run with voice_run=<id>, telegram=false; 4) check the
+files; 5) run with send_run=<id>. Only Tamil cue words exist so far; English needs its own PLAN phrases.
