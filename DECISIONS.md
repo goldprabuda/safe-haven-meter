@@ -434,3 +434,8 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
   and rendered by us (`props.py`, Blender's bpy; images kept in `props/`), one idea per screen, no kolam or Ponnu. A news special picks it
   with `"page": "real"`; each paragraph names a `scene` (hero, bill, notes, stacks, toss, phone, news, lesson). First use: "Inflation went
   up. Did gold fall?" (43 up, 39 down of 82, from `backtest/dataday_study.py`). Everyday examples are marked "example".
+- 25 Dec: **user: the reason was too short in the Short; plan a full widescreen video.** "Same news, two results": 10 Nov vs 23 Dec, about 6.5 minutes,
+  13 chapters. Plan and both scripts are in a Claude Doc (user edits the Tamil there; the Doc wins over `video/long/inflation-twice/script.py`).
+  New look `video/long/` (1920x1080, `long.html`, `props_wide.py`; capture2.cjs takes `PAGE=long VW=1920 VH=1080`). Both days are measured at the
+  same clock time, 8 PM IST the next evening, because the feed has no gold price from 10:15 AM to 8 PM IST on 24 Dec. Fixed while checking:
+  the draft said the rupee fell on 24 Dec; it hardly moved. Not voiced or rendered until the user approves the script.

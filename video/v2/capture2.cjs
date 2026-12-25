@@ -3,9 +3,9 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
 const [dir, mode, ...ts] = process.argv.slice(2);
 (async () => {
   const D = fs.readFileSync(path.join(dir, 'data.json'), 'utf8'), TL = fs.readFileSync(path.join(dir, process.env.TLF || 'timeline.json'), 'utf8');
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +(process.env.VW || 1080), height: +(process.env.VH || 1920) } });
   await p.addInitScript(`window.DATA = ${D}; window.TL = ${TL}; window.THEME = ${JSON.stringify(process.env.THEME || 'kolam')};`);
-  await p.goto('file://' + path.join(__dirname, process.env.PAGE === 'real' ? '../real/real.html' : 'v2.html'));
+  await p.goto('file://' + path.join(__dirname, process.env.PAGE === 'real' ? '../real/real.html' : process.env.PAGE === 'long' ? '../long/long.html' : 'v2.html'));
   await p.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   await p.evaluate(() => fit());
   const out = path.join(dir, (mode === 'still' ? 'stills' : 'frames') + (process.env.THEME ? '-' + process.env.THEME : '')); fs.mkdirSync(out, { recursive: true });
