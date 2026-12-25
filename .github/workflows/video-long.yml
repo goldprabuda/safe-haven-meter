@@ -3,7 +3,7 @@
 # First run with "voice only" to hear and time the voice; then give that run's number as voice_run, so the voice is not paid or changed again.
 # Public rules as always: no trade calls, AI voice labelled, disclaimer. Music comes from the private bucket (may not be published raw).
 name: Full video (YouTube + Instagram)
-run-name: Full video ${{ inputs.topic }} (${{ inputs.language }})${{ inputs.voice_only && ', voice only' || '' }}
+run-name: Full video ${{ inputs.topic }} (${{ inputs.language }})${{ inputs.voice_only && ', voice only' || inputs.send_run && ', sending' || '' }}
 on:
   workflow_dispatch:
     inputs:
@@ -12,6 +12,7 @@ on:
       voice_only: { description: Only make the voice, type: boolean, default: false }
       voice_run: { description: Run number whose voice to reuse (empty = new voice), type: string, default: '' }
       telegram: { description: Send to Telegram, type: boolean, default: true }
+      send_run: { description: Only send the finished files of this run number (checked before), type: string, default: '' }
 permissions: { contents: read, actions: read, id-token: write }
 concurrency: { group: video-long, cancel-in-progress: false }
 jobs:
@@ -27,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tools (ffmpeg, fonts, browser)
-        env: { VOICE_ONLY: "${{ inputs.voice_only }}" }
+        env: { VOICE_ONLY: "${{ inputs.voice_only || inputs.send_run != '' }}" }
         run: |
           set -e
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -36,18 +37,23 @@ jobs:
           npm i --silent --prefix "$RUNNER_TEMP/pw" playwright@1.49.1
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - if: inputs.send_run != ''
+        name: Get the finished files
+        uses: actions/download-artifact@v4
+        with: { name: "full-video-${{ inputs.language }}", path: out, run-id: "${{ inputs.send_run }}", github-token: "${{ github.token }}" }
       - id: gauth
+        if: inputs.send_run == ''
         name: Sign in to Google without a key
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER || 'projects/715939416760/locations/global/workloadIdentityPools/github/providers/safe-haven-meter' }}
           service_account: ${{ vars.GCP_SA || 'gold-voice@gold-voice.iam.gserviceaccount.com' }}
           token_format: access_token
-      - if: inputs.voice_run != ''
+      - if: inputs.voice_run != '' && inputs.send_run == ''
         name: Reuse the voice of an earlier run
         uses: actions/download-artifact@v4
         with: { name: "voice-${{ inputs.language }}", path: out/voice, run-id: "${{ inputs.voice_run }}", github-token: "${{ github.token }}" }
-      - if: ${{ !inputs.voice_only }}
+      - if: ${{ !inputs.voice_only && inputs.send_run == '' }}
         name: Music from the private bucket
         env: { TOKEN: "${{ steps.gauth.outputs.access_token }}" }
         run: |
@@ -58,6 +64,7 @@ jobs:
             if [ "$code" = 200 ]; then echo "$f: ok"; else rm -f "music/$f"; echo "::warning::music $f not available (HTTP $code), video without it"; fi
           done
       - name: Make the files
+        if: inputs.send_run == ''
         env:
           GOOGLE_OAUTH_TOKEN: ${{ steps.gauth.outputs.access_token }}
           GOOGLE_PROJECT: ${{ vars.GCP_PROJECT || 'gold-voice' }}
@@ -71,9 +78,10 @@ jobs:
           fi
           python3 video/long/make_long.py out --topic="$TOPIC" --lang="$L" --music-dir=music --shards="$(nproc)" $VOICE_ONLY
       - name: Keep the voice clips for a week
+        if: inputs.send_run == ''
         uses: actions/upload-artifact@v4
         with: { name: "voice-${{ inputs.language }}", path: out/voice/*.ogg, retention-days: 7 }
-      - if: ${{ !inputs.voice_only }}
+      - if: ${{ !inputs.voice_only && inputs.send_run == '' }}
         name: Keep the finished files for three days
         uses: actions/upload-artifact@v4
         with:

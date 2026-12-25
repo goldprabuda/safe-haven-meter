@@ -9,7 +9,7 @@ import json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); VID = os.path.dirname(HERE)
 sys.path.insert(0, VID); import make_video as mv
 from mix import mix, duration, INTRO
-from timeline import timeline
+from timeline import silences
 
 OPT = lambda k, d=None: next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith(f'--{k}=')), d)
 OUT = os.path.abspath(sys.argv[1]); LANG = OPT('lang', 'ta'); TOPIC = os.path.join(HERE, OPT('topic', 'inflation-twice')); FAKE = '--fake-voice' in sys.argv
@@ -45,6 +45,47 @@ def bed(folder):
          '[0:a]loudnorm=I=-20,aresample=48000[a];[1:a]loudnorm=I=-20,aresample=48000[b];[a][b]acrossfade=d=3[o]', '-map', '[o]', o]); return o
 
 
+def align(text, a, b, sil):
+    """When each word is spoken inside a clip from a to b. Long clips drift if letters are simply spread out, so the ends of the
+    phrases (, . ! ?) are matched to the real pauses by the best overall fit (dynamic programming); words are spread only in between."""
+    ws = [dict(w=w, n=max(2, len(re.sub(r'[^\w]', '', w)))) for w in text.split()]
+    ps = [(max(x, a), min(y, b)) for x, y in sil if x > a + .15 and y < b - .15]; ends = [i for i, w in enumerate(ws) if re.search(r'[,.!?]$', w['w'])]
+    if not ends or ends[-1] != len(ws) - 1: ends.append(len(ws) - 1)
+    said, acc, prev = [], 0.0, a                      # speech time before each pause, pauses not counted
+    for x, y in ps: acc += x - prev; said.append(acc); prev = y
+    talk = acc + b - prev; tot = sum(w['n'] for w in ws); cum = [0]
+    for w in ws: cum.append(cum[-1] + w['n'])
+    exp = [cum[e + 1] / tot * talk for e in ends]; M, K = len(ends), len(ps)
+    lone = lambda k: 4 if ps[k][1] - ps[k][0] > .4 else 1.2 if ps[k][1] - ps[k][0] > .22 else .15       # a clear pause that ends no phrase
+    skip = lambda j: 1.5 if ws[ends[j]]['w'].endswith(',') else 6                                     # a phrase end without a pause
+    fit = lambda d, e: ((d - e) / (.13 * e + .12)) ** 2 if d > 0 else 1e6
+    lc, sc = [0], [0]
+    for k in range(K): lc.append(lc[-1] + lone(k))
+    for j in range(M): sc.append(sc[-1] + skip(j))
+    best = {(-1, -1): (0, None)}
+    for j in range(M - 1):
+        for k in range(K):
+            c = min(((v[0] + fit(said[k] - (said[q] if q >= 0 else 0), exp[j] - (exp[i] if i >= 0 else 0)) + lc[k] - lc[q + 1] + sc[j] - sc[i + 1], (i, q))
+                     for (i, q), v in best.items() if i < j and q < k and i > j - 6), default=None, key=lambda z: z[0])
+            if c: best[(j, k)] = c
+    end = min(best, key=lambda s: best[s][0] + fit(talk - (said[s[1]] if s[1] >= 0 else 0), exp[-1] - (exp[s[0]] if s[0] >= 0 else 0)) + lc[K] - lc[s[1] + 1] + sc[M - 1] - sc[s[0] + 1])
+    path = []
+    while end and end != (-1, -1): path.append(end); end = best[end][1]
+    pts = [(-1, a, 0.0)] + [(ends[j], k, said[k]) for j, k in reversed(path)] + [(len(ws) - 1, None, talk)]
+
+    def clock(st, after=False):                       # speech time -> time in the clip
+        t, s0 = a, 0.0
+        for (x, y), s1 in zip(ps, said):
+            if st < s1 - 1e-6 or (not after and st <= s1 + 1e-6): return t + st - s0
+            t, s0 = y, s1
+        return min(b, t + st - s0)
+    rate = []
+    for (i0, _, s0), (i1, _, s1) in zip(pts, pts[1:]):
+        g = ws[i0 + 1:i1 + 1]; n = sum(w['n'] for w in g); c = 0; rate.append(n / max(.05, s1 - s0))
+        for w in g: w['t0'] = clock(s0 + (s1 - s0) * c / n, True); c += w['n']; w['t1'] = max(w['t0'] + .05, clock(s0 + (s1 - s0) * c / n))
+    return ws, len(path), M - 1, rate
+
+
 def captions(words, tall):
     """Wide: calm one-line subtitles, up to about 46 letters; tall: the usual 2-3 words."""
     lim, most, caps, cur = (17, 3, [], []) if tall else (44, 9, [], [])
@@ -54,7 +95,7 @@ def captions(words, tall):
         if (not nxt or nxt['p'] != w['p'] or re.search(r'[.!?]$', w['w']) or len(cur) == most or n + len(nxt['w']) > lim or (re.search(r',$', w['w']) and n > lim * .45)):
             hi = max(range(len(cur)), key=lambda k: len(cur[k]['w'])) if tall and len(cur) > 1 else -1
             caps.append(dict(t0=cur[0]['t0'], t1=cur[-1]['t1'], words=[x['w'] for x in cur], hi=hi)); cur = []
-    for x, y in zip(caps, caps[1:]): x['t1'] = max(x['t1'], min(y['t0'], x['t1'] + .6))
+    for x, y in zip(caps, caps[1:]): x['t1'] = min(y['t0'], max(x['t1'] + .6, x['t0'] + .4))
     return caps
 
 
@@ -63,14 +104,17 @@ def make(name, paths, music, shards):
     clips = [k for c in plan.IG for k in (*plan.CLIPS, *EXTRA) if k[0] == c and (c != 'checks' or k[1] == 0)] if tall else plan.CLIPS
     if trailer: clips = EXTRA[1:]
     raw = sum(duration(paths[k]) for k in clips)
-    speed = 1.15 if trailer else round(min(1.32, max(1.1, raw / 165)) if tall else min(1.15, max(1.04, raw / 385)), 3)
+    speed = 1.25 if trailer else round(min(1.32, max(1.1, raw / 165)) if tall else min(1.15, max(1.04, raw / 385)), 3)
     mv.GAP_S = .32 if tall else .6
     voice, times = mv.join_voice([paths[k] for k in clips], list(range(len(clips))), out, speed)
     audio = os.path.join(out, 'audio.m4a'); total = mix(voice, music, audio, -31.0) if music else mv.voice_only(voice, audio)
     clock = os.path.join(out, 'voice-clock.wav')
     run(['ffmpeg', '-y', '-loglevel', 'error', '-i', voice, '-af', f'adelay={int(INTRO * 1000)}:all=1,apad=whole_dur={total:.3f}', '-ac', '1', '-ar', '16000', clock])
     win = [(INTRO + a, INTRO + a + n) for a, n in times]
-    words = timeline([clip_text(*k) for k in clips], win, clock, total, [], [{} for _ in clips], [0] * len(clips), LANG)['words']
+    sil, words = silences(clock), []
+    for i, (k, (a, b)) in enumerate(zip(clips, win)):
+        ws, hit, of, rate = align(clip_text(*k), a, b, sil); words += [dict(w, p=i) for w in ws]
+        print(f'  {k[0]}: {hit} of {of} phrase ends on a real pause, letters/s {min(rate):.0f}-{max(rate):.0f}')
     scenes, secs, cards, marks = [], [], [], []
     todo = [(p, s) for p, s in zip(plan.PLAN, screens.SCENES) if not tall or (p[0] in plan.IG and (p[0], p[1]) != ('checks', 4))]
     if trailer: todo = list(zip(plan.TRAILER_PLAN, screens.TRAILER))
