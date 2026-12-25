@@ -1,8 +1,8 @@
 {
  "schemaVersion": "1.1",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-25T03:06:21.946Z",
- "generatedUnix": 1798167981,
+ "generatedAt": "2026-12-25T07:05:04.184Z",
+ "generatedUnix": 1798182304,
  "dataDate": "2026-12-22",
  "provisional": false,
  "meter": {
@@ -923,9 +923,9 @@
  ],
  "market": {
   "gold": 3636.98999,
-  "goldAt": "2026-12-25T03:00:11Z",
+  "goldAt": "2026-12-25T07:04:41Z",
   "goldTrend": "down",
-  "silverRatio": 85.3
+  "silverRatio": 85.96
  },
  "dataDay": {
   "id": "pce-2026-12-23",
@@ -1008,8 +1008,8 @@
    "verdict": "ignored"
   },
   "reaction24h": {
-   "gold": 1.2,
-   "dollar": -0.06,
+   "gold": 0.9,
+   "dollar": -0.23,
    "y10": 0.5,
    "rate": 0.5
   },
@@ -1018,11 +1018,11 @@
    "Weak growth: Factory orders −1.6%, New home sales −11.1%, GDP now (Atlanta Fed) +0.8%. That can limit Fed hikes",
    "About 84% of a quarter-point hike on 27 Jan was already priced in, so little was left to surprise"
   ],
-  "summary": "US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +1.2% a day later."
+  "summary": "US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later."
  },
  "nextEvent": {
   "name": "US jobs report",
   "at": "2027-01-08T13:30:00.000Z",
-  "hoursAway": 346.4
+  "hoursAway": 342.4
  }
 }

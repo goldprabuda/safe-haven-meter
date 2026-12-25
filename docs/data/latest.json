@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T03:06:21.946Z",
+ "generatedAt": "2026-12-25T07:05:04.184Z",
  "meter": 38.5,
  "coverage": 1,
  "zone": {
@@ -2293,14 +2293,14 @@
   ]
  },
  "silver": {
-  "ratio": 85.29694037229905,
-  "chg20": -0.7725183664734061,
+  "ratio": 85.95841904428093,
+  "chg20": -0.11103969449152373,
   "text": "Ratio falling: silver is outperforming (industrial or reflation demand); silver offers higher beta."
  },
  "market": {
   "gold": {
    "price": 3636.98999,
-   "at": "2026-12-25T03:00:11Z",
+   "at": "2026-12-25T07:04:41Z",
    "trend": {
     "price": 3646.699951171875,
     "asOf": "2026-12-24",
@@ -2313,13 +2313,13 @@
   },
   "silver": {
    "price": 42.622002,
-   "at": "2026-12-25T03:00:10Z",
+   "at": "2026-12-25T07:04:41Z",
    "trend": {
-    "price": 42.75299835205078,
+    "price": 42.42399978637695,
     "asOf": "2026-12-24",
-    "sma50": 47.36091979980469,
-    "sma200": 62.70046976089478,
-    "ret20": 2.4023912623970745,
+    "sma50": 47.35433982849121,
+    "sma200": 62.69882476806641,
+    "ret20": 1.614370745813054,
     "state": "down",
     "points": 544
    }
@@ -2526,7 +2526,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 346.4
+    "hoursAway": 342.4
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 466.4
+    "hoursAway": 462.4
    },
    {
     "kind": "fomc",
@@ -2544,7 +2544,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 807.9
+    "hoursAway": 803.9
    },
    {
     "kind": "gdp",
@@ -2554,7 +2554,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 826.4
+    "hoursAway": 822.4
    },
    {
     "kind": "pce",
@@ -2564,7 +2564,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 826.4
+    "hoursAway": 822.4
    },
    {
     "kind": "jobs",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "jobs-2027-02-05",
     "at": "2027-02-05T13:30:00.000Z",
-    "hoursAway": 1018.4
+    "hoursAway": 1014.4
    }
   ],
   "refreshSoon": false
@@ -2594,8 +2594,8 @@
    "d": "2026-12-24",
    "prev": 41.46099853515625,
    "prevD": "2026-12-23",
-   "now": 42.75299835205078,
-   "chg": 3.12,
+   "now": 42.42399978637695,
+   "chg": 2.32,
    "sessions": 1,
    "refSettled": true
   },
@@ -2606,7 +2606,7 @@
     "kind": "pct",
     "d": "2026-12-24",
     "prev": 106.37000274658203,
-    "now": 106.06400299072266,
+    "now": 106.05999755859375,
     "chg": -0.29,
     "effect": null
    },
@@ -2636,8 +2636,8 @@
     "kind": "pct",
     "d": "2026-12-24",
     "prev": 90.6500015258789,
-    "now": 88.22000122070312,
-    "chg": -2.68,
+    "now": 90.80000305175781,
+    "chg": 0.17,
     "effect": null
    },
    {
@@ -2660,15 +2660,15 @@
   },
   "dir": "up",
   "withIt": [
-   "Silver +3.1%: broad metals buying (flows, short covering)"
+   "Silver +2.3%: broad metals buying (flows, short covering)"
   ],
   "against": [],
   "notes": [
    "Bounce inside a downtrend (still below its 50-day average)",
    "The Fed is still tightening, which caps rallies"
   ],
-  "summary": "Gold up 0.8%, moving with: silver +3.1%: broad metals buying (flows, short covering).",
-  "short": "Gold +0.8% this session, with silver +3.1%",
+  "summary": "Gold up 0.8%, moving with: silver +2.3%: broad metals buying (flows, short covering).",
+  "short": "Gold +0.8% this session, with silver +2.3%",
   "headlines": []
  },
  "dataDay": {
@@ -2774,8 +2774,8 @@
    }
   },
   "r24h": {
-   "gold": 1.2,
-   "dollar": -0.06,
+   "gold": 0.9,
+   "dollar": -0.23,
    "y10": 0.5,
    "rate": 0.5
   },
@@ -2786,7 +2786,7 @@
    "Weak growth: Factory orders −1.6%, New home sales −11.1%, GDP now (Atlanta Fed) +0.8%. That can limit Fed hikes",
    "About 84% of a quarter-point hike on 27 Jan was already priced in, so little was left to surprise"
   ],
-  "summary": "US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +1.2% a day later.",
+  "summary": "US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.",
   "done": false
  },
  "moves": {
