@@ -98,7 +98,7 @@ jobs:
           set -euo pipefail
           api="https://api.telegram.org/bot${TELEGRAM_TOKEN}"; bad=0
           msg() { curl -sS --max-time 30 "$api/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=$1" -o /dev/null -w "text: HTTP %{http_code}\n" || true; }
-          for n in trailer youtube instagram; do
+          for n in trailer short youtube instagram; do
             f="out/$n.mp4"; [ -s "$f" ] || continue
             if [ $n = youtube ]; then W=1920; H=1080; else W=1080; H=1920; fi
             DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)

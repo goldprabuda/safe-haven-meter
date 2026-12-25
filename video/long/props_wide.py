@@ -1,5 +1,5 @@
 """Widescreen (1920x1080) versions of our own 3D scenes for the full-length videos (25 Dec 2026).
-Run: python props_wide.py <out dir> [scale %] [samples] [scene ...]     Scenes: hero desk bill stacks0 stacks1 umbrella umbrella_tall
+Run: python props_wide.py <out dir> [scale %] [samples] [scene ...]     Scenes: hero desk bill stacks0 stacks1 umbrella umbrella_tall clock clock_tall steth silver
 The left half stays quiet on purpose: titles and cards sit there."""
 import sys, os, math, random, json
 ARG = sys.argv[:]; sys.argv = [ARG[0], ARG[1], *(ARG[2:4] or ['100', '96']), 'none']
@@ -80,4 +80,43 @@ if want('umbrella') or want('umbrella_tall'):
     if want('umbrella'): shoot('umbrella')
     if want('umbrella_tall'):          # 1080x1920 for the Instagram cut: umbrella in the lower half, quiet wall above
         e.location.x = .25; s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = 1080, 1920; cam((0, -15, 5.6), (0, .3, 3.55), 62, (0, -1, 1.5)); shoot('umbrella_tall')
+def tube(pts, rad, m, smooth=True):
+    c = bpy.data.curves.new('tube', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = rad; c.bevel_resolution = 8; c.resolution_u = 24; sp = c.splines.new('NURBS' if smooth else 'POLY'); sp.points.add(len(pts) - 1)
+    for q, p in zip(sp.points, pts): q.co = (*p, 1)
+    if smooth: sp.use_endpoint_u = True; sp.order_u = 4
+    c.materials.append(m); o = bpy.data.objects.new('tube', c); bpy.context.collection.objects.link(o); return o
+if want('clock') or want('clock_tall'):          # alarm clock at 7:00, when most US data comes out in India
+    wide(); room(wall=(.60, .55, .60)); lights(1.0); red = mat('enamel', (.45, .02, .025), 0, .22, Coat_Weight=.8); cream = mat('face', (.93, .88, .76), 0, .5); ink = mat('ink', (.02, .015, .012), 0, .45); br = mat('brass', (.83, .58, .24), 1, .22); R = 2.0
+    e = bpy.data.objects.new('clock', None); bpy.context.collection.objects.link(e); P2 = []
+    P2.append(add(lathe('case', [(.001, -.75), (R * .86, -.75), (R * .98, -.6), (R, -.2), (R, .12), (R * .985, .24), (R * .93, .28), (R * .90, .22), (R * .90, .06)], 160), red)); P2.append(add(lathe('dial', [(.001, .07), (R * .905, .07)], 160), cream, False))
+    for i in range(60):
+        a = i * math.pi / 30; big = i % 5 == 0; r = R * (.82 if big else .845); bpy.ops.mesh.primitive_cube_add(size=1, location=(r * math.sin(a), r * math.cos(a), .08), rotation=(0, 0, -a)); o = bpy.context.object; o.scale = (.05 if big else .018, .14 if big else .07, .012); P2.append(add(o, ink, False))
+    for h in range(1, 13):
+        a = h * math.pi / 6; f = bpy.data.curves.new('n', 'FONT'); f.body = str(h); f.size = .46; f.align_x = 'CENTER'; f.align_y = 'CENTER'; f.extrude = .008; f.materials.append(ink); o = bpy.data.objects.new('n', f); bpy.context.collection.objects.link(o); o.location = (R * .64 * math.sin(a), R * .64 * math.cos(a), .085); P2.append(o)
+    for a, L, w, z in ((210 * math.pi / 180, .86, .13, .13), (0, 1.12, .085, .17)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(L * .42 * math.sin(a), L * .42 * math.cos(a), z), rotation=(0, 0, -a)); o = bpy.context.object; o.scale = (w, L * 1.16, .03); P2.append(add(o, ink, False))
+    bpy.ops.mesh.primitive_cylinder_add(radius=.12, depth=.1, location=(0, 0, .19)); P2.append(add(bpy.context.object, br))
+    for sx in (-1, 1):
+        a = sx * .62; o = ball((sx * R * .62, R * .98, -.25), (.62, .62, .40)); o.rotation_euler = (-math.pi / 2, 0, 0); o.rotation_euler = (math.pi / 2, 0, -a); P2.append(add(o, br)); P2.append(tube([(sx * R * .5, R * .75, -.25), (sx * R * .62, R * 1.0, -.25)], .06, br, False)); P2.append(tube([(sx * R * .55, -R * .75, -.25), (sx * R * .78, -R * 1.09, -.25)], .12, br, False))
+    P2.append(tube([(-1.0, R * 1.1, -.25), (-.8, R * 1.52, -.25), (.8, R * 1.52, -.25), (1.0, R * 1.1, -.25)], .055, br))
+    for o in P2: o.parent = e
+    e.rotation_euler = (math.radians(86), 0, math.radians(-10)); e.location = (3.7, .6, R * 1.09 + .12); g = goldmat(); me = coin_mesh(g)
+    for x, y in ((.4, -1.2), (1.3, -1.9), (6.6, -.6)): coin(me, (x, y, .05), (0, 0, x), .6)
+    wcam((0, -13, 4.2), (0, .3, 2.35), 38, f=(3.7, 0, 2), stop=.6)
+    if want('clock'): shoot('clock')
+    if want('clock_tall'): e.location.x = .1; s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = 1080, 1920; cam((0, -15, 5.2), (0, .3, 4.0), 60, (0, -.6, 2)); shoot('clock_tall')
+if want('steth'):                                 # a doctor's desk: the Fed reads the economy's test report
+    wide(); room(((.03, .022, .018), (.115, .075, .05))); lights(.85); rub = mat('rubber', (.03, .09, .16), 0, .38, Coat_Weight=.3); st = mat('chrome', (.80, .80, .82), 1, .14); blk = mat('tip', (.02, .02, .02), 0, .5); white = mat('dia', (.86, .84, .78), 0, .45)
+    tube([(3.1, -1.5, .16), (4.4, -2.5, .16), (6.4, -1.9, .16), (6.5, .2, .16), (4.2, .4, .30), (3.4, 1.4, .22), (4.6, 2.2, .18)], .13, rub)
+    for q in ([(4.6, 2.2, .18), (5.0, 2.7, .18), (4.2, 3.4, .18), (3.5, 4.1, .18)], [(4.6, 2.2, .18), (5.3, 2.5, .18), (6.0, 3.3, .18), (6.3, 4.2, .18)]): tube(q, .075, st)
+    add(ball((3.45, 4.15, .18), (.13, .17, .13), (0, 0, .7)), blk); add(ball((6.32, 4.28, .18), (.13, .17, .13), (0, 0, -.2)), blk)
+    add(lathe('chest', [(.001, .10), (.60, .10), (.68, .14), (.70, .24), (.60, .30), (.34, .34), (.26, .46), (.10, .52), (.001, .52)]), st).location = (2.75, -1.2, 0); add(lathe('ring', [(.52, .312), (.60, .318), (.62, .31)]), white).location = (2.75, -1.2, 0)
+    wcam((0, -5.5, 12), (0, .4, 0), 34, f=(0, .6, 0)); shoot('steth')
+if want('silver'):                                # stacks of 8 gold and 14 silver coins: a 1 % and a 1.75 % day
+    wide(); room(); lights(1.1); g = goldmat(); me = coin_mesh(g); sm = bump(mat('silver', (.88, .89, .92), 1, .20), 60, .05); me2 = coin_mesh(sm); random.seed(5); T = .163
+    for m, x, n in ((me, 1.6, 8), (me2, 4.7, 14)):
+        for i in range(n): coin(m, (x + random.uniform(-.04, .04), .8 + random.uniform(-.04, .04), .08 + i * T), (0, 0, random.random() * 6))
+    for m, x, y in ((me, -.1, -1.0), (me2, 3.2, -1.3), (me2, 6.4, -.7)): coin(m, (x, y, .08), (0, 0, x))
+    wcam((0, -12.5, 5.2), (0, .3, 1.75), 38, f=(3.6, .2, .8))
+    px('gold', (1.6, .8, 8 * T)); px('silver', (4.7, .8, 14 * T)); shoot('silver')
 json.dump(POS, open(os.path.join(P.OUT, 'pos.json'), 'w')) if POS else None

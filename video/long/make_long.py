@@ -14,9 +14,12 @@ from timeline import silences
 OPT = lambda k, d=None: next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith(f'--{k}=')), d)
 OUT = os.path.abspath(sys.argv[1]); LANG = OPT('lang', 'ta'); TOPIC = os.path.join(HERE, OPT('topic', 'inflation-twice')); FAKE = '--fake-voice' in sys.argv
 sys.path.insert(0, TOPIC); import plan, screens, texts; from script import CH
-LINES = {c[0]: c[3 if LANG == 'ta' else 4] for c in CH}; TITLES = {c[0]: c[1 if LANG == 'ta' else 2] for c in CH}; LINES['igclose'] = plan.IGCLOSE[LANG]; LINES['trailer'] = plan.TRAILER[LANG]
+LINES = {c[0]: c[3 if LANG == 'ta' else 4] for c in CH}; TITLES = {c[0]: c[1 if LANG == 'ta' else 2] for c in CH}
 FOOT = {'ta': 'கல்விக்காக மட்டும் · SEBI பதிவு பெற்ற ஆலோசகர் இல்ல · AI குரல்', 'en': 'Education only · Not SEBI-registered · AI voice'}[LANG]
-EXTRA = [('igclose', 0, 3), ('trailer', 0, len(LINES['trailer']))]
+SHORT = getattr(plan, 'TRAILER_NAME', 'trailer'); EXTRA = []          # what the short vertical file is called: trailer or short
+if hasattr(plan, 'IG'): LINES['igclose'] = plan.IGCLOSE[LANG]; EXTRA.append(('igclose', 0, 3))
+if hasattr(plan, 'TRAILER'): LINES['trailer'] = plan.TRAILER[LANG]; EXTRA.append(('trailer', 0, len(LINES['trailer'])))
+FILES = ['youtube', *(['instagram'] if hasattr(plan, 'IG') else []), *([SHORT] if hasattr(plan, 'TRAILER') else [])]
 clip_text = lambda c, a, b: ' '.join(LINES[c][a:b])
 run = mv.run
 
@@ -100,11 +103,10 @@ def captions(words, tall):
 
 
 def make(name, paths, music, shards):
-    tall = name != 'youtube'; trailer = name == 'trailer'; out = os.path.join(OUT, name); os.makedirs(out, exist_ok=True)
-    clips = [k for c in plan.IG for k in (*plan.CLIPS, *EXTRA) if k[0] == c and (c != 'checks' or k[1] == 0)] if tall else plan.CLIPS
-    if trailer: clips = EXTRA[1:]
+    tall = name != 'youtube'; trailer = name == SHORT; out = os.path.join(OUT, name); os.makedirs(out, exist_ok=True)
+    clips = EXTRA[-1:] if trailer else [k for c in plan.IG for k in (*plan.CLIPS, *EXTRA) if k[0] == c and (c != 'checks' or k[1] == 0)] if tall else plan.CLIPS
     raw = sum(duration(paths[k]) for k in clips)
-    speed = 1.25 if trailer else round(min(1.32, max(1.1, raw / 165)) if tall else min(1.15, max(1.04, raw / 385)), 3)
+    speed = 1.25 if trailer else round(min(1.32, max(1.1, raw / 165)) if tall else min(1.15, max(1.04, raw / getattr(plan, 'TARGET', 385))), 3)
     mv.GAP_S = .32 if tall else .6
     voice, times = mv.join_voice([paths[k] for k in clips], list(range(len(clips))), out, speed)
     audio = os.path.join(out, 'audio.m4a'); total = mix(voice, music, audio, -31.0) if music else mv.voice_only(voice, audio)
@@ -116,7 +118,7 @@ def make(name, paths, music, shards):
         ws, hit, of, rate = align(clip_text(*k), a, b, sil); words += [dict(w, p=i) for w in ws]
         print(f'  {k[0]}: {hit} of {of} phrase ends on a real pause, letters/s {min(rate):.0f}-{max(rate):.0f}')
     scenes, secs, cards, marks = [], [], [], []
-    todo = [(p, s) for p, s in zip(plan.PLAN, screens.SCENES) if not tall or (p[0] in plan.IG and (p[0], p[1]) != ('checks', 4))]
+    todo = [(p, s) for p, s in zip(plan.PLAN, screens.SCENES) if not tall or (not trailer and p[0] in plan.IG and (p[0], p[1]) != ('checks', 4))]
     if trailer: todo = list(zip(plan.TRAILER_PLAN, screens.TRAILER))
     elif tall: todo.append((('igclose', 0, 3, plan.IGBEATS), dict(screens.SCENES[-1], ch='igclose', **plan.IGTEXT[LANG])))
     for (c, a, b, beats), sc in todo:
@@ -129,7 +131,7 @@ def make(name, paths, music, shards):
             if q < 0: sys.exit(f'cue words not in the script: {c} {k} "{ph}"')
             cards.append(dict(p=p, beat=k, t0=round(max(0, ws[len(txt[:q].split())]['t0'] - .15), 3)))
         scenes.append(screens.pick(sc, LANG))
-    data = dict(lang=LANG, tall=tall, foot=FOOT, series=screens.ser, pos=json.load(open(os.path.join(HERE, 'props', 'pos.json'))), scenes=scenes, cover='file://' + os.path.join(OUT, 'youtube-thumbnail.jpg'))
+    data = dict(lang=LANG, tall=tall, foot=FOOT, series=getattr(screens, 'ser', {}), pos=json.load(open(os.path.join(HERE, 'props', 'pos.json'))), scenes=scenes, cover='file://' + os.path.join(OUT, 'youtube-thumbnail.jpg'))
     json.dump(data, open(os.path.join(out, 'data.json'), 'w'), ensure_ascii=False)
     json.dump(dict(dur=total, sections=secs, cards=cards, caps=captions(words, tall)), open(os.path.join(out, 'timeline.json'), 'w'), ensure_ascii=False)
     json.dump(dict(total=total, speed=speed, marks=marks), open(os.path.join(out, 'marks.json'), 'w'))
@@ -152,7 +154,7 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); paths = voices()
     if '--voice-only' in sys.argv: sys.exit()
     music, only = bed(OPT('music-dir')), OPT('only')
-    for name in ('youtube', 'instagram', 'trailer'):
+    for name in FILES:
         if only and only != name: continue
         marks, total = make(name, paths, music, int(OPT('shards', '2')))
         ch = '\n'.join(f'{int(t // 60)}:{int(t % 60):02d} {TITLES[c]}' for c, t in marks if c in TITLES)

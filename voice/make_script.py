@@ -356,12 +356,12 @@ def public_script(private, latest, now, lang):
         close = (f'அடுத்து கவனிக்க வேண்டியது, {nxt}. ' if nxt else '') + \
                 ('வருஷ கடைசி லீவ் நேரம், அதனால சின்ன நியூஸிலும் பெரிய ஆட்டம் வரலாம். ' if holiday else '') + \
                 'தினமும் தங்கம் அப்டேட்டுக்கு, கோல்ட் பொன் ஸ்டேட்டஸ ஃபாலோ பண்ணுங்க! ' \
-                'நான் தங்கம் கணிப்புல எக்ஸ்பர்ட் தான், ஆனா செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல. இது கல்வி நோக்கத்துக்காக மட்டும் தான்.'
+                'தங்கம் ரேட்டை, கத்துக்கறதுக்காக மட்டும் தான் சொல்றோம். நாங்க செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல.'
     else:
         close = (f'What to watch next: {nxt}. ' if nxt else '') + \
                 ("It's year-end holiday time, so even small news can cause big swings. " if holiday else '') + \
                 'Follow Gold Pon Status for your daily gold update! ' \
-                "I'm an expert in gold prediction, but not a SEBI-registered advisor. For educational purposes only."
+                "We share gold rates for learning only. We're not SEBI-registered advisors."
     return '\n'.join(keep + [close]) + '\n'
 
 

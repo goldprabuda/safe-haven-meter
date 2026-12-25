@@ -24,8 +24,8 @@ Chennai (MJDTA) rate only; English shows IBJA and Chennai. Logos in `brand/`. No
 - Never commit the music files, keys or the EA. Never force-push. Do not link the dashboard publicly (it shows bot settings).
 
 ## Open questions for the owner
-1. Replace "I'm an expert in gold prediction" with "We share gold rates for learning only"? (YouTube, July 2026: AI personas
-   presenting as experts on financial topics cannot earn.)
+1. DONE 25 Dec (user said proceed): the daily videos now say "We share gold rates for learning only. We're not SEBI-registered advisors."
+   (YouTube does not pay AI personas presenting as experts on financial topics.) The private voice note keeps the old wording.
 2. Cut the daily videos to about 45 s? Open with the price change? English: one rate only?
 3. Send the pinned comment, Instagram caption and correct title to Telegram each day?
 4. Written permission from MJDTA for the board rate; Cloudflare timer steps; hide the bot panel on the public dashboard.

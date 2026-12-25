@@ -457,4 +457,5 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
   two lessons a week in two languages) is about $2.60. The $18 is the 2027 price per 1M tokens of the newer 3.8 Flash model, not a monthly fee.
   Google retires the 2.5 model on **15 June 2027**: switch `TTS_MODEL` (and re-check the voice) before then. The user has not decided on AI or own voice.
 - 25 Dec: **YouTube does not pay channels whose AI persona presents itself as a human expert on finance** (support.google.com/youtube/answer/1311392).
-  The daily script still says "I am an expert in gold prediction": asked the user to replace it.
+  **User agreed 25 Dec 13:04:** the public daily script now says "We share gold rates for learning only. We're not SEBI-registered advisors."
+  (Tamil: "தங்கம் ரேட்டை, கத்துக்கறதுக்காக மட்டும் தான் சொல்றோம்."). The private voice note is unchanged.
