@@ -455,7 +455,10 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
   CPI about 1.9x, everything else 1.1-1.2x). Middle values, because Yahoo's highs and lows differ a little between downloads.
 - 25 Dec: **voice cost checked.** We use `gemini-2.5-flash-tts` at $10 per 1M audio tokens = 11 hours of speech; about 165 minutes a month (daily videos,
   two lessons a week in two languages) is about $2.60. The $18 is the 2027 price per 1M tokens of the newer 3.8 Flash model, not a monthly fee.
-  Google retires the 2.5 model on **15 June 2027**: switch `TTS_MODEL` (and re-check the voice) before then. The user has not decided on AI or own voice.
+  Google retires the 2.5 model on **15 June 2027**: switch `TTS_MODEL` (and re-check the voice) before then. **AI voice for the lessons for now** ("Proceed", 25 Dec 13:04); an own recording can replace it later.
 - 25 Dec: **YouTube does not pay channels whose AI persona presents itself as a human expert on finance** (support.google.com/youtube/answer/1311392).
   **User agreed 25 Dec 13:04:** the public daily script now says "We share gold rates for learning only. We're not SEBI-registered advisors."
   (Tamil: "தங்கம் ரேட்டை, கத்துக்கறதுக்காக மட்டும் தான் சொல்றோம்."). The private voice note is unchanged.
+- 25 Dec: **Lesson 1 "தங்கம் பாடம் 1" (the big map) made.** YouTube 2:54 and a vertical short 0:39 for Shorts and Reels, from one voice (voice run 51749277928,
+  video run 51749996718), sent to Telegram and in the chat. Post on Sat 2 Jan 2027. A new lesson is now a folder in `video/long/` (script, screens, plan, texts);
+  `make_long.py --topic=<folder>` builds a short instead of an Instagram cut when the plan has no `IG`. The map has 5 steps, so step 4 of the script covers steps 4 and 5.
