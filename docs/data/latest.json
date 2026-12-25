@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T17:22:57.662Z",
+ "generatedAt": "2026-12-25T22:10:12.066Z",
  "meter": 38.5,
  "coverage": 1,
  "zone": {
@@ -2300,7 +2300,7 @@
  "market": {
   "gold": {
    "price": 3636.98999,
-   "at": "2026-12-25T17:22:12Z",
+   "at": "2026-12-25T22:09:43Z",
    "trend": {
     "price": 3646.699951171875,
     "asOf": "2026-12-24",
@@ -2313,7 +2313,7 @@
   },
   "silver": {
    "price": 42.622002,
-   "at": "2026-12-25T17:22:11Z",
+   "at": "2026-12-25T22:09:42Z",
    "trend": {
     "price": 42.42399978637695,
     "asOf": "2026-12-24",
@@ -2526,7 +2526,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 332.1
+    "hoursAway": 327.3
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 452.1
+    "hoursAway": 447.3
    },
    {
     "kind": "fomc",
@@ -2544,7 +2544,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 793.6
+    "hoursAway": 788.8
    },
    {
     "kind": "gdp",
@@ -2554,7 +2554,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 812.1
+    "hoursAway": 807.3
    },
    {
     "kind": "pce",
@@ -2564,7 +2564,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 812.1
+    "hoursAway": 807.3
    },
    {
     "kind": "jobs",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "jobs-2027-02-05",
     "at": "2027-02-05T13:30:00.000Z",
-    "hoursAway": 1004.1
+    "hoursAway": 999.3
    }
   ],
   "refreshSoon": false
