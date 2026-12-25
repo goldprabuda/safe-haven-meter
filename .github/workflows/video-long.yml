@@ -1,5 +1,5 @@
 # Full-length video, by hand only (user, 25 Dec 2026: "not a Short, a video for our YouTube channel, and another file for Instagram").
-# video/long/make_long.py: youtube.mp4 (1920x1080, all chapters) + instagram.mp4 (1080x1920, under 3 minutes), same voice clips.
+# video/long/make_long.py: youtube.mp4 (1920x1080, all chapters) + instagram.mp4 (1080x1920, under 3 minutes) + trailer.mp4 (1080x1920, ~30 s).
 # First run with "voice only" to hear and time the voice; then give that run's number as voice_run, so the voice is not paid or changed again.
 # Public rules as always: no trade calls, AI voice labelled, disclaimer. Music comes from the private bucket (may not be published raw).
 name: Full video (YouTube + Instagram)
@@ -70,8 +70,7 @@ jobs:
             export TTS_PROMPT="Speak naturally, like a friendly young woman explaining a story about gold prices to friends. Clear, lively and unhurried, with a short natural pause after every number and every question. Not like a news reader."
           fi
           python3 video/long/make_long.py out --topic="$TOPIC" --lang="$L" --music-dir=music --shards="$(nproc)" $VOICE_ONLY
-      - if: inputs.voice_run == ''
-        name: Keep the voice clips for a week
+      - name: Keep the voice clips for a week
         uses: actions/upload-artifact@v4
         with: { name: "voice-${{ inputs.language }}", path: out/voice/*.ogg, retention-days: 7 }
       - if: ${{ !inputs.voice_only }}
@@ -91,7 +90,7 @@ jobs:
           set -euo pipefail
           api="https://api.telegram.org/bot${TELEGRAM_TOKEN}"; bad=0
           msg() { curl -sS --max-time 30 "$api/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" --form-string "text=$1" -o /dev/null -w "text: HTTP %{http_code}\n" || true; }
-          for n in youtube instagram; do
+          for n in trailer youtube instagram; do
             f="out/$n.mp4"; [ -s "$f" ] || continue
             if [ $n = youtube ]; then W=1920; H=1080; else W=1080; H=1920; fi
             DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)

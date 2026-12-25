@@ -27,6 +27,12 @@ SCENES=[
  dict(scene='dates',ch='checks',title=T('அடுத்த <mark>முக்கிய தேதிகள்</mark>','The next <mark>key dates</mark>'),days=[dict(m=T('ஜனவரி','JANUARY'),d='8',t=T('வேலைவாய்ப்பு','US jobs'),q=T('மாலை 7:00','7:00 PM')),dict(m=T('ஜனவரி','JANUARY'),d='13',t=T('விலைவாசி','Inflation'),q=T('மாலை 7:00','7:00 PM')),dict(m=T('ஜனவரி','JANUARY'),d='27',t=T('ஃபெட் முடிவு','Fed decision'),q=T('இரவு 12:30','12:30 at night'))]),
  dict(scene='take',ch='close',title=T('சுருக்கமா சொன்னா...','In short...'),no1=T('தங்கத்தை நகர்த்தறது செய்தி','The news moves gold'),yes=T('செய்தில இருக்கற ஆச்சரியம்!','The surprise in the news does!'),vote=T('பலமான காரணம் எது? &nbsp;1 · 2 · 3 &nbsp;கமெண்ட்ல சொல்லுங்கோ','Strongest reason? &nbsp;1 · 2 · 3 &nbsp;Tell us below'),btn=T('சப்ஸ்கிரைப் பண்ணுங்கோ','Subscribe')),
 ]
+TRAILER = [
+ dict(SCENES[0], end=T('எப்படி?','How?')),
+ dict(scene='count',title=T('இதே மாதிரி <mark>எத்தனை தடவை?</mark>','How many times <mark>has this happened?</mark>'),n=82,sub=T('தடவை, 2013 முதல்.<br>எல்லாத்தையும் கணக்கு போட்டோம்','times since 2013.<br>We checked them all')),
+ dict(scene='guess',title=T('காரணம் <mark>என்ன?</mark>','What is <mark>the reason?</mark>'),notes=[T('டாலரா?','The dollar?'),T('வட்டியா?','Interest rates?'),T('வேற ஏதாவதா?','Something else?')]),
+ dict(scene='soon',title=T('பதில், <mark>முழு வீடியோல!</mark>','The answer is in <mark>the full video</mark>'),soon=T('சீக்கிரமே வருது','Coming soon'),btn=T('மறக்காம பாருங்கோ','Don’t miss it')),
+]
 def pick(o,l):
     if isinstance(o,dict): return o[l] if set(o)=={'ta','en'} else {k:pick(v,l) for k,v in o.items()}
     return [pick(x,l) for x in o] if isinstance(o,list) else o
