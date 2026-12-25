@@ -143,7 +143,7 @@ def make(name, paths, music, shards):
     jobs = [subprocess.Popen(['node', cap, out, 'frames'], env=dict(env, SHARD=f'{k}/{shards}')) for k in range(shards)]
     if any([j.wait() for j in jobs]): sys.exit('drawing the frames failed')
     run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(mv.FPS), '-i', os.path.join(out, 'frames', '%05d.jpg'), '-i', audio, '-c:v', 'libx264', '-preset', 'medium',
-         '-crf', '20', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'copy', '-t', f'{total:.3f}', '-movflags', '+faststart', os.path.join(OUT, f'{name}.mp4')])
+         '-crf', '21', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'copy', '-t', f'{total:.3f}', '-movflags', '+faststart', os.path.join(OUT, f'{name}.mp4')])
     shutil.rmtree(os.path.join(out, 'frames')); print(f'{name}.mp4: {os.path.getsize(os.path.join(OUT, name + ".mp4")) / 1e6:.1f} MB')
     return marks, total
 
