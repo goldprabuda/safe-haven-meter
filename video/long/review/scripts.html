@@ -1,0 +1,82 @@
+<title>தங்கம் பாடம் scripts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Reading room for the 24-lesson gold and silver video series. Each lesson shows its Tamil script line by line beside the screen that plays with it, plus the short's script, title, description and comment. The reader marks a lesson as fine or writes what to change. Yellow, maroon and white, with a cover picture for each lesson.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;700;900&family=Poppins:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17100c);--ink:light-dark(#1c1611,#f7efe2);--soft:light-dark(#6a5e50,#b9ab98);--line:light-dark(#e6dccb,#3a2c22);--panel:light-dark(#f6f1e7,#231811);--gold:#ffd84a;--maroon:light-dark(#6b1524,#d9566b);--ok:light-dark(#166b3a,#63c98d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 Catamaran,"Noto Sans Tamil",sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+header{background:#ffd84a;color:#1c1611;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:0}
+header h1{font:900 clamp(30px,5vw,46px)/1.1 Catamaran,"Noto Sans Tamil",sans-serif;margin:0}
+header p{margin:8px 0 18px;max-width:62ch;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px}
+.chips button{flex:none;width:52px;height:52px;border-radius:12px;border:2px solid #1c1611;background:#fff;color:#1c1611;font:800 18px/1 Poppins,sans-serif;cursor:pointer;position:relative}
+.chips button[aria-current=true]{background:#1c1611;color:#ffd84a}
+.chips button i{position:absolute;right:-5px;top:-5px;width:17px;height:17px;border-radius:50%;border:2px solid #1c1611}
+.chips .ok i{background:#2fa866}.chips .change i{background:#e2432f}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+main{padding-block:26px 60px}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.top img{width:100%;border-radius:14px;display:block;aspect-ratio:16/9;background:var(--panel)}
+h2{font:900 clamp(24px,3.2vw,34px)/1.2 Catamaran,"Noto Sans Tamil",sans-serif;margin:0 0 6px}
+.meta{color:var(--soft);font-weight:700;margin:0 0 16px}
+.box{background:var(--panel);border-radius:14px;padding:18px}
+.box p{margin:0 0 12px;font-weight:700}
+.pick{display:flex;gap:10px;flex-wrap:wrap}
+.b{min-height:46px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:900 17px/1.2 Catamaran,sans-serif;cursor:pointer}
+.b.on.ok{background:#166b3a;border-color:#166b3a;color:#fff}.b.on.change{background:#b3261e;border-color:#b3261e;color:#fff}
+textarea{width:100%;min-height:92px;margin-top:12px;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px/1.5 Catamaran,"Noto Sans Tamil",sans-serif;resize:vertical}
+.st{min-height:1.5em;margin:8px 0 0!important;color:var(--soft);font-size:15px}
+h3{font:900 24px/1.25 Catamaran,"Noto Sans Tamil",sans-serif;margin:40px 0 4px}
+.ch{font-weight:900;color:var(--maroon);margin:26px 0 8px;font-size:18px}
+.row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.row p{margin:0;max-width:62ch;font-size:18px}
+.shot{width:100%;aspect-ratio:16/9;border-radius:10px;background-size:100% auto;background-color:var(--panel)}
+.short{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px}
+.short .shot{aspect-ratio:9/16}.short p{margin:10px 0 0;font-size:16px;line-height:1.5}
+.txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.txt div{background:var(--panel);border-radius:14px;padding:16px 18px}
+.txt b{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:900}
+.txt p{margin:8px 0 0;white-space:pre-line;font-size:16px}
+.cp{min-height:44px;padding:4px 14px;border:0;border-radius:9px;background:#ffd84a;color:#1c1611;font:900 15px/1 Catamaran,sans-serif;cursor:pointer}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr);gap:18px}.row{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0}.txt{grid-template-columns:minmax(0,1fr)}.short{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band"><div class="in"><h1>தங்கம் பாடம்: read the scripts</h1><p id="lead">Lessons 2 to 24. Tap a number, read, then mark it fine or write what to change.</p><div class="chips" id="chips"></div></div></header>
+<main class="band"><div class="in" id="view"><p>Loading the lessons…</p></div></main>
+<script>
+{
+const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const chips = document.getElementById('chips'), view = document.getElementById('view'), lead = document.getElementById('lead');
+let L = [], cur = 0, col = null, rev = {}, state = 'wait', box = null, timer = 0;
+const key = n => 'L' + String(n).padStart(2, '0');
+const paint = () => {
+  [...chips.children].forEach((b, k) => { const s = rev[key(L[k].n)]?.status || ''; b.className = s; b.setAttribute('aria-current', k === cur); b.setAttribute('aria-label', `Lesson ${L[k].n}${s === 'ok' ? ', marked fine' : s === 'change' ? ', needs a change' : ''}`); });
+  const ok = L.filter(l => rev[key(l.n)]?.status === 'ok').length, ch = L.filter(l => rev[key(l.n)]?.status === 'change').length;
+  lead.textContent = ok + ch ? `${ok} of ${L.length} marked fine${ch ? `, ${ch} to change` : ''}. Tap a number, read, then mark it.` : 'Lessons 2 to 24. Tap a number, read, then mark it fine or write what to change.';
+  if (box) box.sync();
+};
+const save = (n, patch) => { const id = key(n), v = { status: '', note: '', ...rev[id], ...patch, at: new Date().toISOString() }; rev[id] = v; paint();
+  if (!col) { box.say(state === 'wait' ? 'Still connecting. Please try again in a moment.' : 'Saving is not possible here. Please tell Claude in the chat.'); return; }
+  box.say('Saving…'); col.doc(id).set(v).then(() => box?.say('Saved. Claude can read this.'), () => box?.say('Not saved. Please try again, or tell Claude in the chat.')); };
+const shot = (src, k, n) => { const d = $('div', 'shot'); d.style.backgroundImage = `url(${src})`; d.style.backgroundPosition = `0 ${n > 1 ? k / (n - 1) * 100 : 0}%`; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Screen for this line'); return d; };
+const copyBox = (name, text) => { const d = $('div'), b = $('b', '', name), c = $('button', 'cp', 'Copy'); c.type = 'button'; c.onclick = () => navigator.clipboard.writeText(text).then(() => { c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1500); }, () => { c.textContent = 'Select the text'; }); b.append(c); d.append(b, $('p', '', text)); return d; };
+const show = k => { cur = Math.max(0, Math.min(L.length - 1, k)); const l = L[cur], id = key(l.n), f = 'img/' + id; view.textContent = '';
+  const top = $('div', 'top'), im = $('img'); im.src = f + '-cover.jpg'; im.alt = 'Cover of lesson ' + l.n; const side = $('div'); side.append($('h2', '', `${l.n}. ${l.name}`), $('p', 'meta', `Post on ${l.date} · about ${l.len}`));
+  const b = $('div', 'box'); b.append($('p', '', 'Is this script fine?')); const pk = $('div', 'pick'), y = $('button', 'b ok', 'Fine'), x = $('button', 'b change', 'Change something'), ta = $('textarea'), st = $('p', 'st'); ta.id = 'note'; ta.placeholder = 'Which line, and what should it say?'; ta.setAttribute('aria-label', 'What to change'); y.type = x.type = 'button'; pk.append(y, x); b.append(pk, ta, st); side.append(b); top.append(im, side); view.append(top);
+  box = { say: t => { st.textContent = t; }, sync: () => { const v = rev[id] || {}; y.classList.toggle('on', v.status === 'ok'); x.classList.toggle('on', v.status === 'change'); ta.hidden = v.status !== 'change' && !v.note; if (document.activeElement !== ta) ta.value = v.note || ''; } };
+  y.onclick = () => save(l.n, { status: 'ok' }); x.onclick = () => { save(l.n, { status: 'change' }); ta.focus(); }; ta.oninput = () => { clearTimeout(timer); const t = ta.value; timer = setTimeout(() => save(l.n, { status: 'change', note: t }), 900); };
+  view.append($('h3', '', 'The full lesson, line by line')); let i = 0; const tot = l.ch.reduce((a, c) => a + c.lines.length, 0);
+  l.ch.forEach(c => { view.append($('p', 'ch', c.title)); c.lines.forEach(t => { const r = $('div', 'row'); r.append(shot(f + '-wide.jpg', i++, tot), $('p', '', t)); view.append(r); }); });
+  view.append($('h3', '', 'The short, for Shorts and Instagram')); const s = $('div', 'short'); l.short.forEach((t, j) => { const d = $('div'); d.append(shot(f + '-tall.jpg', j, l.short.length), $('p', '', t)); s.append(d); }); view.append(s);
+  view.append($('h3', '', 'Texts to post')); const g = $('div', 'txt'); [['YouTube title', l.title], ['YouTube description (chapter times come with the final voice)', l.desc], ['Pinned comment', l.pin], ['Short title', l.stitle], ['Instagram caption', l.ig]].forEach(q => g.append(copyBox(...q))); view.append(g);
+  const n = $('div', 'nav'), a = $('button', 'b', 'Previous'), z = $('button', 'b', 'Next lesson'); a.disabled = !cur; z.disabled = cur === L.length - 1; a.onclick = () => go(cur - 1); z.onclick = () => go(cur + 1); n.append(a, z); view.append(n); paint(); };
+const go = k => { clearTimeout(timer); show(k); scrollTo({ top: 0 }); chips.children[cur]?.scrollIntoView({ inline: 'center', block: 'nearest' }); try { localStorage.setItem('lesson', cur); } catch {} };
+fetch('lessons.json').then(r => r.json()).then(d => { L = d; L.forEach((l, k) => { const b = $('button', '', l.n); b.type = 'button'; b.append($('i')); b.onclick = () => go(k); chips.append(b); }); let s = 0; try { s = +localStorage.getItem('lesson') || 0; } catch {} show(s); chips.children[cur]?.scrollIntoView({ inline: 'center', block: 'nearest' }); }).catch(() => { view.textContent = 'The lessons did not load. Please reload the page.'; });
+(async () => { const db = window.claude?.use ? await claude.use('db').catch(() => null) : null; if (!db) { state = 'none'; return; } col = db.collection('reviews'); state = 'on';
+  col.onSnapshot(q => { q.docs.forEach(d => { rev[d.id] = d.data(); }); if (L.length) paint(); }, () => { state = 'none'; }); })();
+}
+</script>

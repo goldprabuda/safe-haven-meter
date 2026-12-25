@@ -462,3 +462,10 @@ python3 backtest/analyze.py    # results.json + docs/backtest.html
 - 25 Dec: **Lesson 1 "தங்கம் பாடம் 1" (the big map) made.** YouTube 2:54 and a vertical short 0:39 for Shorts and Reels, from one voice (voice run 51749277928,
   video run 51749996718), sent to Telegram and in the chat. Post on Sat 2 Jan 2027. A new lesson is now a folder in `video/long/` (script, screens, plan, texts);
   `make_long.py --topic=<folder>` builds a short instead of an Instagram cut when the plan has no `IG`. The map has 5 steps, so step 4 of the script covers steps 4 and 5.
+- 25 Dec 13:31 IST: **User: "prepare all lessons we have".** Read as: everything ready, voice and video after the scripts are read ("prepare" came before "proceed" for the first two videos too).
+  Lessons 2 to 24 are done as one-file lessons (`video/long/lesson-NN-*/lesson.py`, format in `video/long/kit.py`): Tamil script, short, screens, cover, title, description, comment, captions.
+  One own 3D object per lesson (`props_lessons.py`, rendered by `props.yml`). Review page with a "fine / change" button per lesson: https://claude.ai/artifact/JSTbquQMggTenF6ZEb1KaN
+  (answers in its database, collection `reviews`, documents L02 to L24; read them before making a video). Page source and helpers: `video/long/review/`.
+  Part 2 order changed: bill, duty, silver, central banks, war, US debt (13 Mar, before the 19 Mar deadline), ETF, funds, oil, China and India, mines, festivals last (17 Apr; Akshaya Tritiya is 9 May 2027).
+  Numbers: `backtest/lesson_facts/`. The dollar figure is 73 of 100 days (futures), not 77 (that was GLD). Making videos for a lesson: `video-long.yml`, topic `lesson-NN-name`, voice first, then the video.
+  **Must be checked again shortly before posting** (they quote late-2026 numbers as such, but news may have moved on): 8 GDP (new number 28 Jan), 9 ISM (1 Feb), 14 duty (Budget on 1 Feb may change it), 17 war, 18 US debt and shutdown date.

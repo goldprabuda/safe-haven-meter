@@ -39,3 +39,8 @@ from `docs/data/latest.json`. Questions about why gold moves go back to the main
 (`script.py` spoken lines, `screens.py` screen texts, `plan.py` cue words, `texts.py` titles and captions). Workflow "Full video (YouTube + Instagram)":
 1) run with voice_only; 2) check locally with `make_long.py <out> --no-video` and look at stills; 3) run with voice_run=<id>, telegram=false; 4) check the
 files; 5) run with send_run=<id>. Only Tamil cue words exist so far; English needs its own PLAN phrases.
+
+## Lesson series (25 Dec 2026)
+All 24 lessons are written. Lesson 1 is finished (video sent). For 2 to 24: read the user's marks first (`reviews` in the review page's database), change `lesson.py` if asked,
+then run `video-long.yml` twice: `voice_only=true`, and after a look at the timing with `voice_run=<id>`, `telegram=false`; check the files; send with `send_run=<id>`.
+Test build without cost: `video/long/review/lt.sh 05-dollar` (contact sheet), format of a lesson: `video/long/kit.py`.
