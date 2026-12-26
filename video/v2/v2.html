@@ -151,7 +151,7 @@ TL.cards.forEach(c => {
   const I = D.ibja, R = n => '₹' + Math.round(n).toLocaleString('en-IN'),
         CH = v => Math.abs(v) < 10 ? '≈' : `<span style="color:${v < 0 ? '#d64b3c' : '#2e9e6a'}">${v < 0 ? '▼' : '▲'} ${R(Math.abs(Math.round(v / 10) * 10))}</span>`;
   // rate cards (user, 19 Dec): 1 g big, 10 g small; change per gram
-  const CG = v => Math.abs(v) < 0.5 ? '≈' : `<span style="color:${v < 0 ? '#d64b3c' : '#2e9e6a'}">${v < 0 ? '▼' : '▲'} ${R(Math.abs(v))}</span>`;
+  const CG = v => Math.abs(v) < 0.5 ? ((D.tn || D.ibja).u.flat || '=') : `<span style="color:${v < 0 ? '#d64b3c' : '#2e9e6a'}">${v < 0 ? '▼' : '▲'} ${R(Math.abs(v))}</span>`;
   const T2 = D.tn;
   if (c.icon === 'rate' && I) {
     const row = (k, per10, ch10) => `<div class="rr"><span class="k">${k}</span><span class="v">${R(per10 / 10)}</span><span class="pu">/ ${I.u.gram}</span></div><div class="rc">${CG(ch10 / 10)} · ${I.u.g10} ${R(per10)}</div>`;

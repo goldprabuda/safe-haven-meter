@@ -250,9 +250,9 @@ def ib_card(lang, ib, now):
     if not ib: return None
     d = date.fromisoformat(ib['d'])
     day = f"{d.day} {ms.MONTHS[d.month - 1]}" if lang == 'ta' else d.strftime('%d %b').lstrip('0').upper()
-    u = (dict(pavun='பவுன்', gram='1 கிராம்', g10='10 கிராம்', kg='கிலோ', world='உலக விலை', head=f'IBJA · {day} மாலை', silver='வெள்ளி · IBJA',
+    u = (dict(flat='மாற்றம் இல்ல', pavun='பவுன்', gram='1 கிராம்', g10='10 கிராம்', kg='கிலோ', world='உலக விலை', head=f'IBJA · {day} மாலை', silver='வெள்ளி · IBJA',
               note='GST, சேதாரம் சேர்க்கவில்லை') if lang == 'ta' else
-         dict(pavun='sovereign', gram='1 g', g10='10 g', kg='kg', world='World price', head=f'IBJA · {day} CLOSING', silver='SILVER · IBJA',
+         dict(flat='no change', pavun='sovereign', gram='1 g', g10='10 g', kg='kg', world='World price', head=f'IBJA · {day} CLOSING', silver='SILVER · IBJA',
               note='Without GST & making charges'))
     return dict(ib, u=u)
 
@@ -618,9 +618,9 @@ def tn_card(lang, tn, now):
     d = date.fromisoformat(tn['d'])
     day = f"{d.day} {ms.MONTHS[d.month - 1]}" if lang == 'ta' else d.strftime('%d %b').lstrip('0').upper()
     slot = {'Morning': ('காலை', 'MORNING'), 'Evening': ('மதியம்', 'AFTERNOON')}.get(tn['slot'], ('', ''))[0 if lang == 'ta' else 1]
-    u = (dict(head=f'MJDTA · {day} {slot}', g='1 கிராம்', g10='10 கிராம்', kg='1 கிலோ', silver='வெள்ளி',
+    u = (dict(flat='மாற்றம் இல்ல', head=f'MJDTA · {day} {slot}', g='1 கிராம்', g10='10 கிராம்', kg='1 கிலோ', silver='வெள்ளி',
               note='சென்னை நகை வியாபாரிகள் சங்கம் · GST, சேதாரம் சேர்க்கவில்லை') if lang == 'ta' else
-         dict(head=f'MJDTA · {day} {slot}', g='1 g', g10='10 g', kg='1 kg', silver='Silver',
+         dict(flat='no change', head=f'MJDTA · {day} {slot}', g='1 g', g10='10 g', kg='1 kg', silver='Silver',
               note='Chennai jewellers association · Without GST & making charges'))
     return dict(tn, u=u)
 
@@ -734,7 +734,8 @@ def sms_text(lang, data, latest, now, ib, tn):
     """Short message to forward (SMS / WhatsApp), added 21 Dec at the user's request: rate, interest level, top reason,
     next key date, the GST note and the educational line. Plain +/- so it reads the same on every phone."""
     R = lambda n: f"₹{int(round(n)):,}"
-    sg = lambda c: '' if c is None else f" ({'+' if c >= 0 else '-'}{R(abs(c))})"
+    sg0 = lambda c: '' if c is None else f" ({'+' if c >= 0 else '-'}{R(abs(c))})"
+    sg = lambda c: (' (மாற்றம் இல்ல)' if lang == 'ta' else ' (no change)') if c is not None and abs(c) < 0.5 else sg0(c)   # 26 Dec: never "+₹0"
     day = f"{now.day} {'டிச' if lang == 'ta' else now.strftime('%b')}"
     old = lambda t: '' if t['d'] == now.date().isoformat() else f" ({tn_ref(lang, t, now).removeprefix('on ')})"   # say when, if not today
     lines = []
@@ -787,7 +788,7 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=
     word = ms.LEVEL_WORD[lang][k]
     body = ms.post_text(api, latest, now, lang).split('\n\n', 1)[1].split('\n')
     body = [b for b in body if not b.startswith(('தங்கம் $', 'Gold $'))]
-    pc = f' ({chg:+.1f}% {chg_label})' if chg is not None else ''
+    pc = f' ({chg:+.1f}% {re.sub(r'(mon|tues|wednes|thurs|fri|satur|sun)day', lambda m: m[0].capitalize(), chg_label)})' if chg is not None else ''
     if lang == 'ta':
         title = f"தங்கம் · {T['ta']['kicker'][session]} · {day}: ஆர்வம் {word}! #shorts"
         body.insert(0, f'தங்கம் ${price:,.0f}{pc}')
@@ -813,7 +814,7 @@ def post(api, latest, now, lang, session, k, price, chg, chg_label, ib=None, tn=
             body.insert(1, f"IBJA ({dd} closing, without GST/making): 24K {f(ib['g24'] / 10)}/g · 22K {f(ib['g22'] / 10)}/g "
                            f"({'+' if ib['ch22_pavun'] >= 0 else ''}{f(ib['ch22_pavun'] / 8)}) · Silver {f(ib['ag'])}/kg")
     if tn:
-        tl = f"MJDTA ({tn['d'][8:]}/{tn['d'][5:7]} {tn['slot']} {tn['time']}): 22K ₹{tn['g22']:,.0f}/g" + (f" ({tn['ch22']:+,.0f})" if tn.get('ch22') is not None else '') + (f" · Silver ₹{tn['ag']:,.0f}/g" if tn.get('ag') else '')
+        tl = f"MJDTA ({tn['d'][8:]}/{tn['d'][5:7]} {tn['slot']} {tn['time']}): 22K ₹{tn['g22']:,.0f}/g" + ('' if tn.get('ch22') is None else f" ({tn['ch22']:+,.0f})" if abs(tn['ch22']) >= 0.5 else ' (மாற்றம் இல்ல)' if lang == 'ta' else ' (no change)') + (f" · Silver ₹{tn['ag']:,.0f}/g" if tn.get('ag') else '')
         body.insert(2 if ib else 1, ('தமிழ்நாடு போர்டு ரேட் · ' if lang == 'ta' else 'Tamil Nadu board rate · ') + tl)
     return title + '\n\n' + '\n'.join(body)
 
