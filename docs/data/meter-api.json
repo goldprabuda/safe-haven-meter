@@ -1,8 +1,8 @@
 {
  "schemaVersion": "1.1",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-26T21:53:34.406Z",
- "generatedUnix": 1798322014,
+ "generatedAt": "2026-12-27T05:50:14.197Z",
+ "generatedUnix": 1798350614,
  "dataDate": "2026-12-22",
  "provisional": false,
  "meter": {
@@ -923,9 +923,9 @@
  ],
  "market": {
   "gold": 3636.98999,
-  "goldAt": "2026-12-26T21:53:14Z",
+  "goldAt": "2026-12-27T05:49:45Z",
   "goldTrend": "down",
-  "silverRatio": 85.96
+  "silverRatio": 85.3
  },
  "dataDay": {
   "id": "pce-2026-12-23",
@@ -1023,6 +1023,6 @@
  "nextEvent": {
   "name": "US jobs report",
   "at": "2027-01-08T13:30:00.000Z",
-  "hoursAway": 303.6
+  "hoursAway": 295.7
  }
 }
