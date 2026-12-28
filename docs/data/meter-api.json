@@ -1,24 +1,24 @@
 {
  "schemaVersion": "1.1",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-28T06:05:30.046Z",
- "generatedUnix": 1798437930,
+ "generatedAt": "2026-12-28T16:26:10.054Z",
+ "generatedUnix": 1798475170,
  "dataDate": "2026-12-22",
  "provisional": false,
  "meter": {
-  "value": 38.5,
+  "value": 38,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
  },
  "forces": {
   "fear": {
-   "score": 48.4,
+   "score": 47,
    "weight": 0.4,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 43.7,
+   "beforeGate": 37.9,
    "gateMult": 0.25
   },
   "inflation": {
@@ -31,12 +31,12 @@
    "gateMult": 1
   },
   "headwind": {
-   "score": 71.8,
+   "score": 71.6,
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
    "coverage": 1,
-   "beforeGate": 71.8,
+   "beforeGate": 71.6,
    "gateMult": 1
   },
   "flows": {
@@ -50,27 +50,27 @@
   }
  },
  "contributions": {
-  "total": -11.5,
+  "total": -12,
   "byForce": {
-   "fear": -0.63,
+   "fear": -1.21,
    "inflation": -2.36,
-   "headwind": -6.54,
+   "headwind": -6.49,
    "flows": -1.94
   },
   "byInput": {
-   "gpr_threat": -0.02,
-   "gpr_acts": 0.3,
+   "gpr_threat": 0.01,
+   "gpr_acts": 0.12,
    "oil_shock": -0.7,
-   "ovx": -0.12,
-   "vix": -0.47,
-   "gvz": 0.37,
+   "ovx": -0.2,
+   "vix": -0.67,
+   "gvz": 0.23,
    "breakeven": -0.86,
    "cpi": -1.14,
    "core_cpi": -0.36,
    "fed_path": -2.69,
    "y2_chg": -1.05,
    "real_yield": 0.36,
-   "dollar": -3.15,
+   "dollar": -3.1,
    "cot_gold": -0.24,
    "gld_flow": 0.02,
    "cb_buying": -1.73
@@ -99,7 +99,7 @@
  },
  "gates": {
   "credit": {
-   "score": 91.2,
+   "score": 90.7,
    "stressed": true,
    "threshold": 90,
    "fearMult": 0.5
@@ -140,11 +140,11 @@
  "moves": {
   "from": {
    "dataDate": "2026-12-21",
-   "meter": 42.3
+   "meter": 41.6
   },
   "to": {
    "dataDate": "2026-12-22",
-   "meter": 38.5
+   "meter": 38
   },
   "change": -3.7,
   "provisional": false,
@@ -204,10 +204,10 @@
    "label": "War threats (GPR, 7-day avg)",
    "force": "fear",
    "weight": 0.2,
-   "score": 49.2,
-   "asOf": "2026-12-21",
+   "score": 50.3,
+   "asOf": "2026-12-28",
    "stale": false,
-   "value": 163.9485,
+   "value": 164.6096,
    "unit": "index",
    "transform": {
     "kind": "ma",
@@ -219,10 +219,10 @@
    "label": "War acts (GPR, 7-day avg)",
    "force": "fear",
    "weight": 0.15,
-   "score": 69.9,
-   "asOf": "2026-12-21",
+   "score": 57.7,
+   "asOf": "2026-12-28",
    "stale": false,
-   "value": 164.6744,
+   "value": 143.2814,
    "unit": "index",
    "transform": {
     "kind": "ma",
@@ -249,10 +249,10 @@
    "label": "Oil volatility (OVX)",
    "force": "fear",
    "weight": 0.15,
-   "score": 41.9,
-   "asOf": "2026-12-23",
+   "score": 36.8,
+   "asOf": "2026-12-24",
    "stale": false,
-   "value": 38.04,
+   "value": 36.79,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -263,10 +263,10 @@
    "label": "Equity fear (VIX)",
    "force": "fear",
    "weight": 0.15,
-   "score": 18.9,
-   "asOf": "2026-12-23",
+   "score": 5.5,
+   "asOf": "2026-12-24",
    "stale": false,
-   "value": 15.68,
+   "value": 14.82,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -277,10 +277,10 @@
    "label": "Gold volatility (GVZ)",
    "force": "fear",
    "weight": 0.15,
-   "score": 74.8,
-   "asOf": "2026-12-23",
+   "score": 65.3,
+   "asOf": "2026-12-24",
    "stale": false,
-   "value": 26.96,
+   "value": 25.59,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -291,8 +291,8 @@
    "label": "Junk-bond credit spread",
    "force": "gate",
    "weight": 1,
-   "score": 91.2,
-   "asOf": "2026-12-23",
+   "score": 90.7,
+   "asOf": "2026-12-24",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -412,10 +412,10 @@
    "label": "US dollar index (DXY), 20-day change (5-day smoothed)",
    "force": "headwind",
    "weight": 0.25,
-   "score": 92,
-   "asOf": "2026-12-24",
+   "score": 91.4,
+   "asOf": "2026-12-28",
    "stale": false,
-   "value": 2.245,
+   "value": 2.2379,
    "unit": "%",
    "transform": {
     "kind": "pct",
@@ -531,7 +531,7 @@
   },
   {
    "dd": "2026-11-16",
-   "meter": 45.5,
+   "meter": 45.6,
    "chg": -1.6,
    "regime": "t",
    "fear": 49.6,
@@ -607,9 +607,9 @@
   {
    "dd": "2026-11-23",
    "meter": 44.1,
-   "chg": 1.4,
+   "chg": 1.3,
    "regime": "t",
-   "fear": 54,
+   "fear": 53.8,
    "headwind": 72,
    "inflation": 40.8,
    "flows": 35,
@@ -621,10 +621,10 @@
   },
   {
    "dd": "2026-11-24",
-   "meter": 45,
-   "chg": 0.9,
+   "meter": 44.9,
+   "chg": 0.8,
    "regime": "t",
-   "fear": 54.4,
+   "fear": 54,
    "headwind": 72,
    "inflation": 40.1,
    "flows": 39.3,
@@ -636,10 +636,10 @@
   },
   {
    "dd": "2026-11-25",
-   "meter": 45.5,
-   "chg": 0.4,
+   "meter": 45.3,
+   "chg": 0.5,
    "regime": "t",
-   "fear": 54.4,
+   "fear": 54.1,
    "headwind": 70.5,
    "inflation": 40,
    "flows": 39.1,
@@ -651,10 +651,10 @@
   },
   {
    "dd": "2026-11-27",
-   "meter": 44.6,
-   "chg": -0.9,
+   "meter": 44,
+   "chg": -1.3,
    "regime": "t",
-   "fear": 54.2,
+   "fear": 52.8,
    "headwind": 72.9,
    "inflation": 40,
    "flows": 38.6,
@@ -666,10 +666,10 @@
   },
   {
    "dd": "2026-11-30",
-   "meter": 40.8,
-   "chg": -3.7,
+   "meter": 40,
+   "chg": -4,
    "regime": "t",
-   "fear": 53,
+   "fear": 51,
    "headwind": 77,
    "inflation": 40,
    "flows": 25,
@@ -681,10 +681,10 @@
   },
   {
    "dd": "2026-12-01",
-   "meter": 38.4,
-   "chg": -2.4,
+   "meter": 37.5,
+   "chg": -2.5,
    "regime": "t",
-   "fear": 52.6,
+   "fear": 50.4,
    "headwind": 84,
    "inflation": 40.2,
    "flows": 23.9,
@@ -696,10 +696,10 @@
   },
   {
    "dd": "2026-12-02",
-   "meter": 37.1,
+   "meter": 36.2,
    "chg": -1.3,
    "regime": "t",
-   "fear": 53.2,
+   "fear": 50.9,
    "headwind": 89.1,
    "inflation": 40.6,
    "flows": 24.3,
@@ -711,10 +711,10 @@
   },
   {
    "dd": "2026-12-03",
-   "meter": 35.5,
-   "chg": -1.6,
+   "meter": 34.7,
+   "chg": -1.5,
    "regime": "t",
-   "fear": 51.8,
+   "fear": 49.9,
    "headwind": 92.7,
    "inflation": 41.3,
    "flows": 25.3,
@@ -726,10 +726,10 @@
   },
   {
    "dd": "2026-12-04",
-   "meter": 35.2,
-   "chg": -0.3,
+   "meter": 34.7,
+   "chg": 0,
    "regime": "t",
-   "fear": 51.4,
+   "fear": 50,
    "headwind": 93.3,
    "inflation": 41.7,
    "flows": 26,
@@ -741,10 +741,10 @@
   },
   {
    "dd": "2026-12-07",
-   "meter": 36,
-   "chg": 0.8,
+   "meter": 35.3,
+   "chg": 0.6,
    "regime": "t",
-   "fear": 53.5,
+   "fear": 51.9,
    "headwind": 93.5,
    "inflation": 42.1,
    "flows": 26.3,
@@ -756,10 +756,10 @@
   },
   {
    "dd": "2026-12-08",
-   "meter": 36.4,
+   "meter": 35.8,
    "chg": 0.5,
    "regime": "t",
-   "fear": 54.3,
+   "fear": 52.6,
    "headwind": 94.1,
    "inflation": 42.7,
    "flows": 29.1,
@@ -771,10 +771,10 @@
   },
   {
    "dd": "2026-12-09",
-   "meter": 35.8,
-   "chg": -0.7,
+   "meter": 35.1,
+   "chg": -0.6,
    "regime": "t",
-   "fear": 51.2,
+   "fear": 49.6,
    "headwind": 92.2,
    "inflation": 42.8,
    "flows": 29.1,
@@ -786,10 +786,10 @@
   },
   {
    "dd": "2026-12-10",
-   "meter": 36.4,
-   "chg": 0.7,
+   "meter": 35.8,
+   "chg": 0.6,
    "regime": "t",
-   "fear": 51.3,
+   "fear": 49.7,
    "headwind": 89.8,
    "inflation": 43.8,
    "flows": 29.4,
@@ -801,10 +801,10 @@
   },
   {
    "dd": "2026-12-11",
-   "meter": 38.2,
-   "chg": 1.8,
+   "meter": 37.7,
+   "chg": 1.9,
    "regime": "t",
-   "fear": 51.2,
+   "fear": 49.8,
    "headwind": 83.4,
    "inflation": 43.9,
    "flows": 29.1,
@@ -816,10 +816,10 @@
   },
   {
    "dd": "2026-12-14",
-   "meter": 41.6,
+   "meter": 41,
    "chg": 3.3,
    "regime": "t",
-   "fear": 50,
+   "fear": 48.5,
    "headwind": 71.5,
    "inflation": 43.4,
    "flows": 30.2,
@@ -831,10 +831,10 @@
   },
   {
    "dd": "2026-12-15",
-   "meter": 45.2,
-   "chg": 3.6,
+   "meter": 44.6,
+   "chg": 3.7,
    "regime": "t",
-   "fear": 50.8,
+   "fear": 49.4,
    "headwind": 60.1,
    "inflation": 43.2,
    "flows": 29.2,
@@ -846,10 +846,10 @@
   },
   {
    "dd": "2026-12-16",
-   "meter": 46.5,
+   "meter": 45.9,
    "chg": 1.3,
    "regime": "t",
-   "fear": 50.8,
+   "fear": 49.4,
    "headwind": 54.7,
    "inflation": 43.1,
    "flows": 26.7,
@@ -861,10 +861,10 @@
   },
   {
    "dd": "2026-12-17",
-   "meter": 45.6,
-   "chg": -0.9,
+   "meter": 45.1,
+   "chg": -0.8,
    "regime": "t",
-   "fear": 50.5,
+   "fear": 49.2,
    "headwind": 56.4,
    "inflation": 43.3,
    "flows": 25.5,
@@ -876,10 +876,10 @@
   },
   {
    "dd": "2026-12-18",
-   "meter": 44,
-   "chg": -1.6,
+   "meter": 43.4,
+   "chg": -1.7,
    "regime": "t",
-   "fear": 48.5,
+   "fear": 47,
    "headwind": 58.3,
    "inflation": 45.6,
    "flows": 26.3,
@@ -891,10 +891,10 @@
   },
   {
    "dd": "2026-12-21",
-   "meter": 42.3,
-   "chg": -1.7,
+   "meter": 41.6,
+   "chg": -1.8,
    "regime": "t",
-   "fear": 50.4,
+   "fear": 48.8,
    "headwind": 65.9,
    "inflation": 48.7,
    "flows": 27.8,
@@ -906,11 +906,11 @@
   },
   {
    "dd": "2026-12-22",
-   "meter": 38.5,
+   "meter": 38,
    "chg": -3.7,
    "regime": "t",
-   "fear": 48.4,
-   "headwind": 71.8,
+   "fear": 47,
+   "headwind": 71.6,
    "inflation": 65.8,
    "flows": 37,
    "gold": 3607.300048828125,
@@ -922,10 +922,10 @@
   }
  ],
  "market": {
-  "gold": 3607.179932,
-  "goldAt": "2026-12-28T06:04:47Z",
+  "gold": 3593.649902,
+  "goldAt": "2026-12-28T16:25:22Z",
   "goldTrend": "down",
-  "silverRatio": 85.91
+  "silverRatio": 85.97
  },
  "dataDay": {
   "id": "pce-2026-12-23",
@@ -1023,6 +1023,6 @@
  "nextEvent": {
   "name": "US jobs report",
   "at": "2027-01-08T13:30:00.000Z",
-  "hoursAway": 271.4
+  "hoursAway": 261.1
  }
 }
