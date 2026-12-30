@@ -1,25 +1,25 @@
 {
  "schemaVersion": "1.1",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-30T11:13:06.429Z",
- "generatedUnix": 1798629186,
+ "generatedAt": "2026-12-30T18:41:36.076Z",
+ "generatedUnix": 1798656096,
  "dataDate": "2026-12-28",
  "provisional": false,
  "meter": {
-  "value": 35.4,
+  "value": 36.9,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
  },
  "forces": {
   "fear": {
-   "score": 47.7,
+   "score": 51.7,
    "weight": 0.4,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 41,
-   "gateMult": 0.25
+   "beforeGate": 53.4,
+   "gateMult": 0.5
   },
   "inflation": {
    "score": 68.1,
@@ -31,12 +31,12 @@
    "gateMult": 1
   },
   "headwind": {
-   "score": 80.6,
+   "score": 80.9,
    "weight": 0.3,
    "effect": -1,
    "baseEffect": -1,
    "coverage": 1,
-   "beforeGate": 80.6,
+   "beforeGate": 80.9,
    "gateMult": 1
   },
   "flows": {
@@ -50,27 +50,27 @@
   }
  },
  "contributions": {
-  "total": -14.6,
+  "total": -13.1,
   "byForce": {
-   "fear": -0.9,
+   "fear": 0.68,
    "inflation": -2.71,
-   "headwind": -9.19,
+   "headwind": -9.26,
    "flows": -1.85
   },
   "byInput": {
    "gpr_threat": 0.01,
-   "gpr_acts": 0.12,
-   "oil_shock": -0.7,
-   "ovx": -0.17,
-   "vix": -0.5,
-   "gvz": 0.35,
+   "gpr_acts": 0.23,
+   "oil_shock": 0.87,
+   "ovx": -0.23,
+   "vix": -0.96,
+   "gvz": 0.75,
    "breakeven": -1.21,
    "cpi": -1.14,
    "core_cpi": -0.36,
    "fed_path": -2.29,
    "y2_chg": -2.3,
    "real_yield": -1.4,
-   "dollar": -3.19,
+   "dollar": -3.27,
    "cot_gold": -0.24,
    "gld_flow": 0.12,
    "cb_buying": -1.73
@@ -99,8 +99,8 @@
  },
  "gates": {
   "credit": {
-   "score": 90.3,
-   "stressed": true,
+   "score": 89.8,
+   "stressed": false,
    "threshold": 90,
    "fearMult": 0.5
   },
@@ -111,43 +111,54 @@
   }
  },
  "bias": {
-  "value": "caution",
-  "text": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
+  "value": "bearish",
+  "text": "Headwind aligned: little safe-haven demand and gold trending down. Avoid fresh longs; rallies are more likely to fade.",
   "flags": [
-   "fed_tightening",
-   "liquidity_stress"
+   "fed_tightening"
   ],
   "policy": {
-   "allowLong": 1,
+   "allowLong": 0,
    "allowShort": 1,
-   "pyramid": 0,
-   "lotFactor": 0.5
+   "pyramid": 1,
+   "lotFactor": 1
   },
   "trial": {
-   "value": "caution",
-   "allowLong": 1,
+   "value": "bearish",
+   "allowLong": 0,
    "allowShort": 1,
-   "lotLong": 0.25,
+   "lotLong": 0,
    "lotShort": 0.5,
-   "pyramid": 0
+   "pyramid": 1
   }
  },
  "flags": [
-  "fed_tightening",
-  "liquidity_stress"
+  "fed_tightening"
  ],
  "moves": {
   "from": {
    "dataDate": "2026-12-24",
-   "meter": 34.8
+   "meter": 35.3
   },
   "to": {
    "dataDate": "2026-12-28",
-   "meter": 35.4
+   "meter": 36.9
   },
-  "change": 0.6,
+  "change": 1.5,
   "provisional": false,
   "top": [
+   {
+    "id": "oil_shock",
+    "label": "Brent crude, 10-day change",
+    "force": "fear",
+    "pts": 0.99,
+    "score": {
+     "from": 43.8,
+     "to": 71.7
+    },
+    "rawChg": -2.24,
+    "rawUnit": "%",
+    "echo": false
+   },
    {
     "id": "gpr_threat",
     "label": "War threats (GPR, 7-day avg)",
@@ -173,25 +184,12 @@
     "rawChg": 0,
     "rawUnit": "pp",
     "echo": false
-   },
-   {
-    "id": "gpr_acts",
-    "label": "War acts (GPR, 7-day avg)",
-    "force": "fear",
-    "pts": 0.36,
-    "score": {
-     "from": 33.6,
-     "to": 57.7
-    },
-    "rawChg": null,
-    "rawUnit": null,
-    "echo": false
    }
   ],
   "echoInputs": [],
   "echoPts": 0,
   "regimeChanged": null,
-  "gateChanged": false
+  "gateChanged": true
  },
  "inputs": [
   {
@@ -229,10 +227,10 @@
    "label": "Brent crude, 10-day change",
    "force": "fear",
    "weight": 0.2,
-   "score": 15.2,
-   "asOf": "2026-12-22",
+   "score": 71.7,
+   "asOf": "2026-12-29",
    "stale": false,
-   "value": -8.1985,
+   "value": 4.4092,
    "unit": "%",
    "transform": {
     "kind": "pct",
@@ -244,10 +242,10 @@
    "label": "Oil volatility (OVX)",
    "force": "fear",
    "weight": 0.15,
-   "score": 38.8,
-   "asOf": "2026-12-28",
+   "score": 42.4,
+   "asOf": "2026-12-29",
    "stale": false,
-   "value": 37.47,
+   "value": 38.48,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -258,10 +256,10 @@
    "label": "Equity fear (VIX)",
    "force": "fear",
    "weight": 0.15,
-   "score": 16.4,
-   "asOf": "2026-12-28",
+   "score": 18.2,
+   "asOf": "2026-12-29",
    "stale": false,
-   "value": 15.43,
+   "value": 15.55,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -272,10 +270,10 @@
    "label": "Gold volatility (GVZ)",
    "force": "fear",
    "weight": 0.15,
-   "score": 73,
-   "asOf": "2026-12-28",
+   "score": 74.9,
+   "asOf": "2026-12-29",
    "stale": false,
-   "value": 26.65,
+   "value": 27,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -286,8 +284,8 @@
    "label": "Junk-bond credit spread",
    "force": "gate",
    "weight": 1,
-   "score": 90.3,
-   "asOf": "2026-12-28",
+   "score": 89.8,
+   "asOf": "2026-12-29",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -407,10 +405,10 @@
    "label": "US dollar index (DXY), 20-day change (5-day smoothed)",
    "force": "headwind",
    "weight": 0.25,
-   "score": 92.6,
-   "asOf": "2026-12-29",
+   "score": 93.6,
+   "asOf": "2026-12-30",
    "stale": false,
-   "value": 2.2522,
+   "value": 2.3268,
    "unit": "%",
    "transform": {
     "kind": "pct",
@@ -871,10 +869,10 @@
   },
   {
    "dd": "2026-12-23",
-   "meter": 36.3,
-   "chg": -2.5,
+   "meter": 36.4,
+   "chg": -2.3,
    "regime": "t",
-   "fear": 45,
+   "fear": 45.3,
    "headwind": 76.2,
    "inflation": 60,
    "flows": 34.1,
@@ -886,10 +884,10 @@
   },
   {
    "dd": "2026-12-24",
-   "meter": 34.8,
-   "chg": -1.5,
+   "meter": 35.3,
+   "chg": -1.1,
    "regime": "t",
-   "fear": 44.4,
+   "fear": 45.8,
    "headwind": 78.9,
    "inflation": 65.8,
    "flows": 37,
@@ -901,11 +899,11 @@
   },
   {
    "dd": "2026-12-28",
-   "meter": 35.4,
-   "chg": 0.6,
+   "meter": 36.9,
+   "chg": 1.5,
    "regime": "t",
-   "fear": 47.7,
-   "headwind": 80.6,
+   "fear": 51.7,
+   "headwind": 80.9,
    "inflation": 68.1,
    "flows": 37.7,
    "gold": 3603.10009765625,
@@ -917,10 +915,10 @@
   }
  ],
  "market": {
-  "gold": 3544.899902,
-  "goldAt": "2026-12-30T11:12:25Z",
+  "gold": 3522.300049,
+  "goldAt": "2026-12-30T18:40:56Z",
   "goldTrend": "down",
-  "silverRatio": 86.36
+  "silverRatio": 87.16
  },
  "dataDay": {
   "id": "pce-2026-12-23",
@@ -1018,6 +1016,6 @@
  "nextEvent": {
   "name": "US jobs report",
   "at": "2027-01-08T13:30:00.000Z",
-  "hoursAway": 218.3
+  "hoursAway": 210.8
  }
 }
