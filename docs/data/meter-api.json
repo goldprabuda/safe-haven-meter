@@ -1,8 +1,8 @@
 {
  "schemaVersion": "1.1",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-29T22:41:19.553Z",
- "generatedUnix": 1798584079,
+ "generatedAt": "2026-12-30T03:28:05.259Z",
+ "generatedUnix": 1798601285,
  "dataDate": "2026-12-28",
  "provisional": false,
  "meter": {
@@ -40,12 +40,12 @@
    "gateMult": 1
   },
   "flows": {
-   "score": 37.8,
+   "score": 37.7,
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 37.8,
+   "beforeGate": 37.7,
    "gateMult": 1
   }
  },
@@ -55,7 +55,7 @@
    "fear": -0.9,
    "inflation": -2.71,
    "headwind": -9.19,
-   "flows": -1.83
+   "flows": -1.85
   },
   "byInput": {
    "gpr_threat": 0.01,
@@ -72,7 +72,7 @@
    "real_yield": -1.4,
    "dollar": -3.19,
    "cot_gold": -0.24,
-   "gld_flow": 0.14,
+   "gld_flow": 0.12,
    "cb_buying": -1.73
   }
  },
@@ -437,8 +437,8 @@
    "label": "Gold ETF holdings (GLD), 20-day change (5-day smoothed)",
    "force": "flows",
    "weight": 0.5,
-   "score": 52.9,
-   "asOf": "2026-12-28",
+   "score": 52.5,
+   "asOf": "2026-12-29",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -907,20 +907,20 @@
    "fear": 47.7,
    "headwind": 80.6,
    "inflation": 68.1,
-   "flows": 37.8,
+   "flows": 37.7,
    "gold": 3603.10009765625,
    "goldChg": -1.2,
    "goldSettled": true,
    "prov": 0,
-   "first": null,
+   "first": 35.4,
    "live": 1
   }
  ],
  "market": {
-  "gold": 3542.929932,
-  "goldAt": "2026-12-29T22:40:54Z",
+  "gold": 3551.26001,
+  "goldAt": "2026-12-30T03:27:24Z",
   "goldTrend": "down",
-  "silverRatio": 85.91
+  "silverRatio": 86.1
  },
  "dataDay": {
   "id": "pce-2026-12-23",
@@ -1018,6 +1018,6 @@
  "nextEvent": {
   "name": "US jobs report",
   "at": "2027-01-08T13:30:00.000Z",
-  "hoursAway": 230.8
+  "hoursAway": 226
  }
 }
