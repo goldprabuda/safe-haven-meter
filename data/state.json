@@ -2,9 +2,9 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[37,\"calm\",\"tightening\",\"bearish\",[\"fed_tightening\"],\"bearish\",0,1,[\"Gold Price Falls Again as the Fed Signals More Rate Hikes\",\"Chennai gold price rises by Rs 520 per sovereign on December 31, 2026; check today's gold, silver rate\"],\"neutral\",\"steady\",\"2026-11\",37,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"-\",\"x\",\"x\",\"x\",\"x\"],52,66,81,37,\"2026-12-31\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-30\",\"2026-11-01\",\"2026-11-01\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-30\",\"2026-12-28\",\"2026-12-30\",\"2026-11-30\"],[]]",
+ "fingerprint": "[37,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,2,[\"Gold rebounds about 1% from $3,500 area as US jobless claims land in line\",\"Gold's Struggles: Ends Year Below Record, Pressure Mounts\"],\"neutral\",\"steady\",\"2026-11\",37,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"-\",\"down\",\"-\",\"x\",\"-\"],52,66,81,37,\"2026-12-31\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-29\",\"2026-12-30\",\"2026-11-01\",\"2026-11-01\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-31\",\"2026-12-28\",\"2026-12-30\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
-  "liquidity": "2026-11-27T13:03:51.696Z",
+  "liquidity": "2026-12-31T15:42:27.197Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
   "hawkish": "2026-11-17T00:28:26.152Z",
   "realyield": "2026-11-23T07:24:53.989Z",
@@ -29,8 +29,17 @@
   "cot:2026-12-28": "2026-12-31T05:01:43.987Z",
   "move:2026-12-31:up:1": "2026-12-31T05:05:00.593Z"
  },
- "active": [],
+ "active": [
+  "liquidity"
+ ],
  "log": [
+  {
+   "at": "2026-12-31T15:42:28.125Z",
+   "key": "liquidity",
+   "title": "Credit stress: dash-for-cash risk",
+   "body": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.\nSince 2008: gold was higher 20 trading days later in 62% of 16 cases (average +1.1%; any day: 55%).",
+   "level": "high"
+  },
   {
    "at": "2026-12-31T05:05:01.337Z",
    "key": "move:2026-12-31:up:1",
@@ -340,5 +349,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-31T07:14:58.973Z"
+ "updatedAt": "2026-12-31T15:42:28.131Z"
 }

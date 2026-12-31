@@ -1,25 +1,25 @@
 {
  "schemaVersion": "1.1",
  "modelVersion": "2026-12-15",
- "generatedAt": "2026-12-31T07:14:58.973Z",
- "generatedUnix": 1798701298,
+ "generatedAt": "2026-12-31T15:42:28.131Z",
+ "generatedUnix": 1798731748,
  "dataDate": "2026-12-29",
  "provisional": false,
  "meter": {
-  "value": 36.9,
+  "value": 37,
   "zone": "calm",
   "zoneLabel": "Calm",
   "coverage": 1
  },
  "forces": {
   "fear": {
-   "score": 51.7,
+   "score": 51.9,
    "weight": 0.4,
    "effect": 1,
    "baseEffect": 1,
    "coverage": 1,
-   "beforeGate": 53.4,
-   "gateMult": 0.5
+   "beforeGate": 57.6,
+   "gateMult": 0.25
   },
   "inflation": {
    "score": 66.3,
@@ -50,20 +50,20 @@
   }
  },
  "contributions": {
-  "total": -13.1,
+  "total": -13,
   "byForce": {
-   "fear": 0.68,
+   "fear": 0.76,
    "inflation": -2.44,
    "headwind": -9.34,
    "flows": -1.99
   },
   "byInput": {
    "gpr_threat": 0.01,
-   "gpr_acts": 0.23,
-   "oil_shock": 0.87,
-   "ovx": -0.23,
-   "vix": -0.96,
-   "gvz": 0.75,
+   "gpr_acts": 0.12,
+   "oil_shock": 0.43,
+   "ovx": -0.07,
+   "vix": -0.12,
+   "gvz": 0.4,
    "breakeven": -0.94,
    "cpi": -1.14,
    "core_cpi": -0.36,
@@ -99,8 +99,8 @@
  },
  "gates": {
   "credit": {
-   "score": 89.8,
-   "stressed": false,
+   "score": 91.4,
+   "stressed": true,
    "threshold": 90,
    "fearMult": 0.5
   },
@@ -111,28 +111,30 @@
   }
  },
  "bias": {
-  "value": "bearish",
-  "text": "Headwind aligned: little safe-haven demand and gold trending down. Avoid fresh longs; rallies are more likely to fade.",
+  "value": "caution",
+  "text": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
   "flags": [
-   "fed_tightening"
+   "fed_tightening",
+   "liquidity_stress"
   ],
   "policy": {
-   "allowLong": 0,
+   "allowLong": 1,
    "allowShort": 1,
-   "pyramid": 1,
-   "lotFactor": 1
+   "pyramid": 0,
+   "lotFactor": 0.5
   },
   "trial": {
-   "value": "bearish",
-   "allowLong": 0,
+   "value": "caution",
+   "allowLong": 1,
    "allowShort": 1,
-   "lotLong": 0,
+   "lotLong": 0.25,
    "lotShort": 0.5,
-   "pyramid": 1
+   "pyramid": 0
   }
  },
  "flags": [
-  "fed_tightening"
+  "fed_tightening",
+  "liquidity_stress"
  ],
  "moves": {
   "from": {
@@ -141,7 +143,7 @@
   },
   "to": {
    "dataDate": "2026-12-29",
-   "meter": 36.9
+   "meter": 37
   },
   "change": 0.9,
   "provisional": false,
@@ -150,7 +152,7 @@
     "id": "oil_shock",
     "label": "Brent crude, 10-day change",
     "force": "fear",
-    "pts": 0.99,
+    "pts": 0.56,
     "score": {
      "from": 43.8,
      "to": 71.7
@@ -163,23 +165,23 @@
     "id": "vix",
     "label": "Equity fear (VIX)",
     "force": "fear",
-    "pts": -0.45,
+    "pts": 0.38,
     "score": {
      "from": 16.4,
-     "to": 18.2
+     "to": 41.8
     },
     "rawChg": null,
     "rawUnit": null,
     "echo": false
    },
    {
-    "id": "gvz",
-    "label": "Gold volatility (GVZ)",
-    "force": "fear",
-    "pts": 0.4,
+    "id": "fed_path",
+    "label": "2y yield minus 3-month T-bill (hikes priced if well above 0)",
+    "force": "headwind",
+    "pts": -0.24,
     "score": {
-     "from": 73,
-     "to": 74.9
+     "from": 80.6,
+     "to": 83.7
     },
     "rawChg": null,
     "rawUnit": null,
@@ -189,7 +191,7 @@
   "echoInputs": [],
   "echoPts": 0,
   "regimeChanged": null,
-  "gateChanged": true
+  "gateChanged": false
  },
  "inputs": [
   {
@@ -242,10 +244,10 @@
    "label": "Oil volatility (OVX)",
    "force": "fear",
    "weight": 0.15,
-   "score": 42.4,
-   "asOf": "2026-12-29",
+   "score": 45.1,
+   "asOf": "2026-12-30",
    "stale": false,
-   "value": 38.48,
+   "value": 39.85,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -256,10 +258,10 @@
    "label": "Equity fear (VIX)",
    "force": "fear",
    "weight": 0.15,
-   "score": 18.2,
-   "asOf": "2026-12-29",
+   "score": 41.8,
+   "asOf": "2026-12-30",
    "stale": false,
-   "value": 15.55,
+   "value": 16.82,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -270,10 +272,10 @@
    "label": "Gold volatility (GVZ)",
    "force": "fear",
    "weight": 0.15,
-   "score": 74.9,
-   "asOf": "2026-12-29",
+   "score": 76.5,
+   "asOf": "2026-12-30",
    "stale": false,
-   "value": 27,
+   "value": 27.18,
    "unit": "",
    "transform": {
     "kind": "level"
@@ -284,8 +286,8 @@
    "label": "Junk-bond credit spread",
    "force": "gate",
    "weight": 1,
-   "score": 89.8,
-   "asOf": "2026-12-29",
+   "score": 91.4,
+   "asOf": "2026-12-30",
    "stale": false,
    "value": null,
    "unit": "%",
@@ -406,9 +408,9 @@
    "force": "headwind",
    "weight": 0.25,
    "score": 93.6,
-   "asOf": "2026-12-30",
+   "asOf": "2026-12-31",
    "stale": false,
-   "value": 2.3268,
+   "value": 2.3223,
    "unit": "%",
    "transform": {
     "kind": "pct",
@@ -899,10 +901,10 @@
   },
   {
    "dd": "2026-12-29",
-   "meter": 36.9,
+   "meter": 37,
    "chg": 0.9,
    "regime": "t",
-   "fear": 51.7,
+   "fear": 51.9,
    "headwind": 81.1,
    "inflation": 66.3,
    "flows": 36.7,
@@ -915,10 +917,10 @@
   }
  ],
  "market": {
-  "gold": 3565.149902,
-  "goldAt": "2026-12-31T07:14:27Z",
+  "gold": 3577.560059,
+  "goldAt": "2026-12-31T15:41:57Z",
   "goldTrend": "down",
-  "silverRatio": 84.82
+  "silverRatio": 83.18
  },
  "dataDay": {
   "id": "pce-2026-12-23",
@@ -1016,6 +1018,6 @@
  "nextEvent": {
   "name": "US jobs report",
   "at": "2027-01-08T13:30:00.000Z",
-  "hoursAway": 198.3
+  "hoursAway": 189.8
  }
 }
