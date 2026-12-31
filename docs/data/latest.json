@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T05:01:45.483Z",
+ "generatedAt": "2026-12-31T05:05:01.342Z",
  "meter": 36.9,
  "coverage": 1,
  "zone": {
@@ -2292,38 +2292,38 @@
   ]
  },
  "silver": {
-  "ratio": 87.02330129827605,
-  "chg20": 3.8463218328114124,
+  "ratio": 84.94850242689712,
+  "chg20": 1.7715229614324812,
   "text": "Ratio rising in calm conditions: silver lagging; gold the steadier choice."
  },
  "market": {
   "gold": {
-   "price": 3577.709961,
-   "at": "2026-12-31T05:00:56Z",
+   "price": 3576.050049,
+   "at": "2026-12-31T05:04:27Z",
    "trend": {
-    "price": 3530.10009765625,
+    "price": 3587.8,
     "asOf": "2026-12-31",
-    "sma50": 3790.247998046875,
-    "sma200": 4244.316990966797,
-    "ret20": -4.0603316304864805,
+    "sma50": 3791.40199609375,
+    "sma200": 4244.605490478516,
+    "ret20": -2.492186438374777,
     "state": "down",
     "points": 548
    }
   },
   "silver": {
-   "price": 42.189499,
-   "at": "2026-12-31T05:01:26Z",
+   "price": 42.116001,
+   "at": "2026-12-31T05:04:26Z",
    "trend": {
-    "price": 40.564998626708984,
+    "price": 42.235,
     "asOf": "2026-12-31",
-    "sma50": 46.04289978027344,
-    "sma200": 61.9267247581482,
-    "ret20": -8.300745813551448,
+    "sma50": 46.07629980773926,
+    "sma200": 61.935074765014654,
+    "ret20": -4.525622293140397,
     "state": "down",
     "points": 548
    }
   },
-  "goldInr10g": 106790,
+  "goldInr10g": 106741,
   "corePceYoY": {
    "value": 3.41,
    "asOf": "2026-11-01"
@@ -2513,7 +2513,7 @@
   3603.10009765625,
   3564.199951171875,
   3533.60009765625,
-  3530.10009765625
+  3587.8
  ],
  "events": [],
  "calendar": {
@@ -2525,7 +2525,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 200.5
+    "hoursAway": 200.4
    },
    {
     "kind": "cpi",
@@ -2534,7 +2534,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 320.5
+    "hoursAway": 320.4
    },
    {
     "kind": "fomc",
@@ -2543,7 +2543,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 662
+    "hoursAway": 661.9
    },
    {
     "kind": "gdp",
@@ -2553,7 +2553,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 680.5
+    "hoursAway": 680.4
    },
    {
     "kind": "pce",
@@ -2563,7 +2563,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 680.5
+    "hoursAway": 680.4
    },
    {
     "kind": "jobs",
@@ -2572,7 +2572,7 @@
     "time": "08:30",
     "id": "jobs-2027-02-05",
     "at": "2027-02-05T13:30:00.000Z",
-    "hoursAway": 872.5
+    "hoursAway": 872.4
    },
    {
     "kind": "cpi",
@@ -2581,7 +2581,7 @@
     "time": "08:30",
     "id": "cpi-2027-02-11",
     "at": "2027-02-11T13:30:00.000Z",
-    "hoursAway": 1016.5
+    "hoursAway": 1016.4
    }
   ],
   "refreshSoon": false
@@ -2592,8 +2592,8 @@
    "d": "2026-12-31",
    "prev": 3533.60009765625,
    "prevD": "2026-12-30",
-   "now": 3530.10009765625,
-   "chg": -0.1,
+   "now": 3587.8,
+   "chg": 1.53,
    "sessions": 1,
    "refSettled": true,
    "kind": "pct"
@@ -2602,8 +2602,8 @@
    "d": "2026-12-31",
    "prev": 40.27399826049805,
    "prevD": "2026-12-30",
-   "now": 40.564998626708984,
-   "chg": 0.72,
+   "now": 42.235,
+   "chg": 4.87,
    "sessions": 1,
    "refSettled": true
   },
@@ -2637,7 +2637,7 @@
     "label": "Brent oil",
     "kind": "pct",
     "chg": null,
-    "note": "n/a",
+    "note": "not open yet",
     "effect": null
    },
    {
@@ -2649,20 +2649,38 @@
     "effect": null
    }
   ],
-  "big": false,
-  "tier": 0,
+  "big": true,
+  "tier": 1,
   "ref": {
    "d": "2026-12-30",
    "settled": true,
    "sessions": 1
   },
-  "dir": "down",
-  "withIt": [],
+  "dir": "up",
+  "withIt": [
+   "Silver +4.9%: broad metals buying (flows, short covering)"
+  ],
   "against": [],
-  "notes": [],
-  "summary": "Quiet session: gold −0.1%.",
-  "short": "Gold −0.1% this session",
-  "headlines": []
+  "notes": [
+   "Bounce inside a downtrend (still below its 50-day average)",
+   "The Fed is still tightening, which caps rallies"
+  ],
+  "summary": "Gold up 1.5%. Dollar, yield and fear data couldn't be fetched this run; moving with it: silver +4.9%: broad metals buying (flows, short covering). The next run will fill them in.",
+  "short": "Gold +1.5% this session, with silver +4.9%",
+  "headlines": [
+   {
+    "title": "Vietnam gold prices end year with 12.9% drop",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVEJJaFJxR3BBdEdkc2VXbzk0WmV4M2RzUnB2NS0xVmxBMGs5WXdXX2JTdkVTS1p4MExtbzloME8wSXotQnZfZ0Y5bUNlUjVhNEtEVjZKbTQ1dVhrN2lNdklQVDlsekJUa1JGamU0WTN6RFBIU2JVcE1oYVlSUlgtZkJCUjVxNGRtb1YwZEVaMWZaRmNLZjFoX3JBcGpnZWFvMFY0dA?oc=5",
+    "source": "VnExpress International",
+    "at": "2026-12-31T04:57:46.000Z"
+   },
+   {
+    "title": "Gold rebounds from one-month low as USD rally pauses",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVnAwMDVfbXBaR3F2Z1hJeU5lS3FXM1lRdzF0QWRTbUxlUDdfM2l6ZDZqeXNBY0hNa1NIMmpHd0c0OTMyRHo1bTNyLVYwUFVkZ1Q1RUtadExPN2RvcHoyV2d6ODVZZmUtSmpfakhwcXV5WTRHWjFzYTg4N1lpQXYyaThHaVpKOFNPc2NxemhlRTJqeUJIa0ExMVVXZTc4cF9YbjBEb1BFRy1SMXVMcHAzbUpGYXpxSnluLXhvV0VQdW85dw?oc=5",
+    "source": "FXStreet",
+    "at": "2026-12-31T04:44:18.000Z"
+   }
+  ]
  },
  "dataDay": {
   "id": "pce-2026-12-23",
@@ -3605,7 +3623,7 @@
  },
  "forecasts": {
   "updated": "2026-12-08",
-  "goldNow": 3578,
+  "goldNow": 3576,
   "columns": [
    {
     "col": "2026-Q4",
@@ -3623,7 +3641,7 @@
     "median": 4000,
     "low": 4000,
     "high": 4000,
-    "vsNow": 11.8
+    "vsNow": 11.9
    },
    {
     "col": "2027-Q2",
@@ -3659,7 +3677,7 @@
     "median": 4519,
     "low": 4275,
     "high": 4825,
-    "vsNow": 26.3
+    "vsNow": 26.4
    }
   ],
   "banks": [
@@ -3673,7 +3691,7 @@
       "col": "2027-avg",
       "value": 4438,
       "kind": "avg",
-      "vsNow": 24
+      "vsNow": 24.1
      }
     ],
     "note": "2027 average cut 7.8% from $4,813; 2028 average raised to $5,250. Sees a return to $5,000 possibly only by end-2027 or 2028.",
@@ -3692,7 +3710,7 @@
       "col": "2027-Q1",
       "value": 4000,
       "kind": "approx",
-      "vsNow": 11.8
+      "vsNow": 11.9
      },
      {
       "col": "2027-Q3",
@@ -3779,7 +3797,7 @@
       "col": "2027-Q4",
       "value": 4100,
       "kind": "end",
-      "vsNow": 14.6
+      "vsNow": 14.7
      }
     ],
     "note": "Revised down: $4,100 by end-2027 as the real-rate drag fades and 2028 rate-cut talk starts.",
@@ -3870,7 +3888,7 @@
       "title": "Gold will reach $6,300 by year-end 2026 - J.P. Morgan (Kitco)",
       "url": "https://www.kitco.com/news/article/2026-02-25/gold-price-will-rise-22-above-current-level-reach-6300-year-end-2026-jp"
      },
-     "errorPct": 76.1
+     "errorPct": 76.2
     },
     {
      "bank": "Bank of America",
@@ -3924,6 +3942,13 @@
   "lotShort": 0.5
  },
  "alerts": [
+  {
+   "at": "2026-12-31T05:05:01.337Z",
+   "key": "move:2026-12-31:up:1",
+   "title": "Gold +1.5% vs the last settled close ($3,588)",
+   "body": "Gold up 1.5%. Dollar, yield and fear data couldn't be fetched this run; moving with it: silver +4.9%: broad metals buying (flows, short covering). The next run will fill them in.\n• Bounce inside a downtrend (still below its 50-day average)\n• The Fed is still tightening, which caps rallies\nSame session: Silver +4.9%\nNews: Vietnam gold prices end year with 12.9% drop (VnExpress International)\nNews: Gold rebounds from one-month low as USD rally pauses (FXStreet)\nMeter read: Headwind aligned: little safe-haven demand and gold trending down. Avoid fresh longs; rallies are more likely to fade.",
+   "level": "info"
+  },
   {
    "at": "2026-12-31T05:01:45.477Z",
    "key": "cot:2026-12-28",
@@ -4021,16 +4046,10 @@
    "title": "Gold −1.7% vs the last settled close ($3,680)",
    "body": "Gold down 1.7%, moving with: stronger dollar (+0.4%), silver −3.0%: broad metals selling (flows, short covering).\nSame session: Dollar index +0.4% | US 10y yield −2bp | VIX (fear) +1.4 | Brent oil −0.3% | S&P 500 −1.1% | Silver −3.0%\nNews: Gold price slides as rising oil prices reignite inflation fears (Mining.com.au)\nNews: Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report (Kitco)\nMeter read: Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
    "level": "info"
-  },
-  {
-   "at": "2026-12-12T09:27:10.526Z",
-   "key": "cot:2026-12-08",
-   "title": "COMEX week to 2026-12-08: little change",
-   "body": "Little change: neither gold nor open interest moved much. Open interest +0.8% to 353k contracts; gold +4.7% (2026-12-01 to 2026-12-08).\nAfter weeks like this since 2008: gold +0.7% over the next month, higher 55% of the time (any week: +0.7%, 55%).\nHedge funds (managed money): net +98.9k (week +6.6k)\nOther large traders: net +61.4k (week +2.5k)\nSmall traders: net +21.0k (week +0.7k)\nBanks / swap dealers: net −181.8k (week −10.7k)\nMiners and refiners: net +0.5k (week +1.1k)\nLargest 4 traders hold 21.3% of longs and 38.4% of shorts.\nPositions, not forecasts: dealers and miners hedge, and the data is 3 days old when published.",
-   "level": "info"
   }
  ],
  "pending": [
+  "move:2026-12-31:up:1",
   "cot:2026-12-28",
   "cb:2026-11"
  ]

@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[37,\"calm\",\"tightening\",\"bearish\",[\"fed_tightening\"],\"bearish\",0,0,[],\"neutral\",\"steady\",\"2026-11\",37,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"x\",\"x\",\"x\",\"x\",\"x\"],52,66,81,37,\"2026-12-31\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-30\",\"2026-11-01\",\"2026-11-01\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-30\",\"2026-12-28\",\"2026-12-30\",\"2026-11-30\"],[]]",
+ "fingerprint": "[37,\"calm\",\"tightening\",\"bearish\",[\"fed_tightening\"],\"bearish\",1,1.5,[\"Vietnam gold prices end year with 12.9% drop\",\"Gold rebounds from one-month low as USD rally pauses\"],\"neutral\",\"steady\",\"2026-11\",37,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"x\",\"x\",\"x\",\"x\",\"x\"],52,66,81,37,\"2026-12-31\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-30\",\"2026-11-01\",\"2026-11-01\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-30\",\"2026-12-28\",\"2026-12-30\",\"2026-11-30\"],[]]",
  "sent": {
   "liquidity": "2026-11-27T13:03:51.696Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -26,10 +26,18 @@
   "oil": "2026-12-23T22:50:25.326Z",
   "cot:2026-12-21": "2026-12-23T22:50:25.326Z",
   "clear:liquidity": "2026-12-30T18:41:35.073Z",
-  "cot:2026-12-28": "2026-12-31T05:01:43.987Z"
+  "cot:2026-12-28": "2026-12-31T05:01:43.987Z",
+  "move:2026-12-31:up:1": "2026-12-31T05:05:00.593Z"
  },
  "active": [],
  "log": [
+  {
+   "at": "2026-12-31T05:05:01.337Z",
+   "key": "move:2026-12-31:up:1",
+   "title": "Gold +1.5% vs the last settled close ($3,588)",
+   "body": "Gold up 1.5%. Dollar, yield and fear data couldn't be fetched this run; moving with it: silver +4.9%: broad metals buying (flows, short covering). The next run will fill them in.\n• Bounce inside a downtrend (still below its 50-day average)\n• The Fed is still tightening, which caps rallies\nSame session: Silver +4.9%\nNews: Vietnam gold prices end year with 12.9% drop (VnExpress International)\nNews: Gold rebounds from one-month low as USD rally pauses (FXStreet)\nMeter read: Headwind aligned: little safe-haven demand and gold trending down. Avoid fresh longs; rallies are more likely to fade.",
+   "level": "info"
+  },
   {
    "at": "2026-12-31T05:01:45.477Z",
    "key": "cot:2026-12-28",
@@ -332,5 +340,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-31T05:01:45.483Z"
+ "updatedAt": "2026-12-31T05:05:01.342Z"
 }
