@@ -178,6 +178,14 @@ export async function spot(symbol) {
 // Used only to bootstrap price history once; the repo then keeps its own history.
 export async function yahoo(symbol, range = '2y', host = 'query1') {
   const j = await http(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`, { as: 'json', retries: 1 });
-  const r = j.chart.result[0];
-  return clean(r.timestamp.map((t, i) => ({ d: iso(t * 1000), v: r.indicators.quote[0].close[i] })));
+  const r = j.chart.result[0], close = r.indicators?.quote?.[0]?.close ?? [];
+  return clean([...liveBar(r.meta), ...(r.timestamp ?? []).map((t, i) => ({ d: iso(t * 1000), v: close[i] }))]);   // a real bar wins over the live price
+}
+// Yahoo sometimes leaves today's futures bar empty while its live price is fine (31 Dec 2026: the bar stayed at the
+// 5:56 AM price, so gold read -0.1% when it was up 1.5%). Use the live price for the open session only; never for a
+// finished one, so a last trade is not taken for a settled close. A COMEX session starts at 18:00 New York.
+export function liveBar(m, now = Date.now()) {
+  if (m?.instrumentType !== 'FUTURE' || !(m.regularMarketPrice > 0) || !m.regularMarketTime) return [];
+  const d = iso((m.regularMarketTime + (m.gmtoffset ?? -18000) + 6 * 3600) * 1000);
+  return now < Date.parse(`${d}T21:00:00Z`) ? [{ d, v: m.regularMarketPrice }] : [];
 }

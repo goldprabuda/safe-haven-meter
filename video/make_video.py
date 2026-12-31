@@ -147,6 +147,24 @@ def live_gold(api):
     return float(api['market']['gold'])
 
 
+def check_move(latest, price):
+    """The % move comes from COMEX futures, the dollar price from spot. They normally differ by about 0.3%. If they are
+    more than 0.8% apart, the futures price is old: show no % at all, never a wrong one (31 Dec 2026)."""
+    gm = (latest.get('move') or {}).get('gold') or {}
+    if gm.get('now') and gm.get('chg') is not None and abs(gm['now'] / price - 1) > 0.008:
+        print(f"::warning::gold % left out: futures {gm['now']:.0f} is too far from spot {price:.0f} (old price?)")
+        gm['chg'], gm['refSettled'] = None, False
+
+
+def day_note(now, lang):
+    """One hand-checked line for one date (video/day_note.json): why gold moved today. Ignored on every other day."""
+    try:
+        n = json.load(open(os.path.join(HERE, 'day_note.json'), encoding='utf-8'))
+        return n[lang] if n.get('d') == now.date().isoformat() else None
+    except Exception:
+        return None
+
+
 def previous_open(prices, session, now_utc):
     want = PREV.get(session)
     for e in reversed(prices):
@@ -595,7 +613,9 @@ def build_v2(api, latest, now, lang, session, dialect, price, prev, ib, tn):
     if not quiet and abs(gm.get('chg') or 0) >= 0.5:
         line, _ = move_line(lang, session, latest, now, price, prev)
         items.append((F['world'] + (line[0].lower() + line[1:] if lang == 'en' else line), dict(icon='price', title='price', sub='')))
-    for r, ic in list(zip(data['reasons'], data['icons']))[:3]:
+    note = day_note(now, lang)
+    if note: items.append((note['line'], dict(icon=note['icon'], title=note['title'], sub=note.get('sub', ''))))
+    for r, ic in list(zip(data['reasons'], data['icons']))[:2 if note else 3]:
         items.append((F['r'][ic], dict(icon=ic, title=r, sub='')))
     if data['good'] and not quiet:
         g, rr = data['goodKind'] == 'good', F['r'][data['otherIcon']]
@@ -846,6 +866,7 @@ if __name__ == '__main__':
     now_utc = datetime.now(timezone.utc); now = now_utc.astimezone(ms.IST)
     pfile = opt('prices'); prices = json.load(open(pfile)) if pfile and os.path.exists(pfile) else []
     price = float(opt('price') or 0) or live_gold(api)
+    check_move(latest, price)
     prev = previous_open(prices, session, now_utc)
     if session == 'asia' and now.weekday() >= 5: session = 'weekend'      # markets shut: say so, don't say "opening now"
     ib = None if '--no-ibja' in sys.argv else ibja.latest(now.date())

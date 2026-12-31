@@ -459,3 +459,12 @@ test('short-covering check: few shorts means low fuel', () => {
   const c = comexWeek(rows, S([['2026-11-01', 100], ['2026-12-03', 101]]));
   assert.equal(c.shorts.short, 24000); assert.equal(c.shorts.fuel, 'low'); assert.equal(c.shorts.peak5, 40000);
 });
+
+test('yahoo live bar: fills an open futures session, never a finished one', async () => {
+  const { liveBar } = await import('../src/sources.mjs');
+  const m = { instrumentType: 'FUTURE', regularMarketPrice: 3587.8, regularMarketTime: Date.parse('2026-12-31T04:04:56Z') / 1000, gmtoffset: -18000 };
+  assert.deepEqual(liveBar(m, Date.parse('2026-12-31T05:00:00Z')), [{ d: '2026-12-31', v: 3587.8 }]);
+  assert.deepEqual(liveBar({ ...m, regularMarketTime: Date.parse('2026-12-30T23:30:00Z') / 1000 }, Date.parse('2026-12-30T23:31:00Z')), [{ d: '2026-12-31', v: 3587.8 }]);
+  assert.deepEqual(liveBar(m, Date.parse('2026-12-31T21:30:00Z')), []);
+  assert.deepEqual(liveBar({ ...m, instrumentType: 'INDEX' }, Date.parse('2026-12-31T05:00:00Z')), []);
+});

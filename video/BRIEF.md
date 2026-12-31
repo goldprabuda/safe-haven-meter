@@ -4,6 +4,11 @@ The main chat keeps this file current. The video chat runs `git pull` and reads 
 from `docs/data/latest.json` (live meter, `dataDay` = last big US release and the market's reaction) and from the official rate pages.
 If a video needs a fact that is in none of these, ask the owner to settle it in the main chat first. Newest entry on top.
 
+## 31 Dec 2026: daily video
+- Gold is up about 1.5% since Wednesday's close (COMEX futures 3,533.6 to about 3,588; spot about $3,577 at 10:30 AM IST), after its lowest price since 25 Nov on Wednesday / early Thursday.
+- Why it bounced (FXStreet, 31 Dec): the dollar paused after a strong rally; year-end trading is thin. Say "bounce", not "new uptrend".
+- Year 2026: spot gold down about 18% before today's bounce, on track for its biggest yearly fall since 2013 (Reuters, 31 Dec 00:13 GMT). In rupees the fall is different: do not mix the two.
+
 ## 25 Dec 2026: agreed, ready to make
 **Topic:** "Inflation went up. So why did gold rise?" (US data of 23 Dec)
 **One-line lesson:** markets move on surprise, not on the news itself.
