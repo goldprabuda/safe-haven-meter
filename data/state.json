@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[37,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,2,[\"Gold rebounds about 1% from $3,500 area as US jobless claims land in line\",\"Gold's Struggles: Ends Year Below Record, Pressure Mounts\"],\"neutral\",\"steady\",\"2026-11\",37,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"-\",\"down\",\"-\",\"x\",\"-\"],52,66,81,37,\"2026-12-31\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-29\",\"2026-12-30\",\"2026-11-01\",\"2026-11-01\",\"2026-12-29\",\"2026-12-29\",\"2026-12-29\",\"2026-12-31\",\"2026-12-28\",\"2026-12-30\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[37.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",0,1.5,[\"Silver rebounds toward $42 with gold despite higher yields\",\"Gold Soars As Traders Opt For Dip-Buying Amid Rising Middle East Tensions\"],\"neutral\",\"steady\",\"2026-11\",37,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"down\",\"down\",\"-\",\"x\",\"-\"],52,66,79,37,\"2026-12-31\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-11-01\",\"2026-11-01\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-12-28\",\"2026-12-30\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-12-31T15:42:27.197Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -349,5 +349,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2026-12-31T15:42:28.131Z"
+ "updatedAt": "2026-12-31T21:50:17.495Z"
 }
