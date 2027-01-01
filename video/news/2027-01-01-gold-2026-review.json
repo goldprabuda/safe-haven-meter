@@ -1,0 +1,320 @@
+{
+ "ta": {
+  "thumb": {
+   "title": "2026: தங்கம் என்ன ஆச்சு?",
+   "rows": [
+    {
+     "k": "புது உச்சம்",
+     "s": "ஜனவரி 2026 · 1 அவுன்ஸ்",
+     "v": "$5,595"
+    },
+    {
+     "k": "வருஷ முடிவு",
+     "s": "31 டிசம்பர்",
+     "v": "$3,577"
+    },
+    {
+     "k": "2026 மாற்றம்",
+     "s": "டாலர் விலை",
+     "v": "−17%"
+    }
+   ],
+   "levelLabel": "எவ்வளவு பெருசு?",
+   "level": "2013க்கு பின் பெரிய இறக்கம்"
+  },
+  "paras": [
+   {
+    "pill": "புத்தாண்டு ஸ்பெஷல்",
+    "head": "2026ல தங்கம்",
+    "mood": 1,
+    "items": [
+     [
+      "புத்தாண்டு வாழ்த்துகள்! போன வருஷம் தங்கம் விலை என்ன ஆச்சு? மூணே நம்பர்ல பார்க்கலாம்!",
+      null
+     ]
+    ]
+   },
+   {
+    "pill": "மூணு நம்பர்",
+    "head": "உச்சமும் இறக்கமும்",
+    "mood": 0,
+    "items": [
+     [
+      "போன ஜனவரில, உலக தங்கம் ஒரு அவுன்ஸ், கிட்டத்தட்ட ஐயாயிரத்து அறுநூறு டாலர். அது தான் இது வரைக்கும் உச்சம்.",
+      {
+       "icon": "num",
+       "title": "புது உச்சம் · ஜனவரி 2026",
+       "sub": "1 அவுன்ஸ்",
+       "cls": "gr",
+       "v": "$5,595"
+      }
+     ],
+     [
+      "வருஷ கடைசில, மூவாயிரத்து ஐநூற்றி எண்பது டாலர் கிட்ட.",
+      {
+       "icon": "num",
+       "title": "வருஷ முடிவு",
+       "sub": "31 டிசம்பர் 2026",
+       "cls": "",
+       "v": "$3,577"
+      }
+     ],
+     [
+      "ஒரே வருஷத்துல, சுமார் பதினேழு சதவீதம் இறக்கம். ரெண்டாயிரத்து பதிமூணுக்கு அப்புறம், இது தான் பெரிய வருஷ இறக்கம்.",
+      {
+       "icon": "num",
+       "title": "2026 மாற்றம்",
+       "sub": "2013க்கு பின் பெரிய இறக்கம்",
+       "cls": "",
+       "v": "−17%"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "காரணம்",
+    "head": "ஏன் இறங்கிச்சு?",
+    "mood": -1,
+    "items": [
+     [
+      "அமெரிக்க ஃபெட், வட்டியை ஏத்தினா.",
+      {
+       "icon": "fed",
+       "title": "ஃபெட்: வட்டி உயர்வு",
+       "sub": "",
+       "cls": ""
+      }
+     ],
+     [
+      "டாலர் ஸ்ட்ராங் ஆச்சு, பணம் அந்த பக்கம் போச்சு.",
+      {
+       "icon": "dollar",
+       "title": "டாலர் ஸ்ட்ராங்",
+       "sub": "",
+       "cls": ""
+      }
+     ],
+     [
+      "ஆனா இது டாலர் கணக்கு. நம்ம ரூபாய் ரேட், அதே அளவு மாறணும்னு இல்ல.",
+      {
+       "icon": "rates",
+       "title": "இது டாலர் கணக்கு",
+       "sub": "ரூபாய் ரேட் வேற",
+       "cls": ""
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "2027",
+    "head": "அடுத்து என்ன?",
+    "mood": 0,
+    "items": [
+     [
+      "இந்த வருஷத்தோட முதல் பெரிய டேட்டா, ஜனவரி எட்டு, அமெரிக்க வேலைவாய்ப்பு ரிப்போர்ட்.",
+      {
+       "icon": "event",
+       "title": "அமெரிக்க வேலைவாய்ப்பு",
+       "sub": "7:00 PM IST",
+       "cls": "",
+       "mon": "ஜனவரி",
+       "day": "8"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "தினமும் காலை அப்டேட்",
+    "head": "ஃபாலோ பண்ணுங்கோ!",
+    "mood": 1,
+    "items": [
+     [
+      "தினமும் தங்கம் அப்டேட்டுக்கு, கோல்ட் பொன் ஸ்டேட்டஸ் ஃபாலோ பண்ணுங்கோ!",
+      {
+       "icon": "follow",
+       "title": "ஃபாலோ பண்ணுங்கோ!",
+       "sub": "தினமும் காலை அப்டேட்",
+       "cls": ""
+      }
+     ],
+     [
+      "தங்கம் ரேட்டை, கத்துக்கறதுக்காக மட்டும் தான் சொல்றோம். நாங்க செபி ரெஜிஸ்டர்டு அட்வைசர் இல்ல.",
+      {
+       "icon": "sebi",
+       "title": "கல்விக்காக மட்டும்",
+       "sub": "Not SEBI-registered · AI குரல்",
+       "cls": ""
+      }
+     ]
+    ]
+   }
+  ],
+  "sms": "2026ல தங்கம் (உலக விலை, 1 அவுன்ஸ்)\nஉச்சம்: $5,595 (ஜனவரி) · முடிவு: $3,577 (31 டிச)\nவருஷ மாற்றம்: சுமார் −17%, 2013க்கு பின் பெரிய இறக்கம்\nகல்விக்காக மட்டும் · Gold Pon Status",
+  "captions": {
+   "title": "2026ல தங்கம் விலை என்ன ஆச்சு? உச்சம் $5,595, முடிவு $3,577 | Gold 2026 review #shorts",
+   "desc": "இனிய புத்தாண்டு வாழ்த்துகள்! 🎉\n\n2026ல உலக தங்கம், மூணு நம்பர்ல:\nஉச்சம்: 1 அவுன்ஸ் $5,595 (ஜனவரி)\nவருஷ முடிவு: $3,577 (31 டிசம்பர்)\nவருஷ மாற்றம்: சுமார் −17%, 2013க்கு பின் பெரிய இறக்கம்\n\nகாரணம்: அமெரிக்க வட்டி உயர்வு, ஸ்ட்ராங் டாலர். இது டாலர் விலை; ரூபாய் ரேட் வேற மாதிரி மாறும்.\n\nAI குரல் · கல்விக்காக மட்டும் · Not SEBI-registered\n\n#GoldPonStatus #தங்கம்விலை #goldprice #gold2026 #shorts",
+   "pin": "2026: உச்சம் $5,595, முடிவு $3,577.\n2026ல நீங்க தங்கம் வாங்கினீங்களா? ஆமா / இல்ல 👇",
+   "ig": "2026ல தங்கம், மூணு நம்பர்ல ✨\n\nஉச்சம்: $5,595 (ஜனவரி)\nவருஷ முடிவு: $3,577\nவருஷ மாற்றம்: சுமார் −17%\n\nஇது உலக டாலர் விலை; ரூபாய் ரேட் வேற மாதிரி மாறும்.\n2026ல நீங்க தங்கம் வாங்கினீங்களா? 👇\n\nஇனிய புத்தாண்டு வாழ்த்துகள்! 🎉\nAI குரல் · கல்விக்காக மட்டும் · Not SEBI-registered\n\n#GoldPonStatus #தங்கம்விலை #goldprice #gold2026 #tamilreels"
+  },
+  "post": "2026ல தங்கம் விலை என்ன ஆச்சு? உச்சம் $5,595, முடிவு $3,577 | Gold 2026 review #shorts\n\nஇனிய புத்தாண்டு வாழ்த்துகள்! 🎉\n\n2026ல உலக தங்கம், மூணு நம்பர்ல:\nஉச்சம்: 1 அவுன்ஸ் $5,595 (ஜனவரி)\nவருஷ முடிவு: $3,577 (31 டிசம்பர்)\nவருஷ மாற்றம்: சுமார் −17%, 2013க்கு பின் பெரிய இறக்கம்\n\nகாரணம்: அமெரிக்க வட்டி உயர்வு, ஸ்ட்ராங் டாலர். இது டாலர் விலை; ரூபாய் ரேட் வேற மாதிரி மாறும்.\n\nAI குரல் · கல்விக்காக மட்டும் · Not SEBI-registered\n\n#GoldPonStatus #தங்கம்விலை #goldprice #gold2026 #shorts"
+ },
+ "en": {
+  "thumb": {
+   "title": "Gold in 2026",
+   "rows": [
+    {
+     "k": "Record high",
+     "s": "January 2026 · per ounce",
+     "v": "$5,595"
+    },
+    {
+     "k": "Year end",
+     "s": "31 December",
+     "v": "$3,577"
+    },
+    {
+     "k": "2026 change",
+     "s": "In dollars",
+     "v": "−17%"
+    }
+   ],
+   "levelLabel": "How big is that?",
+   "level": "Biggest fall since 2013"
+  },
+  "paras": [
+   {
+    "pill": "NEW YEAR SPECIAL",
+    "head": "Gold in 2026",
+    "mood": 1,
+    "items": [
+     [
+      "Happy New Year! What happened to gold last year? Here it is in just three numbers!",
+      null
+     ]
+    ]
+   },
+   {
+    "pill": "THREE NUMBERS",
+    "head": "The high and the fall",
+    "mood": 0,
+    "items": [
+     [
+      "Last January, world gold touched almost 5,600 dollars an ounce. That is still the record high.",
+      {
+       "icon": "num",
+       "title": "Record high · January 2026",
+       "sub": "Per ounce",
+       "cls": "gr",
+       "v": "$5,595"
+      }
+     ],
+     [
+      "By the end of the year, it was near 3,580 dollars.",
+      {
+       "icon": "num",
+       "title": "Year end",
+       "sub": "31 December 2026",
+       "cls": "",
+       "v": "$3,577"
+      }
+     ],
+     [
+      "So gold fell about 17 percent in one year. That is its biggest yearly fall since 2013.",
+      {
+       "icon": "num",
+       "title": "2026 change",
+       "sub": "Biggest yearly fall since 2013",
+       "cls": "",
+       "v": "−17%"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "WHY",
+    "head": "Why did it fall?",
+    "mood": -1,
+    "items": [
+     [
+      "The US Fed raised interest rates.",
+      {
+       "icon": "fed",
+       "title": "Fed: rate hikes",
+       "sub": "",
+       "cls": ""
+      }
+     ],
+     [
+      "The dollar got stronger, and money moved that way.",
+      {
+       "icon": "dollar",
+       "title": "Strong dollar",
+       "sub": "",
+       "cls": ""
+      }
+     ],
+     [
+      "But this is the dollar price. Our rupee rate need not move by the same amount.",
+      {
+       "icon": "rates",
+       "title": "This is the dollar price",
+       "sub": "Rupee rates differ",
+       "cls": ""
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "2027",
+    "head": "What is next?",
+    "mood": 0,
+    "items": [
+     [
+      "The first big data of this year is the US jobs report, on January 8th.",
+      {
+       "icon": "event",
+       "title": "US jobs report",
+       "sub": "7:00 PM IST",
+       "cls": "",
+       "mon": "JAN",
+       "day": "8"
+      }
+     ]
+    ]
+   },
+   {
+    "pill": "EVERY MORNING",
+    "head": "Follow for more!",
+    "mood": 1,
+    "items": [
+     [
+      "Follow Gold Pon Status for your daily gold update!",
+      {
+       "icon": "follow",
+       "title": "Follow for more!",
+       "sub": "Every morning",
+       "cls": ""
+      }
+     ],
+     [
+      "We share gold rates for learning only. We're not SEBI-registered advisors.",
+      {
+       "icon": "sebi",
+       "title": "Educational only",
+       "sub": "Not SEBI-registered · AI voice",
+       "cls": ""
+      }
+     ]
+    ]
+   }
+  ],
+  "sms": "Gold in 2026 (world price, per ounce)\nRecord high: $5,595 (January) · Year end: $3,577 (31 Dec)\nYear: about -17%, the biggest fall since 2013\nEducational only · Gold Pon Status",
+  "captions": {
+   "title": "Gold in 2026: From a $5,595 Record to $3,577 | Biggest Fall Since 2013 #shorts",
+   "desc": "Happy New Year! 🎉\n\nWorld gold in 2026, in three numbers:\nRecord high: $5,595 an ounce (January)\nYear end: $3,577 (31 December)\nYear: about -17%, the biggest yearly fall since 2013\n\nWhy: US rate hikes and a strong dollar. This is the dollar price; rupee rates move differently.\n\nAI voice · Educational only · Not SEBI-registered\n\n#GoldPonStatus #goldprice #gold2026 #goldratetoday #shorts",
+   "pin": "2026: record high $5,595, year end $3,577.\nDid you buy any gold in 2026? Yes or no 👇",
+   "ig": "Gold in 2026, in three numbers ✨\n\nRecord high: $5,595 (January)\nYear end: $3,577\nYear: about -17%\n\nThis is the world price in dollars; rupee rates move differently.\nDid you buy any gold in 2026? 👇\n\nHappy New Year! 🎉\nAI voice · Educational only · Not SEBI-registered\n\n#GoldPonStatus #goldprice #gold2026 #goldratetoday #reels"
+  },
+  "post": "Gold in 2026: From a $5,595 Record to $3,577 | Biggest Fall Since 2013 #shorts\n\nHappy New Year! 🎉\n\nWorld gold in 2026, in three numbers:\nRecord high: $5,595 an ounce (January)\nYear end: $3,577 (31 December)\nYear: about -17%, the biggest yearly fall since 2013\n\nWhy: US rate hikes and a strong dollar. This is the dollar price; rupee rates move differently.\n\nAI voice · Educational only · Not SEBI-registered\n\n#GoldPonStatus #goldprice #gold2026 #goldratetoday #shorts"
+ }
+}

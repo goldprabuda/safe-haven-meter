@@ -1,0 +1,53 @@
+# Alarm clock for the daily Gold Pon Status video (user, 1 Jan 2027: every day, ready before the market opens; no Claude tokens).
+# GitHub starts scheduled runs hours late in the daytime, but one of these night starts (or the meter's own night runs) has always
+# come through, so a run that starts at night waits here until 7:40 AM IST, refreshes the meter and starts the video.
+# Files named video/news/<today>-*.json (festival / special videos prepared ahead) are made right after the daily one.
+name: Daily video alarm clock
+on:
+  schedule:
+    - cron: '17,37,57 21-23 * * *'   # 2:47-5:27 AM IST: waits until 7:40
+    - cron: '7,27,47 0-5 * * *'      # 5:37-11:17 AM IST: backup, starts at once after 7:40
+  workflow_run: { workflows: [Safe-haven meter], types: [completed] }
+  workflow_dispatch:
+permissions: { contents: read, actions: write }
+concurrency: { group: daily-start, cancel-in-progress: false }
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for 7:40 AM IST, then start today's video if it is not made yet
+        env: { GH_TOKEN: "${{ github.token }}", API: "repos/${{ github.repository }}/actions/workflows" }
+        run: |
+          set -uo pipefail
+          export TZ=Asia/Kolkata
+          state() {   # today's "Daily video" runs: made / running / tries so far
+            gh api "$API/video.yml/runs?per_page=40" --jq '.workflow_runs[] | [.created_at, .status, (.conclusion // "-"), .display_title] | @tsv' |
+            python3 -c "
+          import sys, datetime as d
+          z = d.timezone(d.timedelta(hours=5, minutes=30)); today = d.datetime.now(z).date(); a = []
+          for l in sys.stdin:
+              t, s, c, n = l.rstrip('\n').split('\t')
+              if n.startswith('$1') and d.datetime.fromisoformat(t.replace('Z', '+00:00')).astimezone(z).date() == today: a.append((s, c))
+          print('done' if any(c == 'success' or s != 'completed' for s, c in a) else 'giveup' if len(a) >= 3 else 'todo')"
+          }
+          now=$(date +%s); go=$(date -d '07:40' +%s); stop=$(date -d '20:00' +%s); left=$((go - now))
+          [ "$now" -gt "$stop" ] && { echo "evening: nothing to do"; exit 0; }
+          [ "$left" -gt 19200 ] && { echo "too early to wait ($((left / 60)) min): a later start will take it"; exit 0; }
+          [ "$left" -gt 0 ] && { echo "waiting $((left / 60)) min until 7:40 AM IST"; sleep "$left"; }
+          s=$(state 'Daily video'); echo "daily video: $s"
+          if [ "$s" = todo ]; then
+            gh api -X POST "$API/meter.yml/dispatches" -f ref=main && sleep 25
+            for i in $(seq 1 20); do
+              b=$(gh api "$API/meter.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 0); [ "$b" = 0 ] && break; sleep 15
+            done
+            gh api -X POST "$API/video.yml/dispatches" -f ref=main -f 'inputs[session]=asia' -f 'inputs[languages]=Tamil and English' \
+              -f 'inputs[music]=true' -f 'inputs[theme]=navy' -f 'inputs[auto]=true' && echo "daily video started"
+            sleep 20
+          fi
+          f=$(ls video/news/"$(date +%F)"-*.json 2>/dev/null | head -1 || true)
+          if [ -n "$f" ] && [ "$(state 'News video')" = todo ]; then
+            gh api -X POST "$API/video.yml/dispatches" -f ref=main -f 'inputs[session]=asia' -f 'inputs[languages]=Tamil and English' \
+              -f 'inputs[music]=true' -f 'inputs[theme]=navy' -f "inputs[news]=$(basename "$f")" && echo "special video started: $f"
+          fi

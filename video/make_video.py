@@ -147,6 +147,60 @@ def live_gold(api):
     return float(api['market']['gold'])
 
 
+HOLIDAYS = {   # world gold market closed on a weekday: (kicker, greeting in the hook, card title, card line)
+    '01-01': dict(ta=('புது வருஷம்', 'இனிய புத்தாண்டு வாழ்த்துகள்!'), en=('New Year', 'Happy New Year!')),
+    '12-25': dict(ta=('கிறிஸ்துமஸ்', 'இனிய கிறிஸ்துமஸ் வாழ்த்துகள்!'), en=('Christmas', 'Merry Christmas!')),
+    '2027-03-26': dict(ta=('குட் ஃப்ரைடே', 'இன்னிக்கு குட் ஃப்ரைடே!'), en=('Good Friday', "It's Good Friday!"))}
+
+
+def holiday_words(now, lang):
+    h = HOLIDAYS.get(now.strftime('%Y-%m-%d')) or HOLIDAYS.get(now.strftime('%m-%d'))
+    if not h: return False
+    name, greet = h[lang]
+    T[lang]['kicker']['weekend'], T[lang]['session']['weekend'] = name, greet
+    V2[lang]['sess']['weekend'] = (name, 'உலக மார்க்கெட் லீவு' if lang == 'ta' else 'World markets closed')
+    return True
+
+
+ASK = dict(ta=['நீங்க தங்கம் வாங்கினா நகையாவா, காயினாவா?', 'உங்க ஊர் எது? கமெண்ட்ல சொல்லுங்க.', 'தங்கமா, வெள்ளியா? உங்க சாய்ஸ் என்ன?', 'கடைசியா எப்போ தங்கம் வாங்கினீங்க?',
+               'மாசா மாசம் நகை சீட்டு போடறீங்களா? ஆமா / இல்ல.', 'தங்கம் வாங்க உங்களுக்கு பிடிச்ச நாள் எது?', 'நாளைக்கு எந்த நேரத்துல ரேட் வேணும்: காலையா, மாலையா?'],
+           en=['Jewellery or coin: what would you buy?', 'Which city are you watching from?', 'Gold or silver: what is your pick?', 'When did you last buy gold?',
+               'Do you have a monthly gold savings plan? Yes or no.', 'Which day do you like to buy gold on?', 'When do you want the rate: morning or evening?'])
+
+
+def captions(lang, data, latest, now, ib, tn, price):
+    """Ready-to-paste texts for YouTube and Instagram (user, 1 Jan 2027). An older Chennai rate always carries its day."""
+    ta = lang == 'ta'; R = lambda n: f"₹{int(round(n)):,}"; iso = now.date().isoformat()
+    day = f"{now.day} {ms.MONTHS[now.month - 1]}" if ta else f"{now.day} {now.strftime('%B')}"
+    mv = lambda c: '' if c is None else ((' (மாற்றம் இல்லை)' if ta else ' (no change)') if abs(c) < 0.5 else f" ({'+' if c > 0 else '-'}{R(abs(c))})")
+    fresh = bool(tn) and tn['d'] == iso; when = ''
+    if tn and not fresh:
+        d = date.fromisoformat(tn['d']); when = f" ({d.day} {ms.MONTHS[d.month - 1]} ரேட்)" if ta else f" ({d.day} {d.strftime('%b')} rate)"
+    w = thumb_data(lang, data, latest, now, ib, tn, price)['world']
+    world = f"${price:,.0f}" + (f" ({w['ref']} {w['chg']:+.1f}%)" if ta else f" ({w['chg']:+.1f}% {w['ref']})") if w.get('chg') is not None else f"${price:,.0f}"
+    rows = []
+    if tn:
+        rows += [f"சென்னை 22K{when}: 1 கிராம் {R(tn['g22'])}{mv(tn.get('ch22'))} · 1 பவுன் {R(tn['g22'] * 8)}" if ta else
+                 f"Chennai 22K{when}: {R(tn['g22'])} per gram{mv(tn.get('ch22'))}, {R(tn['g22'] * 8)} for 8 grams"]
+        if tn.get('ag'): rows += [f"வெள்ளி: {R(tn['ag'])}/கிராம்" if ta else f"Silver, Chennai: {R(tn['ag'])} per gram"]
+    if ib and (not ta or not tn):
+        d = date.fromisoformat(ib['d']); dd = f"{d.day} {ms.MONTHS[d.month - 1]}" if ta else f"{d.day} {d.strftime('%b')}"
+        rows += [f"IBJA ({dd}): 24K {R(ib['g24'] / 10)} · 22K {R(ib['g22'] / 10)}/" + ('கிராம்' if ta else 'gram') + mv(ib['ch22_pavun'] / 8)]
+    rows += [('உலக தங்கம்: ' if ta else 'World gold: ') + world]
+    kd = [f"{c['day']} {c['mon'] if ta else c['mon'].title()}: {c['title']}" + (f", {c['sub']}" if 'IST' in c['sub'] else '') for _, c in key_dates(latest, now, lang, 3)]
+    ask = ASK[lang][now.toordinal() % 7]; rate = f"22K {R(tn['g22'])}" if tn else f"22K {R(ib['g22'] / 10)}" if ib else ''
+    hol = HOLIDAYS.get(now.strftime('%m-%d')); greet = f"{hol[lang][1]} 🎉\n\n" if hol else ''
+    note = 'AI குரல் · கல்விக்காக மட்டும் · Not SEBI-registered' if ta else 'AI voice · Educational only · Not SEBI-registered'
+    gst = 'GST, சேதாரம் சேர்க்கவில்லை.' if ta else 'Rates are without GST and making charges.'
+    tags = '#GoldPonStatus #தங்கம்விலை #goldratetoday #chennaigoldrate ' if ta else '#GoldPonStatus #goldratetoday #goldprice #chennaigoldrate '
+    if ta: title = f"{'இன்றைய தங்கம் விலை' if fresh else 'தங்கம் காலை அப்டேட்'} {day} | சென்னை {rate}{when} | Gold rate today #shorts"
+    else: title = f"{'Gold Rate Today' if fresh else 'Gold Morning Update'} {day} | Chennai {rate}{when} #shorts"
+    dates = ('\n\n' + ('அடுத்த முக்கிய தேதிகள்:' if ta else 'Dates to watch (India time):') + '\n' + '\n'.join(kd)) if kd else ''
+    return dict(title=title, desc=greet + '\n'.join(rows) + dates + f'\n\n{gst}\n{note}\n\n{tags}#shorts', pin=rows[0] + f'\n{ask} 👇',
+                ig=(f'தங்கம் விலை · {day} ✨' if ta else f'Gold rate · {day} ✨') + '\n\n' + greet + '\n'.join(rows) + f"\n\n{gst} " +
+                   ('தங்கம் வாங்க யோசிக்கற நண்பருக்கு அனுப்புங்க.' if ta else 'Send this to someone planning to buy gold.') + f'\n{ask} 👇\n\n{note}\n\n{tags}' + ('#tamilreels' if ta else '#reels'))
+
+
 def check_move(latest, price):
     """The % move comes from COMEX futures, the dollar price from spot. They normally differ by about 0.3%. If they are
     more than 0.8% apart, the futures price is old: show no % at all, never a wrong one (31 Dec 2026)."""
@@ -666,7 +720,7 @@ def v2_spec(paras, data, lang):
             se = data['session']
             if se in V['sess']:
                 key = {'asia': ('ஆசிய', 'Asian'), 'weekend': ('வார', 'weekend')}[se][0 if lang == 'ta' else 1]
-                cue(p, at(p, key), se, *V['sess'][se])
+                cue(p, at(p, key, 'புத்தாண்டு', 'New Year', 'கிறிஸ்துமஸ்', 'Christmas', 'Good Friday', 'குட் ஃப்ரைடே'), se, *V['sess'][se])
         elif role == 'ibja':
             u = data['ibja']['u']
             secs.append(dict(pill='IBJA · ' + ('இந்தியா' if lang == 'ta' else 'INDIA'), head='தங்கம் விலை' if lang == 'ta' else 'Gold rate')); moods.append(0)
@@ -782,7 +836,7 @@ def thumb_data(lang, data, latest, now, ib, tn, price):
     ta = lang == 'ta'
     t = dict(lang=lang, k=data['k'], level=ms.LEVEL_WORD[lang][data['k']], levelLabel='உலக ஆர்வம்' if ta else 'World interest',
              date=f"{now.day} {ms.MONTHS[now.month - 1]} · {KIZHAMAI[now.weekday()]}" if ta else f"{now.strftime('%a')} {now.day} {now.strftime('%b')}",
-             title='இன்றைய தங்கம் விலை' if ta else 'Gold rate today',
+             title=('இன்றைய தங்கம் விலை' if ta else 'Gold rate today') if not tn or tn['d'] == now.date().isoformat() else ('தங்கம் காலை அப்டேட்' if ta else 'Gold morning update'),
              foot='கல்விக்காக மட்டும் · Not SEBI-registered · AI குரல்' if ta else 'Educational only · Not SEBI-registered · AI voice')
     common = dict(unit='/கி' if ta else '/g', flatWord='மாற்றம் இல்லை' if ta else 'No change',
                   chWord='முந்தைய ரேட்டை விட' if ta else 'vs last rate', secLb='1 பவுன் (8 கி)' if ta else '8 g (1 sovereign)')
@@ -868,6 +922,7 @@ if __name__ == '__main__':
     price = float(opt('price') or 0) or live_gold(api)
     check_move(latest, price)
     prev = previous_open(prices, session, now_utc)
+    if session == 'asia' and holiday_words(now, lang): session = 'weekend'      # world holiday: greeting instead of "weekend update"
     if session == 'asia' and now.weekday() >= 5: session = 'weekend'      # markets shut: say so, don't say "opening now"
     ib = None if '--no-ibja' in sys.argv else ibja.latest(now.date())
     if ib:
@@ -898,6 +953,8 @@ if __name__ == '__main__':
                           out, '--fake-voice' in sys.argv, music)
     open(os.path.join(out, 'post.txt'), 'w', encoding='utf-8').write(news['post'] if opt('news') else post(api, latest, now, lang, session, k, price, chg, chg_label, ib, tn))
     if opt('look', 'v2') == 'v2':
+        try: json.dump((news or {}).get('captions') or captions(lang, data, latest, now, ib, tn, price), open(os.path.join(out, 'captions.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        except Exception as e: print('::warning::captions not made:', e)
         open(os.path.join(out, 'sms.txt'), 'w', encoding='utf-8').write(news['sms'] if news else sms_text(lang, data, latest, now, ib, tn))
         try:   # a thumbnail problem must never stop the video
             json.dump(dict(thumb_data(lang, data, latest, now, ib, tn, price), theme=opt('theme', 'kolam'), kolamDay=now.date().isoformat(), **(news['thumb'] if news else {})), open(os.path.join(out, 'thumb.json'), 'w', encoding='utf-8'), ensure_ascii=False)

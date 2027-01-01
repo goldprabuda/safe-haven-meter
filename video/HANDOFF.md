@@ -3,11 +3,14 @@
 Two chats share this repo. **Main chat:** the gold safe-haven meter (model, macro analysis). **Video chat:** YouTube / Instagram
 videos, thumbnails, logos, captions, posting. The video chat does not change the meter's model; the main chat supplies the analysis.
 
-## Making the daily video
-- Workflow `video.yml`. Planned start 9:45 AM IST Mon-Fri from the Cloudflare Worker (`integrations/telegram/README.md`, step 7). As of
-  24 Dec that timer has never fired (the owner's Cloudflare steps are pending); the GitHub backup runs hours late.
-- Start it by hand: dispatch `meter.yml`, then `video.yml` with `session=asia`, `languages=Tamil and English`, `music=true`, `auto=true`.
-  First check no "Daily video" run exists today. `auto` waits up to 30 min for today's Chennai rate, skips 25 Dec and 1 Jan. About 12 min.
+## Making the daily video (changed 1 Jan 2027: every day, before the market opens, no Claude tokens)
+- `daily-start.yml` starts at night (or after a night meter run), waits until 7:40 AM IST, refreshes the meter, then starts `video.yml`
+  with `auto=true`. In Telegram by about 8 AM, 7 days a week. Holidays and weekends get a "markets closed" version.
+- The Chennai rate (MJDTA) comes out around 10 AM, so the morning video shows the last rate with its day; the title then says "morning update".
+- Telegram also gets the YouTube title, description, pinned comment and the Instagram caption in tap-to-copy boxes (`captions.json`).
+- By hand: run "Daily video alarm clock", or `video.yml` with `auto=true`. It skips if today's video exists.
+- **Special occasions (one extra video):** write `video/news/<YYYY-MM-DD>-<topic>.json` (copy 2027-01-01-gold-2026-review.json, with `captions`).
+  A file dated ahead is made by itself that morning after the daily one. For US data (after 7 PM IST) dispatch it by hand with `news=<file>`.
 - `gh workflow run` is blocked here; use `gh api -X POST repos/<repo>/actions/workflows/video.yml/dispatches`.
 - Results: Telegram (video, thumbnail, SMS) and the run's artifact (kept 1 day): `video.mp4`, `thumb.png`, `sms.txt`, `post.txt`, `script.txt`.
 - Hand over each day: both videos, both thumbnails, and per language a title, a caption (SMS text + at most 5 hashtags) and a pinned

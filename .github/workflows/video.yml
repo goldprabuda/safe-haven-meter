@@ -1,8 +1,6 @@
-# Gold Pon Status: one Shorts/Reels video a day, sent to Telegram ready to post (user, 19 Dec 2026: one a day is enough,
-# the channel is about the safe-haven meter, which moves daily). 9:45 AM IST, Mon-Fri (user, 21 Dec 2026): after the
-# Chennai board rate (MJDTA, ~9:30). Started by a Cloudflare Worker cron (integrations/telegram/worker.js, "15 4 * * mon-fri"),
-# because GitHub's own schedule ran 2.5 h late on 21 Dec. The GitHub cron below is only a backup: it skips if today's video
-# was already made.
+# Gold Pon Status: one Shorts/Reels video every day, sent to Telegram ready to post (user, 1 Jan 2027: daily, before the market opens).
+# Started at 7:40 AM IST by daily-start.yml. The Chennai board rate (MJDTA) comes out around 10 AM, so the morning video shows the
+# last rate with its day. Weekends and holidays get a "markets closed" version. Started again on the same day, it skips.
 # v2 look: kolam background, cards that follow the speech, Ponnu presenting, voice 1.2x. Tamil (Iyer, Gemini Leda) and English.
 # Public rules: no trade calls, AI voice labelled, disclaimer. Europe/US sessions remain available by hand (old slide look).
 # A run by hand on a weekend makes a "weekend update" (markets closed) instead of "Asia opening now".
@@ -11,8 +9,6 @@
 name: Video for Shorts / Reels
 run-name: ${{ (inputs.auto || github.event_name == 'schedule') && 'Daily video' || inputs.news && 'News video' || 'Video by hand' }}
 on:
-  schedule:
-    - cron: '44 5 * * 1-5'    # backup only, 11:14 AM IST: runs if the 9:45 AM Cloudflare start did not happen
   workflow_dispatch:
     inputs:
       session:
@@ -39,7 +35,7 @@ on:
         type: string
         default: ''
       auto:
-        description: Daily automatic run (set by the Cloudflare timer; skips holidays and days already done, waits for the board rate)
+        description: Daily automatic run (set by daily-start.yml; skips if today's video is already made)
         type: boolean
         default: false
 permissions:
@@ -76,9 +72,7 @@ jobs:
           if manual and not daily:
               session, go, why = manual, True, 'run by hand'
           elif daily and not sched:
-              session, go, why = 'asia', True, 'daily (Cloudflare timer)'
-              if dt.datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%m-%d') in ('12-25', '01-01'):
-                  go, why = False, 'gold market closed (holiday)'
+              session, go, why = 'asia', True, 'daily'
           else:
               session, summer = cron[sched]
               local = dt.datetime.now(ZoneInfo(tz[session]))
@@ -155,17 +149,6 @@ jobs:
                    "https://storage.googleapis.com/storage/v1/b/${MUSIC_BUCKET}/o/${f}?alt=media" || echo 000)
             if [ "$code" = 200 ]; then echo "$f: ok"; else rm -f "music/$f"; echo "::warning::music $f not available (HTTP $code), video without it"; fi
           done
-      - if: steps.gate.outputs.run == 'true' && steps.gate.outputs.daily == 'true'
-        name: Wait for today's Chennai board rate (MJDTA, usually out by 9:35 AM IST)
-        working-directory: video
-        run: |
-          today=$(TZ=Asia/Kolkata date +%F)
-          for i in $(seq 1 15); do
-            d=$(python3 -c "import tnboard; t = tnboard.latest(); print(t['d'] if t else '')" 2>/dev/null || true)
-            [ "$d" = "$today" ] && { echo "Board rate for $today is out"; exit 0; }
-            echo "not out yet (latest: ${d:-none}), checking again in 2 min ($i/15)"; sleep 120
-          done
-          echo "::warning::Today's board rate was not out after 30 min; the video uses the last one, labelled with its day"
       - if: steps.gate.outputs.run == 'true'
         name: Make the videos
         env:
@@ -201,6 +184,7 @@ jobs:
             out/*/post.txt
             out/*/script.txt
             out/*/sms.txt
+            out/*/captions.json
             out/*/thumb.png
           retention-days: 1
       - if: steps.gate.outputs.run == 'true'
@@ -208,7 +192,7 @@ jobs:
         run: |
           set -euo pipefail
           for d in out/*/; do
-            f="${d}video.mp4"; CAP=$(head -c 1000 "${d}post.txt"); sent=0
+            f="${d}video.mp4"; CAP=$(jq -r .title "${d}captions.json" 2>/dev/null || head -1 "${d}post.txt"); sent=0
             DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)   # Telegram sometimes reads 0 s without it
             for i in 1 2 3; do
               if curl -sS --fail-with-body --max-time 180 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo" \
@@ -230,6 +214,7 @@ jobs:
               curl -sS --max-time 30 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
                 --form-string "text=$(cat "${d}sms.txt")" -o /dev/null -w "sms: HTTP %{http_code}\n" || true
             fi
+            [ -s "${d}captions.json" ] && python3 video/captions_send.py "$d" || true   # YouTube and Instagram texts, tap to copy
           done
       - if: steps.gate.outputs.run == 'true' && steps.gate.outputs.daily == 'true'
         name: Save this session's opening price
