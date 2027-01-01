@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T10:55:51.299Z",
+ "generatedAt": "2027-01-01T18:50:02.128Z",
  "meter": 37.8,
  "coverage": 1,
  "zone": {
@@ -2300,7 +2300,7 @@
  "market": {
   "gold": {
    "price": 3577.629883,
-   "at": "2027-01-01T10:55:29Z",
+   "at": "2027-01-01T18:49:30Z",
    "trend": {
     "price": 3596.699951171875,
     "asOf": "2026-12-31",
@@ -2313,7 +2313,7 @@
   },
   "silver": {
    "price": 42.261501,
-   "at": "2027-01-01T10:55:28Z",
+   "at": "2027-01-01T18:49:29Z",
    "trend": {
     "price": 42.44200134277344,
     "asOf": "2026-12-31",
@@ -2341,7 +2341,7 @@
   },
   "fedUpper": {
    "value": 4.25,
-   "asOf": "2026-12-31",
+   "asOf": "2027-01-01",
    "label": "Fed funds ceiling"
   },
   "y2": {
@@ -2526,7 +2526,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 170.6
+    "hoursAway": 162.7
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 290.6
+    "hoursAway": 282.7
    },
    {
     "kind": "fomc",
@@ -2544,7 +2544,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 632.1
+    "hoursAway": 624.2
    },
    {
     "kind": "gdp",
@@ -2554,7 +2554,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 650.6
+    "hoursAway": 642.7
    },
    {
     "kind": "pce",
@@ -2564,7 +2564,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 650.6
+    "hoursAway": 642.7
    },
    {
     "kind": "jobs",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "jobs-2027-02-05",
     "at": "2027-02-05T13:30:00.000Z",
-    "hoursAway": 842.6
+    "hoursAway": 834.7
    },
    {
     "kind": "cpi",
@@ -2582,7 +2582,7 @@
     "time": "08:30",
     "id": "cpi-2027-02-11",
     "at": "2027-02-11T13:30:00.000Z",
-    "hoursAway": 986.6
+    "hoursAway": 978.7
    }
   ],
   "refreshSoon": false
@@ -2681,16 +2681,16 @@
   "short": "Gold +1.8% this session, with silver +5.4%",
   "headlines": [
    {
-    "title": "New year, new start! MCX Gold prices rise Rs 1,200/10 grams; silver soars Rs 5,000/kg in 2 days. Key level",
-    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPcFhvd3RseWVhc01KMTJjSjZYbUI4MktfZTZfRlhzaTVpaXZxbFZaeXF2c1dQWUxseXFyUzZJc1QxbHQ1X2dkblU4aFhnNWpJb1NTb25tb1k3azNoS0tUd04zREI1MmtNUjZ2d3BWWXdhTDFDZmljUlRHU2ZQVWNkdnlXMHJIRGtIeHpCMllJTk8tb29ydWYyY1h1clY3WjhScHVKdVhYVzRPVkw4ZWMySVdqaXh1UWlGdENRMXJKLU1Id1lKVUtuOVdUbUJJS19rSmNrWmhXdjJMTE11UlB4MkR4RGF6aThHVHJyX20taElWUlBQRTVEel9GTjRCbUJaMUxTX2pvWVZuVEFWcW9PT203aE5fRnMy0gGeAkFVX3lxTFB1NGxBVjhJNEFKRkd6RDZocWtJUW15Ul95alYxTmR1b181Ti1oNGZBWmtpZnhZTmF3MkRVenRTcXl6UjR2VGo4NGwwSFgySnBaVnVucWpFcS1jREJqR1RoYXQyVVNMbFNBbGd1LUFVWF9ZWlZNTTVtX0hzZTNUYWNISUl1a0VITFA3Yl9PZkRtb180ZFkyb29BbUpQYlo5d0c1LURvTVRUdGNWVzdSckN4NjdhSFY1ekViMURJbzhEWlphTnctaFdwQ3NYdEFYT0p3amRVd2pDVlluRjU2bmtlcktCc1g2QllTZVRhT3RHYXU5LWxSQmJGMVplQWpZZmdudENsQWNBVlhJVUpRV0tCZUtic3BzQ3VXbEwxN1E?oc=5",
-    "source": "The Economic Times",
-    "at": "2027-01-01T06:02:17.000Z"
+    "title": "In 2026, gold prices rose from Rs 1.38 lakh to Rs 1.83 lakh per 10g, then fell over 30% from peak and end",
+    "url": "https://news.google.com/rss/articles/CBMi2gNBVV95cUxPZmNXSGZKbjhGLUZIRDJBY0FoUXZYRnZYcm9DSkxxOGJiNnUtdnk2ckc0LXM0ZWlXRW1lYUVzQzNNaEtKNXVtWGFSQWZxcmpicTRKTFdCb05fRkF6RmRiUWE0QmZHZ3NKenR3NUJsRzN4dC1UWGczMk5yUDVmNjZWb2xkQVAwd0hGekxUbWQ0TGxvemwzTHFma3llM3ZDMEk3ZVk1NDJETWtaNEtmejlNU2F5OTg1cDBGOGRmQmxNVExxRnlRcXYwQXpwZUgwcGlNc09VRHdnX2VyRlJNZmRBTFB3aHUzcnNROUxONnF6MGZFVVRzeUlWSHYzOHJnSDBtR1NNLW10UTZXUENBMEw0T0hFcDUtbXoxaU9mTzlVQ05nTFVnUEhSVDk0b0Z1dHVDRkZYZ0ZNY1BWa01qU2RKbmc0aVRNdTF6LV9YczZNUXEwWTJQekJkdWpmREtXUk1Lc2dPS3ZRU2otSXdzbVZFbXlDcC1IMEdpamt0MEdaMV8yd2hOMzZDRkJScUwtZUlqWjZ3RzQta2FpWEFxS3psaktBc0FjM3hfN1FkY1piZng2azA3SER3aGRWa3d0dDBPb3ZOS251dmNxcWpPeE5NaUtSWU9DaVMtWHfSAd8DQVVfeXFMT0RYM1ZSV0laX0QtTlNjZ1JOTjBxZDhDaUgtaERrLVJCd0NzbzllWHpoUURFVlI3alVkaVZzQkJhSm9IQlpvR1FYYkRmMXJzT2xVQ2haUmJtS0tnZDdzUmhqVXpZM21GenI0ZjVzY3VJdEZuNTFobllfVzNwX2p4TW9yc2RoTUY2MUJjbUlyb2xCX3FkaFZyQTljRmxWLTloZF9IS19aemx4UmJ4OWtrSjdsTV9KN0R1Zm5uM2RtdmhZUkFhLUdxQ2E4OFExLWZPaFlCVzl4cEJlTWRxaXIzLTZocVRlY05XdlhvZzF1aFp0MFE5cUpjbWp6SkJGa0Raa3RnLVE1c1ozdU9fQVNsejk1bGFrM3JIWldaa3BlN0JFQkg0OVo0U1BxQzh1eW5Za1ZiWURMYTRTY1Brb2c0dFZjSS1wYUV2aEpFZ0VWblFKeHFFaVBaMUItOGgyZ2MwSkQyZkV3bmtZWnVUUUZVTllTa0R0TWs4VE9GTkN5aXZtWVRqRGlEUkw1YnVPdktpbzZlcTcwT3N0eEVXX2ZwWkdBLXVoSkxzY1VPd0J0U0VxUEVkNDYzQ19iajJoeVplM0swejdLTDFzcXFqcUs2alZWZmUzTGVOWUpkekJKbFE?oc=5",
+    "source": "The Times of India",
+    "at": "2027-01-01T15:35:00.000Z"
    },
    {
-    "title": "Gold price falls by Rs 600 per tola, silver remains unchanged",
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0yajNCUlhuYURQTnUtZ1drUlFLeVJ3a1hiR2VnejR0ZnB3c3JqV3ZScXpWeE9jcC1oVGtxNDFhUkl6YjZkeThZQ1djaGxtcms3NnhETm9PZGdYZ0locC1HQlpJSUxCTE0?oc=5",
-    "source": "OnlineKhabar English News",
-    "at": "2027-01-01T05:36:06.000Z"
+    "title": "Gold price per tola rises Rs1,600 in Pakistan",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPak9jd2lwT3p6dkhOVVdOS2tGUzJzTmg4RUFYcGt6QTR1Y0FvOVJSYnNjVUtfcmpKTHBqd09WMEtUZ28zdXJta0dkQXhZeG9Jbm1BZVo2enViWjl6T3ZpLTZrTlptdEVVYXdyeENDdkhoSTVQZ3hXMXNtZ29YNXZfVXdRWm1vaWFRdkJ2M9IBVkFVX3lxTE0wYU83RGhuVGt1elVULXp1d29WNFIxQTI2VG9nZW0wSm5sYnItODE0Z3ZrNy02UW0yUk40OUFWNUFLQXg3LVhqbDJDYVc2TmViTU1DRXBR?oc=5",
+    "source": "Business Recorder",
+    "at": "2027-01-01T15:15:10.000Z"
    }
   ]
  },

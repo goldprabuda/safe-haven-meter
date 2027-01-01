@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[38,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,2,[\"New year, new start! MCX Gold prices rise Rs 1,200/10 grams; silver soars Rs 5,000/kg in 2 days. Key level\",\"Gold price falls by Rs 600 per tola, silver remains unchanged\"],\"neutral\",\"steady\",\"2026-11\",53,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"down\",\"down\",\"-\",\"x\",\"-\"],52,66,79,38,\"2027-01-01\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-11-01\",\"2026-11-01\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-12-28\",\"2026-12-31\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[38,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,2,[\"In 2026, gold prices rose from Rs 1.38 lakh to Rs 1.83 lakh per 10g, then fell over 30% from peak and end\",\"Gold price per tola rises Rs1,600 in Pakistan\"],\"neutral\",\"steady\",\"2026-11\",53,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"down\",\"down\",\"-\",\"x\",\"-\"],52,66,79,38,\"2027-01-01\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-11-01\",\"2026-11-01\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-12-28\",\"2026-12-31\",\"2026-11-30\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-12-31T15:42:27.197Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -349,5 +349,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2027-01-01T10:55:51.299Z"
+ "updatedAt": "2027-01-01T18:50:02.128Z"
 }
