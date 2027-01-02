@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T18:50:02.128Z",
+ "generatedAt": "2027-01-02T00:37:39.582Z",
  "meter": 37.8,
  "coverage": 1,
  "zone": {
@@ -2300,7 +2300,7 @@
  "market": {
   "gold": {
    "price": 3577.629883,
-   "at": "2027-01-01T18:49:30Z",
+   "at": "2027-01-02T00:37:00Z",
    "trend": {
     "price": 3596.699951171875,
     "asOf": "2026-12-31",
@@ -2313,7 +2313,7 @@
   },
   "silver": {
    "price": 42.261501,
-   "at": "2027-01-01T18:49:29Z",
+   "at": "2027-01-02T00:36:59Z",
    "trend": {
     "price": 42.44200134277344,
     "asOf": "2026-12-31",
@@ -2526,7 +2526,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 162.7
+    "hoursAway": 156.9
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 282.7
+    "hoursAway": 276.9
    },
    {
     "kind": "fomc",
@@ -2544,7 +2544,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 624.2
+    "hoursAway": 618.4
    },
    {
     "kind": "gdp",
@@ -2554,7 +2554,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 642.7
+    "hoursAway": 636.9
    },
    {
     "kind": "pce",
@@ -2564,7 +2564,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 642.7
+    "hoursAway": 636.9
    },
    {
     "kind": "jobs",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "jobs-2027-02-05",
     "at": "2027-02-05T13:30:00.000Z",
-    "hoursAway": 834.7
+    "hoursAway": 828.9
    },
    {
     "kind": "cpi",
@@ -2582,7 +2582,7 @@
     "time": "08:30",
     "id": "cpi-2027-02-11",
     "at": "2027-02-11T13:30:00.000Z",
-    "hoursAway": 978.7
+    "hoursAway": 972.9
    }
   ],
   "refreshSoon": false
@@ -2681,16 +2681,16 @@
   "short": "Gold +1.8% this session, with silver +5.4%",
   "headlines": [
    {
-    "title": "In 2026, gold prices rose from Rs 1.38 lakh to Rs 1.83 lakh per 10g, then fell over 30% from peak and end",
-    "url": "https://news.google.com/rss/articles/CBMi2gNBVV95cUxPZmNXSGZKbjhGLUZIRDJBY0FoUXZYRnZYcm9DSkxxOGJiNnUtdnk2ckc0LXM0ZWlXRW1lYUVzQzNNaEtKNXVtWGFSQWZxcmpicTRKTFdCb05fRkF6RmRiUWE0QmZHZ3NKenR3NUJsRzN4dC1UWGczMk5yUDVmNjZWb2xkQVAwd0hGekxUbWQ0TGxvemwzTHFma3llM3ZDMEk3ZVk1NDJETWtaNEtmejlNU2F5OTg1cDBGOGRmQmxNVExxRnlRcXYwQXpwZUgwcGlNc09VRHdnX2VyRlJNZmRBTFB3aHUzcnNROUxONnF6MGZFVVRzeUlWSHYzOHJnSDBtR1NNLW10UTZXUENBMEw0T0hFcDUtbXoxaU9mTzlVQ05nTFVnUEhSVDk0b0Z1dHVDRkZYZ0ZNY1BWa01qU2RKbmc0aVRNdTF6LV9YczZNUXEwWTJQekJkdWpmREtXUk1Lc2dPS3ZRU2otSXdzbVZFbXlDcC1IMEdpamt0MEdaMV8yd2hOMzZDRkJScUwtZUlqWjZ3RzQta2FpWEFxS3psaktBc0FjM3hfN1FkY1piZng2azA3SER3aGRWa3d0dDBPb3ZOS251dmNxcWpPeE5NaUtSWU9DaVMtWHfSAd8DQVVfeXFMT0RYM1ZSV0laX0QtTlNjZ1JOTjBxZDhDaUgtaERrLVJCd0NzbzllWHpoUURFVlI3alVkaVZzQkJhSm9IQlpvR1FYYkRmMXJzT2xVQ2haUmJtS0tnZDdzUmhqVXpZM21GenI0ZjVzY3VJdEZuNTFobllfVzNwX2p4TW9yc2RoTUY2MUJjbUlyb2xCX3FkaFZyQTljRmxWLTloZF9IS19aemx4UmJ4OWtrSjdsTV9KN0R1Zm5uM2RtdmhZUkFhLUdxQ2E4OFExLWZPaFlCVzl4cEJlTWRxaXIzLTZocVRlY05XdlhvZzF1aFp0MFE5cUpjbWp6SkJGa0Raa3RnLVE1c1ozdU9fQVNsejk1bGFrM3JIWldaa3BlN0JFQkg0OVo0U1BxQzh1eW5Za1ZiWURMYTRTY1Brb2c0dFZjSS1wYUV2aEpFZ0VWblFKeHFFaVBaMUItOGgyZ2MwSkQyZkV3bmtZWnVUUUZVTllTa0R0TWs4VE9GTkN5aXZtWVRqRGlEUkw1YnVPdktpbzZlcTcwT3N0eEVXX2ZwWkdBLXVoSkxzY1VPd0J0U0VxUEVkNDYzQ19iajJoeVplM0swejdLTDFzcXFqcUs2alZWZmUzTGVOWUpkekJKbFE?oc=5",
-    "source": "The Times of India",
-    "at": "2027-01-01T15:35:00.000Z"
+    "title": "Her Late Brother Paid About $34,000 for a Kilo Gold Bar in 2010 and Kept It in a Bank Box. His 68-Year-Old Sister Now Owns It, It's Worth About $116,900, and the Gain From His Lifetime Will Never Be Taxed",
+    "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxQck1KZ3NZZmpjZXotZ2hJUENiejlsU2lBN1h0VEJvWnVnNkNQYUQtR2xiWjZiVzVkTWNuOWVEZ2Z6YXVQY2tLaTI1czVBV0t4RVp4NzNjNFlIZGs3SkdoUzQtWkExQURiSmVFdHRCMGhVSWJBaC1mZ1h3SWlVUUVVRTI0N1lkSkJ6NTJVUm53bllRTFF0RE9ERlRaakt1RWxHZmNjblB1c3p3UWwxMTE2UEQ4REc1c0k2b3VoY2RFNU1CSDFtVUwzR0hPNTB2SVR6QmVGcnYyUUc1UW0tZkswNVBYaFRUVGtWZzFKYmMtdWVBWVRKSzJzSTFGampYa3NRMHcydlRHSTY3R3k0Y24wXzlLU3NnUW5leTdvNC1lTFVETFJRTXplYkJMaVpRVVZOSXBfbzdlT1BQNjV4WTVVUzRBN0ozSmRuN1JOMUQ1QmFMQmdKZUFETDdQU3Y1UQ?oc=5",
+    "source": "24/7 Wall St.",
+    "at": "2027-01-01T23:47:00.000Z"
    },
    {
-    "title": "Gold price per tola rises Rs1,600 in Pakistan",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPak9jd2lwT3p6dkhOVVdOS2tGUzJzTmg4RUFYcGt6QTR1Y0FvOVJSYnNjVUtfcmpKTHBqd09WMEtUZ28zdXJta0dkQXhZeG9Jbm1BZVo2enViWjl6T3ZpLTZrTlptdEVVYXdyeENDdkhoSTVQZ3hXMXNtZ29YNXZfVXdRWm1vaWFRdkJ2M9IBVkFVX3lxTE0wYU83RGhuVGt1elVULXp1d29WNFIxQTI2VG9nZW0wSm5sYnItODE0Z3ZrNy02UW0yUk40OUFWNUFLQXg3LVhqbDJDYVc2TmViTU1DRXBR?oc=5",
-    "source": "Business Recorder",
-    "at": "2027-01-01T15:15:10.000Z"
+    "title": "Her Late Brother Paid About $34,000 for a Kilo Gold Bar in 2010 and Kept It in a Bank Box. His 68-Year-Old Sister Now Owns It, It’s Worth About $116,900, and the Gain From His Lifetime Will Never Be Taxed",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ybThYa2U4OTBQc2R6czlMOGY3YTRfcWFoY1pCY2RjZ1Z1Q2pqRU1NUV9wQ1ZyWDJKaHFWYmFSZWxJTWVSWW1ranlDUUVUaFhfaU5fUEZTZzh3TEJZY1lmNWZOTVdMRjR4VUl5ZjBCV2ZHekN6SWc?oc=5",
+    "source": "AOL.com",
+    "at": "2027-01-01T23:47:00.000Z"
    }
   ]
  },
@@ -3711,7 +3711,7 @@
    {
     "bank": "Bank of America",
     "published": "2026-12-03",
-    "ageDays": 29,
+    "ageDays": 30,
     "stale": false,
     "points": [
      {
@@ -3730,7 +3730,7 @@
    {
     "bank": "Citi",
     "published": "2026-12-03",
-    "ageDays": 29,
+    "ageDays": 30,
     "stale": false,
     "points": [
      {
@@ -3767,7 +3767,7 @@
    {
     "bank": "UBS",
     "published": "2026-12-01",
-    "ageDays": 31,
+    "ageDays": 32,
     "stale": false,
     "points": [
      {
@@ -3798,7 +3798,7 @@
    {
     "bank": "J.P. Morgan",
     "published": "2026-11-27",
-    "ageDays": 35,
+    "ageDays": 36,
     "stale": false,
     "points": [
      {
@@ -3817,7 +3817,7 @@
    {
     "bank": "Commerzbank",
     "published": "2026-11-24",
-    "ageDays": 38,
+    "ageDays": 39,
     "stale": false,
     "points": [
      {
@@ -3836,7 +3836,7 @@
    {
     "bank": "Morgan Stanley",
     "published": "2026-11-19",
-    "ageDays": 43,
+    "ageDays": 44,
     "stale": false,
     "points": [
      {
@@ -3861,7 +3861,7 @@
    {
     "bank": "Goldman Sachs",
     "published": "2026-11-16",
-    "ageDays": 46,
+    "ageDays": 47,
     "stale": false,
     "points": [
      {
@@ -3886,7 +3886,7 @@
    {
     "bank": "HSBC",
     "published": "2026-10-01",
-    "ageDays": 92,
+    "ageDays": 93,
     "stale": true,
     "points": [
      {

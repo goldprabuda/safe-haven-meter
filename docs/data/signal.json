@@ -1,7 +1,7 @@
 {
  "v": 1,
- "generatedAt": "2027-01-01T18:50:02.128Z",
- "generatedUnix": 1798829402,
+ "generatedAt": "2027-01-02T00:37:39.582Z",
+ "generatedUnix": 1798850259,
  "meter": 37.8,
  "zone": "calm",
  "bias": "caution",
@@ -26,6 +26,6 @@
  "shadowSince": "2026-12-02",
  "nextEvent": "US jobs report",
  "nextEventAt": "2027-01-08T13:30:00.000Z",
- "nextEventHours": 162.7,
+ "nextEventHours": 156.9,
  "note": "Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening."
 }
