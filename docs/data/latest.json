@@ -1,6 +1,6 @@
 {
- "generatedAt": "2027-01-02T06:26:28.694Z",
- "meter": 37.8,
+ "generatedAt": "2027-01-02T12:10:30.509Z",
+ "meter": 37.6,
  "coverage": 1,
  "zone": {
   "key": "calm",
@@ -42,7 +42,7 @@
    "weight": 0.15,
    "effect": 1,
    "baseEffect": 1,
-   "score": 38.4,
+   "score": 36.8,
    "coverage": 1
   }
  },
@@ -2153,15 +2153,14 @@
    "gauge": "flows",
    "chain": null,
    "unit": "t",
-   "asOf": "2026-11-30",
-   "z": -0.75,
-   "score": 22.9,
+   "asOf": "2026-12-31",
+   "z": -0.93,
+   "score": 17.9,
    "stale": false,
    "error": null,
    "weight": 0.5,
-   "value": 245.1,
+   "value": 228.3,
    "spark": [
-    173.4,
     207.6,
     238.8,
     254.8,
@@ -2280,7 +2279,8 @@
     312.1,
     315.3,
     321.7,
-    245.1
+    245.1,
+    228.3
    ]
   }
  ],
@@ -2300,7 +2300,7 @@
  "market": {
   "gold": {
    "price": 3577.629883,
-   "at": "2027-01-02T06:26:01Z",
+   "at": "2027-01-02T12:10:01Z",
    "trend": {
     "price": 3596.699951171875,
     "asOf": "2026-12-31",
@@ -2313,7 +2313,7 @@
   },
   "silver": {
    "price": 42.261501,
-   "at": "2027-01-02T06:26:00Z",
+   "at": "2027-01-02T12:10:00Z",
    "trend": {
     "price": 42.44200134277344,
     "asOf": "2026-12-31",
@@ -2526,7 +2526,7 @@
     "time": "08:30",
     "id": "jobs-2027-01-08",
     "at": "2027-01-08T13:30:00.000Z",
-    "hoursAway": 151.1
+    "hoursAway": 145.3
    },
    {
     "kind": "cpi",
@@ -2535,7 +2535,7 @@
     "time": "08:30",
     "id": "cpi-2027-01-13",
     "at": "2027-01-13T13:30:00.000Z",
-    "hoursAway": 271.1
+    "hoursAway": 265.3
    },
    {
     "kind": "fomc",
@@ -2544,7 +2544,7 @@
     "time": "14:00",
     "id": "fomc-2027-01-27",
     "at": "2027-01-27T19:00:00.000Z",
-    "hoursAway": 612.6
+    "hoursAway": 606.8
    },
    {
     "kind": "gdp",
@@ -2554,7 +2554,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "GDP (Advance Estimate), 4th Quarter and Year 2026",
     "id": "gdp-2027-01-28",
-    "hoursAway": 631.1
+    "hoursAway": 625.3
    },
    {
     "kind": "pce",
@@ -2564,7 +2564,7 @@
     "at": "2027-01-28T13:30:00.000Z",
     "detail": "Personal Income and Outlays, December 2026",
     "id": "pce-2027-01-28",
-    "hoursAway": 631.1
+    "hoursAway": 625.3
    },
    {
     "kind": "jobs",
@@ -2573,7 +2573,7 @@
     "time": "08:30",
     "id": "jobs-2027-02-05",
     "at": "2027-02-05T13:30:00.000Z",
-    "hoursAway": 823.1
+    "hoursAway": 817.3
    },
    {
     "kind": "cpi",
@@ -2582,7 +2582,7 @@
     "time": "08:30",
     "id": "cpi-2027-02-11",
     "at": "2027-02-11T13:30:00.000Z",
-    "hoursAway": 967.1
+    "hoursAway": 961.3
    }
   ],
   "refreshSoon": false
@@ -2681,16 +2681,16 @@
   "short": "Gold +1.8% this session, with silver +5.4%",
   "headlines": [
    {
-    "title": "Gold prices rise by Rs1,600 per tola",
-    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE8zVmRCc3lpVVVJZ0VoT091WUpNdXNNRkl0NEdVY3V5WmUySmEzWmlNQTk5eHRXV2Y4by1r?oc=5",
-    "source": "Howl.link",
-    "at": "2027-01-02T06:01:18.000Z"
+    "title": "Prices of flour, sugar, fuel rise in Kabul, gold declines",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZUh3U2NFQnk0NDFzSFQyVjU3T2NVUWdCMXViR3NNcGRpeDRqM194UTBuSW1ySExEanhlM0JJUTFMc1lUTVFZWmFnSnBOQjB0cjN1R0N0NmFFd01JT0J6VUhmTG1yTE1QX21WcmNReVpzSkt2ZXBXY2xGdHRVaGd6ZHdmc1lDWjM2SXRjVnBsaw?oc=5",
+    "source": "Pajhwok Afghan News",
+    "at": "2027-01-02T09:31:10.000Z"
    },
    {
-    "title": "Gold rate in Odisha cities today, 02 Jan surges: Check gold prices of 22K, 24K, 18K",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPUmVCYzJrZXgwV1daU3VzTDBucm84aGl2STA3d0ZDQWlFb0lwb0lwZUkwZGFFYU42UTVWTjF6TXo5ZkJsTzdfQkVtSkRwazF4WGtxQlJpLXIzXzBacGE1cDZpZFNjWmdSaDQyaFZac1Q3Y0NXNHl0OGlaaWpMaWpmVXRUWnA0ZTNaRm1TU0hhb1VKR2pqVXFMMzNuck0yeEhHNnFMSkh1R3FSTk5MNXRpNjd3eWtOSjNxaXdMMnE0eEo0LTg?oc=5",
-    "source": "The Hans India",
-    "at": "2027-01-02T05:05:08.000Z"
+    "title": "US-Iran War: Why Gold in India Could Become More Expensive as Global Prices Rise and the Rupee Weakens",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNcmhPYkprUmZWUkVGX2VRYUdBTUpsdTlOS3lYczRJMkRFNk9pV05IeU5GY2lzZUJBaUJGRkoyRGZ3YXdiTkFNTEJJaWJTZkxyQk45ZXpTY3JRdkxGTmVuQl9JdkdudzNQZDBablc2LUdIUkRwMF83WFkwS0FVdzNMYzhhcUZJWUhMVzNsZ0JHdUhIVUk3bWMxbjFXZDBKOFJ3N2JEUnk0N2xESVVneWhvUEhHUV9KZE1UZGVsd1EySUdsZ3pzNnBja3ZaX3NvWk1Xb1N6WVdLT1NSXzdX?oc=5",
+    "source": "Kotak Neo",
+    "at": "2027-01-02T07:16:44.000Z"
    }
   ]
  },
@@ -2819,9 +2819,9 @@
   },
   "to": {
    "dataDate": "2026-12-30",
-   "meter": 37.8
+   "meter": 37.6
   },
-  "change": 0.7,
+  "change": 0.4,
   "top": [
    {
     "id": "vix",
@@ -3307,13 +3307,13 @@
   },
   {
    "dd": "2026-12-30",
-   "meter": 37.8,
-   "chg": 0.7,
+   "meter": 37.6,
+   "chg": 0.4,
    "regime": "t",
    "fear": 51.9,
    "headwind": 79.4,
    "inflation": 65.8,
-   "flows": 38.4,
+   "flows": 36.8,
    "gold": 3533.60009765625,
    "goldChg": -0.86,
    "goldSettled": true,
@@ -3357,57 +3357,16 @@
    "pastText": "After this level since 2008: gold +2.6% over the next 3 months, higher 61% of the time (any time: +2.2%, 60%)."
   },
   "centralBanks": {
-   "month": "2026-11",
-   "net": -35.8,
-   "countries": 53,
-   "usualCountries": 68,
+   "month": "2026-12",
+   "net": 0,
+   "countries": 1,
+   "usualCountries": 56,
    "partial": true,
-   "sum12": 245.1,
-   "sum12Rank": 23,
-   "buyers": [
-    {
-     "code": "CHN",
-     "name": "China",
-     "tonnes": 19.9
-    },
-    {
-     "code": "POL",
-     "name": "Poland",
-     "tonnes": 10.3
-    },
-    {
-     "code": "CZE",
-     "name": "Czechia",
-     "tonnes": 1.7
-    },
-    {
-     "code": "MYS",
-     "name": "Malaysia",
-     "tonnes": 0.9
-    },
-    {
-     "code": "LKA",
-     "name": "Sri Lanka",
-     "tonnes": 0.7
-    }
-   ],
-   "sellers": [
-    {
-     "code": "TUR",
-     "name": "Turkey",
-     "tonnes": -66.5
-    },
-    {
-     "code": "RUS",
-     "name": "Russia",
-     "tonnes": -3.1
-    }
-   ],
+   "sum12": 228.3,
+   "sum12Rank": 18,
+   "buyers": [],
+   "sellers": [],
    "last24": [
-    {
-     "d": "2024-12",
-     "v": 0.7
-    },
     {
      "d": "2025-01",
      "v": 8.5
@@ -3499,16 +3458,20 @@
     {
      "d": "2026-11",
      "v": -35.8
+    },
+    {
+     "d": "2026-12",
+     "v": 0
     }
    ],
-   "fetchedAt": "2027-01-01T10:55:41.497Z"
+   "fetchedAt": "2027-01-02T12:10:21.099Z"
   },
   "lines": [
    "COMEX speculators: neutral (rank 43/100, net long 28.2% of open interest, 2026-12-28). After this level since 2008: gold +1.9% over the next 3 months, higher 56% of the time (any time: +2.3%, 59%).",
    "Gold ETF (GLD): steady (rank 49/100 for the 20-day change). After this level since 2008: gold +2.6% over the next 3 months, higher 61% of the time (any time: +2.2%, 60%).",
-   "Central banks reported net selling of 36 t in Nov 2026 (53 of about 68 countries so far); last 12 months +245 t (rank 23/100 against the last 10 years). Buyers: China +19.9, Poland +10.3, Czechia +1.7, Malaysia +0.9, Sri Lanka +0.7. Sellers: Turkey −66.5, Russia −3.1."
+   "Central banks reported net buying of 0 t in Dec 2026 (1 of about 56 countries so far); last 12 months +228 t (rank 18/100 against the last 10 years)."
   ],
-  "short": "Positioning: speculators neutral (43), ETF steady, central banks −36 t in Nov (12m +245 t)",
+  "short": "Positioning: speculators neutral (43), ETF steady, central banks 0 t in Dec (12m +228 t)",
   "comex": {
    "week": "2026-12-28",
    "prevWeek": "2026-12-21",
@@ -3971,6 +3934,13 @@
  },
  "alerts": [
   {
+   "at": "2027-01-02T12:10:30.106Z",
+   "key": "cb:2026-12",
+   "title": "Central banks: +0 t of gold in December",
+   "body": "Central banks reported net buying of 0 t in Dec 2026 (1 of about 56 countries so far); last 12 months +228 t (rank 18/100 against the last 10 years).\nReported to the IMF only; the World Gold Council's estimates, which include unreported buying, are larger.",
+   "level": "info"
+  },
+  {
    "at": "2026-12-31T15:42:28.125Z",
    "key": "liquidity",
    "title": "Credit stress: dash-for-cash risk",
@@ -4067,19 +4037,12 @@
    "title": "Gold −1.8% vs the last settled close ($3,670)",
    "body": "Gold down 1.8%, moving with: stronger dollar (+0.4%).\nSame session: Dollar index +0.4% | VIX (fear) 0.0 | Brent oil −0.5% | Silver −2.1%\nNews: Gold prices rise in Syria despite global decline (سانا)\nNews: Gold falls on firm dollar as sticky inflation keeps Fed hikes in focus (Reuters)\nMeter read: Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
    "level": "info"
-  },
-  {
-   "at": "2026-12-15T18:26:32.007Z",
-   "key": "move:2026-12-15:up:1",
-   "title": "Gold +1.6% vs the last settled close ($3,748)",
-   "body": "Gold up 1.6%, moving with: silver +4.3%: broad metals buying (flows, short covering). Against it: oil drop (−3.4%).\n• Bounce inside a downtrend (still below its 50-day average)\n• The Fed is still tightening, which caps rallies\nSame session: Dollar index −0.2% | US 10y yield −2bp | VIX (fear) 0.0 | Brent oil −3.4% | S&P 500 −0.6% | Silver +4.3%\nNews: Gold price rebounds despite PPI data showing inflation concerns (Mining.com.au)\nNews: Gold loses its shine: Odds of a $3,700 finish in 2026 fall as Australia reveals massive sale (Kalshi News)\nMeter read: Credit stress: in a dash for cash gold can fall alongside stocks before its safe-haven bid returns. Wait for credit spreads to stop widening.",
-   "level": "info"
   }
  ],
  "pending": [
   "liquidity",
   "move:2026-12-31:up:1",
   "cot:2026-12-28",
-  "cb:2026-11"
+  "cb:2026-12"
  ]
 }

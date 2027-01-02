@@ -2,7 +2,7 @@
  "zone": "calm",
  "zoneLabel": "Calm",
  "fedRegime": "tightening",
- "fingerprint": "[38,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,2,[\"Gold prices rise by Rs1,600 per tola\",\"Gold rate in Odisha cities today, 02 Jan surges: Check gold prices of 22K, 24K, 18K\"],\"neutral\",\"steady\",\"2026-11\",53,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"down\",\"down\",\"-\",\"x\",\"-\"],52,66,79,38,\"2027-01-01\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-11-01\",\"2026-11-01\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-12-28\",\"2026-12-31\",\"2026-11-30\"],[\"liquidity\"]]",
+ "fingerprint": "[37.5,\"calm\",\"tightening\",\"caution\",[\"fed_tightening\",\"liquidity_stress\"],\"caution\",1,2,[\"Prices of flour, sugar, fuel rise in Kabul, gold declines\",\"US-Iran War: Why Gold in India Could Become More Expensive as Global Prices Rise and the Rupee Weakens\"],\"neutral\",\"steady\",\"2026-12\",1,\"2026-12-28\",\"2026-12-08\",\"US PCE inflation + GDP, 23 Dec: stronger than expected (usually weighs on gold). The market ignored the news: the dollar and yields hardly moved. Gold −0.6% after 2 hours, +0.9% a day later.\",[\"down\",\"down\",\"-\",\"x\",\"-\"],52,66,79,37,\"2027-01-01\",[\"2026-12-28\",\"2026-12-28\",\"2026-12-29\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-11-01\",\"2026-11-01\",\"2026-12-30\",\"2026-12-30\",\"2026-12-30\",\"2026-12-31\",\"2026-12-28\",\"2026-12-31\",\"2026-12-31\"],[\"liquidity\"]]",
  "sent": {
   "liquidity": "2026-12-31T15:42:27.197Z",
   "zone:calm": "2026-11-17T00:28:26.152Z",
@@ -27,12 +27,20 @@
   "cot:2026-12-21": "2026-12-23T22:50:25.326Z",
   "clear:liquidity": "2026-12-30T18:41:35.073Z",
   "cot:2026-12-28": "2026-12-31T05:01:43.987Z",
-  "move:2026-12-31:up:1": "2026-12-31T05:05:00.593Z"
+  "move:2026-12-31:up:1": "2026-12-31T05:05:00.593Z",
+  "cb:2026-12": "2027-01-02T12:10:29.299Z"
  },
  "active": [
   "liquidity"
  ],
  "log": [
+  {
+   "at": "2027-01-02T12:10:30.106Z",
+   "key": "cb:2026-12",
+   "title": "Central banks: +0 t of gold in December",
+   "body": "Central banks reported net buying of 0 t in Dec 2026 (1 of about 56 countries so far); last 12 months +228 t (rank 18/100 against the last 10 years).\nReported to the IMF only; the World Gold Council's estimates, which include unreported buying, are larger.",
+   "level": "info"
+  },
   {
    "at": "2026-12-31T15:42:28.125Z",
    "key": "liquidity",
@@ -349,5 +357,5 @@
    "level": "high"
   }
  ],
- "updatedAt": "2027-01-02T06:26:28.694Z"
+ "updatedAt": "2027-01-02T12:10:30.509Z"
 }
